@@ -27,9 +27,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libpng-dev \
     libjpeg62-turbo-dev \
     libfreetype6-dev \
+    libwebp-dev \
     && curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
     && apt-get install -y --no-install-recommends nodejs \
-    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
     && docker-php-ext-install -j$(nproc) \
         pdo_pgsql \
         gd \
@@ -82,13 +83,19 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libpng16-16 \
     libjpeg62-turbo \
     libfreetype6 \
+    libwebp7 \
     libzip4 \
     && rm -rf /var/lib/apt/lists/*
 
-# Compiled PHP extensions (pdo_pgsql, gd, bcmath, zip) + their enabling ini
+# Compiled PHP extensions (pdo_pgsql, gd, bcmath, zip, exif) + their enabling ini
 # files, built once in the builder stage against the identical base image.
 COPY --from=builder /usr/local/lib/php/extensions/ /usr/local/lib/php/extensions/
 COPY --from=builder /usr/local/etc/php/conf.d/ /usr/local/etc/php/conf.d/
+
+# Configure PHP upload & memory limits to match Laravel/MediaLibrary validation rules
+RUN printf "upload_max_filesize = 20M\npost_max_size = 25M\nmemory_limit = 256M\n" \
+    > /usr/local/etc/php/conf.d/99-app.ini \
+    && php -r 'if (!function_exists("imagewebp")) { fwrite(STDERR, "GD WebP support is missing\n"); exit(1); }'
 
 # Copy the fully built application (vendor/, public/build/, app code) from the builder stage
 COPY --from=builder /app ./

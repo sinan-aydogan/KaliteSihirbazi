@@ -8,7 +8,8 @@ mkdir -p /app/storage/framework/cache/data \
          /app/storage/framework/sessions \
          /app/storage/framework/views \
          /app/storage/logs \
-         /app/storage/app/public
+         /app/storage/app/public \
+         /app/storage/media-library/temp
 
 chmod -R 775 /app/storage 2>/dev/null || true
 
