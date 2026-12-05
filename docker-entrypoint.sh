@@ -35,5 +35,6 @@ php artisan storage:link --force 2>/dev/null || true
 
 # Start the application server in the foreground
 SERVER_PORT="${PORT:-8000}"
-echo "🌐 Kalite Sihirbazı http://0.0.0.0:${SERVER_PORT} adresinde dinliyor"
-exec php artisan serve --host=0.0.0.0 --port="${SERVER_PORT}"
+export PHP_CLI_SERVER_WORKERS="${PHP_CLI_SERVER_WORKERS:-4}"
+echo "🌐 Kalite Sihirbazı http://0.0.0.0:${SERVER_PORT} adresinde dinliyor (workers=${PHP_CLI_SERVER_WORKERS})"
+exec php artisan serve --host=0.0.0.0 --port="${SERVER_PORT}" --no-reload
