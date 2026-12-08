@@ -93,9 +93,6 @@ use App\Http\Controllers\ProblemController;
 use App\Http\Controllers\ProblemSourceTypeController;
 use App\Http\Controllers\ProblemWorkflowController;
 use App\Http\Controllers\Setting\GlobalSettingController;
-use App\Http\Controllers\Setting\ModuleController;
-use App\Http\Controllers\Setting\PropertyController;
-use App\Http\Controllers\Setting\PropertyTypeController;
 use App\Http\Controllers\Setting\RoleController;
 use App\Http\Controllers\Setting\UserManagementController;
 use App\Http\Controllers\StandardController;
@@ -148,11 +145,6 @@ Route::middleware([
     /* Settings */
     Route::prefix('settings')->group(function () {
         Route::get('/', [GlobalSettingController::class, 'index'])->name('global-setting.index');
-        /* Module Management */
-        Route::resource('module', ModuleController::class)->middleware('module.permission:module');
-        /* Property Management */
-        Route::resource('property', PropertyController::class);
-        Route::resource('property-type', PropertyTypeController::class);
         /* Logo Upload */
         Route::post('media-upload/{type}', [GlobalSettingController::class, 'mediaUpload'])->name('global-setting.media-upload');
         /* Get Setting */

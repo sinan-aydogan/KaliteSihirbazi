@@ -88,7 +88,6 @@ return [
     'gemba-walk' => 'Gemba Yürüyüşleri',
 
     // System / Settings
-    'module' => 'Modül Lisans Yönetimi',
     'tag-type' => 'Etiket Yönetimi',
     'role' => 'Roller',
     'user' => 'Kullanıcılar',
