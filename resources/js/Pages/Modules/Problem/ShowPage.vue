@@ -374,7 +374,7 @@ const submitRaiseTraining = async () => {
                         </input-group>
 
                         <input-group class="col-span-3" labelFor="responsible_id" label="Sorumlu" :errors="capaV$.responsible_id.$errors">
-                            <select-input v-model="capaForm.responsible_id" :options="userOptions"/>
+                            <select-input v-model="capaForm.responsible_id" :options="userOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-6" labelFor="description" :label="tm('term.description')" :errors="capaV$.description.$errors">

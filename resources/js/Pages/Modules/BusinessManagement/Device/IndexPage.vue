@@ -186,10 +186,10 @@ const handleDelete = (id) => {
                         <select-input v-model="form.device_type_id" :options="deviceTypes" optionLabel="name"/>
                     </input-group>
                     <input-group class="col-span-6" labelFor="department_id" :label="tm('term.department')">
-                        <select-input v-model="form.department_id" :options="departments" optionLabel="name"/>
+                        <select-input v-model="form.department_id" :options="departments" searchable optionLabel="name"/>
                     </input-group>
                     <input-group class="col-span-6" labelFor="responsible_id" :label="tm('term.responsible')">
-                        <select-input v-model="form.responsible_id" :options="employees" optionLabel="employeeName"/>
+                        <select-input v-model="form.responsible_id" :options="employees" searchable optionLabel="employeeName"/>
                     </input-group>
                     <input-group class="col-span-4" labelFor="brand" :label="tm('term.brand')">
                         <text-input v-model="form.brand"/>

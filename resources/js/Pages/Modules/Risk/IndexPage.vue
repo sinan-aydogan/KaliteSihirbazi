@@ -275,7 +275,7 @@ const handleDelete = (id) => {
                         </input-group>
 
                         <input-group class="col-span-6" labelFor="department_id" :label="tm('term.department')" :errors="v$.department_id.$errors">
-                            <select-input v-model="form.department_id" :options="departmentOptions"/>
+                            <select-input v-model="form.department_id" :options="departmentOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-6" labelFor="scope_note" :label="tm('term.scopeNote')">
@@ -291,7 +291,7 @@ const handleDelete = (id) => {
                         </input-group>
 
                         <input-group class="col-span-4" labelFor="risk_owner_id" :label="tm('term.riskOwner')">
-                            <select-input v-model="form.risk_owner_id" :options="userOptions"/>
+                            <select-input v-model="form.risk_owner_id" :options="userOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-4" labelFor="identified_date" :label="tm('term.identifiedDate')" :errors="v$.identified_date.$errors">

@@ -344,17 +344,17 @@ const getRowInfo = async (id) => {
           <!-- Department -->
           <input-group class="col-span-12" labelFor="department_id" :label="tm('term.department')"
                        :errors="v$.department_id.$errors">
-            <select-input v-model="form.department_id" :options="departments" optionLabel="name"/>
+            <select-input v-model="form.department_id" :options="departments" searchable optionLabel="name"/>
           </input-group>
 
           <!-- Device Supervisor -->
           <input-group class="col-span-12 sm:col-span-6" labelFor="measurement_device_type_id" :label="tm('term.deviceSupervisor')" :errors="v$.device_supervisor_id.$errors">
-            <select-input v-model="form.device_supervisor_id" :options="employees" option-label="employeeName"/>
+            <select-input v-model="form.device_supervisor_id" :options="employees" searchable option-label="employeeName"/>
           </input-group>
 
           <!-- Calibration Supervisor -->
           <input-group class="col-span-12 sm:col-span-6" labelFor="measurement_device_type_id" :label="tm('term.calibrationSupervisor')" :errors="v$.calibration_supervisor_id.$errors">
-            <select-input v-model="form.calibration_supervisor_id" :options="employees" option-label="employeeName" />
+            <select-input v-model="form.calibration_supervisor_id" :options="employees" searchable option-label="employeeName" />
           </input-group>
 
 

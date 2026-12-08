@@ -222,7 +222,7 @@ const deleteFinding = (findingId) => {
                             <text-input input-type="date" v-model="findingForm.due_date"/>
                         </input-group>
                         <input-group class="col-span-6" labelFor="responsible_id" :label="tm('term.responsible')">
-                            <select-input v-model="findingForm.responsible_id" :options="userOptions"/>
+                            <select-input v-model="findingForm.responsible_id" :options="userOptions" searchable/>
                         </input-group>
                         <input-group class="col-span-12" labelFor="description" :label="tm('term.description')" :errors="findingV$.description.$errors">
                             <text-area-input v-model="findingForm.description"/>

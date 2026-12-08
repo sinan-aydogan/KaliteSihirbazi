@@ -436,7 +436,7 @@ const submitRaiseTraining = async () => {
                         </input-group>
 
                         <input-group class="col-span-3" labelFor="responsible_id" :label="tm('term.responsible')" :errors="editV$.responsible_id.$errors">
-                            <select-input v-model="editForm.responsible_id" :options="userOptions"/>
+                            <select-input v-model="editForm.responsible_id" :options="userOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-3" labelFor="due_date" :label="tm('term.dueDate')" :errors="editV$.due_date.$errors">
@@ -460,7 +460,7 @@ const submitRaiseTraining = async () => {
                         </input-group>
 
                         <input-group class="col-span-3" labelFor="responsible_id" :label="tm('term.actionResponsible')" :errors="actionV$.responsible_id.$errors">
-                            <select-input v-model="actionForm.responsible_id" :options="userOptions"/>
+                            <select-input v-model="actionForm.responsible_id" :options="userOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-3" labelFor="due_date" :label="tm('term.actionDueDate')" :errors="actionV$.due_date.$errors">

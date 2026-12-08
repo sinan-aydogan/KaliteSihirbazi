@@ -1,5 +1,5 @@
 <script setup>
-import {computed, ref, watch} from "vue";
+import {computed, nextTick, ref, watch} from "vue";
 import {onKeyStroke} from "@vueuse/core";
 import {
     VClosePopper,
@@ -32,16 +32,60 @@ const props = defineProps({
         type: Boolean,
         default: false
     },
-    disabled: Boolean
+    disabled: Boolean,
+    // searchable: show a search box above the options (for long lists such as departments or people)
+    searchable: {
+        type: Boolean,
+        default: false
+    }
 });
 
 const emit = defineEmits(['update:modelValue', 'changed'])
 
 const currentIndex = ref(-1);
 const optionsArea = ref(null);
+const dropdown = ref(null);
+
+/*Search*/
+const search = ref('');
+const searchInput = ref(null);
+const normalize = (value) => String(value ?? '').toLocaleLowerCase('tr');
+const filteredOptions = computed(() => {
+    const term = normalize(search.value).trim();
+    if (!props.searchable || term.length === 0) return props.options;
+    return props.options.filter(option => normalize(option[props.optionLabel]).includes(term));
+})
+
+watch(search, (value) => {
+    currentIndex.value = value.trim().length > 0 ? 0 : -1;
+    if (optionsArea.value) optionsArea.value.scrollTop = 0;
+})
+
+// keep showOptions in sync with the real popper state (it can also close on an outside click)
+const onShow = () => {
+    showOptions.value = true;
+    if (!props.searchable) return;
+    // floating-vue focuses the popper itself once it is shown; hand that focus over to the search box.
+    nextTick(() => {
+        const input = searchInput.value;
+        input?.closest('.v-popper__popper')?.addEventListener('focus', () => input.focus({preventScroll: true}), {once: true});
+    });
+    // fallback in case the popper did not take focus
+    setTimeout(() => {
+        const input = searchInput.value;
+        if (input && showOptions.value && document.activeElement !== input) input.focus({preventScroll: true});
+    }, 200);
+}
+
+const onHide = () => {
+    showOptions.value = false;
+    search.value = '';
+    currentIndex.value = -1;
+}
 
 onKeyStroke('ArrowDown', () => {
-    if (currentIndex.value < props.options.length - 1) {
+    if (!showOptions.value) return;
+    if (currentIndex.value < filteredOptions.value.length - 1) {
         currentIndex.value = currentIndex.value + 1;
     }
 
@@ -55,6 +99,7 @@ onKeyStroke('ArrowDown', () => {
 })
 
 onKeyStroke('ArrowUp', () => {
+    if (!showOptions.value) return;
     if (currentIndex.value > -1) {
         currentIndex.value = currentIndex.value - 1;
     }
@@ -67,8 +112,10 @@ onKeyStroke('ArrowUp', () => {
     }
 })
 
-onKeyStroke('Enter', () => {
-    select(props.options[currentIndex.value])
+onKeyStroke('Enter', (e) => {
+    if (!showOptions.value) return;
+    e.preventDefault();
+    select(filteredOptions.value[currentIndex.value])
     currentIndex.value = -1;
 })
 
@@ -98,6 +145,8 @@ const select = (option) => {
     if (option) {
         emit("update:modelValue", props.emitObject ? option : option[props.optionKey]);
         showOptions.value = false;
+        // also close the popper when the option was picked with the keyboard (v-close-popper only covers clicks)
+        dropdown.value?.$refs?.popper?.hide();
     }
 }
 
@@ -115,12 +164,15 @@ watch(() => props.modelValue, () => {
 <template>
         <!--Options-->
         <Dropdown
+            ref="dropdown"
             v-model="showOptions"
             placement="bottom-start"
             auto-size="min"
             :distance="4"
             popper-class="ks-select-popper"
             class="w-full"
+            @apply-show="onShow"
+            @apply-hide="onHide"
         >
             <!--Place holder-->
             <div @click="toggle"
@@ -157,8 +209,21 @@ watch(() => props.modelValue, () => {
 
             <!-- This will be the content of the popover -->
             <template #popper>
-                <div v-if="options.length > 0" class="max-h-[20rem] overflow-y-auto" ref="optionsArea">
-                    <template v-for="(option,index) in options" :key="option">
+                <!--Search-->
+                <div v-if="searchable" class="select-search">
+                    <font-awesome-icon icon="magnifying-glass" class="text-slate-400"/>
+                    <input ref="searchInput"
+                           v-model="search"
+                           type="text"
+                           autocomplete="off"
+                           class="select-search__input"
+                           :placeholder="t('form.selectInput.search')"/>
+                </div>
+                <div v-if="searchable && filteredOptions.length === 0 && options.length > 0"
+                     class="py-2 px-2 text-sm text-slate-500"
+                     v-text="t('form.selectInput.noResults')"></div>
+                <div v-if="filteredOptions.length > 0" class="max-h-[20rem] overflow-y-auto" ref="optionsArea">
+                    <template v-for="(option,index) in filteredOptions" :key="option">
                         <div @click="select(option)"
                              v-close-popper
                              class="select-option"
@@ -189,5 +254,13 @@ watch(() => props.modelValue, () => {
 
 .select-option__active {
     @apply bg-slate-100 dark:bg-slate-600/75;
+}
+
+.select-search {
+    @apply flex items-center gap-2 px-2 py-1.5 border-b border-slate-200 dark:border-slate-600;
+}
+
+.select-search__input {
+    @apply w-full bg-transparent border-0 p-0 text-sm focus:ring-0 focus:outline-none;
 }
 </style>

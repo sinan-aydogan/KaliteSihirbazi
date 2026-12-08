@@ -165,7 +165,9 @@
     },
     "form": {
         "selectInput": {
-            "selectOption": "Seçenek Seçiniz"
+            "selectOption": "Seçenek Seçiniz",
+            "search": "Ara...",
+            "noResults": "Sonuç bulunamadı"
         }
     },
     "mainMenu": {
@@ -222,7 +224,6 @@
         "riskCategories": "Risk Kategorileri",
         "riskHazardClasses": "Tehlike Sınıfları",
         "customerComplaintManagement": "Müşteri Şikayetleri",
-        "customers": "Müşteriler",
         "customerComplaints": "Şikayetler",
         "customerComplaintAnalytics": "Analiz",
         "distributors": "Dağıtıcılar",

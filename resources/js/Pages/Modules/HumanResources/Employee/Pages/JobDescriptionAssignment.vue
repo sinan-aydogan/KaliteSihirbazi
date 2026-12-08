@@ -140,7 +140,7 @@ dayjs.extend(relativeTime)
 
           <!--Appointer-->
           <InputGroup label-for="appointer_id" :label="t('term.appointer')">
-            <SelectInput v-model="form.appointer_id" :options="employees" option-label="employeeName" option-key="id"/>
+            <SelectInput v-model="form.appointer_id" :options="employees" searchable option-label="employeeName" option-key="id"/>
           </InputGroup>
         </FormSection>
       </Form>

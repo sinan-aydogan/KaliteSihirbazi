@@ -386,7 +386,7 @@ const submitRealization = async () => {
                 <tbody>
                 <tr v-for="control in risk.controls" :key="control.id" class="border-t border-slate-200 dark:border-slate-500 align-top">
                     <td class="px-2 py-2"><text-input v-model="controlDrafts[control.id].description"/></td>
-                    <td class="px-2 py-2"><select-input v-model="controlDrafts[control.id].responsible_id" :options="userOptions"/></td>
+                    <td class="px-2 py-2"><select-input v-model="controlDrafts[control.id].responsible_id" :options="userOptions" searchable/></td>
                     <td class="px-2 py-2"><text-input input-type="date" v-model="controlDrafts[control.id].due_date"/></td>
                     <td class="px-2 py-2"><select-input v-model="controlDrafts[control.id].status" :options="controlStatusOptions"/></td>
                     <td class="px-2 py-2"><select-input v-model="controlDrafts[control.id].effectiveness_rating" :options="effectivenessOptions"/></td>
@@ -492,7 +492,7 @@ const submitRealization = async () => {
                             <text-area-input v-model="controlForm.description"/>
                         </input-group>
                         <input-group class="col-span-3" labelFor="responsible_id" :label="tm('term.controls.responsible')">
-                            <select-input v-model="controlForm.responsible_id" :options="userOptions"/>
+                            <select-input v-model="controlForm.responsible_id" :options="userOptions" searchable/>
                         </input-group>
                         <input-group class="col-span-3" labelFor="due_date" :label="tm('term.controls.dueDate')">
                             <text-input input-type="date" v-model="controlForm.due_date"/>

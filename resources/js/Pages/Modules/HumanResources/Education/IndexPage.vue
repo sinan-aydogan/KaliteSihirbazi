@@ -247,7 +247,7 @@ const goToSettings = () => {
 
                     <!-- Instructors -->
                     <input-group class="col-span-12" labelFor="instructors" :label="tm('term.instructors')" :errors="v$.instructors.$errors">
-                        <MultiSelectInput v-model="form.instructors" :options="instructors" optionKey="id" optionLabel="name"/>
+                        <MultiSelectInput v-model="form.instructors" :options="instructors" searchable optionKey="id" optionLabel="name"/>
                     </input-group>
 
                     <!-- Description -->

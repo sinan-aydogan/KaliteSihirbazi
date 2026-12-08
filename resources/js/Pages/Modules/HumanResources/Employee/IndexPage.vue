@@ -419,7 +419,7 @@ const handleSubmit = async () => {
           <!-- Department -->
           <input-group class="col-span-12 sm:col-span-6" labelFor="department_id" :label="tm('term.department')"
                        :errors="v$.department_id.$errors">
-            <select-input v-model="form.department_id" :options="departments" optionLabel="name"/>
+            <select-input v-model="form.department_id" :options="departments" searchable optionLabel="name"/>
           </input-group>
 
           <!-- Employment Type -->

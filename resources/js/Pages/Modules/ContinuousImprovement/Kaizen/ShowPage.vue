@@ -253,7 +253,7 @@ const submitImplement = () => {
                 <Form full-size>
                     <FormSection bg-less>
                         <input-group class="col-span-6" labelFor="responsible_id" :label="tm('term.responsible')">
-                            <select-input v-model="approveForm.responsible_id" :options="userOptions"/>
+                            <select-input v-model="approveForm.responsible_id" :options="userOptions" searchable/>
                         </input-group>
                         <input-group class="col-span-6" labelFor="planned_completion_date" :label="tm('term.plannedCompletionDate')">
                             <text-input input-type="date" v-model="approveForm.planned_completion_date"/>

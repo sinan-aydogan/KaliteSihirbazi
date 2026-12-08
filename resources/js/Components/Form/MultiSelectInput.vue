@@ -41,6 +41,11 @@ const props = defineProps({
     maxSelectable: {
         type: Number,
         default: 0
+    },
+    // searchable: show a search box above the options (for long lists such as departments or people)
+    searchable: {
+        type: Boolean,
+        default: false
     }
 });
 
@@ -112,6 +117,37 @@ const sortedOptions = computed(() => {
     }
     return [...selected, ...others];
 })
+
+/*Search*/
+const search = ref('');
+const searchInput = ref(null);
+const normalize = (value) => String(value ?? '').toLocaleLowerCase('tr');
+const filteredOptions = computed(() => {
+    const term = normalize(search.value).trim();
+    if (!props.searchable || term.length === 0) return sortedOptions.value;
+    return sortedOptions.value.filter(option => normalize(option[props.optionLabel]).includes(term));
+})
+
+// keep showOptions in sync with the real popper state (it can also close on an outside click)
+const onShow = () => {
+    showOptions.value = true;
+    if (!props.searchable) return;
+    // floating-vue focuses the popper itself once it is shown; hand that focus over to the search box.
+    nextTick(() => {
+        const input = searchInput.value;
+        input?.closest('.v-popper__popper')?.addEventListener('focus', () => input.focus({preventScroll: true}), {once: true});
+    });
+    // fallback in case the popper did not take focus
+    setTimeout(() => {
+        const input = searchInput.value;
+        if (input && showOptions.value && document.activeElement !== input) input.focus({preventScroll: true});
+    }, 200);
+}
+
+const onHide = () => {
+    showOptions.value = false;
+    search.value = '';
+}
 
 // Display string/array for the input area: show up to maxVisible labels and +N
 const visibleLabels = computed(() => {
@@ -231,6 +267,8 @@ watch(() => props.modelValue, () => {
         :distance="4"
         popper-class="ks-select-popper"
         class="w-full"
+        @apply-show="onShow"
+        @apply-hide="onHide"
     >
         <div @click="toggle"
              class="flex justify-between items-center space-x-2 h-10 dark:bg-slate-900/30 border border-slate-300 dark:border-slate-600 px-4 py-2 rounded-lg cursor-pointer select-none w-full"
@@ -260,8 +298,22 @@ watch(() => props.modelValue, () => {
         </div>
 
         <template #popper>
-            <div v-if="options.length > 0" class="max-h-[20rem] overflow-y-auto" ref="optionsArea">
-                <template v-for="(option,index) in sortedOptions" :key="option[optionKey]">
+            <!--Search-->
+            <div v-if="searchable" class="select-search">
+                <font-awesome-icon icon="magnifying-glass" class="text-slate-400"/>
+                <input ref="searchInput"
+                       v-model="search"
+                       type="text"
+                       autocomplete="off"
+                       class="select-search__input"
+                       :placeholder="t('form.selectInput.search')"
+                       @keydown.enter.prevent/>
+            </div>
+            <div v-if="searchable && filteredOptions.length === 0 && options.length > 0"
+                 class="py-2 px-2 text-sm text-slate-500"
+                 v-text="t('form.selectInput.noResults')"></div>
+            <div v-if="filteredOptions.length > 0" class="max-h-[20rem] overflow-y-auto" ref="optionsArea">
+                <template v-for="(option,index) in filteredOptions" :key="option[optionKey]">
                     <div @click.stop="selectToggle(option)"
                          class="select-option flex items-center justify-between"
                          :class="isSelected(option) ? 'select-option__active' : ''"
@@ -294,6 +346,14 @@ watch(() => props.modelValue, () => {
 
 .select-option__active {
     @apply bg-slate-100 dark:bg-slate-600/75;
+}
+
+.select-search {
+    @apply flex items-center gap-2 px-2 py-1.5 border-b border-slate-200 dark:border-slate-600;
+}
+
+.select-search__input {
+    @apply w-full bg-transparent border-0 p-0 text-sm focus:ring-0 focus:outline-none;
 }
 
 </style>

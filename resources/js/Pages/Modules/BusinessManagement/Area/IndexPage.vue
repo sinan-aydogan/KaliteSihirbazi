@@ -164,11 +164,11 @@ const handleDelete = (id) => {
                         </input-group>
 
                         <input-group class="col-span-6" labelFor="department_id" :label="tm('term.department')">
-                            <select-input v-model="form.department_id" :options="departmentOptions"/>
+                            <select-input v-model="form.department_id" :options="departmentOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-6" labelFor="responsible_id" :label="tm('term.responsible')">
-                            <select-input v-model="form.responsible_id" :options="userOptions"/>
+                            <select-input v-model="form.responsible_id" :options="userOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-6" labelFor="is_active" :label="tm('term.status')">

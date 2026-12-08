@@ -292,7 +292,7 @@ const handleDelete = (id) => {
                     >
                         <select-input
                             v-model="form.employee_id"
-                            :options="employees"
+                            :options="employees" searchable
                             optionLabel="employeeName"
                         />
                     </input-group>
@@ -319,7 +319,7 @@ const handleDelete = (id) => {
                     >
                         <select-input
                             v-model="form.department_id"
-                            :options="departments"
+                            :options="departments" searchable
                             optionLabel="name"
                             :disabled="form.type === 'main'"
                         />

@@ -279,7 +279,7 @@ const handleDelete = (id) => {
                         </input-group>
 
                         <input-group v-if="isInternal" class="col-span-6" labelFor="department_id" :label="tm('term.department')">
-                            <select-input v-model="form.department_id" :options="departmentOptions"/>
+                            <select-input v-model="form.department_id" :options="departmentOptions" searchable/>
                         </input-group>
 
                         <input-group v-if="formType === 'create'" class="col-span-6" labelFor="checklist_template_id" :label="tm('term.checklistTemplate')">
@@ -300,12 +300,12 @@ const handleDelete = (id) => {
                             </input-group>
 
                             <input-group class="col-span-3" labelFor="firm_auditor_ids" :label="tm('term.firmAuditors')">
-                                <multi-select-input v-model="form.firm_auditor_ids" :options="firmAuditorOptions"/>
+                                <multi-select-input v-model="form.firm_auditor_ids" :options="firmAuditorOptions" searchable/>
                             </input-group>
                         </template>
 
                         <input-group class="col-span-6" labelFor="auditor_id" :label="tm('term.auditor')">
-                            <select-input v-model="form.auditor_id" :options="userOptions"/>
+                            <select-input v-model="form.auditor_id" :options="userOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-6" labelFor="scope" :label="tm('term.scope')">

@@ -229,7 +229,7 @@ const handleDelete = (id) => {
                         </input-group>
 
                         <input-group class="col-span-3" labelFor="responsible_id" :label="tm('term.responsible')" :errors="v$.responsible_id.$errors">
-                            <select-input v-model="form.responsible_id" :options="userOptions"/>
+                            <select-input v-model="form.responsible_id" :options="userOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-3" labelFor="due_date" :label="tm('term.dueDate')" :errors="v$.due_date.$errors">

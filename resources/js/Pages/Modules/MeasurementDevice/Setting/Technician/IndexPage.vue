@@ -175,7 +175,7 @@ const deleteMedia = (technicianId, mediaId) => {
                 <Form full-size>
                     <FormSection bg-less>
                         <input-group class="col-span-6" labelFor="user_id" :label="tm('term.user')" :errors="v$.user_id.$errors">
-                            <select-input v-model="form.user_id" :options="userOptions" :disabled="formType === 'update'"/>
+                            <select-input v-model="form.user_id" :options="userOptions" searchable :disabled="formType === 'update'"/>
                         </input-group>
 
                         <input-group class="col-span-6" labelFor="measurement_device_type_ids" :label="tm('term.deviceTypes')">

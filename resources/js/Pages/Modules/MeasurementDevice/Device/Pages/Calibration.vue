@@ -377,7 +377,7 @@ dayjs.extend(relativeTime)
             <!--Performed By (Internal)-->
             <InputGroup class="col-span-6" label-for="performed_by_id" :label="tm('term.performedBy')"
                         :errors="v$.performed_by_id.$errors">
-              <SelectInput v-model="form.performed_by_id" :options="technicianOptions"/>
+              <SelectInput v-model="form.performed_by_id" :options="technicianOptions" searchable/>
             </InputGroup>
           </template>
 

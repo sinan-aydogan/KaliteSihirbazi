@@ -247,7 +247,6 @@
         "riskCategories": "Risk Categories",
         "riskHazardClasses": "Hazard Classes",
         "customerComplaintManagement": "Customer Complaints",
-        "customers": "Customers",
         "customerComplaints": "Complaints",
         "customerComplaintAnalytics": "Analytics",
         "distributors": "Distributors",
@@ -486,6 +485,13 @@
             "deletionSuccessfully": "Warehouse deleted successfully",
             "selectSupervisor": "Select a supervisor",
             "updateSuccessfully": "Warehouse updated successfully"
+        }
+    },
+    "form": {
+        "selectInput": {
+            "selectOption": "Select an option",
+            "search": "Search...",
+            "noResults": "No results found"
         }
     }
 }

@@ -140,7 +140,7 @@ const handleSubmit = async () => {
                         </input-group>
 
                         <input-group class="col-span-3" labelFor="conducted_by_id" :label="tm('term.conductedBy')">
-                            <select-input v-model="form.conducted_by_id" :options="userOptions"/>
+                            <select-input v-model="form.conducted_by_id" :options="userOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-3" labelFor="walk_date" :label="tm('term.walkDate')" :errors="v$.walk_date.$errors">

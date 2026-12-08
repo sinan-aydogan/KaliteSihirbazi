@@ -339,7 +339,7 @@ const handleCloseModal = () => {
                     <!-- Department -->
                     <input-group class="col-span-6" labelFor="document_type_id" :label="tm('term.department')"
                                  :errors="v$.department_id.$errors">
-                        <select-input v-model="form.department_id" :options="departments" optionLabel="name"/>
+                        <select-input v-model="form.department_id" :options="departments" searchable optionLabel="name"/>
                     </input-group>
 
                     <!-- Distribution Point -->

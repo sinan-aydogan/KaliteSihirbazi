@@ -107,10 +107,10 @@ const handleRevoke = (row) => {
                 </input-group>
 
                 <input-group v-if="target === 'user'" class="col-span-6" labelFor="user_ids" :label="tm('term.authorityUser')">
-                    <multi-select-input v-model="form.user_ids" :options="users" optionLabel="name"/>
+                    <multi-select-input v-model="form.user_ids" :options="users" searchable optionLabel="name"/>
                 </input-group>
                 <input-group v-else class="col-span-6" labelFor="department_id" :label="tm('term.department')">
-                    <select-input v-model="form.department_id" :options="departments" optionLabel="name"/>
+                    <select-input v-model="form.department_id" :options="departments" searchable optionLabel="name"/>
                 </input-group>
 
                 <div class="col-span-2 flex items-end">

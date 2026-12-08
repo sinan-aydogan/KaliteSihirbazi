@@ -440,7 +440,7 @@ const formatDuration = (minutes) => {
             close-button
         >
             <input-group label-for="participant_user_id" :label="tm('term.participants')">
-                <select-input v-model="newParticipantUserId" :options="candidateUsers" option-key="id" option-label="name"/>
+                <select-input v-model="newParticipantUserId" :options="candidateUsers" searchable option-key="id" option-label="name"/>
             </input-group>
             <template #footer>
                 <SimpleButton :label="t('action.create')" color="green" @click="addParticipant"/>

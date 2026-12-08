@@ -108,7 +108,7 @@ onBeforeMount(() => {
                 <!-- Department -->
                 <input-group class="col-span-6" labelFor="document_type_id" :label="tm('term.department')"
                              :errors="createDocumentStore.v$.department_id.$errors">
-                    <select-input v-model="createDocumentStore.form.department_id" :options="departments"
+                    <select-input v-model="createDocumentStore.form.department_id" :options="departments" searchable
                                   optionLabel="name"/>
                 </input-group>
 
@@ -143,7 +143,7 @@ onBeforeMount(() => {
             <FormSection grid title="Okuyucular"
                          description="Dökümanın muhatabı olan ve değişikliklerin mutlaka bildirilmesi gereken kullanıcılar.">
                 <input-group label="Okuyucular" class="col-span-12">
-                    <multi-select-input :options="users" option-label="name" option-key="id"/>
+                    <multi-select-input :options="users" searchable option-label="name" option-key="id"/>
                 </input-group>
             </FormSection>
 
@@ -151,7 +151,7 @@ onBeforeMount(() => {
                          description="Dökümanın yayınlanmadan önce dökümanın uygunluğu teyit eden kişiler.">
                 <input-group label="Kontrol Eden" class="col-span-12">
                     <div class="flex gap-4">
-                        <select-input v-model="createDocumentStore.approvers.temp" :options="approverList" option-label="name"
+                        <select-input v-model="createDocumentStore.approvers.temp" :options="approverList" searchable option-label="name"
                                       option-key="id" emit-object/>
                         <SimpleButton @click="createDocumentStore.addApprover()">Ekle</SimpleButton>
                     </div>

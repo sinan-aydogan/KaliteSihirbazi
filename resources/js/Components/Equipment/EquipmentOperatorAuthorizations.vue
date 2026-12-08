@@ -92,7 +92,7 @@ const isExpired = (authorization) => authorization.expires_at && new Date(author
                 <Form full-size>
                     <FormSection bg-less>
                         <input-group class="col-span-12" labelFor="employee_id" :label="t('equipment.employee')">
-                            <select-input v-model="form.employee_id" :options="employees" optionLabel="employeeName"/>
+                            <select-input v-model="form.employee_id" :options="employees" searchable optionLabel="employeeName"/>
                         </input-group>
                         <input-group class="col-span-6" labelFor="granted_at" :label="t('equipment.grantedAt')">
                             <text-input input-type="date" v-model="form.granted_at"/>
