@@ -46,7 +46,7 @@
             <tbody class="shadow-lg">
             <!--Rows of the data-->
             <template v-for="row in data">
-                <tr class="odd:bg-slate-900/50 hover:bg-slate-50 hover:dark:bg-slate-600/50 border-slate-200 dark:border-slate-600">
+                <tr class="bg-white odd:bg-slate-50 hover:bg-sky-50 text-slate-700 border-b border-slate-200 dark:bg-transparent dark:odd:bg-slate-900/50 dark:hover:bg-slate-600/50 dark:text-inherit dark:border-slate-600">
                     <!--Checkbox for Select-->
                     <td v-if="selectable" class="p-4 w-4">
                         <div class="flex items-center">

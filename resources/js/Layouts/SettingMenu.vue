@@ -60,9 +60,11 @@ onMounted(() => {
                     <component :is="mainLink.link ? Link : 'a'"
                                @click="activeLinks.parent = mainLink.id; toggle(mainLink.id)"
                                :href="mainLink.link ? route(mainLink.link) : '#'"
-                               class="flex flex-shrink-0 px-2 py-[.4rem] justify-between items-center rounded-md hover:bg-slate-600 text-center cursor-pointer"
+                               class="flex flex-shrink-0 px-2 py-[.4rem] justify-between items-center rounded-md text-center cursor-pointer"
                                :class="[
-                        { 'bg-rose-500 text-gray-50': activeLinks.parent === mainLink.id },
+                        activeLinks.parent === mainLink.id
+                            ? 'bg-rose-500 text-white hover:bg-rose-600'
+                            : 'text-slate-700 hover:bg-slate-200 dark:text-inherit dark:hover:bg-slate-600',
                         'transition duration-300',
                         ]"
                     >
@@ -83,9 +85,11 @@ onMounted(() => {
                         <template v-for="subLink in mainLink.links" :key="subLink.id">
                             <component :is="subLink.link ? Link : 'a'"
                                        :href="subLink.link ? route(subLink.link) : '#'"
-                                       class="flex items-center hover:bg-slate-300 dark:hover:bg-slate-600 cursor-pointer px-2 py-1 rounded-md pl-8"
+                                       class="flex items-center cursor-pointer px-2 py-1 rounded-md pl-8"
                                        :class="[
-                            { 'border border-rose-500/25 bg-rose-500/10 text-gray-50': activeLinks.child === subLink.id },
+                            activeLinks.child === subLink.id
+                                ? 'border border-rose-500/30 bg-rose-50 text-rose-700 font-semibold dark:bg-rose-500/10 dark:text-gray-50'
+                                : 'border border-transparent text-slate-600 hover:bg-slate-200 hover:text-slate-900 dark:text-inherit dark:hover:bg-slate-600 dark:hover:text-inherit',
                             'transition duration-300',
                             ]"
                             >
