@@ -233,7 +233,7 @@ const handleDelete = (id) => {
                     <!-- Vehicle Type -->
                     <input-group class="col-span-6" labelFor="vehicle_type_id" :label="tm('term.type')"
                                  :errors="v$.vehicle_type_id.$errors">
-                        <select-input v-model="form.vehicle_type_id" :options="vehicleTypes" option-label="name" option-key="id"/>
+                        <select-input v-model="form.vehicle_type_id" :options="vehicleTypes" searchable option-label="name" option-key="id"/>
                     </input-group>
 
                     <!-- Brand -->
@@ -287,7 +287,7 @@ const handleDelete = (id) => {
 
                     <!--Vehicle Status-->
                     <input-group class="col-span-6" labelFor="vehicle_status_id" :label="tm('term.status')">
-                        <select-input v-model="form.vehicle_status_id" :options="vehicleStatuses" option-label="name" option-key="id"/>
+                        <select-input v-model="form.vehicle_status_id" :options="vehicleStatuses" searchable option-label="name" option-key="id"/>
                     </input-group>
 
                 </FormSection>

@@ -232,7 +232,7 @@ const goToSettings = () => {
                 >
                     <!-- Education Plan -->
                     <input-group class="col-span-12" labelFor="education_plan_id" :label="tm('term.educationPlan')" :errors="v$.education_plan_id.$errors">
-                        <select-input v-model="form.education_plan_id" :options="educationPlans" optionKey="id" optionLabel="name"/>
+                        <select-input v-model="form.education_plan_id" :options="educationPlans" searchable optionKey="id" optionLabel="name"/>
                     </input-group>
 
                     <!-- Name -->
@@ -242,7 +242,7 @@ const goToSettings = () => {
 
                     <!-- Education Type -->
                     <input-group class="col-span-12" labelFor="short_description" :label="tm('term.shortDescription')" :errors="v$.education_types.$errors">
-                        <MultiSelectInput v-model="form.education_types" :options="educationTypes" optionKey="id" optionLabel="name"/>
+                        <MultiSelectInput v-model="form.education_types" :options="educationTypes" searchable optionKey="id" optionLabel="name"/>
                     </input-group>
 
                     <!-- Instructors -->

@@ -283,11 +283,11 @@ const handleDelete = (id) => {
                         </input-group>
 
                         <input-group class="col-span-3" labelFor="risk_category_id" :label="tm('term.riskCategory')">
-                            <select-input v-model="form.risk_category_id" :options="riskCategoryOptions"/>
+                            <select-input v-model="form.risk_category_id" :options="riskCategoryOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-3" labelFor="risk_hazard_class_id" :label="tm('term.riskHazardClass')">
-                            <select-input v-model="form.risk_hazard_class_id" :options="riskHazardClassOptions"/>
+                            <select-input v-model="form.risk_hazard_class_id" :options="riskHazardClassOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-4" labelFor="risk_owner_id" :label="tm('term.riskOwner')">

@@ -241,25 +241,25 @@ const handleDelete = (id) => {
                 <Form full-size>
                     <FormSection bg-less>
                         <input-group class="col-span-3" labelFor="complaint_source_type_id" :label="tm('term.complaintSourceType')" :errors="v$.complaint_source_type_id.$errors">
-                            <select-input v-model="form.complaint_source_type_id" :options="complaintSourceTypeOptions"/>
+                            <select-input v-model="form.complaint_source_type_id" :options="complaintSourceTypeOptions" searchable/>
                         </input-group>
 
                         <input-group v-if="selectedSourceKey === 'customer'" class="col-span-3" labelFor="customer_id" :label="tm('term.customer')" :errors="v$.customer_id.$errors">
-                            <select-input v-model="form.customer_id" :options="customerOptions"/>
+                            <select-input v-model="form.customer_id" :options="customerOptions" searchable/>
                         </input-group>
 
                         <input-group v-else-if="selectedSourceKey === 'supplier'" class="col-span-3" labelFor="supplier_id" :label="tm('term.supplier')" :errors="v$.supplier_id.$errors">
-                            <select-input v-model="form.supplier_id" :options="supplierOptions"/>
+                            <select-input v-model="form.supplier_id" :options="supplierOptions" searchable/>
                         </input-group>
 
                         <input-group v-else-if="selectedSourceKey === 'distributor'" class="col-span-3" labelFor="distributor_id" :label="tm('term.distributor')" :errors="v$.distributor_id.$errors">
-                            <select-input v-model="form.distributor_id" :options="distributorOptions"/>
+                            <select-input v-model="form.distributor_id" :options="distributorOptions" searchable/>
                         </input-group>
 
                         <div v-else class="col-span-3"></div>
 
                         <input-group class="col-span-6" labelFor="complaint_subject_id" :label="tm('term.complaintSubject')" :errors="v$.complaint_subject_id.$errors">
-                            <select-input v-model="form.complaint_subject_id" :options="complaintSubjectOptions"/>
+                            <select-input v-model="form.complaint_subject_id" :options="complaintSubjectOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-6" labelFor="title" :label="tm('term.title')" :errors="v$.title.$errors">

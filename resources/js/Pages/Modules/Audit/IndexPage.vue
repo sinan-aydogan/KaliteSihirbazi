@@ -267,7 +267,7 @@ const handleDelete = (id) => {
                         </input-group>
 
                         <input-group class="col-span-3" labelFor="audit_type_id" :label="tm('term.type')" :errors="v$.audit_type_id.$errors">
-                            <select-input v-model="form.audit_type_id" :options="auditTypeOptions"/>
+                            <select-input v-model="form.audit_type_id" :options="auditTypeOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-3" labelFor="planned_date" :label="tm('term.plannedDate')" :errors="v$.planned_date.$errors">
@@ -275,7 +275,7 @@ const handleDelete = (id) => {
                         </input-group>
 
                         <input-group class="col-span-6" labelFor="scope_ids" :label="tm('term.scopes')">
-                            <multi-select-input v-model="form.scope_ids" :options="auditScopeOptions"/>
+                            <multi-select-input v-model="form.scope_ids" :options="auditScopeOptions" searchable/>
                         </input-group>
 
                         <input-group v-if="isInternal" class="col-span-6" labelFor="department_id" :label="tm('term.department')">
@@ -283,20 +283,20 @@ const handleDelete = (id) => {
                         </input-group>
 
                         <input-group v-if="formType === 'create'" class="col-span-6" labelFor="checklist_template_id" :label="tm('term.checklistTemplate')">
-                            <select-input v-model="form.checklist_template_id" :options="checklistTemplateOptions"/>
+                            <select-input v-model="form.checklist_template_id" :options="checklistTemplateOptions" searchable/>
                         </input-group>
 
                         <template v-if="!isInternal">
                             <input-group class="col-span-3" labelFor="standard_id" :label="tm('term.standard')">
-                                <select-input v-model="form.standard_id" :options="standardOptions"/>
+                                <select-input v-model="form.standard_id" :options="standardOptions" searchable/>
                             </input-group>
 
                             <input-group class="col-span-3" labelFor="company_accreditation_id" :label="tm('term.companyAccreditation')">
-                                <select-input v-model="form.company_accreditation_id" :options="companyAccreditationOptions"/>
+                                <select-input v-model="form.company_accreditation_id" :options="companyAccreditationOptions" searchable/>
                             </input-group>
 
                             <input-group class="col-span-3" labelFor="audit_firm_id" :label="tm('term.auditFirm')">
-                                <select-input v-model="form.audit_firm_id" :options="auditFirmOptions"/>
+                                <select-input v-model="form.audit_firm_id" :options="auditFirmOptions" searchable/>
                             </input-group>
 
                             <input-group class="col-span-3" labelFor="firm_auditor_ids" :label="tm('term.firmAuditors')">

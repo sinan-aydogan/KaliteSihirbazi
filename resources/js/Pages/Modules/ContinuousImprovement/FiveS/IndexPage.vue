@@ -155,7 +155,7 @@ const handleSubmit = async () => {
                 <Form full-size>
                     <FormSection bg-less>
                         <input-group class="col-span-6" labelFor="area_id" :label="tm('term.area')" :errors="v$.area_id.$errors">
-                            <select-input v-model="form.area_id" :options="areaOptions"/>
+                            <select-input v-model="form.area_id" :options="areaOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-3" labelFor="audited_by_id" :label="tm('term.auditedBy')">

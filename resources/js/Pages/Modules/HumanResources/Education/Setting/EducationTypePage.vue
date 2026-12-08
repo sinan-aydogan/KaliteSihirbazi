@@ -174,7 +174,7 @@ const handleDelete = (id) => {
 
                     <!-- Required For Job Descriptions -->
                     <input-group class="col-span-12" labelFor="job_description_ids" :label="tm('term.requiredForJobDescriptions')">
-                        <MultiSelectInput v-model="form.job_description_ids" :options="jobDescriptions" optionKey="id" optionLabel="name"/>
+                        <MultiSelectInput v-model="form.job_description_ids" :options="jobDescriptions" searchable optionKey="id" optionLabel="name"/>
                     </input-group>
                 </FormSection>
             </Form>

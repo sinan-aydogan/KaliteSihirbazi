@@ -223,7 +223,7 @@ const handleDelete = (id) => {
                         </input-group>
 
                         <input-group class="col-span-3" labelFor="problem_source_type_id" :label="tm('term.sourceType')" :errors="v$.problem_source_type_id.$errors">
-                            <select-input v-model="form.problem_source_type_id" :options="sourceTypeOptions"/>
+                            <select-input v-model="form.problem_source_type_id" :options="sourceTypeOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-3" labelFor="severity" :label="tm('term.severity')" :errors="v$.severity.$errors">

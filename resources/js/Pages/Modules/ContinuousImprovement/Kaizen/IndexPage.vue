@@ -239,7 +239,7 @@ const handleSubmit = async () => {
                         </input-group>
 
                         <input-group class="col-span-4" labelFor="kaizen_category_id" :label="tm('term.category')" :errors="v$.kaizen_category_id.$errors">
-                            <select-input v-model="form.kaizen_category_id" :options="categoryOptions"/>
+                            <select-input v-model="form.kaizen_category_id" :options="categoryOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-6" labelFor="department_id" :label="tm('term.department')">

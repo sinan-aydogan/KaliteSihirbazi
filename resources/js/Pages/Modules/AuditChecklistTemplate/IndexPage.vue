@@ -164,7 +164,7 @@ const handleDelete = (id) => {
                         </input-group>
 
                         <input-group class="col-span-4" labelFor="audit_scope_id" :label="tm('term.auditScope')">
-                            <select-input v-model="form.audit_scope_id" :options="scopeOptions"/>
+                            <select-input v-model="form.audit_scope_id" :options="scopeOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-2" labelFor="is_active" :label="tm('term.isActive')">

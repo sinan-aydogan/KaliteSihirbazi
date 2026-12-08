@@ -283,7 +283,7 @@ const handleDelete = (id) => {
 
           <!-- Type -->
           <input-group class="col-span-3" labelFor="warehouse_type_id" :label="tm('term.type')">
-            <select-input v-model="form.warehouse_type_id" :options="warehouseTypes" option-label="name"/>
+            <select-input v-model="form.warehouse_type_id" :options="warehouseTypes" searchable option-label="name"/>
           </input-group>
 
           <!-- Related Department -->

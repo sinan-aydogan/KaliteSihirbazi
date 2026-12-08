@@ -289,12 +289,12 @@ const handleDelete = (id) => {
 
                     <!-- Type -->
                     <input-group class="col-span-3" labelFor="types" :label="tm('term.type')">
-                        <select-input v-model="form.types" :options="supplierTypes" option-label="name"/>
+                        <select-input v-model="form.types" :options="supplierTypes" searchable option-label="name"/>
                     </input-group>
 
                     <!-- Tags -->
                     <input-group class="col-span-3" labelFor="tags" :label="tm('term.tag')">
-                        <select-input v-model="form.tags" :options="supplierTags" option-label="name"/>
+                        <select-input v-model="form.tags" :options="supplierTags" searchable option-label="name"/>
                     </input-group>
 
                 </FormSection>

@@ -179,7 +179,7 @@ const deleteMedia = (technicianId, mediaId) => {
                         </input-group>
 
                         <input-group class="col-span-6" labelFor="measurement_device_type_ids" :label="tm('term.deviceTypes')">
-                            <multi-select-input v-model="form.measurement_device_type_ids" :options="deviceTypeOptions"/>
+                            <multi-select-input v-model="form.measurement_device_type_ids" :options="deviceTypeOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-3" labelFor="is_active" :label="tm('term.isActive')">

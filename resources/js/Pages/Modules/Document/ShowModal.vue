@@ -288,7 +288,7 @@ const documentIcon = computed(()=>{
                 <!--Cancel Form-->
                 <div v-if="showCancelForm" class="flex flex-col gap-2">
                     <TextAreaInput v-model="cancelReason" :placeholder="tm('term.cancellationReason')"/>
-                    <SelectInput v-model="supersededByDocumentId" :options="showDocument.document.other_documents ?? []" optionLabel="name" :selectText="tm('term.supersededByOptional')"/>
+                    <SelectInput v-model="supersededByDocumentId" :options="showDocument.document.other_documents ?? []" searchable optionLabel="name" :selectText="tm('term.supersededByOptional')"/>
                     <SimpleButton :label="tm('action.confirmCancel')" color="red" size="slim" @click="confirmCancel" :disabled="!cancelReason"/>
                 </div>
             </div>

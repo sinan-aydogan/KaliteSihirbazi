@@ -101,7 +101,7 @@ onBeforeMount(() => {
                 <!-- Type -->
                 <input-group class="col-span-6" labelFor="document_type_id" :label="tm('term.type')"
                              :errors="createDocumentStore.v$.document_type_id.$errors">
-                    <select-input v-model="createDocumentStore.form.document_type_id" :options="types"
+                    <select-input v-model="createDocumentStore.form.document_type_id" :options="types" searchable
                                   optionLabel="name"/>
                 </input-group>
 
@@ -116,7 +116,7 @@ onBeforeMount(() => {
                 <input-group class="col-span-12" labelFor="distribution_points"
                              :label="tm('term.distributionPoints')">
                     <multi-select-input v-model="createDocumentStore.form.distribution_points"
-                                        :options="distributionPoints"
+                                        :options="distributionPoints" searchable
                                         optionLabel="name"/>
                 </input-group>
             </FormSection>

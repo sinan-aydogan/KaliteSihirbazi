@@ -217,7 +217,7 @@ const handleDelete = (id) => {
                         </input-group>
 
                         <input-group class="col-span-3" labelFor="capa_source_type_id" :label="tm('term.sourceType')">
-                            <select-input v-model="form.capa_source_type_id" :options="sourceTypeOptions"/>
+                            <select-input v-model="form.capa_source_type_id" :options="sourceTypeOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-6" labelFor="description" :label="tm('term.description')" :errors="v$.description.$errors">

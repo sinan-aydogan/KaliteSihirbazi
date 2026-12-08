@@ -356,7 +356,7 @@ dayjs.extend(relativeTime)
                       :errors="v$.calibration_firm_id.$errors">
             <SelectInput
                 v-model="form.calibration_firm_id"
-                :options="calibrationFirms"
+                :options="calibrationFirms" searchable
                 option-label="name"
                 option-key="id"
             />
@@ -368,7 +368,7 @@ dayjs.extend(relativeTime)
                         :errors="v$.reference_measurement_device_id.$errors">
               <SelectInput
                   v-model="form.reference_measurement_device_id"
-                  :options="referenceDevices"
+                  :options="referenceDevices" searchable
                   option-label="code"
                   option-key="id"
               />

@@ -423,7 +423,7 @@ const submitFinding = async () => {
                 <Form full-size>
                     <FormSection bg-less>
                         <input-group class="col-span-6" labelFor="audit_checklist_template_id" :label="tm('term.checklistTemplate')">
-                            <select-input v-model="attachChecklistForm.audit_checklist_template_id" :options="checklistTemplateOptions"/>
+                            <select-input v-model="attachChecklistForm.audit_checklist_template_id" :options="checklistTemplateOptions" searchable/>
                         </input-group>
                     </FormSection>
                 </Form>
@@ -443,7 +443,7 @@ const submitFinding = async () => {
                         </input-group>
 
                         <input-group class="col-span-3" labelFor="problem_source_type_id" label="Kaynak" :errors="findingV$.problem_source_type_id.$errors">
-                            <select-input v-model="findingForm.problem_source_type_id" :options="problemSourceTypeOptions"/>
+                            <select-input v-model="findingForm.problem_source_type_id" :options="problemSourceTypeOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-3" labelFor="severity" label="Önem Derecesi" :errors="findingV$.severity.$errors">

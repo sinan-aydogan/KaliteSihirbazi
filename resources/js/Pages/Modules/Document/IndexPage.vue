@@ -333,7 +333,7 @@ const handleCloseModal = () => {
                     <!-- Type -->
                     <input-group class="col-span-6" labelFor="document_type_id" :label="tm('term.type')"
                                  :errors="v$.document_type_id.$errors">
-                        <select-input v-model="form.document_type_id" :options="types" optionLabel="name"/>
+                        <select-input v-model="form.document_type_id" :options="types" searchable optionLabel="name"/>
                     </input-group>
 
                     <!-- Department -->
@@ -345,7 +345,7 @@ const handleCloseModal = () => {
                     <!-- Distribution Point -->
                     <input-group class="col-span-12" labelFor="distribution_points"
                                  :label="tm('term.distributionPoints')">
-                        <multi-select-input v-model="form.distribution_points" :options="distributionPoints"
+                        <multi-select-input v-model="form.distribution_points" :options="distributionPoints" searchable
                                             optionLabel="name"/>
                     </input-group>
 
@@ -354,7 +354,7 @@ const handleCloseModal = () => {
                                  :label="tagType.name">
                         <multi-select-input :model-value="tagIdsForType(tagType)"
                                             @update:model-value="(value) => setTagIdsForType(tagType, value)"
-                                            :options="tagType.tags" optionLabel="name"/>
+                                            :options="tagType.tags" searchable optionLabel="name"/>
                     </input-group>
                 </FormSection>
 

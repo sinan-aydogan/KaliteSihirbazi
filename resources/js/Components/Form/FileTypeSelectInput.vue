@@ -49,7 +49,7 @@ const options = computed(() => FILE_TYPE_VALUES.map((value) => ({
     <MultiSelectInput
         :model-value="modelValue"
         @update:model-value="$emit('update:modelValue', $event)"
-        :options="options"
+        :options="options" searchable
         option-key="value"
         option-label="label"
         :disabled="disabled"

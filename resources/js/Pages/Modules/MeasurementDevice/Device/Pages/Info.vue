@@ -145,7 +145,7 @@ const handleUpdate = async () => {
 
         <!-- Measurement Device Type -->
         <input-group class="col-span-12 sm:col-span-8" labelFor="measurement_device_type_id" :label="tm('term.type')" :errors="v$.measurement_device_type_id.$errors">
-          <select-input v-model="form.measurement_device_type_id" :options="measurementDeviceTypes" option-label="name"/>
+          <select-input v-model="form.measurement_device_type_id" :options="measurementDeviceTypes" searchable option-label="name"/>
         </input-group>
 
         <!-- Brand -->

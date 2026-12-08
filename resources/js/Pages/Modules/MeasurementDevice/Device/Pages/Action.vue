@@ -166,7 +166,7 @@ const handleDelete = (id) => {
         <Form full-size>
           <FormSection bg-less>
             <input-group class="col-span-6" labelFor="measurement_device_action_type_id" :label="tm('term.actionType')" :errors="v$.measurement_device_action_type_id.$errors">
-              <select-input v-model="form.measurement_device_action_type_id" :options="actionTypeOptions"/>
+              <select-input v-model="form.measurement_device_action_type_id" :options="actionTypeOptions" searchable/>
             </input-group>
 
             <input-group class="col-span-3" labelFor="started_at" :label="tm('term.startedAt')" :errors="v$.started_at.$errors">

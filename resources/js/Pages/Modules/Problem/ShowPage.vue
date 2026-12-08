@@ -398,7 +398,7 @@ const submitRaiseTraining = async () => {
                 <Form full-size>
                     <FormSection bg-less>
                         <input-group class="col-span-6" labelFor="education_plan_id" :label="tm('term.educationPlan')" :errors="trainingV$.education_plan_id.$errors">
-                            <select-input v-model="trainingForm.education_plan_id" :options="educationPlanOptions"/>
+                            <select-input v-model="trainingForm.education_plan_id" :options="educationPlanOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-6" labelFor="name" :label="tm('term.title')" :errors="trainingV$.name.$errors">

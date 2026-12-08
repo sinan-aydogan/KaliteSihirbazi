@@ -33,7 +33,7 @@ const save = () => {
         </h3>
         <p class="text-sm text-slate-500 mb-3">{{ t('equipment.areasDesc') }}</p>
 
-        <MultiSelectInput v-model="form.area_ids" :options="allAreas" optionKey="id" optionLabel="name"/>
+        <MultiSelectInput v-model="form.area_ids" :options="allAreas" searchable optionKey="id" optionLabel="name"/>
 
         <div class="mt-3 flex flex-wrap gap-2">
             <Link

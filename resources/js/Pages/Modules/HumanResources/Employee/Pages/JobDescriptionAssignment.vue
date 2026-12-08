@@ -129,7 +129,7 @@ dayjs.extend(relativeTime)
         <FormSection bg-less>
           <!--Job Description-->
           <InputGroup label-for="job_description_id" :label="t('term.jobDescription')">
-            <SelectInput v-model="form.job_description_id" :options="jobDescriptions" option-label="name"
+            <SelectInput v-model="form.job_description_id" :options="jobDescriptions" searchable option-label="name"
                          option-key="id"/>
           </InputGroup>
 
