@@ -224,7 +224,14 @@ watch(() => props.modelValue, () => {
 </script>
 
 <template>
-    <Dropdown v-model="showOptions">
+    <Dropdown
+        v-model="showOptions"
+        placement="bottom-start"
+        auto-size="min"
+        :distance="4"
+        popper-class="ks-select-popper"
+        class="w-full"
+    >
         <div @click="toggle"
              class="flex justify-between items-center space-x-2 h-10 dark:bg-slate-900/30 border border-slate-300 dark:border-slate-600 px-4 py-2 rounded-lg cursor-pointer select-none w-full"
              :class="{
@@ -282,7 +289,7 @@ watch(() => props.modelValue, () => {
 @reference "../../../css/app.css";
 
 .select-option {
-    @apply flex justify-between items-center border-b dark:border-slate-600 last:border-b-0 last:rounded-b first:rounded-t py-1 px-2 hover:bg-slate-100 dark:hover:bg-slate-600/75 cursor-pointer transition-all whitespace-nowrap;
+    @apply flex justify-between items-center border-b border-slate-200 dark:border-slate-600 last:border-b-0 last:rounded-b first:rounded-t py-1 px-2 hover:bg-slate-100 dark:hover:bg-slate-600/75 cursor-pointer transition-all whitespace-nowrap;
 }
 
 .select-option__active {

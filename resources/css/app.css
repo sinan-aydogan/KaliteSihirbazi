@@ -7,3 +7,12 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 @source '../**/*.vue';
+
+/* Select / MultiSelect açılır listesi (floating-vue) */
+.v-popper--theme-dropdown.ks-select-popper .v-popper__arrow-container {
+    display: none;
+}
+
+.v-popper--theme-dropdown.ks-select-popper .v-popper__inner {
+    @apply rounded-lg border border-slate-300 bg-white text-slate-700 shadow-lg dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200;
+}
