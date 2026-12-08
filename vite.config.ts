@@ -16,7 +16,8 @@ export default defineConfig({
             input: 'resources/js/app.js',
             refresh: true,
         }),
-        inertia(),
+        // Uygulama SSR uyumlu değil (window, localStorage vb.), SSR kapalı
+        inertia({ ssr: false }),
         tailwindcss(),
         vue({
             template: {
