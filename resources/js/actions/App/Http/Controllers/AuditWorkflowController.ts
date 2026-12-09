@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\AuditWorkflowController::start
- * @see app/Http/Controllers/AuditWorkflowController.php:16
+ * @see app/Http/Controllers/AuditWorkflowController.php:19
  * @route '/audit/{audit}/start'
  */
 export const start = (args: { audit: number | { id: number } } | [audit: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ start.definition = {
 
 /**
 * @see \App\Http\Controllers\AuditWorkflowController::start
- * @see app/Http/Controllers/AuditWorkflowController.php:16
+ * @see app/Http/Controllers/AuditWorkflowController.php:19
  * @route '/audit/{audit}/start'
  */
 start.url = (args: { audit: number | { id: number } } | [audit: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ start.url = (args: { audit: number | { id: number } } | [audit: number | { id: n
 
 /**
 * @see \App\Http\Controllers\AuditWorkflowController::start
- * @see app/Http/Controllers/AuditWorkflowController.php:16
+ * @see app/Http/Controllers/AuditWorkflowController.php:19
  * @route '/audit/{audit}/start'
  */
 start.post = (args: { audit: number | { id: number } } | [audit: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -59,7 +59,7 @@ start.post = (args: { audit: number | { id: number } } | [audit: number | { id: 
 
     /**
 * @see \App\Http\Controllers\AuditWorkflowController::start
- * @see app/Http/Controllers/AuditWorkflowController.php:16
+ * @see app/Http/Controllers/AuditWorkflowController.php:19
  * @route '/audit/{audit}/start'
  */
     const startForm = (args: { audit: number | { id: number } } | [audit: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -69,7 +69,7 @@ start.post = (args: { audit: number | { id: number } } | [audit: number | { id: 
 
             /**
 * @see \App\Http\Controllers\AuditWorkflowController::start
- * @see app/Http/Controllers/AuditWorkflowController.php:16
+ * @see app/Http/Controllers/AuditWorkflowController.php:19
  * @route '/audit/{audit}/start'
  */
         startForm.post = (args: { audit: number | { id: number } } | [audit: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -80,7 +80,7 @@ start.post = (args: { audit: number | { id: number } } | [audit: number | { id: 
     start.form = startForm
 /**
 * @see \App\Http\Controllers\AuditWorkflowController::complete
- * @see app/Http/Controllers/AuditWorkflowController.php:24
+ * @see app/Http/Controllers/AuditWorkflowController.php:27
  * @route '/audit/{audit}/complete'
  */
 export const complete = (args: { audit: number | { id: number } } | [audit: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -95,7 +95,7 @@ complete.definition = {
 
 /**
 * @see \App\Http\Controllers\AuditWorkflowController::complete
- * @see app/Http/Controllers/AuditWorkflowController.php:24
+ * @see app/Http/Controllers/AuditWorkflowController.php:27
  * @route '/audit/{audit}/complete'
  */
 complete.url = (args: { audit: number | { id: number } } | [audit: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -128,7 +128,7 @@ complete.url = (args: { audit: number | { id: number } } | [audit: number | { id
 
 /**
 * @see \App\Http\Controllers\AuditWorkflowController::complete
- * @see app/Http/Controllers/AuditWorkflowController.php:24
+ * @see app/Http/Controllers/AuditWorkflowController.php:27
  * @route '/audit/{audit}/complete'
  */
 complete.post = (args: { audit: number | { id: number } } | [audit: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -138,7 +138,7 @@ complete.post = (args: { audit: number | { id: number } } | [audit: number | { i
 
     /**
 * @see \App\Http\Controllers\AuditWorkflowController::complete
- * @see app/Http/Controllers/AuditWorkflowController.php:24
+ * @see app/Http/Controllers/AuditWorkflowController.php:27
  * @route '/audit/{audit}/complete'
  */
     const completeForm = (args: { audit: number | { id: number } } | [audit: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -148,7 +148,7 @@ complete.post = (args: { audit: number | { id: number } } | [audit: number | { i
 
             /**
 * @see \App\Http\Controllers\AuditWorkflowController::complete
- * @see app/Http/Controllers/AuditWorkflowController.php:24
+ * @see app/Http/Controllers/AuditWorkflowController.php:27
  * @route '/audit/{audit}/complete'
  */
         completeForm.post = (args: { audit: number | { id: number } } | [audit: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -159,7 +159,7 @@ complete.post = (args: { audit: number | { id: number } } | [audit: number | { i
     complete.form = completeForm
 /**
 * @see \App\Http\Controllers\AuditWorkflowController::cancel
- * @see app/Http/Controllers/AuditWorkflowController.php:32
+ * @see app/Http/Controllers/AuditWorkflowController.php:39
  * @route '/audit/{audit}/cancel'
  */
 export const cancel = (args: { audit: number | { id: number } } | [audit: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -174,7 +174,7 @@ cancel.definition = {
 
 /**
 * @see \App\Http\Controllers\AuditWorkflowController::cancel
- * @see app/Http/Controllers/AuditWorkflowController.php:32
+ * @see app/Http/Controllers/AuditWorkflowController.php:39
  * @route '/audit/{audit}/cancel'
  */
 cancel.url = (args: { audit: number | { id: number } } | [audit: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -207,7 +207,7 @@ cancel.url = (args: { audit: number | { id: number } } | [audit: number | { id: 
 
 /**
 * @see \App\Http\Controllers\AuditWorkflowController::cancel
- * @see app/Http/Controllers/AuditWorkflowController.php:32
+ * @see app/Http/Controllers/AuditWorkflowController.php:39
  * @route '/audit/{audit}/cancel'
  */
 cancel.post = (args: { audit: number | { id: number } } | [audit: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -217,7 +217,7 @@ cancel.post = (args: { audit: number | { id: number } } | [audit: number | { id:
 
     /**
 * @see \App\Http\Controllers\AuditWorkflowController::cancel
- * @see app/Http/Controllers/AuditWorkflowController.php:32
+ * @see app/Http/Controllers/AuditWorkflowController.php:39
  * @route '/audit/{audit}/cancel'
  */
     const cancelForm = (args: { audit: number | { id: number } } | [audit: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -227,7 +227,7 @@ cancel.post = (args: { audit: number | { id: number } } | [audit: number | { id:
 
             /**
 * @see \App\Http\Controllers\AuditWorkflowController::cancel
- * @see app/Http/Controllers/AuditWorkflowController.php:32
+ * @see app/Http/Controllers/AuditWorkflowController.php:39
  * @route '/audit/{audit}/cancel'
  */
         cancelForm.post = (args: { audit: number | { id: number } } | [audit: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

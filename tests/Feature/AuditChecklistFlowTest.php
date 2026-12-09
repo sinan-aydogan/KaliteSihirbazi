@@ -128,3 +128,69 @@ test('a file-evidence question accepts an uploaded document', function () {
 
     expect($answer->fresh()->getMedia('evidence'))->toHaveCount(1);
 });
+
+/** An in-progress audit with one checklist of the given question types. */
+function auditWithQuestions(User $auditor, array $types): Audit
+{
+    $template = AuditChecklistTemplate::create(['name' => 'Tedarikçi Checklist\'i']);
+    $audit = Audit::create([
+        'title' => 'Tedarikçi Denetimi',
+        'audit_type_id' => makeInternalAuditType()->id,
+        'auditor_id' => $auditor->id,
+        'planned_date' => now(),
+        'status' => 'in_progress',
+        'actual_date' => now(),
+    ]);
+    $checklist = $audit->checklists()->create(['audit_checklist_template_id' => $template->id]);
+    foreach ($types as $i => $type) {
+        $question = $template->questions()->create(['question' => "Soru {$i}", 'question_type' => $type, 'sort_order' => $i]);
+        $checklist->answers()->create(['audit_checklist_question_id' => $question->id]);
+    }
+
+    return $audit->load('checklists.answers');
+}
+
+test('answers still on screen are saved when the audit is completed', function () {
+    $auditor = User::factory()->create();
+    $audit = auditWithQuestions($auditor, ['compliance_4', 'yes_no', 'rating_1_5']);
+    [$a1, $a2, $a3] = $audit->checklists->first()->answers->all();
+
+    $this->actingAs($auditor)->post(route('audit.complete', $audit), [
+        'result' => 'passed',
+        'answers' => [
+            ['id' => $a1->id, 'answer' => 'compliant', 'value' => '', 'notes' => 'Belge görüldü'],
+            ['id' => $a2->id, 'answer' => null, 'value' => 'evet', 'notes' => ''],
+        ],
+    ])->assertSessionHas('message.type', 'success');
+
+    expect($audit->fresh()->status->value)->toBe('completed')
+        ->and($a1->fresh()->answer->value)->toBe('compliant')
+        ->and($a1->fresh()->notes)->toBe('Belge görüldü')
+        ->and($a1->fresh()->answered_by_id)->toBe($auditor->id)
+        ->and($a2->fresh()->value)->toBe('evet')
+        ->and($a3->fresh()->answered_at)->toBeNull();
+
+    // A completed audit's answers can no longer be changed
+    $this->put(route('audit-checklist-answer.update', $a3), ['value' => '4'])->assertSessionHas('message.type', 'danger');
+    $this->put(route('audit-checklist-answer.update-many', $audit), ['answers' => [['id' => $a3->id, 'value' => '4']]])
+        ->assertSessionHas('message.type', 'danger');
+    expect($a3->fresh()->value)->toBeNull();
+});
+
+test('saving all answers writes only changed answers of that audit', function () {
+    $auditor = User::factory()->create();
+    $audit = auditWithQuestions($auditor, ['numeric', 'text']);
+    $other = auditWithQuestions($auditor, ['numeric']);
+    [$a1, $a2] = $audit->checklists->first()->answers->all();
+    $foreign = $other->checklists->first()->answers->first();
+
+    $this->actingAs($auditor)->put(route('audit-checklist-answer.update-many', $audit), ['answers' => [
+        ['id' => $a1->id, 'value' => '12'],
+        ['id' => $a2->id, 'value' => ''],
+        ['id' => $foreign->id, 'value' => '99'],
+    ]])->assertSessionHas('message.content', '1 cevap kaydedildi.');
+
+    expect($a1->fresh()->value)->toBe('12')
+        ->and($a2->fresh()->answered_at)->toBeNull()
+        ->and($foreign->fresh()->value)->toBeNull();
+});

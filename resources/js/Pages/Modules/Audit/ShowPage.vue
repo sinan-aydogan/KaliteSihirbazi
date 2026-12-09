@@ -1,7 +1,7 @@
 <script setup>
 import AuditTrailButton from "@/Components/AuditTrail/AuditTrailButton.vue";
 import AppLayout from "@/Layouts/AppLayout.vue";
-import {computed, reactive, ref} from "vue"
+import {computed, onBeforeUnmount, onMounted, reactive, ref} from "vue"
 import {useForm, router} from "@inertiajs/vue3";
 
 /*Components*/
@@ -130,7 +130,9 @@ const submitComplete = async () => {
     const isValidated = await completeV$.value.$validate()
     if (!isValidated) return
 
-    completeForm.post(route('audit.complete', props.audit.id), {
+    // Answers changed on screen but not saved yet go with the completion
+    completeForm.transform(data => ({...data, answers: dirtyAnswers()})).post(route('audit.complete', props.audit.id), {
+        preserveScroll: true,
         onSuccess: () => showCompleteModal.value = false,
     })
 }
@@ -160,6 +162,37 @@ const yesNoOptions = computed(() => [
 
 const ratingOptions = computed(() => [1, 2, 3, 4, 5].map(n => ({id: String(n), label: String(n)})))
 
+/* Unsaved answers: compared with what the server holds */
+const savedAnswers = computed(() => Object.fromEntries(props.audit.checklists.flatMap(c => c.answers).map(a => [a.id, a])))
+const norm = (v) => v === null || v === undefined ? '' : String(v)
+const isDirty = (answerId) => {
+    const draft = answerDrafts[answerId]
+    const saved = savedAnswers.value[answerId]
+    if (!draft || !saved) return false
+    return norm(draft.answer) !== norm(saved.answer) || norm(draft.value) !== norm(saved.value)
+        || norm(draft.notes) !== norm(saved.notes) || (draft.evidence?.length ?? 0) > 0
+}
+const dirtyIds = computed(() => Object.keys(answerDrafts).map(Number).filter(isDirty))
+const pendingEvidenceCount = computed(() => dirtyIds.value.filter(id => (answerDrafts[id].evidence?.length ?? 0) > 0).length)
+const dirtyAnswers = () => dirtyIds.value.map(id => ({
+    id, answer: answerDrafts[id].answer || null, value: answerDrafts[id].value ?? '', notes: answerDrafts[id].notes ?? '',
+}))
+const unansweredCount = computed(() => Object.values(savedAnswers.value).filter(a => {
+    const d = answerDrafts[a.id]
+    return !(d?.answer || norm(d?.value) !== '' || a.evidence?.length || d?.evidence?.length)
+}).length)
+const saveAllAnswers = () => {
+    router.put(route('audit-checklist-answer.update-many', props.audit.id), {answers: dirtyAnswers()}, {preserveScroll: true})
+}
+const warnUnsaved = (event) => {
+    if (props.audit.status === 'in_progress' && dirtyIds.value.length) {
+        event.preventDefault()
+        event.returnValue = ''
+    }
+}
+onMounted(() => window.addEventListener('beforeunload', warnUnsaved))
+onBeforeUnmount(() => window.removeEventListener('beforeunload', warnUnsaved))
+
 const saveAnswer = (answerId) => {
     const draft = answerDrafts[answerId]
     router.post(route('audit-checklist-answer.update', answerId), {
@@ -168,7 +201,7 @@ const saveAnswer = (answerId) => {
         value: draft.value,
         notes: draft.notes,
         evidence: draft.evidence,
-    }, {preserveScroll: true, forceFormData: true})
+    }, {preserveScroll: true, forceFormData: true, onSuccess: () => draft.evidence = []})
 }
 
 /* ---------- Record Finding ---------- */
@@ -301,6 +334,11 @@ const submitFinding = async () => {
             <div v-for="checklist in audit.checklists" :key="checklist.id" class="mb-6 last:mb-0">
                 <div class="flex justify-between items-center mb-2">
                     <span class="font-semibold text-sm">{{ checklist.template?.name ?? 'Checklist' }}</span>
+                    <span class="flex-1"></span>
+                    <simple-button v-if="audit.status === 'in_progress' && dirtyIds.length" color="orange" class="mr-2" @click="saveAllAnswers">
+                        <font-awesome-icon icon="circle-check" class="mr-2"/>
+                        <span>Cevapları Kaydet ({{ dirtyIds.length }})</span>
+                    </simple-button>
                     <a :href="route('audit-checklist.print', checklist.id)" target="_blank">
                         <simple-button color="neutral" type="button">
                             <font-awesome-icon icon="print" class="mr-2"/>
@@ -340,7 +378,7 @@ const submitFinding = async () => {
                                     <a v-for="doc in (answer.evidence || [])" :key="doc.id" :href="doc.url" target="_blank" class="text-sky-600 hover:underline text-xs block">{{ doc.name }}</a>
                                     <span v-if="!answer.evidence?.length" class="text-slate-400">-</span>
                                 </span>
-                                <span v-else>{{ answer.value || '-' }}</span>
+                                <span v-else>{{ (answer.question.question_type === 'yes_no' ? yesNoOptions.find(o => o.id === answer.value)?.label : null) ?? (answer.value || '-') }}</span>
                             </template>
                         </td>
                         <td class="px-2 py-2">
@@ -349,7 +387,7 @@ const submitFinding = async () => {
                         </td>
                         <td class="px-2 py-2 text-right whitespace-nowrap">
                             <template v-if="audit.status === 'in_progress'">
-                                <simple-button color="blue" @click="saveAnswer(answer.id)">
+                                <simple-button :color="isDirty(answer.id) ? 'orange' : 'blue'" :title="isDirty(answer.id) ? 'Kaydedilmemiş değişiklik' : 'Kaydet'" @click="saveAnswer(answer.id)">
                                     <font-awesome-icon icon="circle-check"/>
                                 </simple-button>
                                 <span v-if="answer.problem" class="ml-2 text-xs text-sky-600 cursor-pointer hover:underline" @click="router.visit(route('problem.show', answer.problem.id))">{{ answer.problem.code }}</span>
@@ -402,6 +440,11 @@ const submitFinding = async () => {
         <!--Complete Audit Modal-->
         <teleport to="body">
             <Modal v-model="showCompleteModal" :header="t('action.complete')" closeable close-button>
+                <div v-if="dirtyIds.length || unansweredCount || pendingEvidenceCount" class="mb-4 text-sm space-y-1">
+                    <p v-if="dirtyIds.length" class="rounded bg-sky-50 text-sky-700 px-3 py-2">Kaydedilmemiş {{ dirtyIds.length }} cevap denetim tamamlanırken birlikte kaydedilecek.</p>
+                    <p v-if="pendingEvidenceCount" class="rounded bg-amber-50 text-amber-700 px-3 py-2">{{ pendingEvidenceCount }} soruda seçilen kanıt dosyası henüz yüklenmedi; dosyalar ancak satırdaki kaydet düğmesiyle yüklenir.</p>
+                    <p v-if="unansweredCount" class="rounded bg-amber-50 text-amber-700 px-3 py-2">{{ unansweredCount }} soru cevapsız. Tamamlanınca cevaplar değiştirilemez.</p>
+                </div>
                 <Form full-size>
                     <FormSection bg-less>
                         <input-group class="col-span-6" labelFor="result" :label="tm('term.result')" :errors="completeV$.result.$errors">

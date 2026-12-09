@@ -468,6 +468,7 @@ Route::middleware([
 
     // Attach a Checklist to an existing Audit + answer its questions
     Route::post('audit/{audit}/checklists', [AuditChecklistController::class, 'store'])->name('audit-checklist.store')->middleware('module.permission:audit,update');
+    Route::put('audit/{audit}/answers', [AuditChecklistAnswerController::class, 'updateMany'])->name('audit-checklist-answer.update-many')->middleware('module.permission:audit,update');
     Route::put('audit-checklist-answer/{auditChecklistAnswer}', [AuditChecklistAnswerController::class, 'update'])->name('audit-checklist-answer.update')->middleware('module.permission:audit,update');
 
     // Printable / downloadable checklist views

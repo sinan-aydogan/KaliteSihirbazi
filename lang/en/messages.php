@@ -265,6 +265,7 @@ return [
     ],
     'auditChecklistAnswer' => [
         'saved' => 'Answer saved.',
+        'savedMany' => ':count answers saved.',
     ],
     'auditSettings' => [
         'updated' => 'Audit module settings updated.',

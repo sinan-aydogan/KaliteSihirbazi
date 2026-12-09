@@ -266,6 +266,7 @@ return [
     ],
     'auditChecklistAnswer' => [
         'saved' => 'Cevap kaydedildi.',
+        'savedMany' => ':count cevap kaydedildi.',
     ],
     'auditSettings' => [
         'updated' => 'Denetim modülü ayarları güncellendi.',
