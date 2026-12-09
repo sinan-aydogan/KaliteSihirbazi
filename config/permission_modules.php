@@ -94,6 +94,12 @@ return [
     'notification' => 'Bildirim Gönderme',
     'notification-center' => 'Bildirim Merkezi',
 
+    // Production quality: designable check sheets filled in at quality points
+    // quality-measurement.view = see every measurement record (not only one's own points)
+    'quality-form' => 'Kalite Formları',
+    'quality-point' => 'Kalite Noktaları',
+    'quality-measurement' => 'Ölçüm Kayıtları',
+
     // System / Settings
     'tag-type' => 'Etiket Yönetimi',
     'role' => 'Roller',

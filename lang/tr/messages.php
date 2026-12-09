@@ -493,4 +493,22 @@ return [
         'noRecipients' => 'En az bir alıcı seçmelisiniz.',
         'outsideTeam' => 'Yalnızca yönettiğiniz departmanlardaki kişilere bildirim gönderebilirsiniz.',
     ],
+    'qualityForm' => [
+        'created' => 'Form oluşturuldu. Alanları ekleyip yayınlayabilirsiniz.',
+        'updated' => 'Form bilgileri güncellendi.',
+        'deleted' => 'Form silindi.',
+        'deletedError' => 'Ölçüm kaydı olan bir form silinemez; pasif hale getirebilirsiniz.',
+        'draftSaved' => 'Taslak kaydedildi.',
+        'published' => 'Form :version. sürüm olarak yayınlandı.',
+    ],
+    'qualityPoint' => [
+        'created' => 'Kalite noktası oluşturuldu.',
+        'updated' => 'Kalite noktası güncellendi.',
+        'deleted' => 'Kalite noktası silindi.',
+        'deletedError' => 'Ölçüm kaydı olan bir kalite noktası silinemez; pasif hale getirebilirsiniz.',
+    ],
+    'qualityMeasurement' => [
+        'saved' => 'Ölçüm kaydedildi.',
+        'savedNonconforming' => 'Ölçüm kaydedildi. Tolerans dışı değer var, ilgili kişilere bildirildi.',
+    ],
 ];

@@ -136,7 +136,20 @@ import {
     faEnvelope,
     faTowerBroadcast,
     faReply,
-    faArrowRight
+    faArrowRight,
+    faArrowUp,
+    faArrowDown,
+    faFloppyDisk,
+    faCodeBranch,
+    faTabletScreenButton,
+    faFileCsv,
+    faPenToSquare,
+    faBookOpen,
+    faClockRotateLeft,
+    faRightFromBracket,
+    faArrowLeft,
+    faSpinner,
+    faVial
 } from "@fortawesome/free-solid-svg-icons";
 
 library.add(
@@ -290,5 +303,18 @@ library.add(
     faEnvelope,
     faTowerBroadcast,
     faReply,
-    faArrowRight
+    faArrowRight,
+    faArrowUp,
+    faArrowDown,
+    faFloppyDisk,
+    faCodeBranch,
+    faTabletScreenButton,
+    faFileCsv,
+    faPenToSquare,
+    faBookOpen,
+    faClockRotateLeft,
+    faRightFromBracket,
+    faArrowLeft,
+    faSpinner,
+    faVial
 );

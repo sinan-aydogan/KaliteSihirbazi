@@ -492,4 +492,22 @@ return [
         'noRecipients' => 'Select at least one recipient.',
         'outsideTeam' => 'You can only notify people in the departments you manage.',
     ],
+    'qualityForm' => [
+        'created' => 'Form created. Add its fields and publish it.',
+        'updated' => 'Form details updated.',
+        'deleted' => 'Form deleted.',
+        'deletedError' => 'A form with measurement records cannot be deleted; deactivate it instead.',
+        'draftSaved' => 'Draft saved.',
+        'published' => 'Form published as version :version.',
+    ],
+    'qualityPoint' => [
+        'created' => 'Quality point created.',
+        'updated' => 'Quality point updated.',
+        'deleted' => 'Quality point deleted.',
+        'deletedError' => 'A quality point with measurement records cannot be deleted; deactivate it instead.',
+    ],
+    'qualityMeasurement' => [
+        'saved' => 'Measurement saved.',
+        'savedNonconforming' => 'Measurement saved. Some values are out of tolerance; the responsible people were notified.',
+    ],
 ];

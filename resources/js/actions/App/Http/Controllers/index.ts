@@ -2,6 +2,7 @@ import AccountController from './AccountController'
 import ApiTokenController from './ApiTokenController'
 import Setting from './Setting'
 import Tag from './Tag'
+import QualityForm from './QualityForm'
 import Notification from './Notification'
 import User from './User'
 import CustomerComplaintAnalyticsController from './CustomerComplaintAnalyticsController'
@@ -64,6 +65,7 @@ const Controllers = {
 ApiTokenController: Object.assign(ApiTokenController, ApiTokenController),
 Setting: Object.assign(Setting, Setting),
 Tag: Object.assign(Tag, Tag),
+QualityForm: Object.assign(QualityForm, QualityForm),
 Notification: Object.assign(Notification, Notification),
 User: Object.assign(User, User),
 CustomerComplaintAnalyticsController: Object.assign(CustomerComplaintAnalyticsController, CustomerComplaintAnalyticsController),

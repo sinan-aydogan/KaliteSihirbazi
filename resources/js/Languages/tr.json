@@ -235,7 +235,12 @@
         "notifications": "Bildirimler",
         "notificationInbox": "Bildirimlerim",
         "notificationSent": "Gönderdiklerim",
-        "notificationCenter": "Bildirim Merkezi"
+        "notificationCenter": "Bildirim Merkezi",
+        "productionQuality": "Üretim Kalitesi",
+        "qualityForms": "Kalite Formları",
+        "qualityPoints": "Kalite Noktaları",
+        "qualityMeasurements": "Ölçüm Kayıtları",
+        "qualityTerminal": "Kalite Noktası Ekranı"
     },
     "message": {
         "feedback": {

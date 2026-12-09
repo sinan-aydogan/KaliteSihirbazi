@@ -508,6 +508,44 @@ export default function ({roles, permissions}) {
                     }
                 ]
             },
+            /*Production quality*/
+            {
+                id: 'pq',
+                label: t('mainMenu.productionQuality'),
+                icon: 'vial',
+                type: "dropdown",
+                links: [
+                    {
+                        id: 'pq-forms',
+                        label: t('mainMenu.qualityForms'),
+                        icon: 'clipboard-check',
+                        type: "route",
+                        link: 'quality-form.index'
+                    },
+                    {
+                        id: 'pq-points',
+                        label: t('mainMenu.qualityPoints'),
+                        icon: 'location-dot',
+                        type: "route",
+                        link: 'quality-point.index'
+                    },
+                    {
+                        id: 'pq-measurements',
+                        label: t('mainMenu.qualityMeasurements'),
+                        icon: 'list-check',
+                        type: "route",
+                        link: 'quality-measurement.index'
+                    },
+                    {
+                        id: 'pq-terminal',
+                        label: t('mainMenu.qualityTerminal'),
+                        icon: 'tablet-screen-button',
+                        type: "route",
+                        link: 'terminal.index',
+                        permission: 'quality-point.view'
+                    }
+                ]
+            },
             /*Notifications*/
             {
                 id: 'nt',

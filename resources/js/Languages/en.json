@@ -258,7 +258,12 @@
         "notifications": "Notifications",
         "notificationInbox": "My Notifications",
         "notificationSent": "Sent",
-        "notificationCenter": "Notification Center"
+        "notificationCenter": "Notification Center",
+        "productionQuality": "Production Quality",
+        "qualityForms": "Quality Forms",
+        "qualityPoints": "Quality Points",
+        "qualityMeasurements": "Measurement Records",
+        "qualityTerminal": "Quality Point Screen"
     },
     "message": {
         "feedback": {

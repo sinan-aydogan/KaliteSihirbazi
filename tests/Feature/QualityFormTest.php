@@ -1,0 +1,233 @@
+<?php
+
+use App\Enums\Document\DocumentVersionStatus;
+use App\Enums\Notification\NotificationCategory;
+use App\Enums\QualityForm\MeasurementStatus;
+use App\Enums\QualityForm\QualityFormVersionStatus;
+use App\Models\Department;
+use App\Models\Document\Document;
+use App\Models\Document\DocumentType;
+use App\Models\HumanResources\Employee\Employee;
+use App\Models\Notification\NotificationMessage;
+use App\Models\QualityForm\QualityForm;
+use App\Models\QualityForm\QualityMeasurement;
+use App\Models\QualityForm\QualityPoint;
+use App\Models\User;
+use Illuminate\Support\Facades\Notification;
+
+beforeEach(function () {
+    Notification::fake();
+
+    $this->designer = User::factory()->create();
+    $this->manager = User::factory()->create();
+    $managerEmployee = Employee::factory()->create(['department_id' => null]);
+    $this->manager->accountable()->associate($managerEmployee)->save();
+
+    $this->department = Department::create(['code' => 'URT', 'name' => 'Üretim', 'type' => 'main', 'employee_id' => $managerEmployee->id]);
+    $this->document = Document::create([
+        'code' => 'URT.FR.01',
+        'name' => 'Alçı Hattı Kontrol Formu',
+        'department_id' => $this->department->id,
+        'document_type_id' => DocumentType::create(['code' => 'FR', 'name' => 'Form'])->id,
+        'creator_id' => $this->designer->id,
+        'publishing_status' => 'published',
+    ]);
+
+    $this->operator = User::factory()->create();
+    $this->point = QualityPoint::create(['code' => 'KN-01', 'name' => 'Alçı Hattı Çıkış', 'department_id' => $this->department->id]);
+});
+
+function approveDocument(Document $document, int $version = 1): void
+{
+    $document->versions()->create(['revised_by' => $document->creator_id, 'version' => $version, 'status' => DocumentVersionStatus::Approved]);
+}
+
+function densityDesign(): array
+{
+    return [
+        'fields' => [
+            ['label' => 'Alçı yoğunluğu', 'type' => 'number', 'required' => true, 'unit' => 'g/cm³', 'min' => 0, 'max' => 5, 'spec_min' => 1.5, 'spec_max' => 1.9],
+            ['label' => 'Yüzey görünümü', 'type' => 'boolean', 'required' => true],
+            ['label' => 'Parti no', 'type' => 'text', 'required' => false],
+        ],
+        'rules' => [
+            ['name' => 'Düşük yoğunluk', 'field' => 'alci_yogunlugu', 'operator' => 'lt', 'value' => '1.5', 'notify_point_manager' => true, 'send_mail' => true, 'message' => 'Hattı durdurun.'],
+        ],
+    ];
+}
+
+function publishedDensityForm($test): QualityForm
+{
+    approveDocument($test->document);
+    $test->actingAs($test->designer)->post(route('quality-form.store'), ['code' => 'KF-01', 'name' => 'Alçı yoğunluk kontrolü', 'document_id' => $test->document->id]);
+    $form = QualityForm::sole();
+    $test->put(route('quality-form.draft.save', $form), densityDesign())->assertSessionHasNoErrors();
+    $test->post(route('quality-form.publish', $form))->assertSessionHasNoErrors();
+    $test->point->forms()->attach($form);
+    $test->point->users()->attach($test->operator, ['can_view_history' => false]);
+
+    return $form->refresh();
+}
+
+test('a form starts as an empty draft and saves normalized fields', function () {
+    $this->actingAs($this->designer)
+        ->post(route('quality-form.store'), ['code' => 'KF-01', 'name' => 'Alçı yoğunluk kontrolü', 'document_id' => $this->document->id])
+        ->assertRedirect();
+
+    $form = QualityForm::sole();
+    $this->put(route('quality-form.draft.save', $form), densityDesign())->assertSessionHasNoErrors();
+
+    $draft = $form->draftVersion;
+    expect($draft->version)->toBe(1)
+        ->and(collect($draft->fields)->pluck('key')->all())->toBe(['alci_yogunlugu', 'yuzey_gorunumu', 'parti_no'])
+        ->and($draft->rules[0]['value'])->toBe(1.5)
+        ->and($draft->rules[0]['key'])->not->toBeEmpty();
+});
+
+test('the designer rejects a rule without recipients and inverted tolerance', function () {
+    $this->actingAs($this->designer)->post(route('quality-form.store'), ['code' => 'KF-01', 'name' => 'X', 'document_id' => $this->document->id]);
+    $design = densityDesign();
+    $design['fields'][0]['spec_min'] = 2;
+    $design['rules'][0]['notify_point_manager'] = false;
+
+    $this->put(route('quality-form.draft.save', QualityForm::sole()), $design)
+        ->assertSessionHasErrors(['fields.0.spec_max', 'rules.0.user_ids']);
+});
+
+test('a form cannot be published until its document has an approved revision', function () {
+    $this->actingAs($this->designer)->post(route('quality-form.store'), ['code' => 'KF-01', 'name' => 'X', 'document_id' => $this->document->id]);
+    $form = QualityForm::sole();
+    $this->put(route('quality-form.draft.save', $form), densityDesign());
+
+    $this->post(route('quality-form.publish', $form))->assertSessionHasErrors('version');
+
+    approveDocument($this->document, 2);
+    $this->post(route('quality-form.publish', $form))->assertSessionHasNoErrors();
+
+    $version = $form->refresh()->currentVersion;
+    expect($version->status)->toBe(QualityFormVersionStatus::Published)
+        ->and($version->documentVersion->version)->toBe(2)
+        ->and($version->published_by)->toBe($this->designer->id);
+});
+
+test('a new version retires the old one but past measurements keep their version', function () {
+    $form = publishedDensityForm($this);
+    $this->actingAs($this->operator)->post(route('terminal.store', [$this->point, $form]), ['values' => ['alci_yogunlugu' => 1.7, 'yuzey_gorunumu' => true]]);
+
+    $this->actingAs($this->designer)->post(route('quality-form.draft.open', $form));
+    $design = densityDesign();
+    $design['fields'][] = ['label' => 'Sıcaklık', 'type' => 'number', 'required' => false];
+    $this->put(route('quality-form.draft.save', $form), $design);
+    $this->post(route('quality-form.publish', $form))->assertSessionHasNoErrors();
+
+    $form->refresh();
+    expect($form->currentVersion->version)->toBe(2)
+        ->and($form->versions()->where('version', 1)->first()->status)->toBe(QualityFormVersionStatus::Retired)
+        ->and(QualityMeasurement::sole()->version->version)->toBe(1);
+});
+
+test('an operator records an in-spec measurement without alerts', function () {
+    $form = publishedDensityForm($this);
+
+    $this->actingAs($this->operator)
+        ->post(route('terminal.store', [$this->point, $form]), ['values' => ['alci_yogunlugu' => '1.72', 'yuzey_gorunumu' => '1', 'parti_no' => 'P-77']])
+        ->assertSessionHasNoErrors();
+
+    $m = QualityMeasurement::sole();
+    expect($m->status)->toBe(MeasurementStatus::Ok)
+        ->and($m->values)->toBe(['alci_yogunlugu' => 1.72, 'yuzey_gorunumu' => true, 'parti_no' => 'P-77'])
+        ->and($m->triggered_rules)->toBe([])
+        ->and(NotificationMessage::count())->toBe(0);
+});
+
+test('a low density is nonconforming and notifies the production manager by mail', function () {
+    $form = publishedDensityForm($this);
+
+    $this->actingAs($this->operator)
+        ->post(route('terminal.store', [$this->point, $form]), ['values' => ['alci_yogunlugu' => 1.42, 'yuzey_gorunumu' => true]])
+        ->assertSessionHasNoErrors();
+
+    $m = QualityMeasurement::sole();
+    $message = NotificationMessage::sole();
+
+    expect($m->status)->toBe(MeasurementStatus::Nonconforming)
+        ->and($m->evaluations['alci_yogunlugu']['result'])->toBe('low')
+        ->and($message->category)->toBe(NotificationCategory::Rule)
+        ->and($message->title)->toContain('1,42 g/cm³')
+        ->and($message->body)->toContain('Hattı durdurun.')
+        ->and($message->channels)->toContain('mail')
+        ->and($message->recipients()->pluck('user_id')->all())->toBe([$this->manager->id]);
+
+    // The manager can open the record from the notification even without the measurement module.
+    config(['permission_modules.enforced' => true]);
+    $this->actingAs($this->manager)->get(route('quality-measurement.show', $m))->assertOk();
+});
+
+test('entries outside the physical range and missing required fields are rejected', function () {
+    $form = publishedDensityForm($this);
+
+    $this->actingAs($this->operator)
+        ->post(route('terminal.store', [$this->point, $form]), ['values' => ['alci_yogunlugu' => 9]])
+        ->assertSessionHasErrors(['values.alci_yogunlugu', 'values.yuzey_gorunumu']);
+
+    expect(QualityMeasurement::count())->toBe(0);
+});
+
+test('only operators of the point may enter data, and history needs permission', function () {
+    $form = publishedDensityForm($this);
+    config(['permission_modules.enforced' => true]);
+
+    $this->actingAs(User::factory()->create())
+        ->post(route('terminal.store', [$this->point, $form]), ['values' => ['alci_yogunlugu' => 1.7, 'yuzey_gorunumu' => true]])
+        ->assertForbidden();
+
+    $this->actingAs($this->operator)->get(route('terminal.history', [$this->point, $form]))->assertForbidden();
+
+    $this->point->users()->updateExistingPivot($this->operator->id, ['can_view_history' => true]);
+    $this->actingAs($this->operator)->get(route('terminal.history', [$this->point, $form]))->assertOk();
+});
+
+test('a form not distributed to the point cannot be filled there', function () {
+    $form = publishedDensityForm($this);
+    $other = QualityPoint::create(['code' => 'KN-02', 'name' => 'Paketleme']);
+    $other->users()->attach($this->operator);
+
+    $this->actingAs($this->operator)
+        ->post(route('terminal.store', [$other, $form]), ['values' => ['alci_yogunlugu' => 1.7, 'yuzey_gorunumu' => true]])
+        ->assertNotFound();
+});
+
+test('measurements export as csv per form', function () {
+    $form = publishedDensityForm($this);
+    $this->actingAs($this->operator)->post(route('terminal.store', [$this->point, $form]), ['values' => ['alci_yogunlugu' => 1.42, 'yuzey_gorunumu' => false]]);
+
+    $csv = $this->actingAs($this->designer)->get(route('quality-measurement.export', ['form' => $form->id]))->assertOk()->streamedContent();
+
+    expect($csv)->toContain('Alçı yoğunluğu (g/cm³)')
+        ->and($csv)->toContain('1,42')
+        ->and($csv)->toContain('Uygunsuz');
+});
+
+test('the management and terminal pages render', function () {
+    $form = publishedDensityForm($this);
+    $this->actingAs($this->operator)->post(route('terminal.store', [$this->point, $form]), ['values' => ['alci_yogunlugu' => 1.7, 'yuzey_gorunumu' => true]]);
+
+    $this->actingAs($this->designer);
+    $this->get(route('quality-form.index'))->assertOk();
+    $this->get(route('quality-form.show', $form))->assertOk();
+    $this->get(route('quality-point.index'))->assertOk();
+    $this->get(route('quality-point.edit', $this->point))->assertJsonPath('form_ids', [$form->id]);
+    $this->get(route('quality-measurement.index', ['status' => 'ok']))->assertOk();
+
+    $this->actingAs($this->operator);
+    $this->get(route('terminal.index'))->assertRedirect(route('terminal.point', $this->point));
+    $this->get(route('terminal.point', $this->point))->assertOk();
+    $this->get(route('terminal.form', [$this->point, $form]))->assertOk();
+});
+
+test('an operator without module permissions lands on the terminal', function () {
+    publishedDensityForm($this);
+
+    $this->actingAs($this->operator)->get(route('dashboard'))->assertRedirect(route('terminal.index'));
+    $this->actingAs($this->designer)->get(route('dashboard'))->assertOk();
+});

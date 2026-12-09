@@ -109,7 +109,7 @@ const submit = async () => {
             <Modal v-model="showModal" :header="tm('title.compose')" :sub-header="tm('title.composeSub')"
                    closeable close-button max-width="2xl">
                 <Form full-size>
-                    <FormSection bg-less>
+                    <FormSection bg-less grid>
                         <input-group class="col-span-8" labelFor="title" :label="tm('term.title')"
                                      :errors="[...v$.title.$errors, ...(form.errors.title ? [{$message: form.errors.title}] : [])]">
                             <text-input v-model="form.title"/>

@@ -88,6 +88,10 @@ use App\Http\Controllers\Notification\SentNotificationController;
 use App\Http\Controllers\ProblemController;
 use App\Http\Controllers\ProblemSourceTypeController;
 use App\Http\Controllers\ProblemWorkflowController;
+use App\Http\Controllers\QualityForm\QualityFormController;
+use App\Http\Controllers\QualityForm\QualityMeasurementController;
+use App\Http\Controllers\QualityForm\QualityPointController;
+use App\Http\Controllers\QualityForm\TerminalController;
 use App\Http\Controllers\RiskCategoryController;
 use App\Http\Controllers\RiskControlController;
 use App\Http\Controllers\RiskController;
@@ -108,6 +112,7 @@ use App\Http\Controllers\VehicleController;
 use App\Http\Controllers\Warehouse\WarehouseController;
 use App\Http\Controllers\Warehouse\WarehouseSettingController;
 use App\Http\Controllers\Warehouse\WarehouseTypeController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -141,7 +146,13 @@ Route::middleware([
     });
 
     // Dashboard
-    Route::get('/dashboard', function () {
+    Route::get('/dashboard', function (Request $request) {
+        // Line operators with no module permissions only use the quality point terminal.
+        $user = $request->user();
+        if ($user->getAllPermissions()->isEmpty() && $user->qualityPoints()->where('quality_points.is_active', true)->exists()) {
+            return redirect()->route('terminal.index');
+        }
+
         return Inertia::render('Dashboard');
     })->name('dashboard');
 
@@ -163,6 +174,37 @@ Route::middleware([
         Route::resource('role', RoleController::class)->only(['index', 'store', 'update', 'destroy'])->middleware('module.permission:role');
         Route::get('users', [UserManagementController::class, 'index'])->name('user-management.index')->middleware('module.permission:user,view');
         Route::put('users/{user}/roles', [UserManagementController::class, 'updateRoles'])->name('user-management.update-roles')->middleware('module.permission:user,update');
+    });
+
+    /* Production quality forms, quality points and their measurement records */
+    Route::get('quality-form', [QualityFormController::class, 'index'])->name('quality-form.index')->middleware('module.permission:quality-form,view');
+    Route::post('quality-form', [QualityFormController::class, 'store'])->name('quality-form.store')->middleware('module.permission:quality-form,create');
+    Route::get('quality-form/{qualityForm}', [QualityFormController::class, 'show'])->name('quality-form.show')->middleware('module.permission:quality-form,view');
+    Route::put('quality-form/{qualityForm}', [QualityFormController::class, 'update'])->name('quality-form.update')->middleware('module.permission:quality-form,update');
+    Route::delete('quality-form/{qualityForm}', [QualityFormController::class, 'destroy'])->name('quality-form.destroy')->middleware('module.permission:quality-form,delete');
+    Route::post('quality-form/{qualityForm}/draft', [QualityFormController::class, 'openDraft'])->name('quality-form.draft.open')->middleware('module.permission:quality-form,update');
+    Route::put('quality-form/{qualityForm}/draft', [QualityFormController::class, 'saveDraft'])->name('quality-form.draft.save')->middleware('module.permission:quality-form,update');
+    Route::post('quality-form/{qualityForm}/publish', [QualityFormController::class, 'publish'])->name('quality-form.publish')->middleware('module.permission:quality-form,update');
+
+    Route::get('quality-point', [QualityPointController::class, 'index'])->name('quality-point.index')->middleware('module.permission:quality-point,view');
+    Route::post('quality-point', [QualityPointController::class, 'store'])->name('quality-point.store')->middleware('module.permission:quality-point,create');
+    Route::get('quality-point/{qualityPoint}/edit', [QualityPointController::class, 'edit'])->name('quality-point.edit')->middleware('module.permission:quality-point,view');
+    Route::put('quality-point/{qualityPoint}', [QualityPointController::class, 'update'])->name('quality-point.update')->middleware('module.permission:quality-point,update');
+    Route::delete('quality-point/{qualityPoint}', [QualityPointController::class, 'destroy'])->name('quality-point.destroy')->middleware('module.permission:quality-point,delete');
+
+    Route::get('quality-measurement', [QualityMeasurementController::class, 'index'])->name('quality-measurement.index')->middleware('module.permission:quality-measurement,view');
+    Route::get('quality-measurement/export', [QualityMeasurementController::class, 'export'])->name('quality-measurement.export')->middleware('module.permission:quality-measurement,view');
+    // No module middleware: rule notification recipients and point operators may open a record; the controller checks.
+    Route::get('quality-measurement/{qualityMeasurement}', [QualityMeasurementController::class, 'show'])->name('quality-measurement.show');
+
+    /* Quality point terminal: operators record measurements (access checked per point) */
+    Route::prefix('terminal')->name('terminal.')->controller(TerminalController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('{qualityPoint}', 'point')->name('point');
+        Route::get('{qualityPoint}/{qualityForm}', 'form')->name('form');
+        Route::post('{qualityPoint}/{qualityForm}', 'store')->name('store');
+        Route::get('{qualityPoint}/{qualityForm}/history', 'history')->name('history');
+        Route::get('{qualityPoint}/{qualityForm}/procedure', 'procedure')->name('procedure');
     });
 
     /* Notifications: own inbox (every user), sent announcements, admin center */

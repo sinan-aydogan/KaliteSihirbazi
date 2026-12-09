@@ -2,11 +2,12 @@
 
 namespace App\Models;
 
-use Database\Factories\UserFactory;
 use App\Enums\Document\DocumentAuthorityRole;
 use App\Models\Document\DistributionPoint;
 use App\Models\Document\DocumentType;
 use App\Models\Document\DocumentTypeAuthority;
+use App\Models\QualityForm\QualityPoint;
+use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -142,5 +143,17 @@ class User extends Authenticatable implements HasMedia
     public function distributionPoints(): BelongsToMany
     {
         return $this->belongsToMany(DistributionPoint::class, 'distribution_point_user')->withTimestamps();
+    }
+
+    /**
+     * Quality points this user records measurements at (the terminal screen).
+     *
+     * @return BelongsToMany<QualityPoint, $this>
+     */
+    public function qualityPoints(): BelongsToMany
+    {
+        return $this->belongsToMany(QualityPoint::class, 'quality_point_users')
+            ->withPivot('can_view_history')
+            ->withTimestamps();
     }
 }
