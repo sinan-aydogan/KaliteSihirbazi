@@ -485,4 +485,12 @@ return [
         'resolved' => 'Bulgu çözüldü olarak işaretlendi.',
         'deleted' => 'Bulgu silindi.'
     ],
+    'notification' => [
+        'allRead' => 'Tüm bildirimler okundu olarak işaretlendi.',
+        'acknowledged' => 'Bildirimi okuduğunuz onaylandı.',
+        'responded' => 'Yanıtınız kaydedildi.',
+        'sent' => 'Bildirim :count kişiye gönderildi.',
+        'noRecipients' => 'En az bir alıcı seçmelisiniz.',
+        'outsideTeam' => 'Yalnızca yönettiğiniz departmanlardaki kişilere bildirim gönderebilirsiniz.',
+    ],
 ];

@@ -484,4 +484,12 @@ return [
         'resolved' => 'Finding marked as resolved.',
         'deleted' => 'Finding deleted.'
     ],
+    'notification' => [
+        'allRead' => 'All notifications marked as read.',
+        'acknowledged' => 'Acknowledgement recorded.',
+        'responded' => 'Your response was saved.',
+        'sent' => 'Notification sent to :count people.',
+        'noRecipients' => 'Select at least one recipient.',
+        'outsideTeam' => 'You can only notify people in the departments you manage.',
+    ],
 ];

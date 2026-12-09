@@ -54,6 +54,42 @@ fi
 # Ensure the public/storage symlink exists (Spatie MediaLibrary uploads)
 php artisan storage:link --force 2>/dev/null || true
 
+# Background processes: queue worker (notifications, e-mails) and scheduler
+# (due-date scans). CONTAINER_ROLE lets a deployment split them into separate
+# containers from the same image:
+#   all (default) = web + worker + scheduler in this container
+#   web           = web server only
+#   worker        = queue worker only
+#   scheduler     = scheduler only
+CONTAINER_ROLE="${CONTAINER_ROLE:-all}"
+
+run_forever() {
+    # Restart the process if it exits (e.g. queue:work --max-time recycling)
+    while true; do
+        "$@" || true
+        sleep 2
+    done
+}
+
+case "$CONTAINER_ROLE" in
+    worker)
+        echo "⚙️  Kuyruk işçisi başlatılıyor..."
+        exec php artisan queue:work --sleep=3 --tries=3 --max-time=3600
+        ;;
+    scheduler)
+        echo "⏰ Zamanlayıcı başlatılıyor..."
+        exec php artisan schedule:work
+        ;;
+    all)
+        if [ "${QUEUE_CONNECTION:-sync}" != "sync" ]; then
+            echo "⚙️  Kuyruk işçisi arka planda başlatılıyor..."
+            run_forever php artisan queue:work --sleep=3 --tries=3 --max-time=3600 &
+        fi
+        echo "⏰ Zamanlayıcı arka planda başlatılıyor..."
+        run_forever php artisan schedule:work &
+        ;;
+esac
+
 # Start the application server in the foreground
 SERVER_PORT="${PORT:-8000}"
 export PHP_CLI_SERVER_WORKERS="${PHP_CLI_SERVER_WORKERS:-4}"

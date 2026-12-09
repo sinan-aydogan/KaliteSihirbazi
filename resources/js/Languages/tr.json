@@ -231,7 +231,11 @@
         "suppliers": "Tedarikçiler",
         "takeTimeOff": "İzinler",
         "vehicles": "Taşıtlar",
-        "warehouses": "Depolar"
+        "warehouses": "Depolar",
+        "notifications": "Bildirimler",
+        "notificationInbox": "Bildirimlerim",
+        "notificationSent": "Gönderdiklerim",
+        "notificationCenter": "Bildirim Merkezi"
     },
     "message": {
         "feedback": {

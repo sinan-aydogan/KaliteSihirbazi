@@ -93,6 +93,9 @@ PANELICA'daki imaj kökteki `Dockerfile`'dan derlenir. Konteyner içinde uygulam
 | `SEED_DATABASE` | | `true` ise seeder'lar **bir kez** çalışır; tekrar için bir kez `false` ile başlatıp yeniden `true` yapın |
 | `DEMO_MODE` | | `true` ise seeder'lar her açılışta çalışır (demo sıfırlama) |
 | `PHP_CLI_SERVER_WORKERS` | `4` | Eşzamanlı PHP işçi sayısı |
+| `QUEUE_CONNECTION` | `database` | Bildirim e-postaları kuyrukta gönderilir |
+| `CONTAINER_ROLE` | `all` | `all`: web + kuyruk işçisi + zamanlayıcı aynı konteynerde. Ayrı konteynerler için `web`, `worker`, `scheduler` |
+| `MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS` | | Bildirim e-postaları için SMTP ayarları |
 
 Kalıcı veri için `/app/storage` dizinini bir volume'a bağlayın.
 

@@ -5,6 +5,7 @@ import {Head, usePage} from "@inertiajs/vue3";
 import {useBreakpoints, breakpointsTailwind} from '@vueuse/core'
 import Theme from "@/Functions/Theme";
 import Notification from "@/Components/Notification/Notification.vue"
+import NotificationBell from "@/Components/Notification/NotificationBell.vue"
 
 /*Components*/
 import Banner from "@/Components/Account/Banner.vue";
@@ -128,6 +129,8 @@ watch(()=>usePage().props.flash.message, ()=>{
               </div>
               <!--Right Side-->
               <div v-if="!smallScreen" class="flex items-center space-x-4">
+                <!--Notifications-->
+                <notification-bell/>
                 <!--Full-size-->
                 <font-awesome-icon @click="fullscreen.toggle" :icon="isFullscreen ? 'compress' : 'expand'"
                                    class="w-6 h-6 text-gray-600 hover:scale-125 active:scale-90 cursor-pointer transition duration-300"/>
@@ -142,6 +145,8 @@ watch(()=>usePage().props.flash.message, ()=>{
 
         <!--Right Side-->
         <div v-if="smallScreen" class="flex flex-wrap justify-center items-center space-x-4">
+          <!--Notifications-->
+          <notification-bell/>
           <!--Full-size-->
           <font-awesome-icon v-if="!smallScreen" @click="fullscreen.toggle" :icon="isFullscreen ? 'compress' : 'expand'"
                              class="w-6 h-6 text-gray-600 hover:scale-125 active:scale-90 cursor-pointer transition duration-300"/>

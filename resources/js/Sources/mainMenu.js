@@ -17,10 +17,13 @@ function filterByPermission(items, permissionNames) {
                 return links.length ? {...item, links} : null;
             }
 
-            if (item.link) {
+            // `public` links are for every signed-in user; `permission`
+            // overrides the default "{module}.view" requirement
+            if (item.link && !item.public) {
                 const module = item.link.split('.')[0];
+                const required = item.permission ?? `${module}.view`;
 
-                if (!permissionNames.includes(`${module}.view`)) {
+                if (!permissionNames.includes(required)) {
                     return null;
                 }
             }
@@ -502,6 +505,42 @@ export default function ({roles, permissions}) {
                         icon: 'tags',
                         type: "route",
                         link: 'kaizen-category.index'
+                    }
+                ]
+            },
+            /*Notifications*/
+            {
+                id: 'nt',
+                label: t('mainMenu.notifications'),
+                icon: 'bell',
+                type: "dropdown",
+                links: [
+                    /*Inbox*/
+                    {
+                        id: 'nt-inbox',
+                        label: t('mainMenu.notificationInbox'),
+                        icon: 'inbox',
+                        type: "route",
+                        link: 'notification.index',
+                        public: true
+                    },
+                    /*Sent*/
+                    {
+                        id: 'nt-sent',
+                        label: t('mainMenu.notificationSent'),
+                        icon: 'paper-plane',
+                        type: "route",
+                        link: 'notification.sent.index',
+                        permission: 'notification.create'
+                    },
+                    /*Center*/
+                    {
+                        id: 'nt-center',
+                        label: t('mainMenu.notificationCenter'),
+                        icon: 'tower-broadcast',
+                        type: "route",
+                        link: 'notification.center.index',
+                        permission: 'notification-center.view'
                     }
                 ]
             }

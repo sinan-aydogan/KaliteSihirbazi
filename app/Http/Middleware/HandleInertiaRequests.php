@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Notification\NotificationRecipient;
 use App\Models\Setting;
 use App\Services\FormatService;
 use Carbon\Carbon;
@@ -110,6 +111,13 @@ class HandleInertiaRequests extends Middleware
                 'user' => fn () => $request->user(),
                 'roles' => fn () => $request->user()?->getRoleNames()->values() ?? [],
                 'permissions' => fn () => $request->user()?->getAllPermissions()->pluck('name')->values() ?? [],
+            ],
+
+            // Unread count for the header bell (the bell polls notification.feed for updates)
+            'notifications' => [
+                'unread' => fn () => $request->user()
+                    ? NotificationRecipient::where('user_id', $request->user()->id)->whereNull('read_at')->count()
+                    : 0,
             ],
 
             'features' => [

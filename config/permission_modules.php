@@ -87,6 +87,13 @@ return [
     'five-s-audit' => '5S Denetimleri',
     'gemba-walk' => 'Gemba Yürüyüşleri',
 
+    // Notifications
+    // notification.create = send announcements to one's own team (managed departments)
+    // notification-center.view = see every notification and its read status;
+    // notification-center.create = address announcements to anyone
+    'notification' => 'Bildirim Gönderme',
+    'notification-center' => 'Bildirim Merkezi',
+
     // System / Settings
     'tag-type' => 'Etiket Yönetimi',
     'role' => 'Roller',

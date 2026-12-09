@@ -37,7 +37,11 @@ services:
             SESSION_DRIVER: database
             # İmajda phpredis eklentisi yok; önbellek dosyada tutulur
             CACHE_STORE: file
-            QUEUE_CONNECTION: sync
+            # Bildirimler ve e-postalar kuyrukta; işçi ve zamanlayıcı aynı
+            # konteynerde arka planda çalışır (CONTAINER_ROLE=all)
+            QUEUE_CONNECTION: database
+            MAIL_FROM_ADDRESS: 'kalite@localhost'
+            MAIL_FROM_NAME: 'Kalite Sihirbazı'
             MAIL_MAILER: smtp
             MAIL_HOST: mailpit
             MAIL_PORT: 1025

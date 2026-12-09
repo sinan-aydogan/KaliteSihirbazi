@@ -1,0 +1,73 @@
+{
+  "title": {
+    "inbox": "My Notifications",
+    "inboxSub": "Announcements, reminders and requests awaiting your answer",
+    "show": "Notification",
+    "sent": "Sent Notifications",
+    "sentSub": "Announcements you sent to your team and their read status",
+    "compose": "New Notification",
+    "composeSub": "Send an announcement to selected people or departments",
+    "message": "Notification Tracking",
+    "messageSub": "Who read, acknowledged and answered",
+    "center": "Notification Center",
+    "centerSub": "Every notification in the system with read tracking"
+  },
+  "filter": {
+    "all": "All",
+    "unread": "Unread",
+    "pending": "Awaiting answer / acknowledgement"
+  },
+  "term": {
+    "title": "Title",
+    "body": "Message",
+    "sender": "Sender",
+    "system": "System",
+    "category": "Type",
+    "priority": "Priority",
+    "date": "Date",
+    "recipients": "Recipients",
+    "read": "Read",
+    "unread": "Unread",
+    "acknowledged": "Acknowledged",
+    "notAcknowledged": "Not acknowledged",
+    "response": "Response",
+    "responseNote": "Note",
+    "noResponse": "No response",
+    "deadline": "Response deadline",
+    "deadlinePassed": "Response deadline passed",
+    "people": "People",
+    "departments": "Departments",
+    "departmentsHint": "Everyone in the sub-departments of the selected departments is included.",
+    "teamOnlyHint": "You can only send to people in the departments you manage.",
+    "requiresAck": "Ask for read acknowledgement",
+    "responseOptions": "Preset answers",
+    "responseOptionsHint": "E.g. Coming, Not coming. With options, recipients are asked to pick one.",
+    "sendMail": "Also send by e-mail",
+    "channels": "Channels",
+    "delivery": "Delivery",
+    "readRate": "Read",
+    "total": "Total recipients",
+    "respondedCount": "Responded",
+    "awaitingYou": "Your acknowledgement is requested",
+    "awaitingResponse": "Your answer is requested",
+    "yourResponse": "Your answer",
+    "empty": "No notifications yet.",
+    "noTeam": "You don't manage any department. You need to be a department manager to send notifications.",
+    "priorities": {
+      "normal": "Normal",
+      "high": "High",
+      "urgent": "Urgent"
+    }
+  },
+  "action": {
+    "markAllRead": "Mark all as read",
+    "open": "Open",
+    "acknowledge": "I have read it",
+    "respond": "Answer",
+    "goToRecord": "Go to record",
+    "newNotification": "New Notification",
+    "send": "Send",
+    "viewAll": "All notifications",
+    "back": "Back"
+  }
+}

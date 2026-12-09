@@ -254,7 +254,11 @@
         "suppliers": "Suppliers",
         "takeTimeOff": "Take Time Of",
         "vehicles": "Vehicles",
-        "warehouses": "Warehouses"
+        "warehouses": "Warehouses",
+        "notifications": "Notifications",
+        "notificationInbox": "My Notifications",
+        "notificationSent": "Sent",
+        "notificationCenter": "Notification Center"
     },
     "message": {
         "feedback": {

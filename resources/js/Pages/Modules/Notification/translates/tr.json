@@ -1,0 +1,73 @@
+{
+  "title": {
+    "inbox": "Bildirimlerim",
+    "inboxSub": "Size gelen duyurular, hatırlatmalar ve yanıt bekleyen talepler",
+    "show": "Bildirim",
+    "sent": "Gönderdiğim Bildirimler",
+    "sentSub": "Ekibinize gönderdiğiniz duyurular ve okunma durumları",
+    "compose": "Yeni Bildirim",
+    "composeSub": "Seçtiğiniz kişilere veya departmanlara duyuru gönderin",
+    "message": "Bildirim Takibi",
+    "messageSub": "Kim okudu, kim onayladı, kim ne yanıt verdi",
+    "center": "Bildirim Merkezi",
+    "centerSub": "Sistemdeki tüm bildirimler ve okunma takibi"
+  },
+  "filter": {
+    "all": "Tümü",
+    "unread": "Okunmamış",
+    "pending": "Yanıt / Onay Bekleyen"
+  },
+  "term": {
+    "title": "Başlık",
+    "body": "Mesaj",
+    "sender": "Gönderen",
+    "system": "Sistem",
+    "category": "Tür",
+    "priority": "Öncelik",
+    "date": "Tarih",
+    "recipients": "Alıcı",
+    "read": "Okundu",
+    "unread": "Okunmadı",
+    "acknowledged": "Onayladı",
+    "notAcknowledged": "Onaylamadı",
+    "response": "Yanıt",
+    "responseNote": "Not",
+    "noResponse": "Yanıt yok",
+    "deadline": "Son yanıt tarihi",
+    "deadlinePassed": "Yanıt süresi doldu",
+    "people": "Kişiler",
+    "departments": "Departmanlar",
+    "departmentsHint": "Seçilen departmanların alt departmanlarındaki herkes de dahil edilir.",
+    "teamOnlyHint": "Yalnızca yönettiğiniz departmanlardaki kişilere gönderebilirsiniz.",
+    "requiresAck": "Okuduğunu onaylamasını iste",
+    "responseOptions": "Hazır yanıt seçenekleri",
+    "responseOptionsHint": "Örn. Geliyorum, Gelemiyorum. Seçenek eklerseniz alıcıdan bunlardan birini seçmesi istenir.",
+    "sendMail": "E-posta ile de gönder",
+    "channels": "Kanallar",
+    "delivery": "Teslim",
+    "readRate": "Okunma",
+    "total": "Toplam alıcı",
+    "respondedCount": "Yanıtlayan",
+    "awaitingYou": "Sizden onay bekleniyor",
+    "awaitingResponse": "Sizden yanıt bekleniyor",
+    "yourResponse": "Yanıtınız",
+    "empty": "Henüz bildiriminiz yok.",
+    "noTeam": "Yönettiğiniz bir departman bulunmuyor. Bildirim gönderebilmek için bir departmanın yöneticisi olmanız gerekir.",
+    "priorities": {
+      "normal": "Normal",
+      "high": "Yüksek",
+      "urgent": "Acil"
+    }
+  },
+  "action": {
+    "markAllRead": "Tümünü okundu yap",
+    "open": "Aç",
+    "acknowledge": "Okudum, onaylıyorum",
+    "respond": "Yanıtla",
+    "goToRecord": "İlgili kayda git",
+    "newNotification": "Yeni Bildirim",
+    "send": "Gönder",
+    "viewAll": "Tüm bildirimler",
+    "back": "Geri"
+  }
+}

@@ -15,18 +15,10 @@ use App\Http\Controllers\AuditScopeController;
 use App\Http\Controllers\AuditSettingController;
 use App\Http\Controllers\AuditTypeController;
 use App\Http\Controllers\AuditWorkflowController;
-use App\Http\Controllers\CalibrationTechnicianController;
-use App\Http\Controllers\InternalAuditorController;
-use App\Http\Controllers\RiskCategoryController;
-use App\Http\Controllers\RiskControlController;
-use App\Http\Controllers\RiskController;
-use App\Http\Controllers\RiskHazardClassController;
-use App\Http\Controllers\RiskReviewController;
-use App\Http\Controllers\RiskSettingController;
-use App\Http\Controllers\RiskWorkflowController;
 use App\Http\Controllers\BusinessManagement\Vehicle\VehicleSettingController;
 use App\Http\Controllers\BusinessManagement\Vehicle\VehicleStatusController;
 use App\Http\Controllers\BusinessManagement\Vehicle\VehicleTypeController;
+use App\Http\Controllers\CalibrationTechnicianController;
 use App\Http\Controllers\CapaActionController;
 use App\Http\Controllers\CapaController;
 use App\Http\Controllers\CapaSourceTypeController;
@@ -54,8 +46,8 @@ use App\Http\Controllers\DistributorController;
 use App\Http\Controllers\Document\DistributionPointController;
 use App\Http\Controllers\Document\DocumentActionController;
 use App\Http\Controllers\Document\DocumentController;
-use App\Http\Controllers\Document\DocumentSettingController;
 use App\Http\Controllers\Document\DocumentRevisionRequestController;
+use App\Http\Controllers\Document\DocumentSettingController;
 use App\Http\Controllers\Document\DocumentTagSettingController;
 use App\Http\Controllers\Document\DocumentTypeAuthorityController;
 use App\Http\Controllers\Document\DocumentTypeController;
@@ -76,6 +68,7 @@ use App\Http\Controllers\HumanResources\Employee\PersonalInfo;
 use App\Http\Controllers\HumanResources\Employee\TimeOffController;
 use App\Http\Controllers\HumanResources\JobDescription\JobDescriptionAssignmentController;
 use App\Http\Controllers\HumanResources\JobDescription\JobDescriptionController;
+use App\Http\Controllers\InternalAuditorController;
 use App\Http\Controllers\MachineController;
 use App\Http\Controllers\MachineTypeController;
 use App\Http\Controllers\MeasurementDevice\Action\DeviceActionController;
@@ -89,9 +82,19 @@ use App\Http\Controllers\MeasurementDevice\MeasurementDeviceController;
 use App\Http\Controllers\MeasurementDevice\MeasurementDeviceTypeController;
 use App\Http\Controllers\MeasurementDevice\MeasurementDeviceWorkflowController;
 use App\Http\Controllers\MeasurementDeviceSettingController;
+use App\Http\Controllers\Notification\NotificationCenterController;
+use App\Http\Controllers\Notification\NotificationController;
+use App\Http\Controllers\Notification\SentNotificationController;
 use App\Http\Controllers\ProblemController;
 use App\Http\Controllers\ProblemSourceTypeController;
 use App\Http\Controllers\ProblemWorkflowController;
+use App\Http\Controllers\RiskCategoryController;
+use App\Http\Controllers\RiskControlController;
+use App\Http\Controllers\RiskController;
+use App\Http\Controllers\RiskHazardClassController;
+use App\Http\Controllers\RiskReviewController;
+use App\Http\Controllers\RiskSettingController;
+use App\Http\Controllers\RiskWorkflowController;
 use App\Http\Controllers\Setting\GlobalSettingController;
 use App\Http\Controllers\Setting\RoleController;
 use App\Http\Controllers\Setting\UserManagementController;
@@ -160,6 +163,25 @@ Route::middleware([
         Route::resource('role', RoleController::class)->only(['index', 'store', 'update', 'destroy'])->middleware('module.permission:role');
         Route::get('users', [UserManagementController::class, 'index'])->name('user-management.index')->middleware('module.permission:user,view');
         Route::put('users/{user}/roles', [UserManagementController::class, 'updateRoles'])->name('user-management.update-roles')->middleware('module.permission:user,update');
+    });
+
+    /* Notifications: own inbox (every user), sent announcements, admin center */
+    Route::prefix('notifications')->name('notification.')->group(function () {
+        Route::get('/', [NotificationController::class, 'index'])->name('index');
+        Route::get('feed', [NotificationController::class, 'feed'])->name('feed');
+        Route::post('read-all', [NotificationController::class, 'readAll'])->name('read-all');
+
+        Route::get('sent', [SentNotificationController::class, 'index'])->name('sent.index')->middleware('module.permission:notification,create');
+        Route::post('sent', [SentNotificationController::class, 'store'])->name('sent.store')->middleware('module.permission:notification,create');
+        Route::get('sent/{message}', [SentNotificationController::class, 'show'])->name('sent.show');
+
+        Route::get('center', [NotificationCenterController::class, 'index'])->name('center.index')->middleware('module.permission:notification-center,view');
+        Route::get('center/{message}', [NotificationCenterController::class, 'show'])->name('center.show')->middleware('module.permission:notification-center,view');
+
+        Route::get('{recipient}', [NotificationController::class, 'show'])->name('show');
+        Route::post('{recipient}/read', [NotificationController::class, 'read'])->name('read');
+        Route::post('{recipient}/acknowledge', [NotificationController::class, 'acknowledge'])->name('acknowledge');
+        Route::post('{recipient}/respond', [NotificationController::class, 'respond'])->name('respond');
     });
 
     /* User Functions */
