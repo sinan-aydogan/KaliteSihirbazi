@@ -2,24 +2,24 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\ProblemStatus;
 use App\Http\Requests\StoreCapaRequest;
 use App\Http\Requests\UpdateCapaRequest;
 use App\Models\Capa;
 use App\Models\CapaSourceType;
 use App\Models\HumanResources\Education\EducationPlan;
+use App\Models\Problem;
 use App\Models\User;
 use App\Services\Capa\CapaWorkflowService;
 use Inertia\Inertia;
 
 class CapaController extends Controller
 {
-    public function __construct(private readonly CapaWorkflowService $capaWorkflowService)
-    {
-    }
+    public function __construct(private readonly CapaWorkflowService $capaWorkflowService) {}
 
     public function index()
     {
-        $capas = $this->tableFilter(Capa::withCount('actions')->with(['responsible:id,name', 'openedBy:id,name', 'capaSourceType:id,name']))
+        $capas = $this->tableFilter(Capa::withCount('actions')->with(['responsible:id,name', 'openedBy:id,name', 'capaSourceType:id,name', 'problem:id,code']))
             ->latest('id')
             ->paginate(10)
             ->withQueryString();
@@ -28,6 +28,12 @@ class CapaController extends Controller
             'tableData' => $capas,
             'users' => User::all(['id', 'name']),
             'capaSourceTypes' => CapaSourceType::orderBy('sort_order')->get(['id', 'name']),
+            // Nonconformities a CAPA can be raised for: the ones still open, plus any already linked
+            'problems' => Problem::query()
+                ->whereNotIn('status', [ProblemStatus::Closed, ProblemStatus::ClosedWithoutCapa])
+                ->orWhereHas('capas')
+                ->latest('id')
+                ->get(['id', 'code', 'title']),
         ]);
     }
 
@@ -72,7 +78,12 @@ class CapaController extends Controller
 
     public function update(UpdateCapaRequest $request, Capa $capa)
     {
+        $previousProblemId = $capa->problem_id;
         $capa->update($request->validated());
+
+        if ($capa->problem_id && $capa->problem_id !== $previousProblemId) {
+            $this->capaWorkflowService->linkedToProblem($capa);
+        }
 
         session()->flash('message', ['type' => 'success', 'content' => __('messages.capa.updated', ['capa' => $capa->code])]);
 

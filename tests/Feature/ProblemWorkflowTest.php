@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\ProblemStatus;
+use App\Models\Capa;
 use App\Models\Problem;
 use App\Models\User;
 
@@ -125,4 +126,31 @@ test('a problem can be closed once every raised capa is closed', function () {
 
     expect($problem->fresh()->status)->toBe(ProblemStatus::Closed)
         ->and($problem->fresh()->closed_at)->not->toBeNull();
+});
+
+test('a capa opened from the capa module can be linked to a nonconformity and shows on it', function () {
+    $user = User::factory()->create();
+    $problem = makeProblem($user);
+
+    $this->actingAs($user)->get(route('capa.index'))
+        ->assertInertia(fn ($page) => $page->where('problems.0.id', $problem->id));
+
+    $payload = [
+        'title' => 'Etiket kontrolü',
+        'type' => 'corrective',
+        'description' => 'Etiket şablonu gözden geçirilecek.',
+        'responsible_id' => $user->id,
+        'due_date' => now()->addWeek()->toDateString(),
+    ];
+    $this->post(route('capa.store'), $payload)->assertSessionHasNoErrors();
+    $capa = Capa::sole();
+    expect($capa->problem_id)->toBeNull();
+
+    // Linking it later moves the nonconformity to "CAPA raised"
+    $this->put(route('capa.update', $capa), [...$payload, 'problem_id' => $problem->id])->assertSessionHasNoErrors();
+    expect($capa->refresh()->problem_id)->toBe($problem->id)
+        ->and($problem->refresh()->status)->toBe(ProblemStatus::CapaRaised);
+
+    $this->get(route('problem.show', $problem))
+        ->assertInertia(fn ($page) => $page->where('problem.capas.0.id', $capa->id));
 });

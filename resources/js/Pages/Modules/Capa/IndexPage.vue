@@ -35,8 +35,14 @@ const props = defineProps({
     capaSourceTypes: {
         type: Array,
         default: () => []
+    },
+    problems: {
+        type: Array,
+        default: () => []
     }
 })
+
+const problemOptions = computed(() => props.problems.map(p => ({id: p.id, label: `${p.code} — ${p.title}`})))
 
 const typeOptions = computed(() => [
     {id: 'corrective', label: tm('term.capaType.corrective')},
@@ -61,6 +67,7 @@ const statusColorClasses = {
 const headers = [
     {id: 'code', label: tm('term.code')},
     {id: 'title', label: tm('term.title')},
+    {id: 'problem', label: tm('term.problem'), value: (row) => row.problem?.code ?? '-'},
     {id: 'type', label: tm('term.type'), value: (row) => tm(`term.capaType.${row.type}`)},
     {id: 'responsible', label: tm('term.responsible'), value: (row) => row.responsible?.name ?? '-'},
     {id: 'due_date', label: tm('term.dueDate'), value: (row) => new Date(row.due_date).toLocaleDateString('tr-TR')},
@@ -77,6 +84,7 @@ const form = useForm({
     type: "corrective",
     description: "",
     capa_source_type_id: null,
+    problem_id: null,
     root_cause: "",
     responsible_id: null,
     due_date: "",
@@ -144,6 +152,7 @@ const getRowInfo = (id) => {
         form.type = response.data.type;
         form.description = response.data.description;
         form.capa_source_type_id = response.data.capa_source_type_id;
+        form.problem_id = response.data.problem_id;
         form.root_cause = response.data.root_cause;
         form.responsible_id = response.data.responsible_id;
         form.due_date = response.data.due_date?.substring(0, 10);
@@ -218,6 +227,11 @@ const handleDelete = (id) => {
 
                         <input-group class="col-span-3" labelFor="capa_source_type_id" :label="tm('term.sourceType')">
                             <select-input v-model="form.capa_source_type_id" :options="sourceTypeOptions" searchable/>
+                        </input-group>
+
+                        <input-group class="col-span-6" labelFor="problem_id" :label="tm('term.problem')"
+                                     :errors="form.errors.problem_id ? [{$message: form.errors.problem_id}] : []">
+                            <select-input v-model="form.problem_id" :options="problemOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-6" labelFor="description" :label="tm('term.description')" :errors="v$.description.$errors">

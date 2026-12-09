@@ -13,9 +13,7 @@ use RuntimeException;
 
 class CapaWorkflowService
 {
-    public function __construct(private readonly ProblemWorkflowService $problemWorkflowService)
-    {
-    }
+    public function __construct(private readonly ProblemWorkflowService $problemWorkflowService) {}
 
     public function create(array $data, User $author): Capa
     {
@@ -25,11 +23,17 @@ class CapaWorkflowService
             'opened_by_id' => $author->id,
         ]);
 
+        $this->linkedToProblem($capa);
+
+        return $capa;
+    }
+
+    /** A CAPA linked to a nonconformity moves it to "CAPA raised". */
+    public function linkedToProblem(Capa $capa): void
+    {
         if ($capa->problem_id) {
             $this->problemWorkflowService->markCapaRaised($capa->problem);
         }
-
-        return $capa;
     }
 
     /**
