@@ -4,6 +4,7 @@ namespace App\Http\Controllers\QualityForm;
 
 use App\Enums\Document\DocumentVersionStatus;
 use App\Http\Controllers\Controller;
+use App\Models\Document\Document;
 use App\Models\QualityForm\QualityForm;
 use App\Models\QualityForm\QualityMeasurement;
 use App\Models\QualityForm\QualityPoint;
@@ -16,6 +17,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /**
  * The quality point terminal: a stripped-down screen for operators on the
@@ -64,6 +66,7 @@ class TerminalController extends Controller
                 ...$f->only('id', 'code', 'name', 'description'),
                 'version' => $f->currentVersion->version,
                 'document' => $f->document->only('code', 'name'),
+                'procedures' => $this->procedureList($qualityPoint, $f),
                 'last_at' => $lastEntries[$f->id] ?? null,
             ]),
             'canViewHistory' => $access['history'],
@@ -90,7 +93,7 @@ class TerminalController extends Controller
                 'version' => $qualityForm->currentVersion->version,
                 'fields' => $qualityForm->currentVersion->fields,
                 'document' => $qualityForm->document->only('code', 'name'),
-                'has_procedure' => (bool) $qualityForm->document->getFirstMedia('document'),
+                'procedures' => $this->procedureList($qualityPoint, $qualityForm),
             ],
             'recent' => $recent->map(fn ($m) => [
                 'id' => $m->id,
@@ -149,16 +152,71 @@ class TerminalController extends Controller
         ]);
     }
 
-    /** Opens the procedure (the linked DMS document's file). */
-    public function procedure(Request $request, QualityPoint $qualityPoint, QualityForm $qualityForm): RedirectResponse
+    /**
+     * Streams a procedure file of the form inline, so the terminal can show
+     * it inside its own viewer. Only approved documents are served.
+     */
+    public function procedure(Request $request, QualityPoint $qualityPoint, QualityForm $qualityForm, Document $document): BinaryFileResponse|RedirectResponse
     {
         $this->access($request->user(), $qualityPoint, $qualityForm);
 
-        $approved = $qualityForm->document->versions()->where('status', DocumentVersionStatus::Approved)->exists();
-        $url = $qualityForm->document->getFirstMediaUrl('document');
-        abort_unless($approved && $url, 404);
+        abort_unless($this->proceduresOf($qualityForm)->contains('id', $document->id), 404);
+        abort_unless($document->versions()->where('status', DocumentVersionStatus::Approved)->exists(), 404);
 
-        return redirect()->away($url);
+        $media = $document->getFirstMedia('document');
+        abort_unless($media !== null, 404);
+
+        $path = $media->getPath();
+        if (! is_file($path)) {
+            return redirect()->away($media->getUrl());
+        }
+
+        $mime = $media->mime_type ?: 'application/octet-stream';
+        if (str_starts_with($mime, 'text/')) {
+            $mime .= '; charset=utf-8';
+        }
+        $disposition = $request->boolean('download') ? 'attachment' : 'inline';
+
+        return response()->file($path, [
+            'Content-Type' => $mime,
+            'Content-Disposition' => $disposition.'; filename="'.addslashes($media->file_name).'"',
+        ]);
+    }
+
+    /**
+     * The documents shown as procedures: the ones assigned to the form, or
+     * the form's own document when none is assigned.
+     *
+     * @return Collection<int, Document>
+     */
+    private function proceduresOf(QualityForm $form): Collection
+    {
+        $assigned = $form->procedures()->with('documentType:id,name')->get();
+
+        return $assigned->isNotEmpty() ? $assigned : collect([$form->document->loadMissing('documentType:id,name')]);
+    }
+
+    /** @return array<int, array<string, mixed>> */
+    private function procedureList(QualityPoint $point, QualityForm $form): array
+    {
+        $list = [];
+        foreach ($this->proceduresOf($form) as $d) {
+            $media = $d->getFirstMedia('document');
+            $approved = $d->versions()->where('status', DocumentVersionStatus::Approved)->exists();
+
+            $list[] = [
+                'id' => $d->id,
+                'code' => $d->code,
+                'name' => $d->name,
+                'type' => $d->documentType?->getAttribute('name'),
+                'available' => $approved && $media !== null,
+                'mime' => $media?->mime_type,
+                'file_name' => $media?->file_name,
+                'url' => route('terminal.procedure', [$point, $form, $d]),
+            ];
+        }
+
+        return $list;
     }
 
     /** @return Collection<int, QualityPoint> */

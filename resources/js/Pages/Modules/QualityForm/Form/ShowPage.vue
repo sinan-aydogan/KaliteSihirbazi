@@ -40,6 +40,10 @@ const current = computed(() => props.versions.find(v => v.status === 'published'
 const userOptions = computed(() => props.users.map(u => ({id: u.id, label: u.name})))
 const roleOptions = computed(() => props.roles.map(r => ({id: r.id, label: r.name})))
 const documentOptions = computed(() => props.documents.map(d => ({id: d.id, label: `${d.code} - ${d.name}`})))
+const procedureOptions = computed(() => props.documents.map(d => ({
+    id: d.id,
+    label: `${d.code} - ${d.name}${d.document_type ? ` (${d.document_type.name})` : ''}`,
+})))
 const departmentOptions = computed(() => props.departments.map(d => ({id: d.id, label: d.name})))
 const priorityOptions = ['normal', 'high', 'urgent'].map(p => ({id: p, label: tm(`term.priorities.${p}`)}))
 const operatorById = computed(() => Object.fromEntries(props.operators.map(o => [o.id, o])))
@@ -145,6 +149,7 @@ const info = useForm({
     document_id: props.form.document_id,
     department_id: props.form.department_id,
     is_active: props.form.is_active,
+    procedure_ids: (props.form.procedures ?? []).map(p => p.id),
 })
 const saveInfo = () => info.put(route('quality-form.update', props.form.id), {onSuccess: () => showInfo.value = false})
 
@@ -194,6 +199,12 @@ const recipientText = (rule) => [
                 <div class="mt-1 text-sm" :class="approvedRevision ? 'text-emerald-600' : 'text-rose-600'"
                      v-text="approvedRevision ? `${tm('term.approvedRevision')}: Rev. ${approvedRevision.version}` : tm('term.noApprovedRevision')"/>
                 <p v-if="form.description" class="mt-2 text-sm text-slate-500" v-text="form.description"/>
+                <div class="mt-3 text-xs text-slate-400" v-text="tm('term.procedures')"/>
+                <div v-if="form.procedures?.length" class="flex flex-wrap gap-1 mt-1">
+                    <span v-for="p in form.procedures" :key="p.id" class="rounded bg-violet-100 text-violet-700 px-2 py-0.5 text-xs"
+                          v-text="`${p.document_type?.name ? p.document_type.name + ': ' : ''}${p.code} ${p.name}`"/>
+                </div>
+                <div v-else class="text-xs text-slate-500 mt-1" v-text="tm('term.noProceduresAssigned')"/>
             </div>
             <div class="rounded-xl bg-white dark:bg-slate-800 p-4 shadow-sm">
                 <div class="text-xs text-slate-400" v-text="tm('term.currentVersion')"/>
@@ -451,6 +462,11 @@ const recipientText = (rule) => [
                         </input-group>
                         <input-group class="col-span-12" :label="tm('term.document')">
                             <select-input v-model="info.document_id" :options="documentOptions" searchable/>
+                        </input-group>
+                        <input-group class="col-span-12" :label="tm('term.procedures')"
+                                     :errors="info.errors.procedure_ids ? [{$message: info.errors.procedure_ids}] : []">
+                            <multi-select-input v-model="info.procedure_ids" :options="procedureOptions" searchable/>
+                            <p class="text-xs text-slate-400 mt-1" v-text="tm('term.proceduresHint')"/>
                         </input-group>
                         <input-group class="col-span-8" :label="tm('term.department')">
                             <select-input v-model="info.department_id" :options="departmentOptions" searchable/>

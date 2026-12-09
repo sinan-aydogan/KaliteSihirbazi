@@ -117,7 +117,13 @@
       "retired": "Retired"
     },
     "openProblem": "Open nonconformity",
-    "openProblemShort": "nonconformity is opened"
+    "openProblemShort": "nonconformity is opened",
+    "procedures": "Procedures and instructions",
+    "proceduresHint": "Test, sampling and other instructions from document management. Shown as tabs on the operator screen.",
+    "noProcedures": "No procedures assigned to this form.",
+    "noProceduresAssigned": "None; the operator screen opens the form document.",
+    "procedureUnavailable": "This document has no approved revision or uploaded file.",
+    "cannotPreview": "This file type cannot be shown on screen. Download it to open."
   },
   "action": {
     "newForm": "New Form",
@@ -144,6 +150,8 @@
     "logout": "Log out",
     "showVersion": "View",
     "openProblem": "Open Nonconformity",
-    "goToProblem": "Nonconformity"
+    "goToProblem": "Nonconformity",
+    "close": "Close",
+    "download": "Download"
   }
 }

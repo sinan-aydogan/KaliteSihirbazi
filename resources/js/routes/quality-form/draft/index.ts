@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::open
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:117
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:130
  * @route '/quality-form/{qualityForm}/draft'
  */
 export const open = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ open.definition = {
 
 /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::open
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:117
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:130
  * @route '/quality-form/{qualityForm}/draft'
  */
 open.url = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ open.url = (args: { qualityForm: string | number | { id: string | number } } | [
 
 /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::open
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:117
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:130
  * @route '/quality-form/{qualityForm}/draft'
  */
 open.post = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -59,7 +59,7 @@ open.post = (args: { qualityForm: string | number | { id: string | number } } | 
 
     /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::open
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:117
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:130
  * @route '/quality-form/{qualityForm}/draft'
  */
     const openForm = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -69,7 +69,7 @@ open.post = (args: { qualityForm: string | number | { id: string | number } } | 
 
             /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::open
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:117
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:130
  * @route '/quality-form/{qualityForm}/draft'
  */
         openForm.post = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -80,7 +80,7 @@ open.post = (args: { qualityForm: string | number | { id: string | number } } | 
     open.form = openForm
 /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::save
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:124
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:137
  * @route '/quality-form/{qualityForm}/draft'
  */
 export const save = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -95,7 +95,7 @@ save.definition = {
 
 /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::save
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:124
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:137
  * @route '/quality-form/{qualityForm}/draft'
  */
 save.url = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -128,7 +128,7 @@ save.url = (args: { qualityForm: string | number | { id: string | number } } | [
 
 /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::save
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:124
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:137
  * @route '/quality-form/{qualityForm}/draft'
  */
 save.put = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -138,7 +138,7 @@ save.put = (args: { qualityForm: string | number | { id: string | number } } | [
 
     /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::save
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:124
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:137
  * @route '/quality-form/{qualityForm}/draft'
  */
     const saveForm = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -153,7 +153,7 @@ save.put = (args: { qualityForm: string | number | { id: string | number } } | [
 
             /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::save
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:124
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:137
  * @route '/quality-form/{qualityForm}/draft'
  */
         saveForm.put = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

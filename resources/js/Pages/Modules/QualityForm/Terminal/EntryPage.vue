@@ -5,6 +5,8 @@ import FieldInput from "../Components/FieldInput.vue";
 import StatusBadge from "../Components/StatusBadge.vue";
 import Translates from "../translates";
 import {useFormat} from "@/Stores/useFormat.js";
+import ProcedureViewer from "../Components/ProcedureViewer.vue";
+import {ref} from "vue";
 
 const {tm} = Translates();
 const format = useFormat();
@@ -15,6 +17,8 @@ const props = defineProps({
     recent: {type: Array, default: () => []},
     canViewHistory: {type: Boolean, default: false},
 })
+
+const showProcedures = ref(false)
 
 const empty = () => Object.fromEntries(props.form.fields.map(f => [f.key, null]))
 const entry = useForm({values: empty(), note: ''})
@@ -32,6 +36,12 @@ const submit = () => entry.post(route('terminal.store', [props.point.id, props.f
 <template>
     <terminal-layout :title="form.name" :sub-title="`${point.name} · ${form.code} v${form.version}`"
                      :back-link="route('terminal.point', point.id)">
+        <button v-if="form.procedures?.length" type="button" @click="showProcedures = true"
+                class="mb-4 w-full flex items-center justify-center rounded-xl bg-white dark:bg-slate-800 shadow py-3 font-semibold">
+            <font-awesome-icon icon="book-open" class="mr-2"/>{{ tm('action.procedure') }}
+            <span class="ml-2 text-slate-400 font-normal" v-text="form.procedures.map(p => p.type ?? p.code).join(' · ')"/>
+        </button>
+
         <form @submit.prevent="submit" class="flex flex-col gap-5">
             <div class="rounded-2xl bg-white dark:bg-slate-800 shadow p-5 flex flex-col gap-6">
                 <field-input v-for="field in form.fields" :key="field.key" :field="field" large
@@ -64,5 +74,6 @@ const submit = () => entry.post(route('terminal.store', [props.point.id, props.f
                 <status-badge :status="item.status" :label="tm(`term.statuses.${item.status}`)"/>
             </li>
         </ul>
+        <procedure-viewer v-model="showProcedures" :procedures="form.procedures ?? []" :title="`${form.code} · ${form.name}`"/>
     </terminal-layout>
 </template>

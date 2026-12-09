@@ -117,7 +117,13 @@
       "retired": "Yürürlükten kalktı"
     },
     "openProblem": "Uygunsuzluk kaydı aç",
-    "openProblemShort": "uygunsuzluk kaydı açılır"
+    "openProblemShort": "uygunsuzluk kaydı açılır",
+    "procedures": "Prosedür ve talimatlar",
+    "proceduresHint": "Doküman yönetimindeki test, numune alma vb. talimatlar. Operatör ekranında sırayla sekme olarak açılır.",
+    "noProcedures": "Bu forma prosedür atanmamış.",
+    "noProceduresAssigned": "Atanmadı; operatör ekranında formun kendi dokümanı açılır.",
+    "procedureUnavailable": "Bu dokümanın onaylı bir revizyonu ya da yüklü dosyası yok.",
+    "cannotPreview": "Bu dosya türü ekranda gösterilemiyor. İndirerek açabilirsiniz."
   },
   "action": {
     "newForm": "Yeni Form",
@@ -144,6 +150,8 @@
     "logout": "Çıkış",
     "showVersion": "İncele",
     "openProblem": "Uygunsuzluk Aç",
-    "goToProblem": "Uygunsuzluk"
+    "goToProblem": "Uygunsuzluk",
+    "close": "Kapat",
+    "download": "İndir"
   }
 }

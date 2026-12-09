@@ -17,6 +17,7 @@ use App\Models\QualityForm\QualityMeasurement;
 use App\Models\QualityForm\QualityPoint;
 use App\Models\User;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Storage;
 
 beforeEach(function () {
     Notification::fake();
@@ -312,4 +313,52 @@ test('a nonconformity is opened from a measurement by hand and the product dispo
 
     $this->get(route('quality-measurement.show', $measurement))
         ->assertInertia(fn ($page) => $page->where('measurement.problems.0.code', $problem->code));
+});
+
+test('a form can carry several procedures from document management, shown inside the terminal', function () {
+    Storage::fake('public');
+    $form = publishedDensityForm($this);
+    $type = DocumentType::create(['code' => 'TL', 'name' => 'Talimat']);
+    $make = function (string $code, string $name, bool $approved = true) use ($type) {
+        $doc = Document::create([
+            'code' => $code, 'name' => $name, 'department_id' => $this->department->id,
+            'document_type_id' => $type->id, 'creator_id' => $this->designer->id, 'publishing_status' => 'published',
+        ]);
+        if ($approved) {
+            approveDocument($doc);
+        }
+        $doc->addMediaFromString("$name icerigi")->usingFileName(strtolower($code).'.txt')->toMediaCollection('document');
+
+        return $doc;
+    };
+    $sampling = $make('URT.TL.02', 'Numune alma talimatı');
+    $test = $make('URT.TL.01', 'Test talimatı');
+    $draft = $make('URT.TL.03', 'Taslak talimat', approved: false);
+
+    $info = ['code' => 'KF-01', 'name' => $form->name, 'document_id' => $this->document->id];
+    $this->actingAs($this->designer)
+        ->put(route('quality-form.update', $form), [...$info, 'procedure_ids' => [$test->id, $sampling->id, $draft->id]])
+        ->assertSessionHasNoErrors();
+    expect($form->procedures()->pluck('documents.id')->all())->toBe([$test->id, $sampling->id, $draft->id]);
+
+    $this->actingAs($this->operator)->get(route('terminal.point', $this->point))
+        ->assertInertia(fn ($page) => $page
+            ->has('forms.0.procedures', 3)
+            ->where('forms.0.procedures.0.code', 'URT.TL.01')
+            ->where('forms.0.procedures.0.type', 'Talimat')
+            ->where('forms.0.procedures.0.available', true)
+            ->where('forms.0.procedures.2.available', false));
+
+    $response = $this->get(route('terminal.procedure', [$this->point, $form, $test]))->assertOk();
+    expect($response->headers->get('Content-Disposition'))->toStartWith('inline')
+        ->and($response->headers->get('Content-Type'))->toContain('text/plain');
+
+    // Not approved, or not assigned to this form: not served
+    $this->get(route('terminal.procedure', [$this->point, $form, $draft]))->assertNotFound();
+    $this->get(route('terminal.procedure', [$this->point, $form, $this->document]))->assertNotFound();
+
+    // Removing all assignments falls back to the form's own document
+    $this->actingAs($this->designer)->put(route('quality-form.update', $form), [...$info, 'procedure_ids' => []]);
+    $this->actingAs($this->operator)->get(route('terminal.form', [$this->point, $form]))
+        ->assertInertia(fn ($page) => $page->has('form.procedures', 1)->where('form.procedures.0.code', 'URT.FR.01'));
 });

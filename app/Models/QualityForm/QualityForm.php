@@ -72,6 +72,20 @@ class QualityForm extends Model
         return $this->hasOne(QualityFormVersion::class)->where('status', QualityFormVersionStatus::Draft);
     }
 
+    /**
+     * Procedures / work instructions from document management, in the order
+     * operators see them.
+     *
+     * @return BelongsToMany<Document, $this>
+     */
+    public function procedures(): BelongsToMany
+    {
+        return $this->belongsToMany(Document::class, 'quality_form_procedures')
+            ->withPivot('sort_order')
+            ->orderByPivot('sort_order')
+            ->withTimestamps();
+    }
+
     /** @return BelongsToMany<QualityPoint, $this> */
     public function qualityPoints(): BelongsToMany
     {

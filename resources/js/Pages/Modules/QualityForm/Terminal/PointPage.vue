@@ -3,6 +3,8 @@ import TerminalLayout from "@/Layouts/TerminalLayout.vue";
 import {Link} from "@inertiajs/vue3";
 import Translates from "../translates";
 import {useFormat} from "@/Stores/useFormat.js";
+import ProcedureViewer from "../Components/ProcedureViewer.vue";
+import {ref} from "vue";
 
 const {tm} = Translates();
 const format = useFormat();
@@ -13,6 +15,13 @@ defineProps({
     canViewHistory: {type: Boolean, default: false},
     pointCount: {type: Number, default: 1},
 })
+
+const viewing = ref(null)
+const showProcedures = ref(false)
+const openProcedures = (form) => {
+    viewing.value = form
+    showProcedures.value = true
+}
 </script>
 
 <template>
@@ -40,10 +49,12 @@ defineProps({
                         <font-awesome-icon icon="pen-to-square" class="mr-3"/>{{ tm('action.enter') }}
                     </Link>
                     <div class="grid grid-cols-2 sm:grid-cols-1 gap-3">
-                        <a :href="route('terminal.procedure', [point.id, form.id])" target="_blank"
-                           class="flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-700 py-3 font-semibold">
+                        <button v-if="form.procedures.length" type="button" @click="openProcedures(form)"
+                                class="flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-700 py-3 font-semibold">
                             <font-awesome-icon icon="book-open" class="mr-2"/>{{ tm('action.procedure') }}
-                        </a>
+                            <span v-if="form.procedures.length > 1" class="ml-2 rounded-full bg-sky-600 text-white text-xs px-2 py-0.5"
+                                  v-text="form.procedures.length"/>
+                        </button>
                         <Link v-if="canViewHistory" :href="route('terminal.history', [point.id, form.id])"
                               class="flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-700 py-3 font-semibold">
                             <font-awesome-icon icon="clock-rotate-left" class="mr-2"/>{{ tm('action.history') }}
@@ -52,5 +63,7 @@ defineProps({
                 </div>
             </div>
         </div>
+        <procedure-viewer v-model="showProcedures" :procedures="viewing?.procedures ?? []"
+                          :title="viewing ? `${viewing.code} · ${viewing.name}` : ''"/>
     </terminal-layout>
 </template>

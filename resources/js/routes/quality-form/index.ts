@@ -237,7 +237,7 @@ show.head = (args: { qualityForm: string | number | { id: string | number } } | 
     show.form = showForm
 /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::update
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:89
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:91
  * @route '/quality-form/{qualityForm}'
  */
 export const update = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -252,7 +252,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::update
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:89
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:91
  * @route '/quality-form/{qualityForm}'
  */
 update.url = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -285,7 +285,7 @@ update.url = (args: { qualityForm: string | number | { id: string | number } } |
 
 /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::update
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:89
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:91
  * @route '/quality-form/{qualityForm}'
  */
 update.put = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -295,7 +295,7 @@ update.put = (args: { qualityForm: string | number | { id: string | number } } |
 
     /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::update
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:89
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:91
  * @route '/quality-form/{qualityForm}'
  */
     const updateForm = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -310,7 +310,7 @@ update.put = (args: { qualityForm: string | number | { id: string | number } } |
 
             /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::update
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:89
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:91
  * @route '/quality-form/{qualityForm}'
  */
         updateForm.put = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -326,7 +326,7 @@ update.put = (args: { qualityForm: string | number | { id: string | number } } |
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::destroy
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:101
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:114
  * @route '/quality-form/{qualityForm}'
  */
 export const destroy = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -341,7 +341,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::destroy
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:101
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:114
  * @route '/quality-form/{qualityForm}'
  */
 destroy.url = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -374,7 +374,7 @@ destroy.url = (args: { qualityForm: string | number | { id: string | number } } 
 
 /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::destroy
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:101
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:114
  * @route '/quality-form/{qualityForm}'
  */
 destroy.delete = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -384,7 +384,7 @@ destroy.delete = (args: { qualityForm: string | number | { id: string | number }
 
     /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::destroy
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:101
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:114
  * @route '/quality-form/{qualityForm}'
  */
     const destroyForm = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -399,7 +399,7 @@ destroy.delete = (args: { qualityForm: string | number | { id: string | number }
 
             /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::destroy
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:101
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:114
  * @route '/quality-form/{qualityForm}'
  */
         destroyForm.delete = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -415,7 +415,7 @@ destroy.delete = (args: { qualityForm: string | number | { id: string | number }
     destroy.form = destroyForm
 /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::publish
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:136
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:149
  * @route '/quality-form/{qualityForm}/publish'
  */
 export const publish = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -430,7 +430,7 @@ publish.definition = {
 
 /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::publish
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:136
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:149
  * @route '/quality-form/{qualityForm}/publish'
  */
 publish.url = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -463,7 +463,7 @@ publish.url = (args: { qualityForm: string | number | { id: string | number } } 
 
 /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::publish
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:136
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:149
  * @route '/quality-form/{qualityForm}/publish'
  */
 publish.post = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -473,7 +473,7 @@ publish.post = (args: { qualityForm: string | number | { id: string | number } }
 
     /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::publish
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:136
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:149
  * @route '/quality-form/{qualityForm}/publish'
  */
     const publishForm = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -483,7 +483,7 @@ publish.post = (args: { qualityForm: string | number | { id: string | number } }
 
             /**
 * @see \App\Http\Controllers\QualityForm\QualityFormController::publish
- * @see app/Http/Controllers/QualityForm/QualityFormController.php:136
+ * @see app/Http/Controllers/QualityForm/QualityFormController.php:149
  * @route '/quality-form/{qualityForm}/publish'
  */
         publishForm.post = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

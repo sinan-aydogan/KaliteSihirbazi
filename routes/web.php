@@ -205,7 +205,7 @@ Route::middleware([
         Route::get('{qualityPoint}/{qualityForm}', 'form')->name('form');
         Route::post('{qualityPoint}/{qualityForm}', 'store')->name('store');
         Route::get('{qualityPoint}/{qualityForm}/history', 'history')->name('history');
-        Route::get('{qualityPoint}/{qualityForm}/procedure', 'procedure')->name('procedure');
+        Route::get('{qualityPoint}/{qualityForm}/procedure/{document}', 'procedure')->name('procedure');
     });
 
     /* Notifications: own inbox (every user), sent announcements, admin center */

@@ -55,6 +55,8 @@ class QualityFormController extends Controller
     {
         $qualityForm->load([
             'document:id,code,name',
+            'procedures:id,code,name,document_type_id',
+            'procedures.documentType:id,name',
             'department:id,name',
             'creator:id,name',
             'qualityPoints:id,code,name',
@@ -77,7 +79,7 @@ class QualityFormController extends Controller
                 'document_revision' => $v->documentVersion?->version,
             ]),
             'approvedRevision' => $approvedRevision,
-            'documents' => Document::orderBy('code')->get(['id', 'code', 'name']),
+            'documents' => Document::with('documentType:id,name')->orderBy('code')->get(['id', 'code', 'name', 'document_type_id']),
             'departments' => Department::orderBy('name')->get(['id', 'name']),
             'users' => User::orderBy('name')->get(['id', 'name']),
             'roles' => Role::orderBy('name')->get(['id', 'name']),
@@ -88,10 +90,21 @@ class QualityFormController extends Controller
 
     public function update(Request $request, QualityForm $qualityForm): RedirectResponse
     {
+        $procedures = $request->validate([
+            'procedure_ids' => ['nullable', 'array'],
+            'procedure_ids.*' => ['integer', 'distinct', 'exists:documents,id'],
+        ])['procedure_ids'] ?? null;
+
         $qualityForm->update([
             ...$this->validateInfo($request, $qualityForm),
             'is_active' => $request->boolean('is_active', $qualityForm->is_active),
         ]);
+
+        if ($procedures !== null || $request->has('procedure_ids')) {
+            $qualityForm->procedures()->sync(
+                collect($procedures ?? [])->values()->mapWithKeys(fn ($id, $i) => [$id => ['sort_order' => $i]])->all()
+            );
+        }
 
         session()->flash('message', ['type' => 'success', 'content' => __('messages.qualityForm.updated')]);
 
