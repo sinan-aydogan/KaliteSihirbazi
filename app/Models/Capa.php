@@ -18,6 +18,7 @@ class Capa extends Model
 
     protected $fillable = [
         'problem_id',
+        'supplier_id',
         'title',
         'type',
         'description',
@@ -55,6 +56,16 @@ class Capa extends Model
     public function problem(): BelongsTo
     {
         return $this->belongsTo(Problem::class);
+    }
+
+    /**
+     * Set when the CAPA is requested from a supplier (SCAR).
+     *
+     * @return BelongsTo<Supplier, $this>
+     */
+    public function supplier(): BelongsTo
+    {
+        return $this->belongsTo(Supplier::class);
     }
 
     public function capaSourceType(): BelongsTo

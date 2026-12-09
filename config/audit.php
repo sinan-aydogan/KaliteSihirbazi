@@ -43,6 +43,8 @@ return [
         Models\CustomerComplaint::class => ['alias' => 'customer-complaint', 'label' => 'Müşteri Şikayeti', 'module' => 'customer-complaint'],
         Models\Customer::class => ['alias' => 'customer', 'label' => 'Müşteri', 'module' => 'customer'],
         Models\Supplier::class => ['alias' => 'supplier', 'label' => 'Tedarikçi', 'module' => 'supplier'],
+        Models\SupplierEvaluation::class => ['alias' => 'supplier-evaluation', 'label' => 'Tedarikçi Değerlendirmesi', 'module' => 'supplier', 'parent' => 'supplier'],
+        Models\SupplierEvaluationCriterion::class => ['alias' => 'supplier-criterion', 'label' => 'Tedarikçi Değerlendirme Kriteri', 'module' => 'supplier-evaluation'],
 
         // Documents
         Models\Document\Document::class => ['alias' => 'document', 'label' => 'Doküman', 'module' => 'document'],

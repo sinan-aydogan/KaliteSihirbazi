@@ -45,7 +45,7 @@ return [
         'deleted' => 'The vehicle with licence plate :vehicle deleted successfully',
         'permanentDeleted' => 'The vehicle with licence plate :vehicle permanently deleted successfully',
         'restored' => 'The vehicle with licence plate :vehicle restored successfully',
-        'updated' => 'The vehicle with licence plate :vehicle has been updated successfully'
+        'updated' => 'The vehicle with licence plate :vehicle has been updated successfully',
     ],
     'jobDescription' => [
         'created' => 'The new job description named :jobDescription has been created successfully',
@@ -61,7 +61,7 @@ return [
         'deleted' => ':jobDescription of the assignment of :employee deleted successfully',
         'permanentDeleted' => ':jobDescription of the assignment of :employee permanent deleted successfully',
         'restored' => ':employee reassigned as a :jobDescription successfully',
-        'updated' => ':jobDescription of the assignment of :employee updated successfuly'
+        'updated' => ':jobDescription of the assignment of :employee updated successfuly',
     ],
     'employee' => [
         'created' => 'The new employee named :employee has been created successfully',
@@ -78,14 +78,14 @@ return [
         'permanentDeleted' => 'The warehouse named :warehouse permanently deleted successfully',
         'restored' => 'The warehouse named :warehouse restored successfully',
         'updated' => 'The warehouse named :warehouse has been updated successfully',
-        'update_failed' => 'The warehouse named :warehouse has been update failed'
+        'update_failed' => 'The warehouse named :warehouse has been update failed',
     ],
     'warehouseType' => [
         'created' => 'The new warehouse type named :warehouseType has been created successfully',
         'deleted' => 'The warehouse type named :warehouseType deleted successfully',
         'permanentDeleted' => 'The warehouse type named :warehouseType permanently deleted successfully',
         'restored' => 'The warehouse type named :warehouseType restored successfully',
-        'updated' => 'The warehouse type named :warehouseType has been updated successfully'
+        'updated' => 'The warehouse type named :warehouseType has been updated successfully',
     ],
     'measurementDevice' => [
         'created' => ':measurementDeviceCode coded new :measurementDeviceType has been created successfully',
@@ -94,21 +94,21 @@ return [
         'restored' => ':measurementDeviceCode coded :measurementDeviceType restored successfully',
         'updated' => ':measurementDeviceCode coded :measurementDeviceType has been updated successfully',
         'decommissioned' => 'Device :measurementDeviceCode has been decommissioned',
-        'reactivated' => 'Device :measurementDeviceCode has been reactivated'
+        'reactivated' => 'Device :measurementDeviceCode has been reactivated',
     ],
     'measurementDeviceType' => [
         'created' => 'The new device type named :measurementDeviceType has been created successfully',
         'deleted' => 'The device type named :measurementDeviceType deleted successfully',
         'permanentDeleted' => 'The device type named :measurementDeviceType permanently deleted successfully',
         'restored' => 'The device type named :measurementDeviceType restored successfully',
-        'updated' => 'The device type named :measurementDeviceType has been updated successfully'
+        'updated' => 'The device type named :measurementDeviceType has been updated successfully',
     ],
     'measurementDeviceCalibration' => [
         'created' => 'The calibration task code #:measurementDeviceCalibration has been created successfully',
         'deleted' => 'The calibration task code #:measurementDeviceCalibration  deleted successfully',
         'permanentDeleted' => 'The calibration task code #:measurementDeviceCalibration  permanently deleted successfully',
         'restored' => 'The calibration task code #:measurementDeviceCalibration  restored successfully',
-        'updated' => 'The calibration task code #:measurementDeviceCalibration  has been updated successfully'
+        'updated' => 'The calibration task code #:measurementDeviceCalibration  has been updated successfully',
     ],
     'document' => [
         'created' => 'The document named :document has been created successfully',
@@ -116,7 +116,7 @@ return [
         'permanentDeleted' => 'The document named :document permanently deleted successfully',
         'restored' => 'The document named :document restored successfully',
         'updated' => 'The document named :document has been updated successfully',
-        'cancelled' => 'The document named :document has been cancelled.'
+        'cancelled' => 'The document named :document has been cancelled.',
     ],
     'documentType' => [
         'created' => 'The document type named :documentType has been created successfully',
@@ -124,7 +124,7 @@ return [
         'deletedError' => 'The document type named :documentType can not be deleted because it has attached documents in the system',
         'permanentDeleted' => 'The document type named :documentType permanently deleted successfully',
         'restored' => 'The document type named :documentType restored successfully',
-        'updated' => 'The document type named :documentType has been updated successfully'
+        'updated' => 'The document type named :documentType has been updated successfully',
     ],
     'distributionPoint' => [
         'created' => 'The distribution point named :distributionPoint has been created successfully',
@@ -132,25 +132,25 @@ return [
         'deletedError' => 'The distribution point named :distributionPoint can not be deleted because it has attached documents in the system',
         'permanentDeleted' => 'The distribution point named :distributionPoint permanently deleted successfully',
         'restored' => 'The distribution point named :distributionPoint restored successfully',
-        'updated' => 'The distribution point named :distributionPoint has been updated successfully'
+        'updated' => 'The distribution point named :distributionPoint has been updated successfully',
     ],
     'documentSettings' => [
         'updated' => 'The document settings has been updated successfully.',
-        'tagsUpdated' => 'The tag types shown in the document module have been updated.'
+        'tagsUpdated' => 'The tag types shown in the document module have been updated.',
     ],
     'tagType' => [
         'created' => 'Tag type created.',
         'updated' => 'Tag type updated.',
-        'deleted' => 'Tag type deleted.'
+        'deleted' => 'Tag type deleted.',
     ],
     'tag' => [
         'created' => 'Tag created.',
-        'deleted' => 'Tag deleted.'
+        'deleted' => 'Tag deleted.',
     ],
     'documentTypeAuthority' => [
         'grantedToUsers' => 'Authority granted to :count user(s).',
         'grantedToDepartment' => 'Authority granted to :count department member(s).',
-        'revoked' => 'Authority revoked.'
+        'revoked' => 'Authority revoked.',
     ],
     'documentVersion' => [
         'created' => 'A new document revision has been uploaded.',
@@ -158,29 +158,29 @@ return [
         'reviewed' => 'The document version has been reviewed.',
         'approved' => 'The document version has been approved and published.',
         'rejected' => 'The document version has been rejected.',
-        'acknowledged' => 'The document has been marked as read.'
+        'acknowledged' => 'The document has been marked as read.',
     ],
     'documentRevisionRequest' => [
         'created' => 'Revision request created.',
         'accepted' => 'Revision request accepted.',
-        'rejected' => 'Revision request rejected.'
+        'rejected' => 'Revision request rejected.',
     ],
     'timeSettings' => [
-        'updated' => 'The time settings have been updated successfully.'
+        'updated' => 'The time settings have been updated successfully.',
     ],
     'educationSettings' => [
-        'updated' => 'The education module settings have been updated successfully.'
+        'updated' => 'The education module settings have been updated successfully.',
     ],
     'standard' => [
         'created' => 'The standard named :standard has been created successfully',
         'updated' => 'The standard named :standard has been updated successfully',
         'deleted' => 'The standard named :standard deleted successfully',
-        'deletedError' => 'The standard named :standard cannot be deleted because it has accreditation records'
+        'deletedError' => 'The standard named :standard cannot be deleted because it has accreditation records',
     ],
     'companyAccreditation' => [
         'created' => 'Accreditation record created.',
         'updated' => 'Accreditation record updated.',
-        'deleted' => 'Accreditation record deleted.'
+        'deleted' => 'Accreditation record deleted.',
     ],
     'capa' => [
         'created' => 'CAPA :capa created.',
@@ -189,14 +189,14 @@ return [
         'deletedError' => 'CAPA :capa cannot be deleted because it has actions defined.',
         'submittedForVerification' => 'CAPA submitted for verification.',
         'verified' => 'CAPA verification recorded.',
-        'reopened' => 'CAPA reopened.'
+        'reopened' => 'CAPA reopened.',
     ],
     'capaAction' => [
         'created' => 'Action created.',
         'updated' => 'Action updated.',
         'deleted' => 'Action deleted.',
         'started' => 'Action started.',
-        'completed' => 'Action completed.'
+        'completed' => 'Action completed.',
     ],
     'problem' => [
         'created' => 'Problem :problem created.',
@@ -214,7 +214,7 @@ return [
         'created' => 'Audit firm :auditFirm created.',
         'updated' => 'Audit firm :auditFirm updated.',
         'deleted' => 'Audit firm :auditFirm deleted.',
-        'deletedError' => 'Audit firm :auditFirm cannot be deleted because it has audits recorded against it.'
+        'deletedError' => 'Audit firm :auditFirm cannot be deleted because it has audits recorded against it.',
     ],
     'audit' => [
         'created' => 'Audit :audit created.',
@@ -223,85 +223,85 @@ return [
         'deletedError' => 'Audit :audit cannot be deleted because it has findings recorded against it.',
         'started' => 'Audit started.',
         'completed' => 'Audit completed.',
-        'cancelled' => 'Audit cancelled.'
+        'cancelled' => 'Audit cancelled.',
     ],
     'auditType' => [
         'created' => 'Audit type created.',
         'updated' => 'Audit type updated.',
         'deleted' => 'Audit type deleted.',
         'deletedError' => 'This audit type cannot be deleted because it has audits recorded against it.',
-        'deletedErrorProtected' => 'This system default audit type cannot be deleted.'
+        'deletedErrorProtected' => 'This system default audit type cannot be deleted.',
     ],
     'auditScope' => [
         'created' => 'Audit scope created.',
         'updated' => 'Audit scope updated.',
         'deleted' => 'Audit scope deleted.',
         'deletedError' => 'This audit scope cannot be deleted because it has audits recorded against it.',
-        'deletedErrorProtected' => 'This system default audit scope cannot be deleted.'
+        'deletedErrorProtected' => 'This system default audit scope cannot be deleted.',
     ],
     'internalAuditor' => [
         'created' => 'Internal auditor added.',
         'updated' => 'Internal auditor updated.',
-        'deleted' => 'Internal auditor removed.'
+        'deleted' => 'Internal auditor removed.',
     ],
     'calibrationTechnician' => [
         'created' => 'Calibration technician added.',
         'updated' => 'Calibration technician updated.',
         'deleted' => 'Calibration technician removed.',
-        'mediaDeleted' => 'Document deleted.'
+        'mediaDeleted' => 'Document deleted.',
     ],
     'auditChecklistTemplate' => [
         'created' => 'Checklist template created.',
         'updated' => 'Checklist template updated.',
-        'deleted' => 'Checklist template deleted.'
+        'deleted' => 'Checklist template deleted.',
     ],
     'auditChecklistQuestion' => [
         'created' => 'Question added.',
         'updated' => 'Question updated.',
-        'deleted' => 'Question deleted.'
+        'deleted' => 'Question deleted.',
     ],
     'auditChecklist' => [
-        'attached' => 'Checklist attached to the audit.'
+        'attached' => 'Checklist attached to the audit.',
     ],
     'auditChecklistAnswer' => [
-        'saved' => 'Answer saved.'
+        'saved' => 'Answer saved.',
     ],
     'auditSettings' => [
-        'updated' => 'Audit module settings updated.'
+        'updated' => 'Audit module settings updated.',
     ],
     'auditFirmAuditor' => [
         'created' => 'Auditor added.',
         'updated' => 'Auditor updated.',
         'deleted' => 'Auditor deleted.',
-        'mediaDeleted' => 'Document deleted.'
+        'mediaDeleted' => 'Document deleted.',
     ],
     'vehicleType' => [
         'created' => 'The new vehicle type named :vehicleType has been created successfully',
         'deleted' => 'The vehicle type named :vehicleType deleted successfully',
         'permanentDeleted' => 'The vehicle type named :vehicleType permanently deleted successfully',
         'restored' => 'The vehicle type named :vehicleType restored successfully',
-        'updated' => 'The vehicle type named :vehicleType has been updated successfully'
+        'updated' => 'The vehicle type named :vehicleType has been updated successfully',
     ],
     'vehicleStatus' => [
         'created' => 'The new vehicle status named :vehicleStatus has been created successfully',
         'deleted' => 'The vehicle status named :vehicleStatus deleted successfully',
         'permanentDeleted' => 'The vehicle status named :vehicleStatus permanently deleted successfully',
         'restored' => 'The vehicle status named :vehicleStatus restored successfully',
-        'updated' => 'The vehicle status named :vehicleStatus has been updated successfully'
+        'updated' => 'The vehicle status named :vehicleStatus has been updated successfully',
     ],
     'educationPlan' => [
         'created' => 'The new education plan named :educationPlan has been created successfully',
         'deleted' => 'The education plan named :educationPlan deleted successfully',
         'permanentDeleted' => 'The education plan named :educationPlan permanently deleted successfully',
         'restored' => 'The education plan named :educationPlan restored successfully',
-        'updated' => 'The education plan named :educationPlan has been updated successfully'
+        'updated' => 'The education plan named :educationPlan has been updated successfully',
     ],
     'educationType' => [
         'created' => 'The new education type named :educationType has been created successfully',
         'deleted' => 'The education type named :educationType deleted successfully',
         'permanentDeleted' => 'The education type named :educationType permanently deleted successfully',
         'restored' => 'The education type named :educationType restored successfully',
-        'updated' => 'The education type named :educationType has been updated successfully'
+        'updated' => 'The education type named :educationType has been updated successfully',
     ],
     'educationInstructor' => [
         'created' => 'The new education instructor named :educationInstructor has been created successfully',
@@ -309,7 +309,7 @@ return [
         'permanentDeleted' => 'The education instructor named :educationInstructor permanently deleted successfully',
         'restored' => 'The education instructor named :educationInstructor restored successfully',
         'updated' => 'The education instructor named :educationInstructor has been updated successfully',
-        'mediaDeleted' => 'Media file has been deleted successfully'
+        'mediaDeleted' => 'Media file has been deleted successfully',
     ],
     'education' => [
         'created' => 'The new education named :education has been created successfully',
@@ -321,13 +321,19 @@ return [
         'participantUpdated' => 'Participant information has been updated successfully',
         'participantRemoved' => 'Participant has been removed from the education successfully',
         'mediaDeleted' => 'Media file has been deleted successfully',
-        'participantDocumentUploaded' => 'Participant document has been uploaded successfully'
+        'participantDocumentUploaded' => 'Participant document has been uploaded successfully',
     ],
     'supplier' => [
         'created' => 'The new supplier named :supplier has been created successfully',
         'creation_failed' => 'The supplier named :supplier has been creation failed',
         'deleted' => 'The supplier named :supplier deleted successfully',
-        'deletedError' => 'The supplier named :supplier cannot be deleted because it has complaints on record.',
+        'deletedError' => 'The supplier named :supplier cannot be deleted because it has complaints, nonconformities, CAPAs or evaluations on record.',
+        'evaluated' => 'Evaluation :code saved: :score points (:grade).',
+        'approvalUpdated' => 'Approval status of :supplier updated.',
+        'scarRequested' => 'Supplier corrective action request (SCAR) opened: :code.',
+        'criterionSaved' => 'Evaluation criterion saved.',
+        'criterionDeleted' => 'Evaluation criterion deleted. Past evaluations are not affected.',
+        'returnNeedsSupplier' => 'Select a supplier for a return-to-supplier disposition.',
         'delete_failed' => 'The supplier named :supplier has been delete failed',
         'permanentDeleted' => 'The supplier named :supplier permanently deleted successfully',
         'restored' => 'The supplier named :supplier restored successfully',
@@ -345,33 +351,33 @@ return [
         'updated' => 'Risk :risk updated.',
         'deleted' => 'Risk :risk deleted.',
         'deletedError' => 'Risk :risk cannot be deleted because it has nonconformities raised against it.',
-        'closed' => 'Risk :risk closed.'
+        'closed' => 'Risk :risk closed.',
     ],
     'riskCategory' => [
         'created' => 'Risk category created.',
         'updated' => 'Risk category updated.',
         'deleted' => 'Risk category deleted.',
         'deletedError' => 'This risk category cannot be deleted because it has risks assigned to it.',
-        'deletedErrorProtected' => 'This system-default risk category cannot be deleted.'
+        'deletedErrorProtected' => 'This system-default risk category cannot be deleted.',
     ],
     'riskHazardClass' => [
         'created' => 'Hazard class created.',
         'updated' => 'Hazard class updated.',
         'deleted' => 'Hazard class deleted.',
         'deletedError' => 'This hazard class cannot be deleted because it has risks assigned to it.',
-        'deletedErrorProtected' => 'This system-default hazard class cannot be deleted.'
+        'deletedErrorProtected' => 'This system-default hazard class cannot be deleted.',
     ],
     'riskControl' => [
         'created' => 'Control added.',
         'updated' => 'Control updated.',
-        'deleted' => 'Control deleted.'
+        'deleted' => 'Control deleted.',
     ],
     'riskReview' => [
         'created' => 'Review recorded.',
-        'completed' => 'Review completed.'
+        'completed' => 'Review completed.',
     ],
     'riskSettings' => [
-        'updated' => 'Risk module settings updated.'
+        'updated' => 'Risk module settings updated.',
     ],
     'customer' => [
         'created' => 'Customer created.',
@@ -390,68 +396,68 @@ return [
         'reopened' => 'Complaint :complaint reopened.',
     ],
     'customerComplaintSettings' => [
-        'updated' => 'Customer Complaints module settings updated.'
+        'updated' => 'Customer Complaints module settings updated.',
     ],
     'measurementDeviceSettings' => [
-        'updated' => 'Measurement Device Management module settings updated.'
+        'updated' => 'Measurement Device Management module settings updated.',
     ],
     'problemSourceType' => [
         'created' => 'Source type created.',
         'updated' => 'Source type updated.',
         'deleted' => 'Source type deleted.',
         'deletedError' => 'This source type cannot be deleted because it has nonconformities assigned to it.',
-        'deletedErrorProtected' => 'This system-default source type cannot be deleted.'
+        'deletedErrorProtected' => 'This system-default source type cannot be deleted.',
     ],
     'capaSourceType' => [
         'created' => 'Source type created.',
         'updated' => 'Source type updated.',
         'deleted' => 'Source type deleted.',
         'deletedError' => 'This source type cannot be deleted because it has CAPA records assigned to it.',
-        'deletedErrorProtected' => 'This system-default source type cannot be deleted.'
+        'deletedErrorProtected' => 'This system-default source type cannot be deleted.',
     ],
     'complaintSourceType' => [
         'created' => 'Complaint source created.',
         'updated' => 'Complaint source updated.',
         'deleted' => 'Complaint source deleted.',
         'deletedError' => 'This complaint source cannot be deleted because it has complaints assigned to it.',
-        'deletedErrorProtected' => 'This system-default complaint source cannot be deleted.'
+        'deletedErrorProtected' => 'This system-default complaint source cannot be deleted.',
     ],
     'complaintSubject' => [
         'created' => 'Complaint subject created.',
         'updated' => 'Complaint subject updated.',
         'deleted' => 'Complaint subject deleted.',
         'deletedError' => 'This complaint subject cannot be deleted because it has complaints assigned to it.',
-        'deletedErrorProtected' => 'This system-default complaint subject cannot be deleted.'
+        'deletedErrorProtected' => 'This system-default complaint subject cannot be deleted.',
     ],
     'measurementDeviceAction' => [
         'created' => 'Device action #:measurementDeviceAction recorded.',
         'updated' => 'Device action #:measurementDeviceAction updated.',
-        'deleted' => 'Device action #:measurementDeviceAction deleted.'
+        'deleted' => 'Device action #:measurementDeviceAction deleted.',
     ],
     'measurementDeviceActionType' => [
         'created' => 'Action type created.',
         'updated' => 'Action type updated.',
         'deleted' => 'Action type deleted.',
         'deletedError' => 'This action type cannot be deleted because it has actions assigned to it.',
-        'deletedErrorProtected' => 'This system-default action type cannot be deleted.'
+        'deletedErrorProtected' => 'This system-default action type cannot be deleted.',
     ],
     'customerComplaintReportTemplate' => [
         'created' => 'Report template created.',
         'updated' => 'Report template updated.',
-        'deleted' => 'Report template deleted.'
+        'deleted' => 'Report template deleted.',
     ],
     'kaizenCategory' => [
         'created' => 'Kaizen category created.',
         'updated' => 'Kaizen category updated.',
         'deleted' => 'Kaizen category deleted.',
         'deletedError' => 'This category cannot be deleted because it has suggestions assigned to it.',
-        'deletedErrorProtected' => 'This system-default category cannot be deleted.'
+        'deletedErrorProtected' => 'This system-default category cannot be deleted.',
     ],
     'area' => [
         'created' => 'Area :area created.',
         'updated' => 'Area :area updated.',
         'deleted' => 'Area :area deleted.',
-        'deletedError' => 'Area :area cannot be deleted because it has 5S audits or gemba walks assigned to it.'
+        'deletedError' => 'Area :area cannot be deleted because it has 5S audits or gemba walks assigned to it.',
     ],
     'kaizenSuggestion' => [
         'created' => 'Kaizen suggestion :suggestion recorded.',
@@ -462,29 +468,29 @@ return [
         'rejected' => 'Suggestion :suggestion rejected.',
         'started' => 'Implementation of suggestion :suggestion started.',
         'implemented' => 'Suggestion :suggestion implemented.',
-        'closed' => 'Suggestion :suggestion closed.'
+        'closed' => 'Suggestion :suggestion closed.',
     ],
     'fiveSAudit' => [
         'created' => '5S audit :audit recorded.',
         'updated' => '5S audit :audit updated.',
-        'deleted' => '5S audit :audit deleted.'
+        'deleted' => '5S audit :audit deleted.',
     ],
     'fiveSAuditFinding' => [
         'created' => 'Finding recorded.',
         'updated' => 'Finding updated.',
         'resolved' => 'Finding marked as resolved.',
-        'deleted' => 'Finding deleted.'
+        'deleted' => 'Finding deleted.',
     ],
     'gembaWalk' => [
         'created' => 'Gemba walk :walk recorded.',
         'updated' => 'Gemba walk :walk updated.',
-        'deleted' => 'Gemba walk :walk deleted.'
+        'deleted' => 'Gemba walk :walk deleted.',
     ],
     'gembaWalkFinding' => [
         'created' => 'Finding recorded.',
         'updated' => 'Finding updated.',
         'resolved' => 'Finding marked as resolved.',
-        'deleted' => 'Finding deleted.'
+        'deleted' => 'Finding deleted.',
     ],
     'notification' => [
         'allRead' => 'All notifications marked as read.',

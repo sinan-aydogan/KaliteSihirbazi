@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\SupplierController::index
- * @see app/Http/Controllers/SupplierController.php:21
+ * @see app/Http/Controllers/SupplierController.php:25
  * @route '/supplier/search'
  */
 const index7ae67b542304edf98ba3ac067da898ac = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ index7ae67b542304edf98ba3ac067da898ac.definition = {
 
 /**
 * @see \App\Http\Controllers\SupplierController::index
- * @see app/Http/Controllers/SupplierController.php:21
+ * @see app/Http/Controllers/SupplierController.php:25
  * @route '/supplier/search'
  */
 index7ae67b542304edf98ba3ac067da898ac.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index7ae67b542304edf98ba3ac067da898ac.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\SupplierController::index
- * @see app/Http/Controllers/SupplierController.php:21
+ * @see app/Http/Controllers/SupplierController.php:25
  * @route '/supplier/search'
  */
 index7ae67b542304edf98ba3ac067da898ac.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ index7ae67b542304edf98ba3ac067da898ac.post = (options?: RouteQueryOptions): Rout
 
     /**
 * @see \App\Http\Controllers\SupplierController::index
- * @see app/Http/Controllers/SupplierController.php:21
+ * @see app/Http/Controllers/SupplierController.php:25
  * @route '/supplier/search'
  */
     const index7ae67b542304edf98ba3ac067da898acForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -45,7 +45,7 @@ index7ae67b542304edf98ba3ac067da898ac.post = (options?: RouteQueryOptions): Rout
 
             /**
 * @see \App\Http\Controllers\SupplierController::index
- * @see app/Http/Controllers/SupplierController.php:21
+ * @see app/Http/Controllers/SupplierController.php:25
  * @route '/supplier/search'
  */
         index7ae67b542304edf98ba3ac067da898acForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -56,7 +56,7 @@ index7ae67b542304edf98ba3ac067da898ac.post = (options?: RouteQueryOptions): Rout
     index7ae67b542304edf98ba3ac067da898ac.form = index7ae67b542304edf98ba3ac067da898acForm
     /**
 * @see \App\Http\Controllers\SupplierController::index
- * @see app/Http/Controllers/SupplierController.php:21
+ * @see app/Http/Controllers/SupplierController.php:25
  * @route '/supplier'
  */
 const index1ff89135aa04e7161af1deb5ddb1fc29 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -71,7 +71,7 @@ index1ff89135aa04e7161af1deb5ddb1fc29.definition = {
 
 /**
 * @see \App\Http\Controllers\SupplierController::index
- * @see app/Http/Controllers/SupplierController.php:21
+ * @see app/Http/Controllers/SupplierController.php:25
  * @route '/supplier'
  */
 index1ff89135aa04e7161af1deb5ddb1fc29.url = (options?: RouteQueryOptions) => {
@@ -80,7 +80,7 @@ index1ff89135aa04e7161af1deb5ddb1fc29.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\SupplierController::index
- * @see app/Http/Controllers/SupplierController.php:21
+ * @see app/Http/Controllers/SupplierController.php:25
  * @route '/supplier'
  */
 index1ff89135aa04e7161af1deb5ddb1fc29.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -89,7 +89,7 @@ index1ff89135aa04e7161af1deb5ddb1fc29.get = (options?: RouteQueryOptions): Route
 })
 /**
 * @see \App\Http\Controllers\SupplierController::index
- * @see app/Http/Controllers/SupplierController.php:21
+ * @see app/Http/Controllers/SupplierController.php:25
  * @route '/supplier'
  */
 index1ff89135aa04e7161af1deb5ddb1fc29.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -99,7 +99,7 @@ index1ff89135aa04e7161af1deb5ddb1fc29.head = (options?: RouteQueryOptions): Rout
 
     /**
 * @see \App\Http\Controllers\SupplierController::index
- * @see app/Http/Controllers/SupplierController.php:21
+ * @see app/Http/Controllers/SupplierController.php:25
  * @route '/supplier'
  */
     const index1ff89135aa04e7161af1deb5ddb1fc29Form = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -109,7 +109,7 @@ index1ff89135aa04e7161af1deb5ddb1fc29.head = (options?: RouteQueryOptions): Rout
 
             /**
 * @see \App\Http\Controllers\SupplierController::index
- * @see app/Http/Controllers/SupplierController.php:21
+ * @see app/Http/Controllers/SupplierController.php:25
  * @route '/supplier'
  */
         index1ff89135aa04e7161af1deb5ddb1fc29Form.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -118,7 +118,7 @@ index1ff89135aa04e7161af1deb5ddb1fc29.head = (options?: RouteQueryOptions): Rout
         })
             /**
 * @see \App\Http\Controllers\SupplierController::index
- * @see app/Http/Controllers/SupplierController.php:21
+ * @see app/Http/Controllers/SupplierController.php:25
  * @route '/supplier'
  */
         index1ff89135aa04e7161af1deb5ddb1fc29Form.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -145,7 +145,7 @@ export const index = {
 
 /**
 * @see \App\Http\Controllers\SupplierController::create
- * @see app/Http/Controllers/SupplierController.php:42
+ * @see app/Http/Controllers/SupplierController.php:55
  * @route '/supplier/create'
  */
 export const create = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -160,7 +160,7 @@ create.definition = {
 
 /**
 * @see \App\Http\Controllers\SupplierController::create
- * @see app/Http/Controllers/SupplierController.php:42
+ * @see app/Http/Controllers/SupplierController.php:55
  * @route '/supplier/create'
  */
 create.url = (options?: RouteQueryOptions) => {
@@ -169,7 +169,7 @@ create.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\SupplierController::create
- * @see app/Http/Controllers/SupplierController.php:42
+ * @see app/Http/Controllers/SupplierController.php:55
  * @route '/supplier/create'
  */
 create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -178,7 +178,7 @@ create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\SupplierController::create
- * @see app/Http/Controllers/SupplierController.php:42
+ * @see app/Http/Controllers/SupplierController.php:55
  * @route '/supplier/create'
  */
 create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -188,7 +188,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\SupplierController::create
- * @see app/Http/Controllers/SupplierController.php:42
+ * @see app/Http/Controllers/SupplierController.php:55
  * @route '/supplier/create'
  */
     const createForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -198,7 +198,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\SupplierController::create
- * @see app/Http/Controllers/SupplierController.php:42
+ * @see app/Http/Controllers/SupplierController.php:55
  * @route '/supplier/create'
  */
         createForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -207,7 +207,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\SupplierController::create
- * @see app/Http/Controllers/SupplierController.php:42
+ * @see app/Http/Controllers/SupplierController.php:55
  * @route '/supplier/create'
  */
         createForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -223,7 +223,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     create.form = createForm
 /**
 * @see \App\Http\Controllers\SupplierController::store
- * @see app/Http/Controllers/SupplierController.php:52
+ * @see app/Http/Controllers/SupplierController.php:65
  * @route '/supplier'
  */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -238,7 +238,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\SupplierController::store
- * @see app/Http/Controllers/SupplierController.php:52
+ * @see app/Http/Controllers/SupplierController.php:65
  * @route '/supplier'
  */
 store.url = (options?: RouteQueryOptions) => {
@@ -247,7 +247,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\SupplierController::store
- * @see app/Http/Controllers/SupplierController.php:52
+ * @see app/Http/Controllers/SupplierController.php:65
  * @route '/supplier'
  */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -257,7 +257,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\SupplierController::store
- * @see app/Http/Controllers/SupplierController.php:52
+ * @see app/Http/Controllers/SupplierController.php:65
  * @route '/supplier'
  */
     const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -267,7 +267,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\SupplierController::store
- * @see app/Http/Controllers/SupplierController.php:52
+ * @see app/Http/Controllers/SupplierController.php:65
  * @route '/supplier'
  */
         storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -278,7 +278,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\SupplierController::show
- * @see app/Http/Controllers/SupplierController.php:73
+ * @see app/Http/Controllers/SupplierController.php:82
  * @route '/supplier/{supplier}'
  */
 export const show = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -293,7 +293,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\SupplierController::show
- * @see app/Http/Controllers/SupplierController.php:73
+ * @see app/Http/Controllers/SupplierController.php:82
  * @route '/supplier/{supplier}'
  */
 show.url = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -326,7 +326,7 @@ show.url = (args: { supplier: number | { id: number } } | [supplier: number | { 
 
 /**
 * @see \App\Http\Controllers\SupplierController::show
- * @see app/Http/Controllers/SupplierController.php:73
+ * @see app/Http/Controllers/SupplierController.php:82
  * @route '/supplier/{supplier}'
  */
 show.get = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -335,7 +335,7 @@ show.get = (args: { supplier: number | { id: number } } | [supplier: number | { 
 })
 /**
 * @see \App\Http\Controllers\SupplierController::show
- * @see app/Http/Controllers/SupplierController.php:73
+ * @see app/Http/Controllers/SupplierController.php:82
  * @route '/supplier/{supplier}'
  */
 show.head = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -345,7 +345,7 @@ show.head = (args: { supplier: number | { id: number } } | [supplier: number | {
 
     /**
 * @see \App\Http\Controllers\SupplierController::show
- * @see app/Http/Controllers/SupplierController.php:73
+ * @see app/Http/Controllers/SupplierController.php:82
  * @route '/supplier/{supplier}'
  */
     const showForm = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -355,7 +355,7 @@ show.head = (args: { supplier: number | { id: number } } | [supplier: number | {
 
             /**
 * @see \App\Http\Controllers\SupplierController::show
- * @see app/Http/Controllers/SupplierController.php:73
+ * @see app/Http/Controllers/SupplierController.php:82
  * @route '/supplier/{supplier}'
  */
         showForm.get = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -364,7 +364,7 @@ show.head = (args: { supplier: number | { id: number } } | [supplier: number | {
         })
             /**
 * @see \App\Http\Controllers\SupplierController::show
- * @see app/Http/Controllers/SupplierController.php:73
+ * @see app/Http/Controllers/SupplierController.php:82
  * @route '/supplier/{supplier}'
  */
         showForm.head = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -380,7 +380,7 @@ show.head = (args: { supplier: number | { id: number } } | [supplier: number | {
     show.form = showForm
 /**
 * @see \App\Http\Controllers\SupplierController::edit
- * @see app/Http/Controllers/SupplierController.php:83
+ * @see app/Http/Controllers/SupplierController.php:109
  * @route '/supplier/{supplier}/edit'
  */
 export const edit = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -395,7 +395,7 @@ edit.definition = {
 
 /**
 * @see \App\Http\Controllers\SupplierController::edit
- * @see app/Http/Controllers/SupplierController.php:83
+ * @see app/Http/Controllers/SupplierController.php:109
  * @route '/supplier/{supplier}/edit'
  */
 edit.url = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -428,7 +428,7 @@ edit.url = (args: { supplier: number | { id: number } } | [supplier: number | { 
 
 /**
 * @see \App\Http\Controllers\SupplierController::edit
- * @see app/Http/Controllers/SupplierController.php:83
+ * @see app/Http/Controllers/SupplierController.php:109
  * @route '/supplier/{supplier}/edit'
  */
 edit.get = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -437,7 +437,7 @@ edit.get = (args: { supplier: number | { id: number } } | [supplier: number | { 
 })
 /**
 * @see \App\Http\Controllers\SupplierController::edit
- * @see app/Http/Controllers/SupplierController.php:83
+ * @see app/Http/Controllers/SupplierController.php:109
  * @route '/supplier/{supplier}/edit'
  */
 edit.head = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -447,7 +447,7 @@ edit.head = (args: { supplier: number | { id: number } } | [supplier: number | {
 
     /**
 * @see \App\Http\Controllers\SupplierController::edit
- * @see app/Http/Controllers/SupplierController.php:83
+ * @see app/Http/Controllers/SupplierController.php:109
  * @route '/supplier/{supplier}/edit'
  */
     const editForm = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -457,7 +457,7 @@ edit.head = (args: { supplier: number | { id: number } } | [supplier: number | {
 
             /**
 * @see \App\Http\Controllers\SupplierController::edit
- * @see app/Http/Controllers/SupplierController.php:83
+ * @see app/Http/Controllers/SupplierController.php:109
  * @route '/supplier/{supplier}/edit'
  */
         editForm.get = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -466,7 +466,7 @@ edit.head = (args: { supplier: number | { id: number } } | [supplier: number | {
         })
             /**
 * @see \App\Http\Controllers\SupplierController::edit
- * @see app/Http/Controllers/SupplierController.php:83
+ * @see app/Http/Controllers/SupplierController.php:109
  * @route '/supplier/{supplier}/edit'
  */
         editForm.head = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -482,7 +482,7 @@ edit.head = (args: { supplier: number | { id: number } } | [supplier: number | {
     edit.form = editForm
 /**
 * @see \App\Http\Controllers\SupplierController::update
- * @see app/Http/Controllers/SupplierController.php:95
+ * @see app/Http/Controllers/SupplierController.php:121
  * @route '/supplier/{supplier}'
  */
 export const update = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -497,7 +497,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\SupplierController::update
- * @see app/Http/Controllers/SupplierController.php:95
+ * @see app/Http/Controllers/SupplierController.php:121
  * @route '/supplier/{supplier}'
  */
 update.url = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -530,7 +530,7 @@ update.url = (args: { supplier: number | { id: number } } | [supplier: number | 
 
 /**
 * @see \App\Http\Controllers\SupplierController::update
- * @see app/Http/Controllers/SupplierController.php:95
+ * @see app/Http/Controllers/SupplierController.php:121
  * @route '/supplier/{supplier}'
  */
 update.put = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -539,7 +539,7 @@ update.put = (args: { supplier: number | { id: number } } | [supplier: number | 
 })
 /**
 * @see \App\Http\Controllers\SupplierController::update
- * @see app/Http/Controllers/SupplierController.php:95
+ * @see app/Http/Controllers/SupplierController.php:121
  * @route '/supplier/{supplier}'
  */
 update.patch = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -549,7 +549,7 @@ update.patch = (args: { supplier: number | { id: number } } | [supplier: number 
 
     /**
 * @see \App\Http\Controllers\SupplierController::update
- * @see app/Http/Controllers/SupplierController.php:95
+ * @see app/Http/Controllers/SupplierController.php:121
  * @route '/supplier/{supplier}'
  */
     const updateForm = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -564,7 +564,7 @@ update.patch = (args: { supplier: number | { id: number } } | [supplier: number 
 
             /**
 * @see \App\Http\Controllers\SupplierController::update
- * @see app/Http/Controllers/SupplierController.php:95
+ * @see app/Http/Controllers/SupplierController.php:121
  * @route '/supplier/{supplier}'
  */
         updateForm.put = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -578,7 +578,7 @@ update.patch = (args: { supplier: number | { id: number } } | [supplier: number 
         })
             /**
 * @see \App\Http\Controllers\SupplierController::update
- * @see app/Http/Controllers/SupplierController.php:95
+ * @see app/Http/Controllers/SupplierController.php:121
  * @route '/supplier/{supplier}'
  */
         updateForm.patch = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -594,7 +594,7 @@ update.patch = (args: { supplier: number | { id: number } } | [supplier: number 
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\SupplierController::destroy
- * @see app/Http/Controllers/SupplierController.php:116
+ * @see app/Http/Controllers/SupplierController.php:142
  * @route '/supplier/{supplier}'
  */
 export const destroy = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -609,7 +609,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\SupplierController::destroy
- * @see app/Http/Controllers/SupplierController.php:116
+ * @see app/Http/Controllers/SupplierController.php:142
  * @route '/supplier/{supplier}'
  */
 destroy.url = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -642,7 +642,7 @@ destroy.url = (args: { supplier: number | { id: number } } | [supplier: number |
 
 /**
 * @see \App\Http\Controllers\SupplierController::destroy
- * @see app/Http/Controllers/SupplierController.php:116
+ * @see app/Http/Controllers/SupplierController.php:142
  * @route '/supplier/{supplier}'
  */
 destroy.delete = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -652,7 +652,7 @@ destroy.delete = (args: { supplier: number | { id: number } } | [supplier: numbe
 
     /**
 * @see \App\Http\Controllers\SupplierController::destroy
- * @see app/Http/Controllers/SupplierController.php:116
+ * @see app/Http/Controllers/SupplierController.php:142
  * @route '/supplier/{supplier}'
  */
     const destroyForm = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -667,7 +667,7 @@ destroy.delete = (args: { supplier: number | { id: number } } | [supplier: numbe
 
             /**
 * @see \App\Http\Controllers\SupplierController::destroy
- * @see app/Http/Controllers/SupplierController.php:116
+ * @see app/Http/Controllers/SupplierController.php:142
  * @route '/supplier/{supplier}'
  */
         destroyForm.delete = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

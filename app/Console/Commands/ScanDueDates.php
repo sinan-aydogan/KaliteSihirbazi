@@ -8,7 +8,7 @@ use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
 #[Signature('qms:scan-due-dates')]
-#[Description('Yaklaşan ve geciken vadeler için bildirim gönderir (kalibrasyon, DÖF, risk, eğitim, sertifika, operatör yetkisi, şikayet).')]
+#[Description('Yaklaşan ve geciken vadeler için bildirim gönderir (kalibrasyon, DÖF, risk, eğitim, sertifika, operatör yetkisi, şikayet, tedarikçi değerlendirme).')]
 class ScanDueDates extends Command
 {
     public function handle(DueDateReminderService $reminders): int

@@ -25,6 +25,7 @@ class StoreProblemRequest extends FormRequest
             'problem_source_type_id' => 'required|exists:problem_source_types,id',
             'severity' => ['required', Rule::enum(ProblemSeverity::class)],
             'department_id' => 'nullable|exists:departments,id',
+            'supplier_id' => 'nullable|exists:suppliers,id',
             'product_name' => 'nullable|string|max:255',
             'lot_number' => 'nullable|string|max:100',
             'quantity' => 'nullable|numeric|min:0',

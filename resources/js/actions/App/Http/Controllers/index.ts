@@ -6,6 +6,7 @@ import QualityForm from './QualityForm'
 import Notification from './Notification'
 import User from './User'
 import CustomerComplaintAnalyticsController from './CustomerComplaintAnalyticsController'
+import SupplierEvaluationController from './SupplierEvaluationController'
 import DepartmentController from './DepartmentController'
 import AreaController from './AreaController'
 import DeviceController from './DeviceController'
@@ -69,6 +70,7 @@ QualityForm: Object.assign(QualityForm, QualityForm),
 Notification: Object.assign(Notification, Notification),
 User: Object.assign(User, User),
 CustomerComplaintAnalyticsController: Object.assign(CustomerComplaintAnalyticsController, CustomerComplaintAnalyticsController),
+SupplierEvaluationController: Object.assign(SupplierEvaluationController, SupplierEvaluationController),
 DepartmentController: Object.assign(DepartmentController, DepartmentController),
 AreaController: Object.assign(AreaController, AreaController),
 DeviceController: Object.assign(DeviceController, DeviceController),

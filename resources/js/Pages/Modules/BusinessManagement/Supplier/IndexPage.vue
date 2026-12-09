@@ -30,7 +30,25 @@ const props = defineProps({
         type: Array,
         default: []
     },
+    approvalStatuses: {
+        type: Array,
+        default: () => []
+    },
+    filters: {
+        type: Object,
+        default: () => ({})
+    },
 })
+
+const approvalColor = {
+    pending: 'bg-slate-100 text-slate-700',
+    approved: 'bg-emerald-100 text-emerald-700',
+    conditional: 'bg-amber-100 text-amber-700',
+    rejected: 'bg-rose-100 text-rose-700',
+}
+const approvalLabel = (status) => props.approvalStatuses.find(s => s.id === status)?.label ?? status
+const isDue = (date) => date && new Date(date) <= new Date(Date.now() + 30 * 86400000)
+const applyFilter = (filters) => router.get(route('supplier.index'), filters, {preserveState: true, preserveScroll: true})
 
 // Multi-lang
 import Translates from "./translates"
@@ -58,6 +76,18 @@ const tableHeaders = [
     {
         id: "tags",
         label: t('term.tag')
+    },
+    {
+        id: 'approval_status',
+        label: t('term.approvalStatus')
+    },
+    {
+        id: 'last_score',
+        label: t('term.lastScore')
+    },
+    {
+        id: 'next_evaluation_date',
+        label: t('term.nextEvaluation')
     }
 ]
 
@@ -234,6 +264,11 @@ const handleDelete = (id) => {
             </simple-button>
             -->
 
+            <simple-button type="route" :link="route('supplier-evaluation.criteria')" color="blue">
+                <font-awesome-icon icon="list-check" class="mr-2"/>
+                <span v-text="t('action.criteria')"/>
+            </simple-button>
+
             <simple-button @click="handleAddNew" color="green">
                 <font-awesome-icon icon="plus" class="mr-2"/>
                 <span v-text="$t('action.addNew')"/>
@@ -256,6 +291,34 @@ const handleDelete = (id) => {
             <!--Tags-->
             <template #tags="{props}">
                 {{ props.tags.map((tag) => tag.name).join(', ')}}
+            </template>
+
+            <template #tableActions>
+                <div class="flex flex-wrap gap-1 text-xs">
+                    <button type="button" class="px-2 py-1 rounded"
+                            :class="!filters.approval_status && !filters.evaluation_due ? 'bg-sky-600 text-white' : 'bg-slate-200 dark:bg-slate-600'"
+                            @click="applyFilter({})" v-text="t('term.all')"/>
+                    <button v-for="status in approvalStatuses" :key="status.id" type="button" class="px-2 py-1 rounded"
+                            :class="filters.approval_status === status.id ? 'bg-sky-600 text-white' : 'bg-slate-200 dark:bg-slate-600'"
+                            @click="applyFilter({approval_status: status.id})" v-text="status.label"/>
+                    <button type="button" class="px-2 py-1 rounded"
+                            :class="filters.evaluation_due ? 'bg-sky-600 text-white' : 'bg-slate-200 dark:bg-slate-600'"
+                            @click="applyFilter({evaluation_due: 1})" v-text="t('term.evaluationDue')"/>
+                </div>
+            </template>
+
+            <template #approval_status="{props}">
+                <span class="px-2 py-0.5 rounded text-xs" :class="approvalColor[props.approval_status]" v-text="approvalLabel(props.approval_status)"/>
+            </template>
+
+            <template #last_score="{props}">
+                <span v-if="props.last_score !== null">{{ Number(props.last_score).toLocaleString('tr-TR') }} <b>({{ props.last_grade }})</b></span>
+                <span v-else class="text-slate-400">-</span>
+            </template>
+
+            <template #next_evaluation_date="{props}">
+                <span :class="isDue(props.next_evaluation_date) ? 'text-rose-600 font-semibold' : ''"
+                      v-text="props.next_evaluation_date ? new Date(props.next_evaluation_date).toLocaleDateString('tr-TR') : '-'"/>
             </template>
         </Table>
     </app-layout>

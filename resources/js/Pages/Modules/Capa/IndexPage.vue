@@ -39,8 +39,14 @@ const props = defineProps({
     problems: {
         type: Array,
         default: () => []
+    },
+    suppliers: {
+        type: Array,
+        default: () => []
     }
 })
+
+const supplierOptions = computed(() => props.suppliers.map(s => ({id: s.id, label: `${s.code} — ${s.name}`})))
 
 const problemOptions = computed(() => props.problems.map(p => ({id: p.id, label: `${p.code} — ${p.title}`})))
 
@@ -85,6 +91,7 @@ const form = useForm({
     description: "",
     capa_source_type_id: null,
     problem_id: null,
+    supplier_id: null,
     root_cause: "",
     responsible_id: null,
     due_date: "",
@@ -153,6 +160,7 @@ const getRowInfo = (id) => {
         form.description = response.data.description;
         form.capa_source_type_id = response.data.capa_source_type_id;
         form.problem_id = response.data.problem_id;
+        form.supplier_id = response.data.supplier_id;
         form.root_cause = response.data.root_cause;
         form.responsible_id = response.data.responsible_id;
         form.due_date = response.data.due_date?.substring(0, 10);
@@ -232,6 +240,10 @@ const handleDelete = (id) => {
                         <input-group class="col-span-6" labelFor="problem_id" :label="tm('term.problem')"
                                      :errors="form.errors.problem_id ? [{$message: form.errors.problem_id}] : []">
                             <select-input v-model="form.problem_id" :options="problemOptions" searchable/>
+                        </input-group>
+
+                        <input-group class="col-span-6" labelFor="supplier_id" :label="tm('term.supplier')">
+                            <select-input v-model="form.supplier_id" :options="supplierOptions" searchable/>
                         </input-group>
 
                         <input-group class="col-span-6" labelFor="description" :label="tm('term.description')" :errors="v$.description.$errors">

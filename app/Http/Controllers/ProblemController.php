@@ -11,6 +11,7 @@ use App\Models\HumanResources\Education\EducationPlan;
 use App\Models\Problem;
 use App\Models\ProblemSourceType;
 use App\Models\Risk;
+use App\Models\Supplier;
 use App\Models\User;
 use App\Services\CustomerComplaint\CustomerComplaintWorkflowService;
 use App\Services\Problem\ProblemWorkflowService;
@@ -23,8 +24,7 @@ class ProblemController extends Controller
         private readonly ProblemWorkflowService $problemWorkflowService,
         private readonly RiskWorkflowService $riskWorkflowService,
         private readonly CustomerComplaintWorkflowService $customerComplaintWorkflowService,
-    ) {
-    }
+    ) {}
 
     public function index()
     {
@@ -37,6 +37,7 @@ class ProblemController extends Controller
             'tableData' => $problems,
             'departments' => Department::all(['id', 'name']),
             'problemSourceTypes' => ProblemSourceType::orderBy('sort_order')->get(['id', 'name']),
+            'suppliers' => Supplier::orderBy('name')->get(['id', 'code', 'name']),
         ]);
     }
 
@@ -79,6 +80,7 @@ class ProblemController extends Controller
             'qualityMeasurement.qualityPoint:id,code,name',
             'qualityMeasurement.form:id,code,name',
             'dispositionBy:id,name',
+            'supplier:id,code,name,approval_status',
         ]);
 
         return Inertia::render('Modules/Problem/ShowPage', [
@@ -86,6 +88,7 @@ class ProblemController extends Controller
             'users' => User::all(['id', 'name']),
             'educationPlans' => EducationPlan::where('end_date', '>=', now())->get(['id', 'name']),
             'dispositions' => NonconformityDisposition::options(),
+            'suppliers' => Supplier::orderBy('name')->get(['id', 'code', 'name']),
         ]);
     }
 

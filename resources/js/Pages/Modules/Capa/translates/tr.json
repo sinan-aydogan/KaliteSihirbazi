@@ -62,7 +62,8 @@
     "verifiedBy": "Doğrulayan",
     "isEffective": "Aksiyonlar Etkili miydi?",
     "notes": "Notlar",
-    "problem": "Uygunsuzluk Kaydı"
+    "problem": "Uygunsuzluk Kaydı",
+    "supplier": "Tedarikçi (SCAR)"
   },
   "action": {
     "viewDetails": "Detay / Yönet",

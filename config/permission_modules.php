@@ -19,6 +19,8 @@ return [
     'machine-type' => 'Makine Tipleri',
     'customer' => 'Müşteriler',
     'supplier' => 'Tedarikçiler',
+    // Evaluate suppliers, change their approval status, request SCARs, manage criteria
+    'supplier-evaluation' => 'Tedarikçi Değerlendirme',
     'distributor' => 'Dağıtıcılar',
     'audit-firm' => 'Denetim Firmaları',
 

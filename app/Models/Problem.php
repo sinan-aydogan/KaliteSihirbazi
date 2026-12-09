@@ -34,6 +34,7 @@ class Problem extends Model
         'status',
         'detected_by_id',
         'department_id',
+        'supplier_id',
         'detected_date',
         'closed_at',
         'product_name',
@@ -122,6 +123,12 @@ class Problem extends Model
     }
 
     /** @return BelongsTo<QualityMeasurement, $this> */
+    /** @return BelongsTo<Supplier, $this> */
+    public function supplier(): BelongsTo
+    {
+        return $this->belongsTo(Supplier::class);
+    }
+
     public function qualityMeasurement(): BelongsTo
     {
         return $this->belongsTo(QualityMeasurement::class);

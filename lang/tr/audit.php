@@ -46,5 +46,10 @@ return [
         'publishing_status' => 'Yayın durumu', 'contact_info' => 'İletişim bilgileri', 'contact_name' => 'Yetkili',
         'roles' => 'Roller', 'permissions' => 'Yetkiler', 'procedures' => 'Prosedürler',
         'approval_status' => 'Onay durumu', 'evaluation_score' => 'Değerlendirme puanı',
+        'approval_note' => 'Onay notu', 'approval_changed_at' => 'Onay değişikliği', 'approval_changed_by_id' => 'Onayı değiştiren',
+        'evaluation_period_months' => 'Değerlendirme periyodu (ay)', 'next_evaluation_date' => 'Sonraki değerlendirme',
+        'last_score' => 'Son puan', 'last_grade' => 'Son sınıf', 'period_start' => 'Dönem başı', 'period_end' => 'Dönem sonu',
+        'evaluated_at' => 'Değerlendirme tarihi', 'evaluator_id' => 'Değerlendiren', 'total_score' => 'Toplam puan',
+        'grade' => 'Sınıf', 'decision' => 'Karar', 'metrics' => 'Performans verileri', 'weight' => 'Ağırlık',
     ],
 ];

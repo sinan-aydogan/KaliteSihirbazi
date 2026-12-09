@@ -51,12 +51,21 @@ class ProblemWorkflowController extends Controller
         $validated = $request->validate([
             'disposition' => ['required', Rule::enum(NonconformityDisposition::class)],
             'disposition_note' => ['nullable', 'string', 'max:2000'],
+            'supplier_id' => ['nullable', 'exists:suppliers,id'],
         ]);
+
+        $disposition = NonconformityDisposition::from($validated['disposition']);
+        if (! empty($validated['supplier_id'])) {
+            $problem->supplier_id = (int) $validated['supplier_id'];
+        }
+        if ($disposition === NonconformityDisposition::ReturnToSupplier && ! $problem->supplier_id) {
+            return back()->withErrors(['supplier_id' => __('messages.supplier.returnNeedsSupplier')]);
+        }
 
         return $this->runWorkflowAction(
             fn () => $this->problemWorkflowService->recordDisposition(
                 $problem,
-                NonconformityDisposition::from($validated['disposition']),
+                $disposition,
                 $validated['disposition_note'] ?? null,
                 $request->user(),
             ),

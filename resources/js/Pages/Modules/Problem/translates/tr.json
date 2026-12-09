@@ -57,7 +57,8 @@
     "disposition": "Karar",
     "dispositionPending": "Karar bekleniyor",
     "dispositionNote": "Karar açıklaması",
-    "dispositionNotePlaceholder": "Örn. 120 adet hurdaya ayrıldı, sapma izni no: SI-2026-04"
+    "dispositionNotePlaceholder": "Örn. 120 adet hurdaya ayrıldı, sapma izni no: SI-2026-04",
+    "supplier": "Tedarikçi"
   },
   "action": {
     "viewDetails": "Detay / Yönet",

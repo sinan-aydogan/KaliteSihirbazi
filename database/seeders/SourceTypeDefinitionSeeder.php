@@ -33,6 +33,7 @@ class SourceTypeDefinitionSeeder extends Seeder
             ['key' => 'customer_complaint', 'name' => 'Müşteri Şikayeti', 'sort_order' => 3],
             ['key' => 'internal', 'name' => 'İç Kaynaklı', 'sort_order' => 4],
             ['key' => 'other', 'name' => 'Diğer', 'sort_order' => 5],
+            ['key' => 'supplier_scar', 'name' => 'Tedarikçi DÖF Talebi (SCAR)', 'sort_order' => 6],
         ];
 
         foreach ($capaSourceTypes as $type) {

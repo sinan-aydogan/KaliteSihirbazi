@@ -37,8 +37,14 @@ const props = defineProps({
     dispositions: {
         type: Array,
         default: () => []
+    },
+    suppliers: {
+        type: Array,
+        default: () => []
     }
 })
+
+const supplierOptions = computed(() => props.suppliers.map(s => ({id: s.id, label: `${s.code} — ${s.name}`})))
 
 const userOptions = computed(() => props.users.map(u => ({id: u.id, label: u.name})))
 const educationPlanOptions = computed(() => props.educationPlans.map(p => ({id: p.id, label: p.name})))
@@ -117,10 +123,12 @@ const showDispositionModal = ref(false)
 const dispositionForm = useForm({
     disposition: props.problem.disposition ?? null,
     disposition_note: props.problem.disposition_note ?? '',
+    supplier_id: props.problem.supplier_id ?? null,
 })
 const openDisposition = () => {
     dispositionForm.disposition = props.problem.disposition ?? null
     dispositionForm.disposition_note = props.problem.disposition_note ?? ''
+    dispositionForm.supplier_id = props.problem.supplier_id ?? null
     dispositionForm.clearErrors()
     showDispositionModal.value = true
 }
@@ -262,6 +270,12 @@ const submitRaiseTraining = async () => {
                         <span class="text-sky-600 cursor-pointer hover:underline" @click="router.visit(route('quality-measurement.show', problem.quality_measurement.id))">
                             #{{ problem.quality_measurement.id }} — {{ problem.quality_measurement.form?.code }} {{ problem.quality_measurement.form?.name }}
                             · {{ problem.quality_measurement.quality_point?.name }} · {{ formatDateTime(problem.quality_measurement.measured_at) }}
+                        </span>
+                    </div>
+                    <div v-if="problem.supplier" class="mt-2 text-xs text-slate-400">
+                        {{ tm('term.supplier') }}:
+                        <span class="text-sky-600 cursor-pointer hover:underline" @click="router.visit(route('supplier.show', problem.supplier.id))">
+                            {{ problem.supplier.code }} — {{ problem.supplier.name }}
                         </span>
                     </div>
                     <div v-if="problem.customer_complaint" class="mt-2 text-xs text-slate-400">
@@ -484,6 +498,10 @@ const submitRaiseTraining = async () => {
                         <input-group class="col-span-12" labelFor="disposition" :label="tm('term.disposition')"
                                      :errors="dispositionForm.errors.disposition ? [{$message: dispositionForm.errors.disposition}] : []">
                             <select-input v-model="dispositionForm.disposition" :options="dispositions"/>
+                        </input-group>
+                        <input-group v-if="dispositionForm.disposition === 'return_to_supplier'" class="col-span-12" labelFor="supplier_id" :label="tm('term.supplier')"
+                                     :errors="dispositionForm.errors.supplier_id ? [{$message: dispositionForm.errors.supplier_id}] : []">
+                            <select-input v-model="dispositionForm.supplier_id" :options="supplierOptions" searchable/>
                         </input-group>
                         <input-group class="col-span-12" labelFor="disposition_note" :label="tm('term.dispositionNote')">
                             <text-area-input v-model="dispositionForm.disposition_note" :placeholder="tm('term.dispositionNotePlaceholder')"/>

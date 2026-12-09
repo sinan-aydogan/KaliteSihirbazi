@@ -145,7 +145,7 @@ export const index = {
 
 /**
 * @see \App\Http\Controllers\ProblemController::create
- * @see app/Http/Controllers/ProblemController.php:43
+ * @see app/Http/Controllers/ProblemController.php:44
  * @route '/problem/create'
  */
 export const create = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -160,7 +160,7 @@ create.definition = {
 
 /**
 * @see \App\Http\Controllers\ProblemController::create
- * @see app/Http/Controllers/ProblemController.php:43
+ * @see app/Http/Controllers/ProblemController.php:44
  * @route '/problem/create'
  */
 create.url = (options?: RouteQueryOptions) => {
@@ -169,7 +169,7 @@ create.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\ProblemController::create
- * @see app/Http/Controllers/ProblemController.php:43
+ * @see app/Http/Controllers/ProblemController.php:44
  * @route '/problem/create'
  */
 create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -178,7 +178,7 @@ create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\ProblemController::create
- * @see app/Http/Controllers/ProblemController.php:43
+ * @see app/Http/Controllers/ProblemController.php:44
  * @route '/problem/create'
  */
 create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -188,7 +188,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\ProblemController::create
- * @see app/Http/Controllers/ProblemController.php:43
+ * @see app/Http/Controllers/ProblemController.php:44
  * @route '/problem/create'
  */
     const createForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -198,7 +198,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\ProblemController::create
- * @see app/Http/Controllers/ProblemController.php:43
+ * @see app/Http/Controllers/ProblemController.php:44
  * @route '/problem/create'
  */
         createForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -207,7 +207,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\ProblemController::create
- * @see app/Http/Controllers/ProblemController.php:43
+ * @see app/Http/Controllers/ProblemController.php:44
  * @route '/problem/create'
  */
         createForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -223,7 +223,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     create.form = createForm
 /**
 * @see \App\Http\Controllers\ProblemController::store
- * @see app/Http/Controllers/ProblemController.php:48
+ * @see app/Http/Controllers/ProblemController.php:49
  * @route '/problem'
  */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -238,7 +238,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\ProblemController::store
- * @see app/Http/Controllers/ProblemController.php:48
+ * @see app/Http/Controllers/ProblemController.php:49
  * @route '/problem'
  */
 store.url = (options?: RouteQueryOptions) => {
@@ -247,7 +247,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\ProblemController::store
- * @see app/Http/Controllers/ProblemController.php:48
+ * @see app/Http/Controllers/ProblemController.php:49
  * @route '/problem'
  */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -257,7 +257,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\ProblemController::store
- * @see app/Http/Controllers/ProblemController.php:48
+ * @see app/Http/Controllers/ProblemController.php:49
  * @route '/problem'
  */
     const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -267,7 +267,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\ProblemController::store
- * @see app/Http/Controllers/ProblemController.php:48
+ * @see app/Http/Controllers/ProblemController.php:49
  * @route '/problem'
  */
         storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -278,7 +278,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\ProblemController::show
- * @see app/Http/Controllers/ProblemController.php:65
+ * @see app/Http/Controllers/ProblemController.php:66
  * @route '/problem/{problem}'
  */
 export const show = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -293,7 +293,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\ProblemController::show
- * @see app/Http/Controllers/ProblemController.php:65
+ * @see app/Http/Controllers/ProblemController.php:66
  * @route '/problem/{problem}'
  */
 show.url = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -326,7 +326,7 @@ show.url = (args: { problem: number | { id: number } } | [problem: number | { id
 
 /**
 * @see \App\Http\Controllers\ProblemController::show
- * @see app/Http/Controllers/ProblemController.php:65
+ * @see app/Http/Controllers/ProblemController.php:66
  * @route '/problem/{problem}'
  */
 show.get = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -335,7 +335,7 @@ show.get = (args: { problem: number | { id: number } } | [problem: number | { id
 })
 /**
 * @see \App\Http\Controllers\ProblemController::show
- * @see app/Http/Controllers/ProblemController.php:65
+ * @see app/Http/Controllers/ProblemController.php:66
  * @route '/problem/{problem}'
  */
 show.head = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -345,7 +345,7 @@ show.head = (args: { problem: number | { id: number } } | [problem: number | { i
 
     /**
 * @see \App\Http\Controllers\ProblemController::show
- * @see app/Http/Controllers/ProblemController.php:65
+ * @see app/Http/Controllers/ProblemController.php:66
  * @route '/problem/{problem}'
  */
     const showForm = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -355,7 +355,7 @@ show.head = (args: { problem: number | { id: number } } | [problem: number | { i
 
             /**
 * @see \App\Http\Controllers\ProblemController::show
- * @see app/Http/Controllers/ProblemController.php:65
+ * @see app/Http/Controllers/ProblemController.php:66
  * @route '/problem/{problem}'
  */
         showForm.get = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -364,7 +364,7 @@ show.head = (args: { problem: number | { id: number } } | [problem: number | { i
         })
             /**
 * @see \App\Http\Controllers\ProblemController::show
- * @see app/Http/Controllers/ProblemController.php:65
+ * @see app/Http/Controllers/ProblemController.php:66
  * @route '/problem/{problem}'
  */
         showForm.head = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -380,7 +380,7 @@ show.head = (args: { problem: number | { id: number } } | [problem: number | { i
     show.form = showForm
 /**
 * @see \App\Http\Controllers\ProblemController::edit
- * @see app/Http/Controllers/ProblemController.php:92
+ * @see app/Http/Controllers/ProblemController.php:95
  * @route '/problem/{problem}/edit'
  */
 export const edit = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -395,7 +395,7 @@ edit.definition = {
 
 /**
 * @see \App\Http\Controllers\ProblemController::edit
- * @see app/Http/Controllers/ProblemController.php:92
+ * @see app/Http/Controllers/ProblemController.php:95
  * @route '/problem/{problem}/edit'
  */
 edit.url = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -428,7 +428,7 @@ edit.url = (args: { problem: number | { id: number } } | [problem: number | { id
 
 /**
 * @see \App\Http\Controllers\ProblemController::edit
- * @see app/Http/Controllers/ProblemController.php:92
+ * @see app/Http/Controllers/ProblemController.php:95
  * @route '/problem/{problem}/edit'
  */
 edit.get = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -437,7 +437,7 @@ edit.get = (args: { problem: number | { id: number } } | [problem: number | { id
 })
 /**
 * @see \App\Http\Controllers\ProblemController::edit
- * @see app/Http/Controllers/ProblemController.php:92
+ * @see app/Http/Controllers/ProblemController.php:95
  * @route '/problem/{problem}/edit'
  */
 edit.head = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -447,7 +447,7 @@ edit.head = (args: { problem: number | { id: number } } | [problem: number | { i
 
     /**
 * @see \App\Http\Controllers\ProblemController::edit
- * @see app/Http/Controllers/ProblemController.php:92
+ * @see app/Http/Controllers/ProblemController.php:95
  * @route '/problem/{problem}/edit'
  */
     const editForm = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -457,7 +457,7 @@ edit.head = (args: { problem: number | { id: number } } | [problem: number | { i
 
             /**
 * @see \App\Http\Controllers\ProblemController::edit
- * @see app/Http/Controllers/ProblemController.php:92
+ * @see app/Http/Controllers/ProblemController.php:95
  * @route '/problem/{problem}/edit'
  */
         editForm.get = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -466,7 +466,7 @@ edit.head = (args: { problem: number | { id: number } } | [problem: number | { i
         })
             /**
 * @see \App\Http\Controllers\ProblemController::edit
- * @see app/Http/Controllers/ProblemController.php:92
+ * @see app/Http/Controllers/ProblemController.php:95
  * @route '/problem/{problem}/edit'
  */
         editForm.head = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -482,7 +482,7 @@ edit.head = (args: { problem: number | { id: number } } | [problem: number | { i
     edit.form = editForm
 /**
 * @see \App\Http\Controllers\ProblemController::update
- * @see app/Http/Controllers/ProblemController.php:97
+ * @see app/Http/Controllers/ProblemController.php:100
  * @route '/problem/{problem}'
  */
 export const update = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -497,7 +497,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\ProblemController::update
- * @see app/Http/Controllers/ProblemController.php:97
+ * @see app/Http/Controllers/ProblemController.php:100
  * @route '/problem/{problem}'
  */
 update.url = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -530,7 +530,7 @@ update.url = (args: { problem: number | { id: number } } | [problem: number | { 
 
 /**
 * @see \App\Http\Controllers\ProblemController::update
- * @see app/Http/Controllers/ProblemController.php:97
+ * @see app/Http/Controllers/ProblemController.php:100
  * @route '/problem/{problem}'
  */
 update.put = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -539,7 +539,7 @@ update.put = (args: { problem: number | { id: number } } | [problem: number | { 
 })
 /**
 * @see \App\Http\Controllers\ProblemController::update
- * @see app/Http/Controllers/ProblemController.php:97
+ * @see app/Http/Controllers/ProblemController.php:100
  * @route '/problem/{problem}'
  */
 update.patch = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -549,7 +549,7 @@ update.patch = (args: { problem: number | { id: number } } | [problem: number | 
 
     /**
 * @see \App\Http\Controllers\ProblemController::update
- * @see app/Http/Controllers/ProblemController.php:97
+ * @see app/Http/Controllers/ProblemController.php:100
  * @route '/problem/{problem}'
  */
     const updateForm = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -564,7 +564,7 @@ update.patch = (args: { problem: number | { id: number } } | [problem: number | 
 
             /**
 * @see \App\Http\Controllers\ProblemController::update
- * @see app/Http/Controllers/ProblemController.php:97
+ * @see app/Http/Controllers/ProblemController.php:100
  * @route '/problem/{problem}'
  */
         updateForm.put = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -578,7 +578,7 @@ update.patch = (args: { problem: number | { id: number } } | [problem: number | 
         })
             /**
 * @see \App\Http\Controllers\ProblemController::update
- * @see app/Http/Controllers/ProblemController.php:97
+ * @see app/Http/Controllers/ProblemController.php:100
  * @route '/problem/{problem}'
  */
         updateForm.patch = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -594,7 +594,7 @@ update.patch = (args: { problem: number | { id: number } } | [problem: number | 
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\ProblemController::destroy
- * @see app/Http/Controllers/ProblemController.php:106
+ * @see app/Http/Controllers/ProblemController.php:109
  * @route '/problem/{problem}'
  */
 export const destroy = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -609,7 +609,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\ProblemController::destroy
- * @see app/Http/Controllers/ProblemController.php:106
+ * @see app/Http/Controllers/ProblemController.php:109
  * @route '/problem/{problem}'
  */
 destroy.url = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -642,7 +642,7 @@ destroy.url = (args: { problem: number | { id: number } } | [problem: number | {
 
 /**
 * @see \App\Http\Controllers\ProblemController::destroy
- * @see app/Http/Controllers/ProblemController.php:106
+ * @see app/Http/Controllers/ProblemController.php:109
  * @route '/problem/{problem}'
  */
 destroy.delete = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -652,7 +652,7 @@ destroy.delete = (args: { problem: number | { id: number } } | [problem: number 
 
     /**
 * @see \App\Http\Controllers\ProblemController::destroy
- * @see app/Http/Controllers/ProblemController.php:106
+ * @see app/Http/Controllers/ProblemController.php:109
  * @route '/problem/{problem}'
  */
     const destroyForm = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -667,7 +667,7 @@ destroy.delete = (args: { problem: number | { id: number } } | [problem: number 
 
             /**
 * @see \App\Http\Controllers\ProblemController::destroy
- * @see app/Http/Controllers/ProblemController.php:106
+ * @see app/Http/Controllers/ProblemController.php:109
  * @route '/problem/{problem}'
  */
         destroyForm.delete = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

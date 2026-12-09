@@ -17,6 +17,7 @@ use App\Models\HumanResources\Employee\Employee;
 use App\Models\MeasurementDevice\Calibration\MeasurementDeviceCalibrationTask;
 use App\Models\Risk;
 use App\Models\Setting;
+use App\Models\Supplier;
 use App\Models\User;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
@@ -45,6 +46,7 @@ class DueDateReminderService
             'education' => $this->educationValidity(),
             'operator_authorization' => $this->operatorAuthorizations(),
             'customer_complaint' => $this->complaintResponses(),
+            'supplier_evaluation' => $this->supplierEvaluations(),
         ];
     }
 
@@ -217,6 +219,33 @@ class DueDateReminderService
             $sent += $this->remind($authorization, $authorization->expires_at, $overdue, $users, [
                 'title' => ($overdue ? 'Operatör yetkisi doldu: ' : 'Operatör yetkisi doluyor: ').$equipment,
                 'body' => "{$equipment} için operatör yetkinizin geçerliliği {$authorization->expires_at->format('d.m.Y')}.",
+            ]);
+        }
+
+        return $sent;
+    }
+
+    /** Periodic supplier re-evaluations (ISO 9001 8.4.1), to the quality managers. */
+    private function supplierEvaluations(): int
+    {
+        $qualityManagers = User::whereHas('roles', fn ($q) => $q->where('name', 'Kalite Yöneticisi'))->get();
+        if ($qualityManagers->isEmpty()) {
+            return 0;
+        }
+
+        $sent = 0;
+        $suppliers = Supplier::where('is_active', true)
+            ->whereNotNull('next_evaluation_date')
+            ->whereDate('next_evaluation_date', '<=', today()->addDays(14))
+            ->get();
+
+        foreach ($suppliers as $supplier) {
+            $overdue = $supplier->next_evaluation_date->lt(today());
+
+            $sent += $this->remind($supplier, $supplier->next_evaluation_date, $overdue, $qualityManagers, [
+                'title' => ($overdue ? 'Tedarikçi değerlendirmesi gecikti: ' : 'Tedarikçi değerlendirmesi yaklaşıyor: ').$supplier->name,
+                'body' => "{$supplier->code} - {$supplier->name} tedarikçisinin periyodik değerlendirme tarihi {$supplier->next_evaluation_date->format('d.m.Y')}.",
+                'action_url' => route('supplier.show', $supplier->id, false),
             ]);
         }
 

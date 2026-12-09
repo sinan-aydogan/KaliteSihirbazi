@@ -105,6 +105,7 @@ use App\Http\Controllers\Setting\RoleController;
 use App\Http\Controllers\Setting\UserManagementController;
 use App\Http\Controllers\StandardController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\SupplierEvaluationController;
 use App\Http\Controllers\Tag\TagController;
 use App\Http\Controllers\Tag\TagTypeController;
 use App\Http\Controllers\User\UpdateActiveLanguageController;
@@ -297,6 +298,18 @@ Route::middleware([
     // as the id parameter first (both are 2-segment GET routes), 404ing on model binding.
     Route::get('customer-complaint/analytics', [CustomerComplaintAnalyticsController::class, 'index'])->name('customer-complaint-analytics.index');
     Route::post('customer-complaint/analytics/preview', [CustomerComplaintAnalyticsController::class, 'preview'])->name('customer-complaint-analytics.preview');
+
+    // Supplier evaluation (ISO 9001 8.4). Registered before the resource loop so that
+    // "supplier/evaluation-criteria" is not taken as a supplier id by `supplier/{supplier}`.
+    Route::prefix('supplier')->name('supplier-evaluation.')->group(function () {
+        Route::get('evaluation-criteria', [SupplierEvaluationController::class, 'criteria'])->name('criteria')->middleware('module.permission:supplier-evaluation,view');
+        Route::post('evaluation-criteria', [SupplierEvaluationController::class, 'storeCriterion'])->name('criteria.store')->middleware('module.permission:supplier-evaluation,create');
+        Route::put('evaluation-criteria/{criterion}', [SupplierEvaluationController::class, 'updateCriterion'])->name('criteria.update')->middleware('module.permission:supplier-evaluation,update');
+        Route::delete('evaluation-criteria/{criterion}', [SupplierEvaluationController::class, 'destroyCriterion'])->name('criteria.destroy')->middleware('module.permission:supplier-evaluation,delete');
+        Route::post('{supplier}/evaluation', [SupplierEvaluationController::class, 'store'])->name('store')->middleware('module.permission:supplier-evaluation,create');
+        Route::post('{supplier}/approval', [SupplierEvaluationController::class, 'approval'])->name('approval')->middleware('module.permission:supplier-evaluation,update');
+        Route::post('{supplier}/scar', [SupplierEvaluationController::class, 'scar'])->name('scar')->middleware('module.permission:supplier-evaluation,create');
+    });
 
     $plannedModules = [
         'product-tree',

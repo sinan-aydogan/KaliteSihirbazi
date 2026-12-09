@@ -270,6 +270,12 @@ const submitRaiseTraining = async () => {
                             {{ capa.problem.code }} — {{ capa.problem.title }}
                         </span>
                     </div>
+                    <div v-if="capa.supplier" class="mt-2 text-xs text-slate-400">
+                        Tedarikçi (SCAR):
+                        <span class="text-sky-600 cursor-pointer hover:underline" @click="router.visit(route('supplier.show', capa.supplier.id))">
+                            {{ capa.supplier.code }} — {{ capa.supplier.name }}
+                        </span>
+                    </div>
                 </div>
                 <div class="flex gap-2 flex-wrap">
                     <simple-button v-if="capa.status === 'in_progress'" color="green" @click="submitForVerification">

@@ -62,7 +62,8 @@
     "verifiedBy": "Verified By",
     "isEffective": "Were the actions effective?",
     "notes": "Notes",
-    "problem": "Nonconformity"
+    "problem": "Nonconformity",
+    "supplier": "Supplier (SCAR)"
   },
   "action": {
     "viewDetails": "Details / Manage",

@@ -9,6 +9,7 @@ use App\Models\Capa;
 use App\Models\CapaSourceType;
 use App\Models\HumanResources\Education\EducationPlan;
 use App\Models\Problem;
+use App\Models\Supplier;
 use App\Models\User;
 use App\Services\Capa\CapaWorkflowService;
 use Inertia\Inertia;
@@ -34,6 +35,7 @@ class CapaController extends Controller
                 ->orWhereHas('capas')
                 ->latest('id')
                 ->get(['id', 'code', 'title']),
+            'suppliers' => Supplier::orderBy('name')->get(['id', 'code', 'name']),
         ]);
     }
 
@@ -57,6 +59,7 @@ class CapaController extends Controller
             'responsible:id,name',
             'openedBy:id,name',
             'problem:id,code,title',
+            'supplier:id,code,name',
             'actions.responsible:id,name',
             'verifications.verifiedBy:id,name',
             'capaSourceType:id,name',

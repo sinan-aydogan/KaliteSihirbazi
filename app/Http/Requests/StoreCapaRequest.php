@@ -17,6 +17,7 @@ class StoreCapaRequest extends FormRequest
     {
         return [
             'problem_id' => 'nullable|exists:problems,id',
+            'supplier_id' => 'nullable|exists:suppliers,id',
             'title' => 'required|string|max:255',
             'type' => ['required', Rule::enum(CapaType::class)],
             'description' => 'required|string',

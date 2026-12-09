@@ -57,7 +57,8 @@
     "disposition": "Disposition",
     "dispositionPending": "Awaiting decision",
     "dispositionNote": "Disposition note",
-    "dispositionNotePlaceholder": "e.g. 120 pcs scrapped, concession no: SI-2026-04"
+    "dispositionNotePlaceholder": "e.g. 120 pcs scrapped, concession no: SI-2026-04",
+    "supplier": "Supplier"
   },
   "action": {
     "viewDetails": "Details / Manage",
