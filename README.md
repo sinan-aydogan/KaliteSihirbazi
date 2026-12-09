@@ -31,10 +31,10 @@ Kalite yönetimi için hazırlanmış içinde hemen hemen tüm kalite faaliyetle
 
 Gereklilikler
 ------
-1. PHP en az v.8.1
-2. DB server (MySQL tavsiye edilir)
+1. PHP en az v.8.4
+2. DB server (PostgreSQL tavsiye edilir)
 3. [composer en az v.2](https://getcomposer.org/)
-4. [nodejs en az v.14](https://nodejs.org/)
+4. [nodejs en az v.22](https://nodejs.org/)
 5. Gereklilikler hakkında daha fazla bilgi için [Laravel](https://laravel.com/) ve [Inertia](https://inertiajs.com/) sitelerini ziyaret ediniz.
 
 
@@ -54,33 +54,42 @@ Kurulum / Standart
 11. ```php artisan serve```
 12. ```http://localhost:8000 sayfasına gidin```
 
-Kurulum / Docker
+Kurulum / Docker (yerel)
 ------
-1. Repoyu bilgisayarınıza indirin/klonlayın ```git clone https://github.com/sinan-aydogan/KaliteSihirbazi.git```
-2. Projenin ana dizinine terminalden giriş yapın ```cd /dizin isimleri/KaliteSihirbazi```
-3. Bilgisayarınızda composer ve node kurulu olmasına gerek yok, docker ile gereken paketlerin kurulmu için aşağıdaki komutu çalıştırın.
-   ```
-    docker run --rm \
-    -u "$(id -u):$(id -g)" \
-    -v "$(pwd):/var/www/html" \
-    -w /var/www/html \
-    laravelsail/php83-composer:latest \
-    composer install --ignore-platform-reqs
-   ```
-5. Docker konteynırına direk erişiminizi sağlayan sail komutlarını hızlıca girebilmenizi için kullanıcı dosyanıza aşağıdaki komutları ekleyin. ```sudo nano ~/.bashrc```
-   ```
-   alias sail='sh $([ -f sail ] && echo sail || echo vendor/bin/sail)'
-   ```
-7. Komutun aktif olması için bu komutu terminalde çalıştırın ```source ~/.bashrc```
-8. Artık hazırsınız.```sail up -d``` komutu ile docker konteynırlarını başlatın.
-9. Projenizin domain adresini host dosyanıza eklemeyi unutmayın ```sudo nano /etc/hosts``` ile host dosyasını açın ve proje adresini ```127.0.0.1 kalitesihirbazi.test``` şeklinde girin.
-10. .env dosyasından APP_URL'i ```http://kalitesihirbazi.test``` olarak değiştirin.
-11. ```http://kalitesihirbazi.test``` adresinde projeniz artık çalışıyor olmalı.
-12. ```sail artisan migrate --seed``` komutu ile veritabanını oluşturun ve örnek verileri ekleyin.
-13. ```sail artisan storage:link``` komutu ile storage klasörünü public klasörüne bağlayın.
-14. ```sail artisan key:generate``` komutu ile yeni bir key oluşturun.
-15. ```sail npm install``` komutu ile npm paketilerini indirin.
-16. ```sail npm run dev``` komutu ile projenizi çalıştırın.
+Bilgisayarınızda PHP, composer veya node kurulu olmasına gerek yoktur; yalnızca Docker yeterlidir.
+
+1. Repoyu klonlayın: ```git clone https://github.com/sinan-aydogan/KaliteSihirbazi.git``` ve ```cd KaliteSihirbazi```
+2. Konteynerleri derleyip başlatın: ```docker compose up -d --build```
+3. Uygulama: ```http://localhost:8090``` · Mailpit (giden e-postalar): ```http://localhost:8025```
+
+Compose; uygulamayı, PostgreSQL 17'yi ve Mailpit'i başlatır. Uygulama ilk açılışta migration'ları kendisi çalıştırır. Kaynak kod imaja kopyalandığı için kodu değiştirdikten sonra ```docker compose up -d --build``` ile yeniden derleyin.
+
+Yerel `.env` dosyanız bu ortamı etkilemez. Ayarları `KS_` önekli değişkenlerle değiştirebilirsiniz (komut satırında ya da proje dizinindeki `.env` dosyasında):
+
+| Değişken | Varsayılan | Açıklama |
+|---|---|---|
+| `KS_APP_PORT` | `8090` | Uygulamanın bilgisayarınızda açılacağı port |
+| `KS_DB_PORT` | `5433` | PostgreSQL'in bilgisayarınıza açılan portu |
+| `KS_MAIL_UI_PORT` | `8025` | Mailpit arayüzü portu |
+| `KS_SEED_DATABASE` | `false` | `true` ise açılışta örnek veriler eklenir |
+| `KS_APP_KEY` | yerel anahtar | Uygulama şifreleme anahtarı |
+
+Örnek: ```KS_APP_PORT=9000 KS_SEED_DATABASE=true docker compose up -d```
+
+Kurulum / Docker imajı (PANELICA ve sunucular)
+------
+PANELICA'daki imaj kökteki `Dockerfile`'dan derlenir. Konteyner içinde uygulama varsayılan olarak **8000** portunu dinler; dışarıya hangi portun açılacağı PANELICA'da (ya da `docker run -p <port>:8000` ile) belirlenir. Konteynere verilebilecek ortam değişkenleri:
+
+| Değişken | Varsayılan | Açıklama |
+|---|---|---|
+| `PORT` | `8000` | Konteyner içinde dinlenen port |
+| `APP_KEY` | boş | Mutlaka sabit bir değer verin; boşsa her açılışta yeni anahtar üretilir ve oturumlar düşer |
+| `APP_URL` | | Uygulamanın dışarıdan erişilen adresi |
+| `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | | PostgreSQL bağlantısı (`DB_CONNECTION=pgsql`) |
+| `SEED_DATABASE` / `DEMO_MODE` | | `true` ise açılışta seeder'lar çalışır |
+| `PHP_CLI_SERVER_WORKERS` | `4` | Eşzamanlı PHP işçi sayısı |
+
+Kalıcı veri için `/app/storage` dizinini bir volume'a bağlayın.
 
 Demo Bilgileri
 ------
