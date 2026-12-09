@@ -43,24 +43,30 @@ onClickOutside(subMenu, (event) => {
 })
 
 /*Active Main Menu*/
-const activeMainLink = ref();
-// Synchronously resolve the active main link so a pinned submenu renders docked
-// on first paint (no slide-in flicker on every page visit).
-(() => {
-    let activePage;
-    links.value.forEach(ml => {
-
-        ml.links.find(sl => {
-            if (sl.link === route().current()) {
-                activePage = sl
-            }
-        })
-    })
-
-    if (activePage) {
-        activeMainLink.value = activePage.id.split('-')[0]
-    }
+/*
+ * The menu link a page belongs to. A detail or edit page (customer.show,
+ * quality-form.draft.open ...) has no menu link of its own, so it belongs to
+ * the link with the longest matching route-name prefix (customer.index ->
+ * "customer."). An exact match always wins.
+ */
+const currentRoute = route().current() ?? '';
+const routeScore = (link) => {
+    if (!link || !currentRoute) return -1
+    if (link === currentRoute) return Number.MAX_SAFE_INTEGER
+    const prefix = link.replace(/\.[^.]+$/, '')
+    return currentRoute.startsWith(prefix + '.') ? prefix.length : -1
+}
+const activeLink = (() => {
+    let best = {main: undefined, sub: null, score: -1}
+    links.value.forEach(ml => (ml.links ?? []).forEach(sl => {
+        const score = routeScore(sl.link)
+        if (score > best.score) best = {main: ml.id, sub: sl.id, score}
+    }))
+    return best
 })()
+const activeSubLinkId = activeLink.sub
+
+const activeMainLink = ref(activeLink.main);
 watch(activeMainLink, (value) => {
     sideMenu.hasActiveMenu = !!value
 }, { immediate: true })
@@ -103,7 +109,6 @@ const logoImage = computed(() => {
             class="flex flex-col flex-grow overflow-y-auto overflow-x-hidden scrollbar-thin scrollbar-thumb-rose-500 scrollbar-track-slate-200 overscroll-x-none pr-4 -mr-4 scroll-smooth">
             <!-- Link -->
             <template v-for="link in links" :key="link.id">
-                {{  link.links.find(l => l.id === activeMainLink)  }}
                 <div @click="activeMainLink = link.id; showSubMenu = true" class="
             flex
             flex-col
@@ -165,7 +170,7 @@ const logoImage = computed(() => {
                 <Link :href="route(subLink.link)"
                     class="flex items-center space-x-2 p-2 rounded-md hover:bg-rose-600/75 cursor-pointer text-sm"
                     :class="[
-                        { 'bg-rose-600/75': route().current(subLink.link) }
+                        { 'bg-rose-600/75': subLink.id === activeSubLinkId }
                     ]">
                 <!-- Icon -->
                 <font-awesome-icon :icon="subLink.icon" />
