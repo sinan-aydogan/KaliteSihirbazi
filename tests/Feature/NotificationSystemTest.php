@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Notifications\NotificationMessageMail;
 use App\Services\Notification\NotificationService;
 use App\Services\Notification\OrganizationHierarchyService;
+use Database\Seeders\PermissionSeeder;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
 
@@ -152,7 +153,7 @@ test('answers are refused after the response deadline', function () {
 test('a manager can send to their team and sees who read and answered', function () {
     Queue::fake();
     config(['permission_modules.enforced' => true]);
-    $this->seed(\Database\Seeders\PermissionSeeder::class);
+    $this->seed(PermissionSeeder::class);
     $team = productionTeam();
     $team['manager']->givePermissionTo('notification.create');
 
@@ -160,7 +161,7 @@ test('a manager can send to their team and sees who read and answered', function
         'title' => 'Cuma çalışması',
         'body' => 'Bu cuma 08:00 vardiyası çalışılacak.',
         'priority' => 'high',
-        'department_ids' => [$team['production']->id],
+        'audience' => ['mode' => 'custom', 'department_ids' => [$team['production']->id]],
         'response_options' => ['Geliyorum', 'Gelemiyorum'],
         'send_mail' => true,
     ])->assertSessionHasNoErrors()->assertRedirect();
@@ -186,22 +187,22 @@ test('a manager can send to their team and sees who read and answered', function
 
 test('a manager cannot address people outside the departments they manage', function () {
     config(['permission_modules.enforced' => true]);
-    $this->seed(\Database\Seeders\PermissionSeeder::class);
+    $this->seed(PermissionSeeder::class);
     $team = productionTeam();
     $team['manager']->givePermissionTo('notification.create');
 
     $this->actingAs($team['manager'])->post(route('notification.sent.store'), [
         'title' => 'Duyuru',
         'priority' => 'normal',
-        'user_ids' => [$team['salesPerson']->id],
-    ])->assertSessionHasErrors('user_ids');
+        'audience' => ['mode' => 'custom', 'user_ids' => [$team['salesPerson']->id]],
+    ])->assertSessionHasErrors('audience');
 
     expect(NotificationMessage::count())->toBe(0);
 });
 
 test('the notification center is limited to its permission and lists every message', function () {
     config(['permission_modules.enforced' => true]);
-    $this->seed(\Database\Seeders\PermissionSeeder::class);
+    $this->seed(PermissionSeeder::class);
     $user = User::factory()->create();
     $admin = User::factory()->create();
     $admin->givePermissionTo('notification-center.view');

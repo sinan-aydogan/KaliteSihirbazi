@@ -6,6 +6,7 @@ use App\Enums\Notification\NotificationCategory;
 use App\Http\Controllers\Controller;
 use App\Models\Notification\NotificationMessage;
 use App\Services\Notification\NotificationService;
+use App\Support\ModulePermission;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -57,6 +58,8 @@ class NotificationCenterController extends Controller
 
     public function show(NotificationMessage $message)
     {
-        return Inertia::render('Modules/Notification/MessagePage', SentNotificationController::messageDetail($message, $this->notifications));
+        return Inertia::render('Modules/Notification/MessagePage', SentNotificationController::messageDetail($message, $this->notifications) + [
+            'canResend' => ModulePermission::allows(request()->user(), 'notification-center', 'update'),
+        ]);
     }
 }

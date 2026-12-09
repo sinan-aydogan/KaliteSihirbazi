@@ -492,6 +492,16 @@ return [
         'sent' => 'Bildirim :count kişiye gönderildi.',
         'noRecipients' => 'En az bir alıcı seçmelisiniz.',
         'outsideTeam' => 'Yalnızca yönettiğiniz departmanlardaki kişilere bildirim gönderebilirsiniz.',
+        'listMissing' => 'Seçilen gönderim listesi bulunamadı.',
+        'listSaved' => 'Gönderim listesi kaydedildi.',
+        'resent' => ':count gönderim yeniden kuyruğa alındı.',
+        'nothingToResend' => 'Yeniden gönderilecek başarısız veya atlanmış gönderim yok.',
+        'audience' => [
+            'all' => 'Herkes',
+            'myDepartment' => 'Birimimdekiler',
+            'list' => 'Gönderim listesi',
+            'except' => 'Hariç',
+        ],
     ],
     'qualityForm' => [
         'created' => 'Form oluşturuldu. Alanları ekleyip yayınlayabilirsiniz.',

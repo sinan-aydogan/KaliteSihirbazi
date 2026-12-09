@@ -3,6 +3,7 @@
 namespace App\Models\Notification;
 
 use App\Enums\Notification\NotificationCategory;
+use App\Enums\Notification\NotificationDispatchStatus;
 use App\Enums\Notification\NotificationPriority;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
@@ -26,6 +27,10 @@ class NotificationMessage extends Model
         'response_options',
         'response_deadline',
         'channels',
+        'audience',
+        'dispatch_status',
+        'dispatch_started_at',
+        'dispatch_finished_at',
     ];
 
     protected $casts = [
@@ -35,6 +40,10 @@ class NotificationMessage extends Model
         'response_options' => 'array',
         'response_deadline' => 'datetime',
         'channels' => 'array',
+        'audience' => 'array',
+        'dispatch_status' => NotificationDispatchStatus::class,
+        'dispatch_started_at' => 'datetime',
+        'dispatch_finished_at' => 'datetime',
     ];
 
     /** @return BelongsTo<User, $this> */

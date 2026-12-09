@@ -5,8 +5,10 @@ namespace App\Services\Notification;
 use App\Enums\Notification\NotificationCategory;
 use App\Enums\Notification\NotificationChannel;
 use App\Enums\Notification\NotificationDeliveryStatus;
+use App\Enums\Notification\NotificationDispatchStatus;
 use App\Enums\Notification\NotificationPriority;
 use App\Jobs\DeliverNotification;
+use App\Models\Notification\NotificationDelivery;
 use App\Models\Notification\NotificationMessage;
 use App\Models\Notification\NotificationRecipient;
 use App\Models\User;
@@ -19,7 +21,7 @@ use InvalidArgumentException;
  * (announcements) or produced by the system (due dates, form rules, ...).
  *
  * The in-app notification is the recipient row itself; every other channel
- * (e-mail now, SMS/push later) becomes a tracked delivery handled on the queue.
+ * (e-mail, SMS; push later) becomes a tracked delivery handled on the queue.
  */
 class NotificationService
 {
@@ -37,6 +39,7 @@ class NotificationService
      *     response_options?: ?array<int, array{key: string, label: string}>,
      *     response_deadline?: mixed,
      *     channels?: list<NotificationChannel>,
+     *     audience?: ?array<string, mixed>,
      * }  $data
      * @return NotificationMessage|null null when a message with the same dedupe_key was already sent
      *                                  or there is nobody to send it to
@@ -68,6 +71,9 @@ class NotificationService
         $message = DB::transaction(function () use ($data, $userIds, $sender, $channels, $responseOptions, $dedupeKey) {
             $subject = $data['subject'] ?? null;
 
+            $extraChannels = $channels->reject(fn (NotificationChannel $c) => $c === NotificationChannel::Database);
+            $queued = $extraChannels->isNotEmpty();
+
             $message = NotificationMessage::create([
                 'sender_id' => $sender?->id,
                 'category' => $data['category'] ?? NotificationCategory::System,
@@ -83,9 +89,12 @@ class NotificationService
                 'response_options' => $responseOptions,
                 'response_deadline' => $data['response_deadline'] ?? null,
                 'channels' => $channels->map->value->all(),
+                'audience' => $data['audience'] ?? null,
+                // In-app delivery is immediate; e-mail / SMS wait on the queue
+                'dispatch_status' => $queued ? NotificationDispatchStatus::Queued : NotificationDispatchStatus::Completed,
+                'dispatch_started_at' => $queued ? null : now(),
+                'dispatch_finished_at' => $queued ? null : now(),
             ]);
-
-            $extraChannels = $channels->reject(fn (NotificationChannel $c) => $c === NotificationChannel::Database);
 
             foreach ($userIds as $userId) {
                 $recipient = $message->recipients()->create(['user_id' => $userId]);
@@ -106,6 +115,101 @@ class NotificationService
             ->each(fn ($delivery) => DeliverNotification::dispatch($delivery->id)->afterCommit());
 
         return $message;
+    }
+
+    public function markDispatchStarted(NotificationMessage $message): void
+    {
+        NotificationMessage::whereKey($message->id)
+            ->whereNull('dispatch_started_at')
+            ->update(['dispatch_started_at' => now(), 'dispatch_status' => NotificationDispatchStatus::Processing]);
+    }
+
+    /** Derive the message's dispatch status from its deliveries. */
+    public function refreshDispatchStatus(NotificationMessage $message): void
+    {
+        $counts = $this->deliveryCounts($message);
+        $open = $counts['pending'] + $counts['processing'];
+
+        $status = match (true) {
+            $open > 0 => $counts['total'] === $counts['pending'] ? NotificationDispatchStatus::Queued : NotificationDispatchStatus::Processing,
+            $counts['failed'] > 0 && $counts['sent'] === 0 => NotificationDispatchStatus::Failed,
+            $counts['failed'] > 0 => NotificationDispatchStatus::Partial,
+            default => NotificationDispatchStatus::Completed,
+        };
+
+        $message->forceFill([
+            'dispatch_status' => $status,
+            'dispatch_finished_at' => $status->isFinished() ? now() : null,
+        ])->save();
+    }
+
+    /**
+     * Delivery counts of a message, overall and per channel.
+     *
+     * @return array{total: int, pending: int, processing: int, sent: int, failed: int, skipped: int, channels: array<string, array<string, int|string>>}
+     */
+    public function deliveryCounts(NotificationMessage $message): array
+    {
+        $rows = NotificationDelivery::query()
+            ->whereIn('notification_recipient_id', $message->recipients()->select('id'))
+            ->selectRaw('channel, status, count(*) as aggregate')
+            ->groupBy('channel', 'status')
+            ->get();
+
+        $empty = ['pending' => 0, 'processing' => 0, 'sent' => 0, 'failed' => 0, 'skipped' => 0];
+        $totals = $empty + ['total' => 0];
+        $channels = [];
+
+        foreach ($rows as $row) {
+            $channel = $row->channel;
+            $status = $row->status->value;
+            $count = (int) $row->getAttribute('aggregate');
+
+            $channels[$channel->value] ??= $empty + ['total' => 0, 'label' => $channel->label()];
+            $channels[$channel->value][$status] += $count;
+            $channels[$channel->value]['total'] += $count;
+            $totals[$status] += $count;
+            $totals['total'] += $count;
+        }
+
+        return $totals + ['channels' => $channels];
+    }
+
+    /**
+     * Queue again the deliveries that failed or were skipped (and any stuck
+     * ones left open). Returns how many were queued.
+     */
+    public function resend(NotificationMessage $message): int
+    {
+        $deliveries = NotificationDelivery::query()
+            ->whereIn('notification_recipient_id', $message->recipients()->select('id'))
+            ->whereIn('status', [
+                NotificationDeliveryStatus::Failed,
+                NotificationDeliveryStatus::Skipped,
+                NotificationDeliveryStatus::Pending,
+                NotificationDeliveryStatus::Processing,
+            ])
+            ->get();
+
+        if ($deliveries->isEmpty()) {
+            return 0;
+        }
+
+        NotificationDelivery::whereKey($deliveries->modelKeys())->update([
+            'status' => NotificationDeliveryStatus::Pending,
+            'error' => null,
+            'failed_at' => null,
+        ]);
+
+        $message->forceFill([
+            'dispatch_status' => NotificationDispatchStatus::Queued,
+            'dispatch_started_at' => null,
+            'dispatch_finished_at' => null,
+        ])->save();
+
+        $deliveries->each(fn (NotificationDelivery $d) => DeliverNotification::dispatch($d->id));
+
+        return $deliveries->count();
     }
 
     public function markRead(NotificationRecipient $recipient): void

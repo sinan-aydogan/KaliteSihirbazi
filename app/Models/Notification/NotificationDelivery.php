@@ -16,12 +16,17 @@ class NotificationDelivery extends Model
         'attempts',
         'error',
         'sent_at',
+        'started_at',
+        'failed_at',
+        'provider_reference',
     ];
 
     protected $casts = [
         'channel' => NotificationChannel::class,
         'status' => NotificationDeliveryStatus::class,
         'sent_at' => 'datetime',
+        'started_at' => 'datetime',
+        'failed_at' => 'datetime',
     ];
 
     /** @return BelongsTo<NotificationRecipient, $this> */

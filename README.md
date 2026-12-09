@@ -71,6 +71,8 @@ Yerel `.env` dosyanız bu ortamı etkilemez. Ayarları `KS_` önekli değişkenl
 | `KS_APP_PORT` | `8090` | Uygulamanın bilgisayarınızda açılacağı port |
 | `KS_DB_PORT` | `5433` | PostgreSQL'in bilgisayarınıza açılan portu |
 | `KS_MAIL_UI_PORT` | `8025` | Mailpit arayüzü portu |
+| `KS_SMS_DRIVER` | `log` | Yerel denemede SMS'ler gönderilmez, log'a yazılır. Gerçek gönderim için `netgsm`, `iletimerkezi` veya `verimor` ve aşağıdaki bilgiler |
+| `KS_SMS_SENDER`, `KS_NETGSM_API_KEY`, `KS_ILETIMERKEZI_KEY`, `KS_ILETIMERKEZI_HASH`, `KS_VERIMOR_USERNAME`, `KS_VERIMOR_PASSWORD` | | SMS başlığı ve sağlayıcı bilgileri |
 | `KS_SEED_DATABASE` | `false` | `true` ise örnek veriler **bir kez** eklenir (aşağıya bakın) |
 | `KS_APP_KEY` | yerel anahtar | Uygulama şifreleme anahtarı |
 
@@ -96,6 +98,11 @@ PANELICA'daki imaj kökteki `Dockerfile`'dan derlenir. Konteyner içinde uygulam
 | `QUEUE_CONNECTION` | `database` | Bildirim e-postaları kuyrukta gönderilir |
 | `CONTAINER_ROLE` | `all` | `all`: web + kuyruk işçisi + zamanlayıcı aynı konteynerde. Ayrı konteynerler için `web`, `worker`, `scheduler` |
 | `MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS` | | Bildirim e-postaları için SMTP ayarları |
+| `SMS_DRIVER` | | Bildirimlerde SMS kanalı: `netgsm`, `iletimerkezi`, `verimor` veya `log`. Boş bırakılırsa SMS kapalıdır |
+| `SMS_SENDER` | | Sağlayıcıda onaylı SMS başlığı |
+| `NETGSM_API_KEY` | | Netgsm portalındaki API anahtarı (API v3) |
+| `ILETIMERKEZI_KEY`, `ILETIMERKEZI_HASH` | | İleti Merkezi panelindeki API anahtarı ve hash |
+| `VERIMOR_USERNAME`, `VERIMOR_PASSWORD` | | Verimor hesap numarası (90850...) ve API şifresi. Sunucu IP'si Verimor panelinde izinli olmalı |
 
 Kalıcı veri için `/app/storage` dizinini bir volume'a bağlayın.
 

@@ -149,7 +149,11 @@ import {
     faRightFromBracket,
     faArrowLeft,
     faSpinner,
-    faVial
+    faVial,
+    faBookmark,
+    faChevronUp,
+    faRotateRight,
+    faMobileScreen
 } from "@fortawesome/free-solid-svg-icons";
 
 library.add(
@@ -316,5 +320,9 @@ library.add(
     faRightFromBracket,
     faArrowLeft,
     faSpinner,
-    faVial
+    faVial,
+    faBookmark,
+    faChevronUp,
+    faRotateRight,
+    faMobileScreen
 );

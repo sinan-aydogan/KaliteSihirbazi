@@ -6,7 +6,9 @@ use App\Enums\Document\DocumentAuthorityRole;
 use App\Models\Document\DistributionPoint;
 use App\Models\Document\DocumentType;
 use App\Models\Document\DocumentTypeAuthority;
+use App\Models\HumanResources\Employee\Employee;
 use App\Models\QualityForm\QualityPoint;
+use App\Services\Sms\PhoneNumber;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -155,5 +157,20 @@ class User extends Authenticatable implements HasMedia
         return $this->belongsToMany(QualityPoint::class, 'quality_point_users')
             ->withPivot('can_view_history')
             ->withTimestamps();
+    }
+
+    /** Mobile number for SMS, from the employee card: work phone first, then personal. */
+    public function smsPhone(): ?string
+    {
+        $employee = $this->accountable;
+
+        if (! $employee instanceof Employee) {
+            return null;
+        }
+
+        $contact = (array) $employee->contact_info;
+
+        return PhoneNumber::normalize(data_get($contact, 'work.phone'))
+            ?? PhoneNumber::normalize(data_get($contact, 'personal.phone'));
     }
 }

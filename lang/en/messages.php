@@ -490,6 +490,16 @@ return [
         'responded' => 'Your response was saved.',
         'sent' => 'Notification sent to :count people.',
         'noRecipients' => 'Select at least one recipient.',
+        'listMissing' => 'The selected audience list was not found.',
+        'listSaved' => 'Audience list saved.',
+        'resent' => ':count deliveries were queued again.',
+        'nothingToResend' => 'There are no failed or skipped deliveries to resend.',
+        'audience' => [
+            'all' => 'Everyone',
+            'myDepartment' => 'My department',
+            'list' => 'Audience list',
+            'except' => 'Except',
+        ],
         'outsideTeam' => 'You can only notify people in the departments you manage.',
     ],
     'qualityForm' => [

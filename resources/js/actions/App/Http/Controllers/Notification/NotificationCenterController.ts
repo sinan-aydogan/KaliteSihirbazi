@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Notification\NotificationCenterController::index
- * @see app/Http/Controllers/Notification/NotificationCenterController.php:20
+ * @see app/Http/Controllers/Notification/NotificationCenterController.php:21
  * @route '/notifications/center'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Notification\NotificationCenterController::index
- * @see app/Http/Controllers/Notification/NotificationCenterController.php:20
+ * @see app/Http/Controllers/Notification/NotificationCenterController.php:21
  * @route '/notifications/center'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Notification\NotificationCenterController::index
- * @see app/Http/Controllers/Notification/NotificationCenterController.php:20
+ * @see app/Http/Controllers/Notification/NotificationCenterController.php:21
  * @route '/notifications/center'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Notification\NotificationCenterController::index
- * @see app/Http/Controllers/Notification/NotificationCenterController.php:20
+ * @see app/Http/Controllers/Notification/NotificationCenterController.php:21
  * @route '/notifications/center'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Notification\NotificationCenterController::index
- * @see app/Http/Controllers/Notification/NotificationCenterController.php:20
+ * @see app/Http/Controllers/Notification/NotificationCenterController.php:21
  * @route '/notifications/center'
  */
     const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -54,7 +54,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Notification\NotificationCenterController::index
- * @see app/Http/Controllers/Notification/NotificationCenterController.php:20
+ * @see app/Http/Controllers/Notification/NotificationCenterController.php:21
  * @route '/notifications/center'
  */
         indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -63,7 +63,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Notification\NotificationCenterController::index
- * @see app/Http/Controllers/Notification/NotificationCenterController.php:20
+ * @see app/Http/Controllers/Notification/NotificationCenterController.php:21
  * @route '/notifications/center'
  */
         indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -79,7 +79,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\Notification\NotificationCenterController::show
- * @see app/Http/Controllers/Notification/NotificationCenterController.php:58
+ * @see app/Http/Controllers/Notification/NotificationCenterController.php:59
  * @route '/notifications/center/{message}'
  */
 export const show = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -94,7 +94,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\Notification\NotificationCenterController::show
- * @see app/Http/Controllers/Notification/NotificationCenterController.php:58
+ * @see app/Http/Controllers/Notification/NotificationCenterController.php:59
  * @route '/notifications/center/{message}'
  */
 show.url = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -127,7 +127,7 @@ show.url = (args: { message: string | number | { id: string | number } } | [mess
 
 /**
 * @see \App\Http\Controllers\Notification\NotificationCenterController::show
- * @see app/Http/Controllers/Notification/NotificationCenterController.php:58
+ * @see app/Http/Controllers/Notification/NotificationCenterController.php:59
  * @route '/notifications/center/{message}'
  */
 show.get = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -136,7 +136,7 @@ show.get = (args: { message: string | number | { id: string | number } } | [mess
 })
 /**
 * @see \App\Http\Controllers\Notification\NotificationCenterController::show
- * @see app/Http/Controllers/Notification/NotificationCenterController.php:58
+ * @see app/Http/Controllers/Notification/NotificationCenterController.php:59
  * @route '/notifications/center/{message}'
  */
 show.head = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -146,7 +146,7 @@ show.head = (args: { message: string | number | { id: string | number } } | [mes
 
     /**
 * @see \App\Http\Controllers\Notification\NotificationCenterController::show
- * @see app/Http/Controllers/Notification/NotificationCenterController.php:58
+ * @see app/Http/Controllers/Notification/NotificationCenterController.php:59
  * @route '/notifications/center/{message}'
  */
     const showForm = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -156,7 +156,7 @@ show.head = (args: { message: string | number | { id: string | number } } | [mes
 
             /**
 * @see \App\Http\Controllers\Notification\NotificationCenterController::show
- * @see app/Http/Controllers/Notification/NotificationCenterController.php:58
+ * @see app/Http/Controllers/Notification/NotificationCenterController.php:59
  * @route '/notifications/center/{message}'
  */
         showForm.get = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -165,7 +165,7 @@ show.head = (args: { message: string | number | { id: string | number } } | [mes
         })
             /**
 * @see \App\Http\Controllers\Notification\NotificationCenterController::show
- * @see app/Http/Controllers/Notification/NotificationCenterController.php:58
+ * @see app/Http/Controllers/Notification/NotificationCenterController.php:59
  * @route '/notifications/center/{message}'
  */
         showForm.head = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

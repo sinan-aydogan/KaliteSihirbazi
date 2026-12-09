@@ -57,7 +57,10 @@
       "normal": "Normal",
       "high": "Yüksek",
       "urgent": "Acil"
-    }
+    },
+    "sentAt": "Gönderim tarihi",
+    "sendSms": "SMS ile de gönder",
+    "smsOff": "SMS sağlayıcısı tanımlı değil (.env: SMS_DRIVER)."
   },
   "action": {
     "markAllRead": "Tümünü okundu yap",
@@ -69,5 +72,50 @@
     "send": "Gönder",
     "viewAll": "Tüm bildirimler",
     "back": "Geri"
+  },
+  "audience": {
+    "whoReceives": "Kimler alacak?",
+    "target": "Hedef",
+    "all": "Herkes",
+    "allTeam": "Tüm ekibim",
+    "allHint": "Hariç tuttuklarınız dışında herkes",
+    "myDepartment": "Birimimdekiler",
+    "myDepartmentHint": "Biriminiz ve alt birimleri",
+    "custom": "Birim ve kişi seç",
+    "customHint": "Birim seçmeniz yeterli, kişi eklemek isteğe bağlı",
+    "list": "Kayıtlı liste",
+    "listHint": "Daha önce kaydettiğiniz gönderim listeleri",
+    "peopleHint": "Kendinizi de seçebilirsiniz.",
+    "exclusions": "Hariç tutulacak birim ve kişiler",
+    "excludeDepartments": "Hariç birimler",
+    "excludePeople": "Hariç kişiler",
+    "reaches": "{count} kişiye gönderilecek",
+    "saveAsList": "Bu seçimi gönderim listesi olarak kaydet",
+    "listNamePlaceholder": "Örn. Vardiya amirleri, Muhasebe hariç herkes",
+    "save": "Listeyi Kaydet",
+    "deleteList": "Listeyi sil",
+    "deleteListConfirm": "Bu gönderim listesi silinsin mi?"
+  },
+  "dispatch": {
+    "title": "Gönderim Durumu",
+    "queuedAt": "Kuyruğa alındı",
+    "startedAt": "Gönderim başladı",
+    "finishedAt": "Gönderim bitti",
+    "inApp": "Uygulama içi",
+    "inAppDone": "{count} kişiye anında iletildi",
+    "inAppOnly": "Yalnızca uygulama içi gönderildi; kuyrukta bekleyen e-posta veya SMS yok.",
+    "total": "Toplam",
+    "resend": "Yeniden Gönder",
+    "resendFailed": "Başarısızları yeniden gönder ({count})",
+    "attempts": "{count}. deneme",
+    "statuses": {
+      "queued": "Kuyrukta",
+      "processing": "Gönderiliyor",
+      "completed": "Tamamlandı",
+      "partial": "Kısmen başarısız",
+      "failed": "Başarısız",
+      "sent": "Gönderildi",
+      "skipped": "Atlandı"
+    }
   }
 }

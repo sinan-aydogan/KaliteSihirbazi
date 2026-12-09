@@ -57,7 +57,10 @@
       "normal": "Normal",
       "high": "High",
       "urgent": "Urgent"
-    }
+    },
+    "sentAt": "Sent at",
+    "sendSms": "Also send by SMS",
+    "smsOff": "No SMS provider configured (.env: SMS_DRIVER)."
   },
   "action": {
     "markAllRead": "Mark all as read",
@@ -69,5 +72,50 @@
     "send": "Send",
     "viewAll": "All notifications",
     "back": "Back"
+  },
+  "audience": {
+    "whoReceives": "Who receives it?",
+    "target": "Audience",
+    "all": "Everyone",
+    "allTeam": "My whole team",
+    "allHint": "Everyone except those you exclude",
+    "myDepartment": "My department",
+    "myDepartmentHint": "Your department and its sub-departments",
+    "custom": "Pick departments and people",
+    "customHint": "Departments alone are enough; people are optional",
+    "list": "Saved list",
+    "listHint": "Audience lists you saved earlier",
+    "peopleHint": "You can pick yourself too.",
+    "exclusions": "Departments and people to exclude",
+    "excludeDepartments": "Excluded departments",
+    "excludePeople": "Excluded people",
+    "reaches": "Will be sent to {count} people",
+    "saveAsList": "Save this choice as an audience list",
+    "listNamePlaceholder": "e.g. Shift leads, everyone except Accounting",
+    "save": "Save List",
+    "deleteList": "Delete list",
+    "deleteListConfirm": "Delete this audience list?"
+  },
+  "dispatch": {
+    "title": "Delivery Status",
+    "queuedAt": "Queued",
+    "startedAt": "Started",
+    "finishedAt": "Finished",
+    "inApp": "In-app",
+    "inAppDone": "Delivered instantly to {count} people",
+    "inAppOnly": "Sent in-app only; no e-mail or SMS on the queue.",
+    "total": "Total",
+    "resend": "Resend",
+    "resendFailed": "Resend failed ({count})",
+    "attempts": "attempt {count}",
+    "statuses": {
+      "queued": "Queued",
+      "processing": "Sending",
+      "completed": "Completed",
+      "partial": "Partly failed",
+      "failed": "Failed",
+      "sent": "Sent",
+      "skipped": "Skipped"
+    }
   }
 }

@@ -11,10 +11,10 @@ import InputGroup from "@/Components/Form/InputGroup.vue";
 import TextInput from "@/Components/Form/TextInput.vue";
 import TextAreaInput from "@/Components/Form/TextAreaInput.vue";
 import SelectInput from "@/Components/Form/SelectInput.vue";
-import MultiSelectInput from "@/Components/Form/MultiSelectInput.vue";
 import SwitchInput from "@/Components/Form/SwitchInput.vue";
 import TextListInput from "@/Components/Form/TextListInput.vue";
 import PriorityBadge from "./PriorityBadge.vue";
+import AudiencePicker from "./AudiencePicker.vue";
 import Translates from "./translates";
 import {useFormat} from "@/Stores/useFormat.js";
 import {helpers, required} from "@vuelidate/validators";
@@ -25,13 +25,11 @@ const format = useFormat();
 
 const props = defineProps({
     tableData: {type: Object, default: () => ({data: []})},
-    audience: {type: Object, default: () => ({all: false, users: [], departments: []})},
+    audience: {type: Object, default: () => ({all: false, users: [], departments: [], lists: [], sms: false})},
 })
 
-const userOptions = computed(() => props.audience.users.map(u => ({id: u.id, label: u.name})))
-const departmentOptions = computed(() => props.audience.departments.map(d => ({id: d.id, label: d.name})))
 const priorityOptions = ['normal', 'high', 'urgent'].map(p => ({id: p, label: tm(`term.priorities.${p}`)}))
-const hasAudience = computed(() => props.audience.all || props.audience.users.length > 0)
+const hasAudience = computed(() => props.audience.all || props.audience.departments.length > 0)
 
 const headers = [
     {id: 'title', label: tm('term.title')},
@@ -39,20 +37,38 @@ const headers = [
     {id: 'recipients_count', label: tm('term.recipients')},
     {id: 'read_count', label: tm('term.readRate')},
     {id: 'acknowledged_count', label: tm('term.acknowledged')},
-    {id: 'created_at', label: tm('term.date'), value: (row) => format.dateTime(row.created_at)},
+    {id: 'dispatch_status', label: tm('dispatch.title')},
+    {id: 'created_at', label: tm('term.sentAt'), value: (row) => format.dateTime(row.created_at)},
 ]
+
+const dispatchClasses = {
+    queued: 'bg-slate-100 text-slate-600',
+    processing: 'bg-sky-100 text-sky-700',
+    completed: 'bg-emerald-100 text-emerald-700',
+    partial: 'bg-amber-100 text-amber-700',
+    failed: 'bg-rose-100 text-rose-700',
+}
+
+const emptyAudience = () => ({
+    mode: props.audience.all ? 'all' : 'custom',
+    department_ids: [],
+    user_ids: [],
+    exclude_department_ids: [],
+    exclude_user_ids: [],
+    list_id: null,
+})
 
 const showModal = ref(false)
 const form = useForm({
     title: '',
     body: '',
     priority: 'normal',
-    user_ids: [],
-    department_ids: [],
+    audience: emptyAudience(),
     requires_acknowledgement: false,
     response_options: [],
     response_deadline: null,
     send_mail: false,
+    send_sms: false,
 })
 
 const rules = ref({
@@ -62,6 +78,7 @@ const v$ = useVuelidate(rules, form)
 
 const openCompose = () => {
     form.reset()
+    form.audience = emptyAudience()
     form.clearErrors()
     v$.value.$reset()
     showModal.value = true
@@ -93,6 +110,10 @@ const submit = async () => {
             <template #read_count="{props: row}">
                 <span v-text="`${row.read_count} / ${row.recipients_count}`"/>
             </template>
+            <template #dispatch_status="{props: row}">
+                <span class="px-2 py-0.5 rounded text-xs" :class="dispatchClasses[row.dispatch_status]"
+                      v-text="tm(`dispatch.statuses.${row.dispatch_status}`)"/>
+            </template>
             <template #acknowledged_count="{props: row}">
                 <span v-if="row.requires_acknowledgement" v-text="`${row.acknowledged_count} / ${row.recipients_count}`"/>
                 <span v-else class="text-slate-400">-</span>
@@ -107,7 +128,7 @@ const submit = async () => {
 
         <teleport to="body">
             <Modal v-model="showModal" :header="tm('title.compose')" :sub-header="tm('title.composeSub')"
-                   closeable close-button max-width="2xl">
+                   closeable close-button max-width="4xl">
                 <Form full-size>
                     <FormSection bg-less grid>
                         <input-group class="col-span-8" labelFor="title" :label="tm('term.title')"
@@ -121,15 +142,8 @@ const submit = async () => {
                             <text-area-input v-model="form.body"/>
                         </input-group>
 
-                        <input-group class="col-span-6" labelFor="department_ids" :label="tm('term.departments')">
-                            <multi-select-input v-model="form.department_ids" :options="departmentOptions"/>
-                            <p class="text-xs text-slate-400 mt-1" v-text="tm('term.departmentsHint')"/>
-                        </input-group>
-                        <input-group class="col-span-6" labelFor="user_ids" :label="tm('term.people')"
-                                     :errors="form.errors.user_ids ? [{$message: form.errors.user_ids}] : []">
-                            <multi-select-input v-model="form.user_ids" :options="userOptions"/>
-                            <p v-if="!audience.all" class="text-xs text-slate-400 mt-1" v-text="tm('term.teamOnlyHint')"/>
-                        </input-group>
+                        <audience-picker v-model="form.audience" :audience="audience"
+                                         :error="form.errors.audience || form.errors['audience.list_id'] || null"/>
 
                         <input-group class="col-span-12" labelFor="response_options" :label="tm('term.responseOptions')"
                                      :errors="form.errors.response_key ? [{$message: form.errors.response_key}] : []">
@@ -144,8 +158,12 @@ const submit = async () => {
                         <input-group v-if="!form.response_options.length" class="col-span-6" labelFor="requires_acknowledgement" :label="tm('term.requiresAck')">
                             <switch-input v-model="form.requires_acknowledgement"/>
                         </input-group>
-                        <input-group class="col-span-6" labelFor="send_mail" :label="tm('term.sendMail')">
+                        <input-group class="col-span-3" labelFor="send_mail" :label="tm('term.sendMail')">
                             <switch-input v-model="form.send_mail"/>
+                        </input-group>
+                        <input-group class="col-span-3" labelFor="send_sms" :label="tm('term.sendSms')">
+                            <switch-input v-if="audience.sms" v-model="form.send_sms"/>
+                            <p v-else class="text-xs text-slate-400 mt-1" v-text="tm('term.smsOff')"/>
                         </input-group>
                     </FormSection>
                 </Form>

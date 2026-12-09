@@ -215,7 +215,11 @@ Route::middleware([
 
         Route::get('sent', [SentNotificationController::class, 'index'])->name('sent.index')->middleware('module.permission:notification,create');
         Route::post('sent', [SentNotificationController::class, 'store'])->name('sent.store')->middleware('module.permission:notification,create');
+        Route::post('sent/audience-preview', [SentNotificationController::class, 'preview'])->name('sent.preview')->middleware('module.permission:notification,create');
+        Route::post('sent/lists', [SentNotificationController::class, 'storeList'])->name('sent.lists.store')->middleware('module.permission:notification,create');
+        Route::delete('sent/lists/{list}', [SentNotificationController::class, 'destroyList'])->name('sent.lists.destroy')->middleware('module.permission:notification,create');
         Route::get('sent/{message}', [SentNotificationController::class, 'show'])->name('sent.show');
+        Route::post('sent/{message}/resend', [SentNotificationController::class, 'resend'])->name('sent.resend');
 
         Route::get('center', [NotificationCenterController::class, 'index'])->name('center.index')->middleware('module.permission:notification-center,view');
         Route::get('center/{message}', [NotificationCenterController::class, 'show'])->name('center.show')->middleware('module.permission:notification-center,view');

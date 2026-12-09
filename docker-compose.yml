@@ -45,6 +45,14 @@ services:
             MAIL_MAILER: smtp
             MAIL_HOST: mailpit
             MAIL_PORT: 1025
+            # SMS: netgsm | iletimerkezi | verimor | log (yalnızca log'a yazar). Boş = kapalı
+            SMS_DRIVER: '${KS_SMS_DRIVER:-log}'
+            SMS_SENDER: '${KS_SMS_SENDER:-}'
+            NETGSM_API_KEY: '${KS_NETGSM_API_KEY:-}'
+            ILETIMERKEZI_KEY: '${KS_ILETIMERKEZI_KEY:-}'
+            ILETIMERKEZI_HASH: '${KS_ILETIMERKEZI_HASH:-}'
+            VERIMOR_USERNAME: '${KS_VERIMOR_USERNAME:-}'
+            VERIMOR_PASSWORD: '${KS_VERIMOR_PASSWORD:-}'
             SEED_DATABASE: '${KS_SEED_DATABASE:-false}'
         volumes:
             - 'ks-storage:/app/storage'

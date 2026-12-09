@@ -2,10 +2,13 @@
 
 namespace App\Enums\Notification;
 
+use App\Services\Sms\SmsManager;
+
 /**
  * Delivery channels. In-app (database) is always on: the recipient row is the
  * in-app notification. The others are extra deliveries tracked per recipient.
- * SMS and push are reserved for upcoming drivers.
+ * SMS is available once an SMS provider is configured (config/sms.php);
+ * push is reserved.
  */
 enum NotificationChannel: string
 {
@@ -27,6 +30,10 @@ enum NotificationChannel: string
     /** @return list<self> */
     public static function available(): array
     {
-        return [self::Database, self::Mail];
+        return array_values(array_filter([
+            self::Database,
+            self::Mail,
+            SmsManager::enabled() ? self::Sms : null,
+        ]));
     }
 }
