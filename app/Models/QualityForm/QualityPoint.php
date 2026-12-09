@@ -2,6 +2,7 @@
 
 namespace App\Models\QualityForm;
 
+use App\Models\Concerns\Auditable;
 use App\Models\Department;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
@@ -12,6 +13,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /** A station on the production line where operators record quality checks. */
 class QualityPoint extends Model
 {
+    use Auditable;
+
     protected $fillable = [
         'code',
         'name',

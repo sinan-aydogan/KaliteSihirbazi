@@ -1,4 +1,5 @@
 <script setup>
+import AuditTrailButton from "@/Components/AuditTrail/AuditTrailButton.vue";
 import AppLayout from "@/Layouts/AppLayout.vue";
 import {router, useForm} from "@inertiajs/vue3";
 
@@ -84,6 +85,7 @@ const handleDelete = () => {
 
   <app-layout :title="measurementDevice.code + ' ' + measurementDevice.type.name">
     <template #actionArea>
+      <audit-trail-button v-if="measurementDevice?.id" model="measurement-device" :id="measurementDevice.id"/>
       <help-button title="Cihaz Detayı — Nasıl Çalışır?" subtitle="Cihaz bilgisi ve kalibrasyon takibi buradan yönetilir">
         <p><strong>Cihaz Bilgisi:</strong> Cihazın tipi, markası/modeli, seri numarası, satın alma bilgileri ve cihazdan/kalibrasyonundan sorumlu kişiler burada tutulur.</p>
         <p><strong>Kalibrasyon Görevleri:</strong> Bu cihaz için planlanan her kalibrasyon (planlanan tarih, kalibrasyon firması, ücret) ayrı bir görev olarak kaydedilir. Bir görevi düzenle ikonuyla açıp "Gerçekleşti mi?" ile tamamlandı olarak işaretleyebilir, sonucu (Uygun/Uygunsuz), rapor no ve sertifikayı girebilirsiniz — durum rozeti buna göre güncellenir.</p>

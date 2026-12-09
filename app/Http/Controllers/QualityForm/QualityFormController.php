@@ -6,6 +6,7 @@ use App\Enums\Document\DocumentVersionStatus;
 use App\Enums\QualityForm\FormFieldType;
 use App\Enums\QualityForm\RuleOperator;
 use App\Http\Controllers\Controller;
+use App\Models\AuditLog;
 use App\Models\Department;
 use App\Models\Document\Document;
 use App\Models\QualityForm\QualityForm;
@@ -101,9 +102,14 @@ class QualityFormController extends Controller
         ]);
 
         if ($procedures !== null || $request->has('procedure_ids')) {
+            $before = $qualityForm->procedures()->pluck('code')->all();
             $qualityForm->procedures()->sync(
                 collect($procedures ?? [])->values()->mapWithKeys(fn ($id, $i) => [$id => ['sort_order' => $i]])->all()
             );
+            $after = $qualityForm->procedures()->pluck('code')->all();
+            if ($before !== $after) {
+                AuditLog::record($qualityForm, 'procedures_updated', ['procedures' => $before], ['procedures' => $after]);
+            }
         }
 
         session()->flash('message', ['type' => 'success', 'content' => __('messages.qualityForm.updated')]);

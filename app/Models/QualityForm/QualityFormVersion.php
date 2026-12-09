@@ -3,6 +3,7 @@
 namespace App\Models\QualityForm;
 
 use App\Enums\QualityForm\QualityFormVersionStatus;
+use App\Models\Concerns\Auditable;
 use App\Models\Document\DocumentVersion;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
@@ -15,6 +16,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class QualityFormVersion extends Model
 {
+    use Auditable;
+
     protected $fillable = [
         'quality_form_id',
         'version',

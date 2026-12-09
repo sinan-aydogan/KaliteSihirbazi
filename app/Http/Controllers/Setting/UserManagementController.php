@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Setting;
 
 use App\Http\Controllers\Controller;
+use App\Models\AuditLog;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -37,7 +38,13 @@ class UserManagementController extends Controller
             'roles.*' => [Rule::exists(Role::class, 'name')],
         ]);
 
+        $before = $user->roles()->orderBy('name')->pluck('name')->all();
         $user->syncRoles($data['roles']);
+        $after = $user->roles()->orderBy('name')->pluck('name')->all();
+
+        if ($before !== $after) {
+            AuditLog::record($user, 'roles_updated', ['roles' => $before], ['roles' => $after]);
+        }
 
         return back(303);
     }

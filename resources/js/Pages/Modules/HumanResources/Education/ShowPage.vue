@@ -1,4 +1,5 @@
 <script setup>
+import AuditTrailButton from "@/Components/AuditTrail/AuditTrailButton.vue";
 import AppLayout from "@/Layouts/AppLayout.vue";
 import {ref} from "vue";
 import {router} from "@inertiajs/vue3";
@@ -160,6 +161,7 @@ const formatDuration = (minutes) => {
 <template>
     <app-layout :title="tm('title.showPage.title')" :sub-title="props.data.name">
         <template #actionArea>
+            <audit-trail-button v-if="data?.id" model="education" :id="data.id"/>
             <help-button title="Eğitim Detayı — Nasıl Çalışır?" subtitle="Durum, katılımcı ve eğitmen yönetimi">
                 <p><strong>Durum Rozeti:</strong> Bir eğitim varsayılan olarak "Planlandı" durumundadır. Düzenleme formundaki "Tamamlandı" ve "İptal Edildi" işaretleri birbirinden bağımsızdır — sistem ikisinin aynı anda işaretlenmesini engellemez, rozet önceliği önce iptali, sonra tamamlanmayı gösterir.</p>
                 <p><strong>Katılımcılar:</strong> Her katılımcı için üç ayrı bilgi tutulur: <strong>Katıldı mı</strong> (fiilen eğitime katıldı mı), <strong>Başarılı mı</strong> (eğitimi başarıyla tamamladı mı) ve 0-100 arası <strong>puan</strong>. Bu üçü birbirinden bağımsızdır; birini işaretlemek diğerini otomatik değiştirmez.</p>

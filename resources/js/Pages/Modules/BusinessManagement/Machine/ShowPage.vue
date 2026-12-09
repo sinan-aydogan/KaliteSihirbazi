@@ -1,4 +1,5 @@
 <script setup>
+import AuditTrailButton from "@/Components/AuditTrail/AuditTrailButton.vue";
 import AppLayout from "@/Layouts/AppLayout.vue";
 import {router} from "@inertiajs/vue3";
 
@@ -23,6 +24,7 @@ const handleDelete = () => {
 <template>
     <app-layout :title="data.name">
         <template #actionArea>
+            <audit-trail-button v-if="data?.id" model="machine" :id="data.id"/>
             <simple-button @click="handleDelete" color="red">
                 <font-awesome-icon icon="trash-can" class="mr-2"/>
                 <span v-text="tm('action.delete')"/>

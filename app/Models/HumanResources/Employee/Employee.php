@@ -2,6 +2,7 @@
 
 namespace App\Models\HumanResources\Employee;
 
+use App\Models\Concerns\Auditable;
 use App\Models\Department;
 use App\Models\HumanResources\JobDescription\JobDescriptionAssignment;
 use App\Models\User;
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
 
 class Employee extends Model
 {
-    use HasFactory;
+    use Auditable, HasFactory;
 
     /**
      * The attributes that are mass assignable.

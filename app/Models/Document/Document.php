@@ -3,6 +3,7 @@
 namespace App\Models\Document;
 
 use App\Enums\Document\DocumentVersionStatus;
+use App\Models\Concerns\Auditable;
 use App\Models\Concerns\HasTags;
 use App\Models\Department;
 use App\Models\User;
@@ -17,7 +18,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 
 class Document extends Model implements HasMedia
 {
-    use HasFactory;
+    use Auditable, HasFactory;
     use HasTags;
     use InteractsWithMedia;
 

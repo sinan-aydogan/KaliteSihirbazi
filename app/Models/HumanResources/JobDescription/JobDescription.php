@@ -2,6 +2,7 @@
 
 namespace App\Models\HumanResources\JobDescription;
 
+use App\Models\Concerns\Auditable;
 use App\Models\Department;
 use App\Models\HumanResources\Education\EducationType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class JobDescription extends Model
 {
-    use HasFactory, SoftDeletes;
+    use Auditable, HasFactory, SoftDeletes;
 
     /**
      * The attributes that are mass assignable.

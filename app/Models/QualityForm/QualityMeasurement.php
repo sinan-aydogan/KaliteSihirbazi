@@ -3,6 +3,7 @@
 namespace App\Models\QualityForm;
 
 use App\Enums\QualityForm\MeasurementStatus;
+use App\Models\Concerns\Auditable;
 use App\Models\Problem;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
@@ -22,6 +23,8 @@ use Illuminate\Support\Carbon;
  */
 class QualityMeasurement extends Model
 {
+    use Auditable;
+
     protected $fillable = [
         'quality_point_id',
         'quality_form_id',

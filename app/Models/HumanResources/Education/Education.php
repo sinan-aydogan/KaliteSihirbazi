@@ -3,6 +3,7 @@
 namespace App\Models\HumanResources\Education;
 
 use App\Models\Capa;
+use App\Models\Concerns\Auditable;
 use App\Models\Problem;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -16,7 +17,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 
 class Education extends Model implements HasMedia
 {
-    use HasFactory, InteractsWithMedia, SoftDeletes;
+    use Auditable, HasFactory, InteractsWithMedia, SoftDeletes;
 
     protected $table = 'education';
 

@@ -1,4 +1,5 @@
 <script setup>
+import AuditTrailButton from "@/Components/AuditTrail/AuditTrailButton.vue";
 import AppLayout from "@/Layouts/AppLayout.vue";
 import {computed, reactive, ref} from "vue"
 import {useForm, router} from "@inertiajs/vue3";
@@ -216,6 +217,7 @@ const submitFinding = async () => {
 <template>
     <app-layout :title="tm('title.showPage.title') + ' — ' + audit.code" :sub-title="tm('title.showPage.subTitle')">
         <template #actionArea>
+            <audit-trail-button v-if="audit?.id" model="audit" :id="audit.id"/>
             <help-button title="Denetim Detayı — Nasıl Çalışır?" subtitle="Bir denetimin tüm yaşam döngüsünü buradan yönetirsiniz">
                 <p><strong>Durum akışı:</strong> Planlandı → (Başlat) → Devam Ediyor → (Tamamla) → Tamamlandı. İstenen her aşamada "İptal Et" ile denetim iptal edilebilir.</p>
                 <p><strong>Soru Listeleri (Checklist):</strong> Denetim oluşturulurken bir şablon seçilmediyse, "Devam Ediyor" durumundayken "Soru Listesi Ekle" ile sonradan da eklenebilir. Her soru kendi cevap tipine göre farklı bir kontrol gösterir: Uygunluk (Uygun/Uygunsuz/Kapsam Dışı/Gözlem), Evet/Hayır, 1-5 Puanlama, Sayısal Ölçüm, Serbest Metin veya Kanıt/Fotoğraf Yükleme.</p>

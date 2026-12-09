@@ -1,4 +1,5 @@
 <script setup>
+import AuditTrailButton from "@/Components/AuditTrail/AuditTrailButton.vue";
 import AppLayout from "@/Layouts/AppLayout.vue";
 import {computed, ref} from "vue"
 import {useForm, router} from "@inertiajs/vue3";
@@ -114,6 +115,7 @@ const deleteFinding = (findingId) => {
 <template>
     <app-layout :title="tm('title.showPage.title') + ' — ' + audit.code" :sub-title="tm('title.showPage.subTitle')">
         <template #actionArea>
+            <audit-trail-button v-if="audit?.id" model="five-s-audit" :id="audit.id"/>
             <help-button title="5S Denetimi Detayı — Nasıl Çalışır?" subtitle="Puanlar ve bulgular">
                 <p>Puanı düşük bir kriter için <strong>bulgu ekleyip</strong> sorumlu ve son tarih atayabilirsiniz; çözüldüğünde "Çözüldü Olarak İşaretle" ile kapatılır.</p>
             </help-button>

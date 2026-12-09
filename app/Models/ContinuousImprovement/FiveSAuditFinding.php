@@ -4,6 +4,7 @@ namespace App\Models\ContinuousImprovement;
 
 use App\Enums\FiveSCriterion;
 use App\Enums\ImprovementFindingStatus;
+use App\Models\Concerns\Auditable;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -11,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class FiveSAuditFinding extends Model
 {
-    use HasFactory;
+    use Auditable, HasFactory;
 
     protected $fillable = [
         'five_s_audit_id',

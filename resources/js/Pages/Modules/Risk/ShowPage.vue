@@ -1,4 +1,5 @@
 <script setup>
+import AuditTrailButton from "@/Components/AuditTrail/AuditTrailButton.vue";
 import AppLayout from "@/Layouts/AppLayout.vue";
 import {computed, ref, watch} from "vue"
 import {useForm, router} from "@inertiajs/vue3";
@@ -277,6 +278,7 @@ const submitRealization = async () => {
 <template>
     <app-layout :title="tm('title.showPage.title') + ' — ' + risk.code" :sub-title="tm('title.showPage.subTitle')">
         <template #actionArea>
+            <audit-trail-button v-if="risk?.id" model="risk" :id="risk.id"/>
             <help-button title="Risk Detayı — Nasıl Çalışır?" subtitle="Bir riskin tüm yaşam döngüsünü buradan yönetirsiniz">
                 <p><strong>Durum akışı:</strong> Tanımlandı → (Analize Başla) → Analiz Ediliyor → (bir önlem eklendiğinde otomatik) Önlem Planlandı → (bir önlem "Devam Ediyor" yapıldığında otomatik) Önlem Uygulanıyor → (bir gözden geçirme tamamlandığında otomatik) İzleniyor.</p>
                 <p><strong>Önlemler</strong>, riski azaltmak için planladığınız somut aksiyonlardır. Her önlemi tamamladığınızda, o önlemin riski gerçekten azaltmadaki <strong>etkinliğini</strong> (Etkisiz/Kısmen Etkili/Etkili) de derecelendirebilirsiniz.</p>

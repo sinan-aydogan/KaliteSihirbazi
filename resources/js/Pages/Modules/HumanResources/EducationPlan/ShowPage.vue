@@ -1,4 +1,5 @@
 <script setup>
+import AuditTrailButton from "@/Components/AuditTrail/AuditTrailButton.vue";
 import AppLayout from "@/Layouts/AppLayout.vue";
 import {Link, router} from "@inertiajs/vue3";
 
@@ -35,6 +36,7 @@ const formatDate = (date) => {
 <app-layout :title="data.name">
 
   <template #actionArea>
+    <audit-trail-button v-if="data?.id" model="education-plan" :id="data.id"/>
     <help-button title="Eğitim Planı — Nasıl Çalışır?" subtitle="Plan ile eğitimler arası ilişki">
       <p>Bir <strong>Eğitim Planı</strong>, belirli bir tarih aralığını (başlangıç-bitiş) kapsayan bir gruplama kaydıdır. Tekil <strong>Eğitim</strong> kayıtları oluşturulurken bir plana bağlanır; bu sayfada o plana bağlı tüm eğitimler listelenir.</p>
       <p>Yeni bir eğitim eklemek için "Eğitimler" listesindeki butonla eğitim listesine gidip oradan planı seçerek oluşturursunuz — eğitim ekleme işlemi bu sayfadan değil, Eğitimler modülünden yapılır.</p>

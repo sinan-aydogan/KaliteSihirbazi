@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\CapaStatus;
 use App\Enums\CapaType;
+use App\Models\Concerns\Auditable;
 use App\Models\HumanResources\Education\Education;
 use App\Traits\HasSequentialCode;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Capa extends Model
 {
-    use HasFactory, HasSequentialCode;
+    use Auditable, HasFactory, HasSequentialCode;
 
     protected $fillable = [
         'problem_id',

@@ -355,7 +355,9 @@
         "manageRoles": "Manage Roles",
         "noRole": "No role assigned",
         "tagManagement": "Tag Management",
-        "tagManagementDesc": "Management of tag types and tags"
+        "tagManagementDesc": "Management of tag types and tags",
+        "auditTrail": "Audit Trail",
+        "auditTrailDesc": "Who changed what, and when"
     },
     "tagManagement": {
         "typeName": "Type Name",
@@ -502,5 +504,33 @@
             "search": "Search...",
             "noResults": "No results found"
         }
+    },
+    "auditTrail": {
+        "title": "Record History",
+        "subTitle": "Changes made to this record and its related records",
+        "button": "Record History",
+        "empty": "No recorded changes yet.",
+        "field": "Field",
+        "old": "Old value",
+        "new": "New value",
+        "reason": "Reason",
+        "loadMore": "Older entries",
+        "pageTitle": "Audit Trail",
+        "pageSubTitle": "Who changed what, and when",
+        "recordType": "Record type",
+        "recordId": "Record no",
+        "user": "User",
+        "event": "Action",
+        "from": "From",
+        "to": "To",
+        "date": "Date",
+        "record": "Record",
+        "changes": "Changes",
+        "filter": "Filter",
+        "clear": "Clear",
+        "total": "{total} entries",
+        "moreFields": "+{count} more fields",
+        "showAll": "Show all",
+        "loadError": "Could not load the record history."
     }
 }

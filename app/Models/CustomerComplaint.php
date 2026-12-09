@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\ComplaintChannel;
 use App\Enums\CustomerComplaintStatus;
 use App\Enums\ProblemSeverity;
+use App\Models\Concerns\Auditable;
 use App\Traits\HasSequentialCode;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class CustomerComplaint extends Model
 {
-    use HasFactory, HasSequentialCode;
+    use Auditable, HasFactory, HasSequentialCode;
 
     protected $fillable = [
         'customer_id',

@@ -1,4 +1,5 @@
 <script setup>
+import AuditTrailButton from "@/Components/AuditTrail/AuditTrailButton.vue";
 import AppLayout from "@/Layouts/AppLayout.vue";
 import SimpleButton from "@/Components/Button/SimpleButton.vue";
 import StatusBadge from "../Components/StatusBadge.vue";
@@ -48,6 +49,7 @@ const back = () => window.history.length > 1 ? window.history.back() : null
 <template>
     <app-layout :title="tm('title.measurement')" :sub-title="`${measurement.form.code} · ${measurement.form.name}`">
         <template #actionArea>
+            <audit-trail-button v-if="measurement?.id" model="quality-measurement" :id="measurement.id"/>
             <simple-button v-if="canOpenProblem || measurement.problems.length" :color="measurement.problems.length ? 'blue' : 'red'"
                            :loading="opening" @click="openProblem">
                 <font-awesome-icon icon="triangle-exclamation" class="mr-2"/>

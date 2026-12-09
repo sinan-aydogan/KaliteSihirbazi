@@ -1,4 +1,5 @@
 <script setup>
+import AuditTrailButton from "@/Components/AuditTrail/AuditTrailButton.vue";
 import AppLayout from "@/Layouts/AppLayout.vue";
 import {Link, router} from "@inertiajs/vue3";
 
@@ -47,6 +48,7 @@ const hasTravel = () => Array.isArray(props.data.travel_status) && props.data.tr
 <template>
   <app-layout :title="data.name" :sub-title="data.code">
     <template #actionArea>
+      <audit-trail-button v-if="data?.id" model="job-description" :id="data.id"/>
       <help-button title="Görev Tanımı — Nasıl Çalışır?" subtitle="Bölümler ve kadro tipi">
         <p>Bir görev tanımı yalnızca isim ve departmandan ibaret değildir — <strong>Sorumluluklar, Yetkiler, Gereklilikler, Yetenekler, Çalışma Koşulları/Ekipmanları/Saatleri, Fazla Mesai ve Seyahat Durumu</strong> gibi bölümler oluşturulurken serbestçe eklenir. Bir görev tanımında hangi bölümlerin bulunacağı zorunlu değildir; eklenmeyen bir bölüm bu sayfada hiç görünmez.</p>
         <p><strong>Kadro Tipi</strong> (Beyaz Yaka / Mavi Yaka) ve <strong>Durum</strong> (Aktif/Pasif) sadece sınıflandırma amaçlıdır — pasif bir görev tanımı silinmiş sayılmaz, listede görünmeye devam eder.</p>

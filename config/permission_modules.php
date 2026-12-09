@@ -104,4 +104,6 @@ return [
     'tag-type' => 'Etiket Yönetimi',
     'role' => 'Roller',
     'user' => 'Kullanıcılar',
+    // Every recorded change in the system (who, when, old/new value, reason)
+    'audit-trail' => 'Denetim İzi',
 ];

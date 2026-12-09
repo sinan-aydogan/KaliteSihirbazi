@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Setting;
 
 use App\Http\Controllers\Controller;
+use App\Models\AuditLog;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -42,8 +43,11 @@ class RoleController extends Controller
     {
         $data = $this->validated($request);
 
+        /** @var Role $role */
         $role = Role::create(['name' => $data['name']]);
         $role->syncPermissions($data['permissions']);
+
+        AuditLog::record($role, 'created', null, $this->auditState($role));
 
         return back(303);
     }
@@ -53,9 +57,16 @@ class RoleController extends Controller
         abort_if(in_array($role->name, self::PROTECTED_ROLES, true), 403);
 
         $data = $this->validated($request, $role);
+        $before = $this->auditState($role);
 
         $role->update(['name' => $data['name']]);
         $role->syncPermissions($data['permissions']);
+
+        $after = $this->auditState($role->refresh());
+        $changed = array_keys(array_filter($after, fn ($value, $key) => $value !== $before[$key], ARRAY_FILTER_USE_BOTH));
+        if ($changed) {
+            AuditLog::record($role, 'updated', array_intersect_key($before, array_flip($changed)), array_intersect_key($after, array_flip($changed)));
+        }
 
         return back(303);
     }
@@ -64,9 +75,19 @@ class RoleController extends Controller
     {
         abort_if(in_array($role->name, self::PROTECTED_ROLES, true), 403);
 
+        AuditLog::record($role, 'deleted', $this->auditState($role));
         $role->delete();
 
         return back(303);
+    }
+
+    /** @return array<string, mixed> */
+    private function auditState(Role $role): array
+    {
+        return [
+            'name' => $role->name,
+            'permissions' => $role->permissions()->orderBy('name')->pluck('name')->values()->all(),
+        ];
     }
 
     private function validated(Request $request, ?Role $role = null): array

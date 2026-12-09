@@ -3,6 +3,7 @@
 namespace App\Models\MeasurementDevice\Calibration;
 
 use App\Models\CalibrationTechnician;
+use App\Models\Concerns\Auditable;
 use App\Models\MeasurementDevice\MeasurementDevice;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -15,7 +16,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 
 class MeasurementDeviceCalibrationTask extends Model implements HasMedia
 {
-    use HasFactory, SoftDeletes, InteractsWithMedia;
+    use Auditable, HasFactory, InteractsWithMedia, SoftDeletes;
 
     public const RESULT_PASSED = 'passed';
 

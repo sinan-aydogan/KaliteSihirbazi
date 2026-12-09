@@ -2,6 +2,7 @@
 
 namespace App\Models\MeasurementDevice;
 
+use App\Models\Concerns\Auditable;
 use App\Models\Department;
 use App\Models\HumanResources\Employee\Employee;
 use App\Models\MeasurementDevice\Action\MeasurementDeviceAction;
@@ -18,7 +19,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class MeasurementDevice extends Model
 {
-    use HasAreas, HasFactory, HasOperatorAuthorizations, SoftDeletes;
+    use Auditable, HasAreas, HasFactory, HasOperatorAuthorizations, SoftDeletes;
 
     public const STATUS_ACTIVE = 'active';
 

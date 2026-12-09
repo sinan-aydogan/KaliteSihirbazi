@@ -1,4 +1,5 @@
 <script setup>
+import AuditTrailButton from "@/Components/AuditTrail/AuditTrailButton.vue";
 import AppLayout from "@/Layouts/AppLayout.vue";
 import {computed, ref} from "vue"
 import {useForm, router} from "@inertiajs/vue3";
@@ -108,6 +109,7 @@ const deleteFinding = (findingId) => {
 <template>
     <app-layout :title="tm('title.showPage.title') + ' — ' + walk.code" :sub-title="tm('title.showPage.subTitle')">
         <template #actionArea>
+            <audit-trail-button v-if="walk?.id" model="gemba-walk" :id="walk.id"/>
             <help-button title="Gemba Turu Detayı — Nasıl Çalışır?" subtitle="Gözlemler ve bulgular">
                 <p>Tur sırasında fark ettiğiniz sorunları <strong>bulgu</strong> olarak (İş Güvenliği/Kalite/Teslimat/Maliyet/Motivasyon/Diğer kategorisiyle) kaydedip sorumlu atayabilirsiniz.</p>
             </help-button>

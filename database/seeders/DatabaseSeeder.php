@@ -3,23 +3,25 @@
 namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
-use Database\Seeders\Warehouse\WarehouseSeeder;
-use Database\Seeders\Document\DocumentTypeSeeder;
-use Database\Seeders\Warehouse\WarehouseTypeSeeder;
-use Database\Seeders\HumanResources\Education\EducationSeeder;
-use Database\Seeders\MeasurementDevice\MeasurementDeviceSeeder;
-use Database\Seeders\BusinessManagement\Vehicle\VehicleTypeSeeder;
-use Database\Seeders\MeasurementDevice\MeasurementDeviceTypeSeeder;
+use App\Models\User;
+use App\Support\Audit\AuditContext;
+use Database\Seeders\Audit\AuditChecklistTemplateSeeder;
+use Database\Seeders\Audit\AuditDefinitionSeeder;
 use Database\Seeders\BusinessManagement\Vehicle\VehicleStatusSeeder;
+use Database\Seeders\BusinessManagement\Vehicle\VehicleTypeSeeder;
+use Database\Seeders\Capa\CapaProblemDemoSeeder;
+use Database\Seeders\CustomerComplaint\CustomerComplaintDemoSeeder;
+use Database\Seeders\Document\DocumentTypeSeeder;
+use Database\Seeders\HumanResources\Education\EducationSeeder;
 use Database\Seeders\HumanResources\JobDescription\JobDescriptionSeeder;
 use Database\Seeders\MeasurementDevice\Calibration\CalibrationFirmSeeder;
-use Database\Seeders\Capa\CapaProblemDemoSeeder;
-use Database\Seeders\Audit\AuditDefinitionSeeder;
-use Database\Seeders\Audit\AuditChecklistTemplateSeeder;
+use Database\Seeders\MeasurementDevice\MeasurementDeviceSeeder;
+use Database\Seeders\MeasurementDevice\MeasurementDeviceTypeSeeder;
 use Database\Seeders\Risk\RiskDefinitionSeeder;
 use Database\Seeders\Risk\RiskDemoSeeder;
-use Database\Seeders\CustomerComplaint\CustomerComplaintDemoSeeder;
+use Database\Seeders\Warehouse\WarehouseSeeder;
+use Database\Seeders\Warehouse\WarehouseTypeSeeder;
+use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -28,7 +30,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Models\User::factory(100)->create();
+        // Demo / initial data is not a user change: keep it out of the audit trail
+        AuditContext::withoutAuditing(fn () => $this->seedDatabase());
+    }
+
+    private function seedDatabase(): void
+    {
+        User::factory(100)->create();
 
         // \App\Models\User::factory()->create([
         //     'name' => 'Test User',

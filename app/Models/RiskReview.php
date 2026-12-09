@@ -5,13 +5,14 @@ namespace App\Models;
 use App\Enums\RiskLevel;
 use App\Enums\RiskReviewConclusion;
 use App\Enums\RiskReviewTrigger;
+use App\Models\Concerns\Auditable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class RiskReview extends Model
 {
-    use HasFactory;
+    use Auditable, HasFactory;
 
     protected $fillable = [
         'risk_id',

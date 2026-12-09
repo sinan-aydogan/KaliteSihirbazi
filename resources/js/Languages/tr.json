@@ -332,7 +332,9 @@
         "manageRoles": "Rolleri Yönet",
         "noRole": "Rol atanmamış",
         "tagManagement": "Etiket Yönetimi",
-        "tagManagementDesc": "Etiket tiplerinin ve etiketlerin yönetimi"
+        "tagManagementDesc": "Etiket tiplerinin ve etiketlerin yönetimi",
+        "auditTrail": "Denetim İzi",
+        "auditTrailDesc": "Sistemde kim, ne zaman, neyi değiştirdi"
     },
     "tagManagement": {
         "typeName": "Tip Adı",
@@ -473,5 +475,33 @@
             "selectSupervisor": "Depo Yöneticisi Seçiniz",
             "updateSuccessfully": "Depo başarıyla güncellendi"
         }
+    },
+    "auditTrail": {
+        "title": "Kayıt Geçmişi",
+        "subTitle": "Bu kayıtta ve bağlı kayıtlarında yapılan değişiklikler",
+        "button": "Kayıt Geçmişi",
+        "empty": "Henüz kayıtlı bir değişiklik yok.",
+        "field": "Alan",
+        "old": "Eski değer",
+        "new": "Yeni değer",
+        "reason": "Gerekçe",
+        "loadMore": "Daha eski kayıtlar",
+        "pageTitle": "Denetim İzi",
+        "pageSubTitle": "Sistemde kim, ne zaman, neyi değiştirdi",
+        "recordType": "Kayıt tipi",
+        "recordId": "Kayıt no",
+        "user": "Kullanıcı",
+        "event": "İşlem",
+        "from": "Başlangıç",
+        "to": "Bitiş",
+        "date": "Tarih",
+        "record": "Kayıt",
+        "changes": "Değişiklikler",
+        "filter": "Filtrele",
+        "clear": "Temizle",
+        "total": "{total} kayıt",
+        "moreFields": "+{count} alan daha",
+        "showAll": "Tümünü göster",
+        "loadError": "Kayıt geçmişi yüklenemedi."
     }
 }

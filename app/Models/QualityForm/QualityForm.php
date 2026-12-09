@@ -3,6 +3,7 @@
 namespace App\Models\QualityForm;
 
 use App\Enums\QualityForm\QualityFormVersionStatus;
+use App\Models\Concerns\Auditable;
 use App\Models\Department;
 use App\Models\Document\Document;
 use App\Models\User;
@@ -14,6 +15,8 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class QualityForm extends Model
 {
+    use Auditable;
+
     protected $fillable = [
         'code',
         'name',

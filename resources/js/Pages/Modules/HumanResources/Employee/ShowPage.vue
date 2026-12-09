@@ -1,4 +1,5 @@
 <script setup>
+import AuditTrailButton from "@/Components/AuditTrail/AuditTrailButton.vue";
 import AppLayout from "@/Layouts/AppLayout.vue";
 import {Link, router } from "@inertiajs/vue3";
 
@@ -61,6 +62,7 @@ const handleDelete = () => {
 
   <app-layout :title="employee.name">
     <template #actionArea>
+      <audit-trail-button v-if="employee?.id" model="employee" :id="employee.id"/>
       <help-button title="Personel Detayı — Nasıl Çalışır?" subtitle="Durum, kariyer yolu ve sekmeler arası ayrım">
         <p><strong>Durum:</strong> "Çalışıyor" dışındaki her durumda (Ayrıldı/Emekli/İşten Çıkarıldı) bir <strong>Ayrılış Tarihi</strong> istenir. <strong>Ayrılış Detayı</strong> (serbest metin sebep) yalnızca Ayrıldı veya İşten Çıkarıldı durumunda görünür — Emeklilik için ayrı bir sebep girilmez.</p>
         <p><strong>Acil Durum Kişileri:</strong> Kişisel Bilgiler sekmesinde eklenen/silinen acil durum kişileri, sekmenin kendi "Güncelle" butonuna basılana kadar kaydedilmez — listeye eklemek anlık bir sunucu kaydı değildir.</p>

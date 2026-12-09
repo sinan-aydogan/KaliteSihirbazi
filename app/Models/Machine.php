@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Auditable;
 use App\Models\HumanResources\Employee\Employee;
 use App\Traits\HasAreas;
 use App\Traits\HasOperatorAuthorizations;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Machine extends Model
 {
-    use HasAreas, HasFactory, HasOperatorAuthorizations, SoftDeletes;
+    use Auditable, HasAreas, HasFactory, HasOperatorAuthorizations, SoftDeletes;
 
     protected $fillable = [
         'code',

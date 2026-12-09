@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../wayfinder'
 /**
 * @see \App\Http\Controllers\Setting\UserManagementController::index
- * @see app/Http/Controllers/Setting/UserManagementController.php:16
+ * @see app/Http/Controllers/Setting/UserManagementController.php:17
  * @route '/settings/users'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Setting\UserManagementController::index
- * @see app/Http/Controllers/Setting/UserManagementController.php:16
+ * @see app/Http/Controllers/Setting/UserManagementController.php:17
  * @route '/settings/users'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Setting\UserManagementController::index
- * @see app/Http/Controllers/Setting/UserManagementController.php:16
+ * @see app/Http/Controllers/Setting/UserManagementController.php:17
  * @route '/settings/users'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Setting\UserManagementController::index
- * @see app/Http/Controllers/Setting/UserManagementController.php:16
+ * @see app/Http/Controllers/Setting/UserManagementController.php:17
  * @route '/settings/users'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Setting\UserManagementController::index
- * @see app/Http/Controllers/Setting/UserManagementController.php:16
+ * @see app/Http/Controllers/Setting/UserManagementController.php:17
  * @route '/settings/users'
  */
     const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -54,7 +54,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Setting\UserManagementController::index
- * @see app/Http/Controllers/Setting/UserManagementController.php:16
+ * @see app/Http/Controllers/Setting/UserManagementController.php:17
  * @route '/settings/users'
  */
         indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -63,7 +63,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Setting\UserManagementController::index
- * @see app/Http/Controllers/Setting/UserManagementController.php:16
+ * @see app/Http/Controllers/Setting/UserManagementController.php:17
  * @route '/settings/users'
  */
         indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -79,7 +79,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\Setting\UserManagementController::updateRoles
- * @see app/Http/Controllers/Setting/UserManagementController.php:33
+ * @see app/Http/Controllers/Setting/UserManagementController.php:34
  * @route '/settings/users/{user}/roles'
  */
 export const updateRoles = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -94,7 +94,7 @@ updateRoles.definition = {
 
 /**
 * @see \App\Http\Controllers\Setting\UserManagementController::updateRoles
- * @see app/Http/Controllers/Setting/UserManagementController.php:33
+ * @see app/Http/Controllers/Setting/UserManagementController.php:34
  * @route '/settings/users/{user}/roles'
  */
 updateRoles.url = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -127,7 +127,7 @@ updateRoles.url = (args: { user: number | { id: number } } | [user: number | { i
 
 /**
 * @see \App\Http\Controllers\Setting\UserManagementController::updateRoles
- * @see app/Http/Controllers/Setting/UserManagementController.php:33
+ * @see app/Http/Controllers/Setting/UserManagementController.php:34
  * @route '/settings/users/{user}/roles'
  */
 updateRoles.put = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -137,7 +137,7 @@ updateRoles.put = (args: { user: number | { id: number } } | [user: number | { i
 
     /**
 * @see \App\Http\Controllers\Setting\UserManagementController::updateRoles
- * @see app/Http/Controllers/Setting/UserManagementController.php:33
+ * @see app/Http/Controllers/Setting/UserManagementController.php:34
  * @route '/settings/users/{user}/roles'
  */
     const updateRolesForm = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -152,7 +152,7 @@ updateRoles.put = (args: { user: number | { id: number } } | [user: number | { i
 
             /**
 * @see \App\Http\Controllers\Setting\UserManagementController::updateRoles
- * @see app/Http/Controllers/Setting/UserManagementController.php:33
+ * @see app/Http/Controllers/Setting/UserManagementController.php:34
  * @route '/settings/users/{user}/roles'
  */
         updateRolesForm.put = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

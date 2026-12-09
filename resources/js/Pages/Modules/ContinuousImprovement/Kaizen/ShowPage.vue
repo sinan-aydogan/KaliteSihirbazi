@@ -1,4 +1,5 @@
 <script setup>
+import AuditTrailButton from "@/Components/AuditTrail/AuditTrailButton.vue";
 import AppLayout from "@/Layouts/AppLayout.vue";
 import {computed, ref} from "vue"
 import {useForm, router} from "@inertiajs/vue3";
@@ -139,6 +140,7 @@ const submitImplement = () => {
 <template>
     <app-layout :title="tm('title.showPage.title') + ' — ' + suggestion.code" :sub-title="tm('title.showPage.subTitle')">
         <template #actionArea>
+            <audit-trail-button v-if="suggestion?.id" model="kaizen-suggestion" :id="suggestion.id"/>
             <help-button title="Kaizen Önerisi Detayı — Nasıl Çalışır?" subtitle="Önerinin değerlendirme ve uygulama süreci">
                 <p><strong>Durum akışı:</strong> Gönderildi → Değerlendiriliyor → Onaylandı/Reddedildi → (onaylandıysa) Uygulanıyor → Uygulandı → Kapatıldı.</p>
                 <p><strong>PDCA döngüsü:</strong> Uygulamaya başlarken Planla (P) ve Uygula (D) notları, uygulandı işaretlenirken Kontrol Et (C) ve Önlem Al (A) notları kaydedilir — kaizen'in çalışma yöntemi budur.</p>

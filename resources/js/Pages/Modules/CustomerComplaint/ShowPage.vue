@@ -1,4 +1,5 @@
 <script setup>
+import AuditTrailButton from "@/Components/AuditTrail/AuditTrailButton.vue";
 import AppLayout from "@/Layouts/AppLayout.vue";
 import {computed, ref} from "vue"
 import {useForm, router} from "@inertiajs/vue3";
@@ -182,6 +183,7 @@ const submitRootCause = async () => {
 <template>
     <app-layout :title="tm('title.showPage.title') + ' — ' + complaint.code" :sub-title="tm('title.showPage.subTitle')">
         <template #actionArea>
+            <audit-trail-button v-if="complaint?.id" model="customer-complaint" :id="complaint.id"/>
             <help-button title="Şikayet Detayı — Nasıl Çalışır?" subtitle="Bir şikayetin tüm yaşam döngüsünü buradan yönetirsiniz">
                 <p><strong>Durum akışı:</strong> Alındı → (İlk Yanıtı Kaydet) → İnceleniyor → (Çözüldü Olarak İşaretle) → Çözüldü → (Müşteriye Bildir ve Kapat) → Kapatıldı.</p>
                 <p><strong>Kaynak:</strong> Bu şikayet İç, Müşteri, Tedarikçi veya Dağıtıcı kaynaklı olabilir — kaynağa göre ilgili taraf bilgisi (Müşteri/Tedarikçi/Dağıtıcı) değişir. Kaynak ve Konu listeleri Modül Ayarları'ndan yönetilir.</p>

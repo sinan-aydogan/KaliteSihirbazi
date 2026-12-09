@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\Document\DocumentAuthorityRole;
+use App\Models\Concerns\Auditable;
 use App\Models\Document\DistributionPoint;
 use App\Models\Document\DocumentType;
 use App\Models\Document\DocumentTypeAuthority;
@@ -27,7 +28,7 @@ use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable implements HasMedia
 {
-    use HasApiTokens;
+    use Auditable, HasApiTokens;
 
     /** @use HasFactory<UserFactory> */
     use HasFactory;

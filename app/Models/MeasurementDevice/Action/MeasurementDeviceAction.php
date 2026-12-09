@@ -2,6 +2,7 @@
 
 namespace App\Models\MeasurementDevice\Action;
 
+use App\Models\Concerns\Auditable;
 use App\Models\MeasurementDevice\MeasurementDevice;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -11,7 +12,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class MeasurementDeviceAction extends Model
 {
-    use HasFactory;
+    use Auditable, HasFactory;
     use SoftDeletes;
 
     protected $fillable = [

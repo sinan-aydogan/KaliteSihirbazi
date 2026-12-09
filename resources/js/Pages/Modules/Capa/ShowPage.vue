@@ -1,4 +1,5 @@
 <script setup>
+import AuditTrailButton from "@/Components/AuditTrail/AuditTrailButton.vue";
 import AppLayout from "@/Layouts/AppLayout.vue";
 import {computed, ref} from "vue"
 import {useForm, router} from "@inertiajs/vue3";
@@ -242,6 +243,7 @@ const submitRaiseTraining = async () => {
 <template>
     <app-layout :title="tm('title.showPage.title') + ' — ' + capa.code" :sub-title="tm('title.showPage.subTitle')">
         <template #actionArea>
+            <audit-trail-button v-if="capa?.id" model="capa" :id="capa.id"/>
             <help-button title="DÖF Detayı — Nasıl Çalışır?" subtitle="Aksiyon planı, doğrulama ve durum akışını buradan yönetin">
                 <p><strong>Aksiyon Planı:</strong> Bir DÖF, kök nedeni ortadan kaldırmak için bir veya birden çok aksiyondan oluşur. İlk aksiyon eklendiğinde DÖF otomatik olarak "Aksiyon Planlandı" durumuna, ilk aksiyon başlatıldığında ise "Devam Ediyor" durumuna geçer.</p>
                 <p><strong>Doğrulamaya Gönder:</strong> Tüm aksiyonlar tamamlanmadan DÖF doğrulamaya gönderilemez. Doğrulama, aksiyonların kök nedeni gerçekten ortadan kaldırıp kaldırmadığını (etkinliğini) kontrol eden ayrı bir adımdır.</p>

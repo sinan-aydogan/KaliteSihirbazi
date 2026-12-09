@@ -1,0 +1,82 @@
+<?php
+
+use App\Models;
+use Spatie\Permission\Models\Role;
+
+/*
+ * General audit trail (see App\Models\Concerns\Auditable).
+ *
+ * `models` lists every audited record type:
+ *   alias  – short name used in URLs (audit-trail/{alias}/{id})
+ *   label  – shown in the history ("Uygunsuzluk", "DÖF Aksiyonu")
+ *   module – permission module whose ".view" lets a user read the history
+ *   parent – (child records) relation path to the record whose history the
+ *            change belongs to, e.g. a CAPA action appears in its CAPA's history
+ *
+ * A model gets audited by using the Auditable trait AND being listed here.
+ */
+return [
+    // Never stored: noise or secrets
+    'exclude' => [
+        'created_at', 'updated_at', 'deleted_at', 'password', 'remember_token',
+        'two_factor_secret', 'two_factor_recovery_codes', 'two_factor_confirmed_at',
+    ],
+
+    'models' => [
+        // CAPA system
+        Models\Problem::class => ['alias' => 'problem', 'label' => 'Uygunsuzluk', 'module' => 'problem'],
+        Models\Capa::class => ['alias' => 'capa', 'label' => 'DÖF', 'module' => 'capa'],
+        Models\CapaAction::class => ['alias' => 'capa-action', 'label' => 'DÖF Aksiyonu', 'module' => 'capa', 'parent' => 'capa'],
+        Models\CapaVerification::class => ['alias' => 'capa-verification', 'label' => 'DÖF Etkinlik Doğrulaması', 'module' => 'capa', 'parent' => 'capa'],
+
+        // Risk
+        Models\Risk::class => ['alias' => 'risk', 'label' => 'Risk', 'module' => 'risk'],
+        Models\RiskControl::class => ['alias' => 'risk-control', 'label' => 'Risk Kontrolü', 'module' => 'risk', 'parent' => 'risk'],
+        Models\RiskReview::class => ['alias' => 'risk-review', 'label' => 'Risk Gözden Geçirmesi', 'module' => 'risk', 'parent' => 'risk'],
+
+        // Audits and certification
+        Models\Audit::class => ['alias' => 'audit', 'label' => 'Denetim', 'module' => 'audit'],
+        Models\AuditChecklistAnswer::class => ['alias' => 'audit-answer', 'label' => 'Denetim Sorusu Cevabı', 'module' => 'audit', 'parent' => 'checklist.audit'],
+        Models\Certificate::class => ['alias' => 'certificate', 'label' => 'Sertifika', 'module' => 'certificate'],
+
+        // Customers and suppliers
+        Models\CustomerComplaint::class => ['alias' => 'customer-complaint', 'label' => 'Müşteri Şikayeti', 'module' => 'customer-complaint'],
+        Models\Customer::class => ['alias' => 'customer', 'label' => 'Müşteri', 'module' => 'customer'],
+        Models\Supplier::class => ['alias' => 'supplier', 'label' => 'Tedarikçi', 'module' => 'supplier'],
+
+        // Documents
+        Models\Document\Document::class => ['alias' => 'document', 'label' => 'Doküman', 'module' => 'document'],
+        Models\Document\DocumentVersion::class => ['alias' => 'document-version', 'label' => 'Doküman Revizyonu', 'module' => 'document', 'parent' => 'document'],
+
+        // Measurement devices and calibration
+        Models\MeasurementDevice\MeasurementDevice::class => ['alias' => 'measurement-device', 'label' => 'Ölçüm Cihazı', 'module' => 'measurement-device'],
+        Models\MeasurementDevice\Calibration\MeasurementDeviceCalibrationTask::class => ['alias' => 'calibration-task', 'label' => 'Kalibrasyon Emri', 'module' => 'measurement-device', 'parent' => 'device'],
+        Models\MeasurementDevice\Action\MeasurementDeviceAction::class => ['alias' => 'measurement-device-action', 'label' => 'Cihaz Aksiyonu', 'module' => 'measurement-device', 'parent' => 'device'],
+
+        // Production quality
+        Models\QualityForm\QualityForm::class => ['alias' => 'quality-form', 'label' => 'Kalite Formu', 'module' => 'quality-form'],
+        Models\QualityForm\QualityFormVersion::class => ['alias' => 'quality-form-version', 'label' => 'Form Sürümü', 'module' => 'quality-form', 'parent' => 'form'],
+        Models\QualityForm\QualityPoint::class => ['alias' => 'quality-point', 'label' => 'Kalite Noktası', 'module' => 'quality-point'],
+        Models\QualityForm\QualityMeasurement::class => ['alias' => 'quality-measurement', 'label' => 'Ölçüm Kaydı', 'module' => 'quality-measurement'],
+
+        // Organisation and people
+        Models\Department::class => ['alias' => 'department', 'label' => 'Departman', 'module' => 'department'],
+        Models\Machine::class => ['alias' => 'machine', 'label' => 'Makine', 'module' => 'machine'],
+        Models\HumanResources\Employee\Employee::class => ['alias' => 'employee', 'label' => 'Çalışan', 'module' => 'employee'],
+        Models\HumanResources\JobDescription\JobDescription::class => ['alias' => 'job-description', 'label' => 'Görev Tanımı', 'module' => 'job-description'],
+        Models\HumanResources\Education\Education::class => ['alias' => 'education', 'label' => 'Eğitim', 'module' => 'education'],
+        Models\HumanResources\Education\EducationPlan::class => ['alias' => 'education-plan', 'label' => 'Eğitim Planı', 'module' => 'education-plan'],
+        Models\EquipmentOperatorAuthorization::class => ['alias' => 'operator-authorization', 'label' => 'Ekipman Operatör Yetkisi', 'module' => 'employee'],
+        Models\User::class => ['alias' => 'user', 'label' => 'Kullanıcı', 'module' => 'user'],
+
+        // Continuous improvement
+        Models\ContinuousImprovement\KaizenSuggestion::class => ['alias' => 'kaizen-suggestion', 'label' => 'Kaizen Önerisi', 'module' => 'kaizen-suggestion'],
+        Models\ContinuousImprovement\FiveSAudit::class => ['alias' => 'five-s-audit', 'label' => '5S Denetimi', 'module' => 'five-s-audit'],
+        Models\ContinuousImprovement\FiveSAuditFinding::class => ['alias' => 'five-s-finding', 'label' => '5S Bulgusu', 'module' => 'five-s-audit', 'parent' => 'audit'],
+        Models\ContinuousImprovement\GembaWalk::class => ['alias' => 'gemba-walk', 'label' => 'Gemba Yürüyüşü', 'module' => 'gemba-walk'],
+        Models\ContinuousImprovement\GembaWalkFinding::class => ['alias' => 'gemba-finding', 'label' => 'Gemba Bulgusu', 'module' => 'gemba-walk', 'parent' => 'walk'],
+
+        // Access control (recorded by the role screens, not by the trait)
+        Role::class => ['alias' => 'role', 'label' => 'Rol', 'module' => 'role'],
+    ],
+];

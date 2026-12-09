@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\RiskLevel;
 use App\Enums\RiskStatus;
 use App\Enums\RiskTreatmentStrategy;
+use App\Models\Concerns\Auditable;
 use App\Traits\HasSequentialCode;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Risk extends Model
 {
-    use HasFactory, HasSequentialCode;
+    use Auditable, HasFactory, HasSequentialCode;
 
     protected $fillable = [
         'title',

@@ -60,6 +60,12 @@ export default function () {
                                 type: "link",
                                 link: "role.index",
                             },
+                            {
+                                id: "au-am-at",
+                                label: t("settingMenu.auditTrail"),
+                                type: "link",
+                                link: "audit-trail.index",
+                            },
                         ],
                     },
                 ],

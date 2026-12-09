@@ -3,6 +3,7 @@
 namespace App\Models\ContinuousImprovement;
 
 use App\Models\Area;
+use App\Models\Concerns\Auditable;
 use App\Models\User;
 use App\Traits\HasSequentialCode;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class FiveSAudit extends Model
 {
-    use HasFactory, HasSequentialCode, SoftDeletes;
+    use Auditable, HasFactory, HasSequentialCode, SoftDeletes;
 
     protected $fillable = [
         'area_id',

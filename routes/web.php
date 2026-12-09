@@ -99,6 +99,7 @@ use App\Http\Controllers\RiskHazardClassController;
 use App\Http\Controllers\RiskReviewController;
 use App\Http\Controllers\RiskSettingController;
 use App\Http\Controllers\RiskWorkflowController;
+use App\Http\Controllers\Setting\AuditTrailController;
 use App\Http\Controllers\Setting\GlobalSettingController;
 use App\Http\Controllers\Setting\RoleController;
 use App\Http\Controllers\Setting\UserManagementController;
@@ -174,6 +175,9 @@ Route::middleware([
         Route::resource('role', RoleController::class)->only(['index', 'store', 'update', 'destroy'])->middleware('module.permission:role');
         Route::get('users', [UserManagementController::class, 'index'])->name('user-management.index')->middleware('module.permission:user,view');
         Route::put('users/{user}/roles', [UserManagementController::class, 'updateRoles'])->name('user-management.update-roles')->middleware('module.permission:user,update');
+        /* General audit trail: system-wide list, and one record's history (permission checked per record type) */
+        Route::get('audit-trail', [AuditTrailController::class, 'index'])->name('audit-trail.index')->middleware('module.permission:audit-trail,view');
+        Route::get('audit-trail/{model}/{id}', [AuditTrailController::class, 'show'])->name('audit-trail.show')->whereNumber('id');
     });
 
     /* Production quality forms, quality points and their measurement records */

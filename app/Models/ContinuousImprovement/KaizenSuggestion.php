@@ -3,6 +3,7 @@
 namespace App\Models\ContinuousImprovement;
 
 use App\Enums\KaizenSuggestionStatus;
+use App\Models\Concerns\Auditable;
 use App\Models\Department;
 use App\Models\User;
 use App\Traits\HasSequentialCode;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class KaizenSuggestion extends Model
 {
-    use HasFactory, HasSequentialCode, SoftDeletes;
+    use Auditable, HasFactory, HasSequentialCode, SoftDeletes;
 
     protected $fillable = [
         'title',

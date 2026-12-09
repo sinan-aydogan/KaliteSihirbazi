@@ -1,4 +1,5 @@
 <script setup>
+import AuditTrailButton from "@/Components/AuditTrail/AuditTrailButton.vue";
 import {computed, ref} from 'vue';
 import {Link, router} from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
@@ -59,6 +60,7 @@ const handleDelete = () => router.delete(route('department.destroy', props.depar
 <template>
     <AppLayout :title="department.name">
         <template #actionArea>
+            <audit-trail-button v-if="department?.id" model="department" :id="department.id"/>
             <SimpleButton @click="handleDelete" color="red">
                 <font-awesome-icon icon="trash-can" class="mr-2"/>
                 <span v-text="tm('action.delete')"/>

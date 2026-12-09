@@ -1,4 +1,5 @@
 <script setup>
+import AuditTrailButton from "@/Components/AuditTrail/AuditTrailButton.vue";
 import AppLayout from "@/Layouts/AppLayout.vue";
 import {computed, ref} from "vue"
 import {useForm, router} from "@inertiajs/vue3";
@@ -219,6 +220,7 @@ const submitRaiseTraining = async () => {
 <template>
     <app-layout :title="tm('title.showPage.title') + ' — ' + problem.code" :sub-title="tm('title.showPage.subTitle')">
         <template #actionArea>
+            <audit-trail-button v-if="problem?.id" model="problem" :id="problem.id"/>
             <help-button title="Uygunsuzluk Detayı — Nasıl Çalışır?" subtitle="Anlık aksiyon, DÖF ilişkisi ve durum akışını buradan yönetin">
                 <p><strong>Anlık Aksiyon (Düzeltme):</strong> Uygunsuzluk tespit edildiği anda, kök neden araştırması beklenmeden alınan ilk müdahaledir (örn. "etkilenen parti karantinaya alındı"). Bu, kök nedeni ortadan kaldırmaya yönelik DÖF'ten (Düzeltici/Önleyici Faaliyet) farklıdır ve durum akışından bağımsız olarak her an kaydedilebilir/güncellenebilir.</p>
                 <p><strong>Durum akışı:</strong> Açık → (İncelemeye Al) → İnceleniyor → (DÖF Aç) → DÖF Açıldı → (tüm bağlı DÖF'ler kapandığında Kapat) → Kapatıldı. Kök neden araştırması gerekmiyorsa "DÖF Gerektirmeden Kapat" ile doğrudan kapatılabilir.</p>

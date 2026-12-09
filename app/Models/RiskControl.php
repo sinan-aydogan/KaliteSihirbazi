@@ -4,13 +4,14 @@ namespace App\Models;
 
 use App\Enums\RiskControlEffectiveness;
 use App\Enums\RiskControlStatus;
+use App\Models\Concerns\Auditable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class RiskControl extends Model
 {
-    use HasFactory;
+    use Auditable, HasFactory;
 
     protected $fillable = [
         'risk_id',

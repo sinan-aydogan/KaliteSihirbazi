@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\NonconformityDisposition;
 use App\Enums\ProblemSeverity;
 use App\Enums\ProblemStatus;
+use App\Models\Concerns\Auditable;
 use App\Models\HumanResources\Education\Education;
 use App\Models\QualityForm\QualityMeasurement;
 use App\Traits\HasSequentialCode;
@@ -15,7 +16,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Problem extends Model
 {
-    use HasFactory, HasSequentialCode;
+    use Auditable, HasFactory, HasSequentialCode;
 
     protected $fillable = [
         'audit_id',

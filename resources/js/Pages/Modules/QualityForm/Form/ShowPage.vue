@@ -1,4 +1,5 @@
 <script setup>
+import AuditTrailButton from "@/Components/AuditTrail/AuditTrailButton.vue";
 import AppLayout from "@/Layouts/AppLayout.vue";
 import {computed, ref} from "vue";
 import {router, useForm} from "@inertiajs/vue3";
@@ -175,6 +176,7 @@ const recipientText = (rule) => [
 <template>
     <app-layout :title="`${form.code} · ${form.name}`" :sub-title="tm('title.formDesignerSub')">
         <template #actionArea>
+            <audit-trail-button v-if="form?.id" model="quality-form" :id="form.id"/>
             <help-button :title="tm('title.designer')" :subtitle="tm('title.formDesignerSub')">
                 <p><strong>Girilebilir aralık</strong> yazım hatalarını engeller (ör. yoğunluk için 0-5). Bu aralığın dışındaki değer kaydedilmez.</p>
                 <p><strong>Tolerans</strong> ürün şartıdır (ör. 1,5-1,9). Dışındaki değer kaydedilir, ama kayıt "Uygunsuz" olur ve "tolerans dışındaysa" kuralları tetiklenir.</p>
