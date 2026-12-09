@@ -1,7 +1,9 @@
 <script setup>
 /* Functions */
 import {usePage} from '@inertiajs/vue3';
-import { ref, onBeforeMount, computed } from "vue";
+import { ref, computed, watch } from "vue";
+import { storeToRefs } from "pinia";
+import { useSideMenuStore } from "@/Stores/useSideMenu.js";
 import { onClickOutside } from '@vueuse/core'
 import { Link } from "@inertiajs/vue3";
 
@@ -20,11 +22,21 @@ const breakpoints = useBreakpoints(breakpointsTailwind)
 /*Links*/
 const { links } = MainMenuLinks({roles: usePage().props.auth.roles, permissions: usePage().props.auth.permissions});
 
+/*Pin (dock) SubMenu*/
+const sideMenu = useSideMenuStore();
+const { pinned, docked, largeScreen } = storeToRefs(sideMenu);
+
 /*Show SubMenu*/
 const subMenu = ref(null)
 const showSubMenu = ref();
+const subMenuVisible = computed(() => showSubMenu.value || docked.value);
+const hideSubMenu = () => {
+  if (!docked.value) {
+    showSubMenu.value = false
+  }
+}
 onClickOutside(subMenu, (event) => {
-  showSubMenu.value = false
+  hideSubMenu()
   if(breakpoints.isSmaller('md')){
     emit('hide')
   }
@@ -32,7 +44,9 @@ onClickOutside(subMenu, (event) => {
 
 /*Active Main Menu*/
 const activeMainLink = ref();
-onBeforeMount(() => {
+// Synchronously resolve the active main link so a pinned submenu renders docked
+// on first paint (no slide-in flicker on every page visit).
+(() => {
     let activePage;
     links.value.forEach(ml => {
 
@@ -46,7 +60,10 @@ onBeforeMount(() => {
     if (activePage) {
         activeMainLink.value = activePage.id.split('-')[0]
     }
-})
+})()
+watch(activeMainLink, (value) => {
+    sideMenu.hasActiveMenu = !!value
+}, { immediate: true })
 
 /*Logo Image*/
 import { usePreferredDark } from '@vueuse/core'
@@ -129,9 +146,10 @@ const logoImage = computed(() => {
 
     <div class="fixed top-0 z-10 flex h-screen flex-col border-r border-t border-b dark:border-slate-600 px-4 w-56 bg-gradient-to-tl from-gray-800/75 to-gray-800 text-gray-50 rounded-r-md"
         :class="[
-            showSubMenu ? 'left-28' : '-left-56',
+            subMenuVisible ? 'left-28' : '-left-56',
+            docked ? 'rounded-r-none' : '',
             'transition-all duration-700'
-        ]" @click="showSubMenu = false">
+        ]" @click="hideSubMenu">
         <!-- Firm Info -->
         <div class="flex flex-col h-20 justify-center items-center">
             <!-- Firm Name -->
@@ -158,6 +176,17 @@ const logoImage = computed(() => {
                 </Link>
             </template>
         </div>
+
+        <!-- Pin Button (large screens only) -->
+        <button v-if="largeScreen" type="button"
+                class="mt-auto mb-4 flex w-full items-center space-x-2 rounded-md p-2 text-sm text-gray-300 hover:bg-white/10 hover:text-white transition duration-300"
+                :class="{ 'bg-white/10 text-white': pinned }"
+                :title="pinned ? 'Sabitlemeyi kaldır' : 'Menüyü sabitle'"
+                :aria-pressed="pinned"
+                @click.stop="sideMenu.togglePin()">
+            <font-awesome-icon :icon="pinned ? 'thumbtack-slash' : 'thumbtack'" class="w-4" />
+            <span>{{ pinned ? 'Sabitlemeyi kaldır' : 'Sabitle' }}</span>
+        </button>
     </div>
   </div>
 </template>

@@ -17,6 +17,7 @@ import {useI18n} from "vue-i18n";
 import {useNotification} from "@/Stores/useNotification.js";
 import {useFullscreenStore} from "@/Stores/useFullscreen.js";
 import {useFormat} from "@/Stores/useFormat.js";
+import {useSideMenuStore} from "@/Stores/useSideMenu.js";
 import dayjs from "dayjs";
 import { storeToRefs } from "pinia";
 
@@ -47,6 +48,9 @@ onUpdated(() => {
 /*Expand Window*/
 const fullscreen = useFullscreenStore();
 const {globalContainer, isFullscreen} = storeToRefs(fullscreen);
+
+/*Pinned SubMenu*/
+const {docked: subMenuDocked} = storeToRefs(useSideMenuStore());
 
 /*Hamburger Menu*/
 const showMenu = ref();
@@ -86,6 +90,8 @@ watch(()=>usePage().props.flash.message, ()=>{
            class="absolute sm:relative z-30 w-28 min-w-28 max-w-28 flex-none transition-all duration-300">
         <side-menu @hide="showMenu=true"/>
       </div>
+      <!-- Pinned SubMenu Spacer -->
+      <div class="flex-none transition-all duration-700" :class="subMenuDocked ? 'w-56' : 'w-0'"></div>
       <!-- Content Area -->
       <div class="min-w-0 flex-1 pt-4 px-4 overflow-y-scroll overscroll-x-none space-y-6">
         <!-- Top Area -->
