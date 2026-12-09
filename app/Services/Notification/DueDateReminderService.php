@@ -7,6 +7,8 @@ use App\Enums\CapaActionStatus;
 use App\Enums\Notification\NotificationCategory;
 use App\Enums\Notification\NotificationChannel;
 use App\Enums\Notification\NotificationPriority;
+use App\Enums\Quality\ObjectiveStatus;
+use App\Enums\Quality\ReviewDecisionStatus;
 use App\Models\Capa;
 use App\Models\CapaAction;
 use App\Models\CompanyAccreditation;
@@ -14,11 +16,14 @@ use App\Models\CustomerComplaint;
 use App\Models\EquipmentOperatorAuthorization;
 use App\Models\HumanResources\Education\EducationParticipation;
 use App\Models\HumanResources\Employee\Employee;
+use App\Models\ManagementReviewDecision;
 use App\Models\MeasurementDevice\Calibration\MeasurementDeviceCalibrationTask;
+use App\Models\QualityObjective;
 use App\Models\Risk;
 use App\Models\Setting;
 use App\Models\Supplier;
 use App\Models\User;
+use App\Services\Quality\QualityObjectiveService;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
@@ -47,6 +52,8 @@ class DueDateReminderService
             'operator_authorization' => $this->operatorAuthorizations(),
             'customer_complaint' => $this->complaintResponses(),
             'supplier_evaluation' => $this->supplierEvaluations(),
+            'quality_objective' => $this->objectiveMeasurements(),
+            'management_review_decision' => $this->reviewDecisions(),
         ];
     }
 
@@ -246,6 +253,59 @@ class DueDateReminderService
                 'title' => ($overdue ? 'Tedarikçi değerlendirmesi gecikti: ' : 'Tedarikçi değerlendirmesi yaklaşıyor: ').$supplier->name,
                 'body' => "{$supplier->code} - {$supplier->name} tedarikçisinin periyodik değerlendirme tarihi {$supplier->next_evaluation_date->format('d.m.Y')}.",
                 'action_url' => route('supplier.show', $supplier->id, false),
+            ]);
+        }
+
+        return $sent;
+    }
+
+    /** Manual quality objectives whose last finished period has no value yet, to the objective owner. */
+    private function objectiveMeasurements(): int
+    {
+        $sent = 0;
+        $objectives = QualityObjective::with('owner')
+            ->where('status', ObjectiveStatus::Active)
+            ->where('indicator', 'manual')
+            ->whereNotNull('owner_id')
+            ->get();
+
+        foreach ($objectives as $objective) {
+            $period = collect(app(QualityObjectiveService::class)->periods($objective))
+                ->filter(fn ($p) => $p['end']->lt(today()))
+                ->last();
+            if (! $period || $objective->measurements()->whereDate('period_start', $period['start'])->exists()) {
+                continue;
+            }
+            $overdue = $period['end']->lt(today()->subDays(7));
+
+            $sent += $this->remind($objective, $period['end'], $overdue, [$objective->owner], [
+                'title' => 'Kalite hedefi ölçümü bekleniyor: '.$objective->code,
+                'body' => "{$objective->title} hedefinin {$period['start']->format('d.m.Y')} - {$period['end']->format('d.m.Y')} dönemi için değer girilmedi.",
+                'action_url' => route('quality-objective.show', $objective->id, false),
+            ]);
+        }
+
+        return $sent;
+    }
+
+    /** Open management review decisions near or past their due date, to the responsible person. */
+    private function reviewDecisions(): int
+    {
+        $sent = 0;
+        $decisions = ManagementReviewDecision::with(['responsible', 'review:id,code'])
+            ->where('status', ReviewDecisionStatus::Open)
+            ->whereNotNull('responsible_id')
+            ->whereNotNull('due_date')
+            ->whereDate('due_date', '<=', today()->addDays(7))
+            ->get();
+
+        foreach ($decisions as $decision) {
+            $overdue = $decision->due_date->lt(today());
+
+            $sent += $this->remind($decision, $decision->due_date, $overdue, [$decision->responsible], [
+                'title' => ($overdue ? 'YGG kararının termini geçti: ' : 'YGG kararının termini yaklaşıyor: ').$decision->review?->code,
+                'body' => "{$decision->description} — termin {$decision->due_date->format('d.m.Y')}.",
+                'action_url' => route('management-review.show', $decision->management_review_id, false),
             ]);
         }
 

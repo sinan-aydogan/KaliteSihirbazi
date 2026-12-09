@@ -1,0 +1,68 @@
+{
+  "title": {
+    "indexPage": {
+      "title": "Quality Objectives",
+      "subTitle": "Measurable objectives, indicators and results (ISO 9001 6.2)"
+    },
+    "createPage": {
+      "title": "New Quality Objective",
+      "subTitle": "Set the objective, its indicator and frequency"
+    },
+    "updatePage": {
+      "title": "Update Quality Objective",
+      "subTitle": "A new target re-evaluates past measurements"
+    }
+  },
+  "term": {
+    "code": "Objective No",
+    "title": "Objective",
+    "description": "Description",
+    "department": "Department",
+    "owner": "Owner",
+    "indicator": "Indicator",
+    "unit": "Unit",
+    "direction": "Direction",
+    "higher": "Higher is better (≥)",
+    "lower": "Lower is better (≤)",
+    "baseline": "Baseline",
+    "target": "Target",
+    "frequency": "Frequency",
+    "startDate": "Start",
+    "endDate": "End",
+    "plan": "Action Plan",
+    "status": "Status",
+    "latest": "Latest Result",
+    "achievement": "Achievement",
+    "period": "Period",
+    "value": "Value",
+    "source": "Source",
+    "auto": "System",
+    "manual": "Manual",
+    "note": "Note",
+    "computedNow": "System's current value",
+    "noData": "No data for this period",
+    "inProgress": "In progress",
+    "waiting": "Value awaited",
+    "future": "Not started",
+    "achieved": "Met",
+    "missed": "Missed",
+    "capa": "CAPA",
+    "recordedBy": "Recorded by",
+    "chart": "Results Chart",
+    "periods": "Periods",
+    "autoHint": "For automatic indicators the value of finished periods is computed daily. A manual value overrides it.",
+    "manualHint": "For manual indicators the owner is reminded when a finished period has no value.",
+    "dueDate": "Due date",
+    "responsible": "Responsible",
+    "capaTitle": "CAPA Title"
+  },
+  "action": {
+    "addNew": "New Objective",
+    "recordValue": "Enter Value",
+    "refresh": "Refresh System Values",
+    "raiseCapa": "Raise CAPA",
+    "viewDetails": "Details",
+    "goBack": "Go Back",
+    "edit": "Edit"
+  }
+}

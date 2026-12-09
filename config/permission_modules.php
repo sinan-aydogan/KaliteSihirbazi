@@ -21,6 +21,8 @@ return [
     'supplier' => 'Tedarikçiler',
     // Evaluate suppliers, change their approval status, request SCARs, manage criteria
     'supplier-evaluation' => 'Tedarikçi Değerlendirme',
+    'quality-objective' => 'Kalite Hedefleri',
+    'management-review' => 'Yönetimin Gözden Geçirmesi',
     'distributor' => 'Dağıtıcılar',
     'audit-firm' => 'Denetim Firmaları',
 

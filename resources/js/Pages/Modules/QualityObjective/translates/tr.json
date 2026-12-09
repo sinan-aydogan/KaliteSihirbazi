@@ -1,0 +1,68 @@
+{
+  "title": {
+    "indexPage": {
+      "title": "Kalite Hedefleri",
+      "subTitle": "Ölçülebilir hedefler, göstergeler ve gerçekleşmeler (ISO 9001 6.2)"
+    },
+    "createPage": {
+      "title": "Yeni Kalite Hedefi",
+      "subTitle": "Hedefi, göstergesini ve ölçüm sıklığını belirleyin"
+    },
+    "updatePage": {
+      "title": "Kalite Hedefini Güncelle",
+      "subTitle": "Hedef değişirse geçmiş ölçümlerin sonucu yeniden hesaplanır"
+    }
+  },
+  "term": {
+    "code": "Hedef No",
+    "title": "Hedef",
+    "description": "Açıklama",
+    "department": "Departman",
+    "owner": "Hedef Sahibi",
+    "indicator": "Gösterge",
+    "unit": "Birim",
+    "direction": "Yön",
+    "higher": "Yüksek olması iyi (≥)",
+    "lower": "Düşük olması iyi (≤)",
+    "baseline": "Başlangıç Değeri",
+    "target": "Hedef Değer",
+    "frequency": "Ölçüm Sıklığı",
+    "startDate": "Başlangıç",
+    "endDate": "Bitiş",
+    "plan": "Eylem Planı (nasıl ulaşılacak)",
+    "status": "Durum",
+    "latest": "Son Gerçekleşen",
+    "achievement": "Başarı",
+    "period": "Dönem",
+    "value": "Değer",
+    "source": "Kaynak",
+    "auto": "Sistem",
+    "manual": "Elle",
+    "note": "Not",
+    "computedNow": "Sistemin şu anki hesabı",
+    "noData": "Bu dönem için veri yok",
+    "inProgress": "Devam ediyor",
+    "waiting": "Değer bekleniyor",
+    "future": "Henüz başlamadı",
+    "achieved": "Ulaşıldı",
+    "missed": "Ulaşılamadı",
+    "capa": "DÖF",
+    "recordedBy": "Kaydeden",
+    "chart": "Gerçekleşme Grafiği",
+    "periods": "Dönemler",
+    "autoHint": "Otomatik göstergelerde biten dönemlerin değeri her gün sistemden hesaplanır. Elle girilen değer sistemin değerini geçersiz kılar.",
+    "manualHint": "Elle girilen göstergede biten dönemin değeri girilmezse hedef sahibine hatırlatma gider.",
+    "dueDate": "Termin",
+    "responsible": "Sorumlu",
+    "capaTitle": "DÖF Başlığı"
+  },
+  "action": {
+    "addNew": "Yeni Hedef",
+    "recordValue": "Değer Gir",
+    "refresh": "Sistem Değerlerini Güncelle",
+    "raiseCapa": "DÖF Aç",
+    "viewDetails": "Detay",
+    "goBack": "Geri Dön",
+    "edit": "Düzenle"
+  }
+}

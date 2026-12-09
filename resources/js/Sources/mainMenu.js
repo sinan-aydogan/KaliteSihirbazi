@@ -180,6 +180,31 @@ export default function ({roles, permissions}) {
                     }
                 ]
             },
+            /*Quality Planning (ISO 9001 6.2, 9.3)*/
+            {
+                id: 'qp',
+                label: t('mainMenu.qualityPlanning'),
+                icon: 'bullseye',
+                type: "dropdown",
+                links: [
+                    /*Quality Objectives*/
+                    {
+                        id: 'qp-obj',
+                        label: t('mainMenu.qualityObjectives'),
+                        icon: 'chart-line',
+                        type: "route",
+                        link: 'quality-objective.index'
+                    },
+                    /*Management Reviews*/
+                    {
+                        id: 'qp-mr',
+                        label: t('mainMenu.managementReviews'),
+                        icon: 'people-group',
+                        type: "route",
+                        link: 'management-review.index'
+                    }
+                ]
+            },
             /*Risk Management*/
             {
                 id: 'risk',

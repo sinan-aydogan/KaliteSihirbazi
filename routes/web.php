@@ -71,6 +71,7 @@ use App\Http\Controllers\HumanResources\JobDescription\JobDescriptionController;
 use App\Http\Controllers\InternalAuditorController;
 use App\Http\Controllers\MachineController;
 use App\Http\Controllers\MachineTypeController;
+use App\Http\Controllers\ManagementReviewController;
 use App\Http\Controllers\MeasurementDevice\Action\DeviceActionController;
 use App\Http\Controllers\MeasurementDevice\Action\MeasurementDeviceActionController;
 use App\Http\Controllers\MeasurementDevice\Action\MeasurementDeviceActionTypeController;
@@ -92,6 +93,7 @@ use App\Http\Controllers\QualityForm\QualityFormController;
 use App\Http\Controllers\QualityForm\QualityMeasurementController;
 use App\Http\Controllers\QualityForm\QualityPointController;
 use App\Http\Controllers\QualityForm\TerminalController;
+use App\Http\Controllers\QualityObjectiveController;
 use App\Http\Controllers\RiskCategoryController;
 use App\Http\Controllers\RiskControlController;
 use App\Http\Controllers\RiskController;
@@ -291,7 +293,26 @@ Route::middleware([
         ['uri' => 'kaizen-suggestion', 'model' => 'kaizenSuggestion', 'controller' => KaizenSuggestionController::class],
         ['uri' => 'five-s-audit', 'model' => 'fiveSAudit', 'controller' => FiveSAuditController::class],
         ['uri' => 'gemba-walk', 'model' => 'gembaWalk', 'controller' => GembaWalkController::class],
+        ['uri' => 'quality-objective', 'model' => 'qualityObjective', 'controller' => QualityObjectiveController::class],
+        ['uri' => 'management-review', 'model' => 'managementReview', 'controller' => ManagementReviewController::class],
     ];
+
+    // Quality objective measurements (ISO 9001 6.2, 9.1.3)
+    Route::post('quality-objective/{qualityObjective}/measurement', [QualityObjectiveController::class, 'measure'])->name('quality-objective.measure')->middleware('module.permission:quality-objective,update');
+    Route::post('quality-objective/{qualityObjective}/refresh', [QualityObjectiveController::class, 'refresh'])->name('quality-objective.refresh')->middleware('module.permission:quality-objective,update');
+    Route::post('quality-objective-measurement/{measurement}/capa', [QualityObjectiveController::class, 'capa'])->name('quality-objective.capa')->middleware('module.permission:quality-objective,update');
+
+    // Management review (ISO 9001 9.3)
+    Route::get('management-review/{managementReview}/print', [ManagementReviewController::class, 'print'])->name('management-review.print')->middleware('module.permission:management-review,view');
+    Route::middleware('module.permission:management-review,update')->group(function () {
+        Route::post('management-review/{managementReview}/collect', [ManagementReviewController::class, 'collect'])->name('management-review.collect');
+        Route::post('management-review/{managementReview}/notes', [ManagementReviewController::class, 'notes'])->name('management-review.notes');
+        Route::post('management-review/{managementReview}/complete', [ManagementReviewController::class, 'complete'])->name('management-review.complete');
+        Route::post('management-review/{managementReview}/decision', [ManagementReviewController::class, 'storeDecision'])->name('management-review.decision.store');
+        Route::put('management-review-decision/{decision}', [ManagementReviewController::class, 'updateDecision'])->name('management-review.decision.update');
+        Route::delete('management-review-decision/{decision}', [ManagementReviewController::class, 'destroyDecision'])->name('management-review.decision.destroy');
+        Route::post('management-review-decision/{decision}/capa', [ManagementReviewController::class, 'decisionCapa'])->name('management-review.decision.capa');
+    });
 
     // Registered before the $mRoutes resource loop below: the customer-complaint resource's
     // `GET customer-complaint/{customerComplaint}` show route would otherwise match "analytics"

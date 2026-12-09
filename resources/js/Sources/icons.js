@@ -154,7 +154,13 @@ import {
     faChevronUp,
     faRotateRight,
     faMobileScreen,
-    faBoxesStacked
+    faBoxesStacked,
+    faBullseye,
+    faChartLine,
+    faPeopleGroup,
+    faStarHalfStroke,
+    faArrowsRotate,
+    faFlagCheckered
 } from "@fortawesome/free-solid-svg-icons";
 
 library.add(
@@ -326,5 +332,11 @@ library.add(
     faChevronUp,
     faRotateRight,
     faMobileScreen,
-    faBoxesStacked
+    faBoxesStacked,
+    faBullseye,
+    faChartLine,
+    faPeopleGroup,
+    faStarHalfStroke,
+    faArrowsRotate,
+    faFlagCheckered
 );

@@ -20,4 +20,5 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 // Every morning: turn upcoming / overdue due dates into notifications
+Schedule::command('qms:measure-objectives')->dailyAt('07:15')->timezone('Europe/Istanbul')->withoutOverlapping();
 Schedule::command('qms:scan-due-dates')->dailyAt('07:30')->timezone('Europe/Istanbul')->withoutOverlapping();

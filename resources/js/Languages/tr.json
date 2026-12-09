@@ -240,7 +240,10 @@
         "qualityForms": "Kalite Formları",
         "qualityPoints": "Kalite Noktaları",
         "qualityMeasurements": "Ölçüm Kayıtları",
-        "qualityTerminal": "Kalite Noktası Ekranı"
+        "qualityTerminal": "Kalite Noktası Ekranı",
+        "qualityPlanning": "Kalite Planlama",
+        "qualityObjectives": "Kalite Hedefleri",
+        "managementReviews": "Yönetimin Gözden Geçirmesi"
     },
     "message": {
         "feedback": {

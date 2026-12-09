@@ -44,6 +44,10 @@ return [
         Models\Customer::class => ['alias' => 'customer', 'label' => 'Müşteri', 'module' => 'customer'],
         Models\Supplier::class => ['alias' => 'supplier', 'label' => 'Tedarikçi', 'module' => 'supplier'],
         Models\SupplierEvaluation::class => ['alias' => 'supplier-evaluation', 'label' => 'Tedarikçi Değerlendirmesi', 'module' => 'supplier', 'parent' => 'supplier'],
+        Models\QualityObjective::class => ['alias' => 'quality-objective', 'label' => 'Kalite Hedefi', 'module' => 'quality-objective'],
+        Models\QualityObjectiveMeasurement::class => ['alias' => 'quality-objective-measurement', 'label' => 'Hedef Ölçümü', 'module' => 'quality-objective', 'parent' => 'objective'],
+        Models\ManagementReview::class => ['alias' => 'management-review', 'label' => 'Yönetimin Gözden Geçirmesi', 'module' => 'management-review'],
+        Models\ManagementReviewDecision::class => ['alias' => 'management-review-decision', 'label' => 'YGG Kararı', 'module' => 'management-review', 'parent' => 'review'],
         Models\SupplierEvaluationCriterion::class => ['alias' => 'supplier-criterion', 'label' => 'Tedarikçi Değerlendirme Kriteri', 'module' => 'supplier-evaluation'],
 
         // Documents

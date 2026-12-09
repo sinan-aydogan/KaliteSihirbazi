@@ -50,6 +50,12 @@ return [
         'evaluation_period_months' => 'Değerlendirme periyodu (ay)', 'next_evaluation_date' => 'Sonraki değerlendirme',
         'last_score' => 'Son puan', 'last_grade' => 'Son sınıf', 'period_start' => 'Dönem başı', 'period_end' => 'Dönem sonu',
         'evaluated_at' => 'Değerlendirme tarihi', 'evaluator_id' => 'Değerlendiren', 'total_score' => 'Toplam puan',
-        'grade' => 'Sınıf', 'decision' => 'Karar', 'metrics' => 'Performans verileri', 'weight' => 'Ağırlık',
+        'grade' => 'Sınıf', 'decision' => 'Karar',
+        'indicator' => 'Gösterge', 'direction' => 'Yön', 'baseline' => 'Başlangıç değeri', 'target' => 'Hedef',
+        'frequency' => 'Ölçüm sıklığı', 'start_date' => 'Başlangıç', 'end_date' => 'Bitiş', 'plan' => 'Eylem planı',
+        'owner_id' => 'Hedef sahibi', 'value' => 'Değer', 'achieved' => 'Hedefe ulaşıldı', 'source' => 'Kaynak',
+        'recorded_by_id' => 'Kaydeden', 'review_date' => 'Toplantı tarihi', 'chair_id' => 'Başkan',
+        'inputs' => 'Toplanan girdiler', 'inputs_collected_at' => 'Girdilerin toplandığı an', 'input_notes' => 'Girdi yorumları',
+        'conclusion' => 'Sonuç', 'completed_by_id' => 'Tamamlayan', 'category' => 'Kategori', 'result' => 'Sonuç', 'metrics' => 'Performans verileri', 'weight' => 'Ağırlık',
     ],
 ];

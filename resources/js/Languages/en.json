@@ -263,7 +263,10 @@
         "qualityForms": "Quality Forms",
         "qualityPoints": "Quality Points",
         "qualityMeasurements": "Measurement Records",
-        "qualityTerminal": "Quality Point Screen"
+        "qualityTerminal": "Quality Point Screen",
+        "qualityPlanning": "Quality Planning",
+        "qualityObjectives": "Quality Objectives",
+        "managementReviews": "Management Reviews"
     },
     "message": {
         "feedback": {

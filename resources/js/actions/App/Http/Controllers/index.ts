@@ -5,6 +5,8 @@ import Tag from './Tag'
 import QualityForm from './QualityForm'
 import Notification from './Notification'
 import User from './User'
+import QualityObjectiveController from './QualityObjectiveController'
+import ManagementReviewController from './ManagementReviewController'
 import CustomerComplaintAnalyticsController from './CustomerComplaintAnalyticsController'
 import SupplierEvaluationController from './SupplierEvaluationController'
 import DepartmentController from './DepartmentController'
@@ -69,6 +71,8 @@ Tag: Object.assign(Tag, Tag),
 QualityForm: Object.assign(QualityForm, QualityForm),
 Notification: Object.assign(Notification, Notification),
 User: Object.assign(User, User),
+QualityObjectiveController: Object.assign(QualityObjectiveController, QualityObjectiveController),
+ManagementReviewController: Object.assign(ManagementReviewController, ManagementReviewController),
 CustomerComplaintAnalyticsController: Object.assign(CustomerComplaintAnalyticsController, CustomerComplaintAnalyticsController),
 SupplierEvaluationController: Object.assign(SupplierEvaluationController, SupplierEvaluationController),
 DepartmentController: Object.assign(DepartmentController, DepartmentController),
