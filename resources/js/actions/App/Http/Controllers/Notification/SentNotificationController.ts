@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::index
- * @see app/Http/Controllers/Notification/SentNotificationController.php:38
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:37
  * @route '/notifications/sent'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::index
- * @see app/Http/Controllers/Notification/SentNotificationController.php:38
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:37
  * @route '/notifications/sent'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::index
- * @see app/Http/Controllers/Notification/SentNotificationController.php:38
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:37
  * @route '/notifications/sent'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::index
- * @see app/Http/Controllers/Notification/SentNotificationController.php:38
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:37
  * @route '/notifications/sent'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::index
- * @see app/Http/Controllers/Notification/SentNotificationController.php:38
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:37
  * @route '/notifications/sent'
  */
     const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -54,7 +54,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::index
- * @see app/Http/Controllers/Notification/SentNotificationController.php:38
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:37
  * @route '/notifications/sent'
  */
         indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -63,7 +63,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::index
- * @see app/Http/Controllers/Notification/SentNotificationController.php:38
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:37
  * @route '/notifications/sent'
  */
         indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -79,7 +79,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::store
- * @see app/Http/Controllers/Notification/SentNotificationController.php:56
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:55
  * @route '/notifications/sent'
  */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -94,7 +94,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::store
- * @see app/Http/Controllers/Notification/SentNotificationController.php:56
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:55
  * @route '/notifications/sent'
  */
 store.url = (options?: RouteQueryOptions) => {
@@ -103,7 +103,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::store
- * @see app/Http/Controllers/Notification/SentNotificationController.php:56
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:55
  * @route '/notifications/sent'
  */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -113,7 +113,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::store
- * @see app/Http/Controllers/Notification/SentNotificationController.php:56
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:55
  * @route '/notifications/sent'
  */
     const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -123,7 +123,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::store
- * @see app/Http/Controllers/Notification/SentNotificationController.php:56
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:55
  * @route '/notifications/sent'
  */
         storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -134,7 +134,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::preview
- * @see app/Http/Controllers/Notification/SentNotificationController.php:132
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:131
  * @route '/notifications/sent/audience-preview'
  */
 export const preview = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -149,7 +149,7 @@ preview.definition = {
 
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::preview
- * @see app/Http/Controllers/Notification/SentNotificationController.php:132
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:131
  * @route '/notifications/sent/audience-preview'
  */
 preview.url = (options?: RouteQueryOptions) => {
@@ -158,7 +158,7 @@ preview.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::preview
- * @see app/Http/Controllers/Notification/SentNotificationController.php:132
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:131
  * @route '/notifications/sent/audience-preview'
  */
 preview.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -168,7 +168,7 @@ preview.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::preview
- * @see app/Http/Controllers/Notification/SentNotificationController.php:132
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:131
  * @route '/notifications/sent/audience-preview'
  */
     const previewForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -178,7 +178,7 @@ preview.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::preview
- * @see app/Http/Controllers/Notification/SentNotificationController.php:132
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:131
  * @route '/notifications/sent/audience-preview'
  */
         previewForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -189,7 +189,7 @@ preview.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     preview.form = previewForm
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::storeList
- * @see app/Http/Controllers/Notification/SentNotificationController.php:148
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:147
  * @route '/notifications/sent/lists'
  */
 export const storeList = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -204,7 +204,7 @@ storeList.definition = {
 
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::storeList
- * @see app/Http/Controllers/Notification/SentNotificationController.php:148
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:147
  * @route '/notifications/sent/lists'
  */
 storeList.url = (options?: RouteQueryOptions) => {
@@ -213,7 +213,7 @@ storeList.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::storeList
- * @see app/Http/Controllers/Notification/SentNotificationController.php:148
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:147
  * @route '/notifications/sent/lists'
  */
 storeList.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -223,7 +223,7 @@ storeList.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::storeList
- * @see app/Http/Controllers/Notification/SentNotificationController.php:148
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:147
  * @route '/notifications/sent/lists'
  */
     const storeListForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -233,7 +233,7 @@ storeList.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::storeList
- * @see app/Http/Controllers/Notification/SentNotificationController.php:148
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:147
  * @route '/notifications/sent/lists'
  */
         storeListForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -244,7 +244,7 @@ storeList.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     storeList.form = storeListForm
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::destroyList
- * @see app/Http/Controllers/Notification/SentNotificationController.php:169
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:168
  * @route '/notifications/sent/lists/{list}'
  */
 export const destroyList = (args: { list: string | number | { id: string | number } } | [list: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -259,7 +259,7 @@ destroyList.definition = {
 
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::destroyList
- * @see app/Http/Controllers/Notification/SentNotificationController.php:169
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:168
  * @route '/notifications/sent/lists/{list}'
  */
 destroyList.url = (args: { list: string | number | { id: string | number } } | [list: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -292,7 +292,7 @@ destroyList.url = (args: { list: string | number | { id: string | number } } | [
 
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::destroyList
- * @see app/Http/Controllers/Notification/SentNotificationController.php:169
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:168
  * @route '/notifications/sent/lists/{list}'
  */
 destroyList.delete = (args: { list: string | number | { id: string | number } } | [list: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -302,7 +302,7 @@ destroyList.delete = (args: { list: string | number | { id: string | number } } 
 
     /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::destroyList
- * @see app/Http/Controllers/Notification/SentNotificationController.php:169
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:168
  * @route '/notifications/sent/lists/{list}'
  */
     const destroyListForm = (args: { list: string | number | { id: string | number } } | [list: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -317,7 +317,7 @@ destroyList.delete = (args: { list: string | number | { id: string | number } } 
 
             /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::destroyList
- * @see app/Http/Controllers/Notification/SentNotificationController.php:169
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:168
  * @route '/notifications/sent/lists/{list}'
  */
         destroyListForm.delete = (args: { list: string | number | { id: string | number } } | [list: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -333,7 +333,7 @@ destroyList.delete = (args: { list: string | number | { id: string | number } } 
     destroyList.form = destroyListForm
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::show
- * @see app/Http/Controllers/Notification/SentNotificationController.php:105
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:104
  * @route '/notifications/sent/{message}'
  */
 export const show = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -348,7 +348,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::show
- * @see app/Http/Controllers/Notification/SentNotificationController.php:105
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:104
  * @route '/notifications/sent/{message}'
  */
 show.url = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -381,7 +381,7 @@ show.url = (args: { message: string | number | { id: string | number } } | [mess
 
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::show
- * @see app/Http/Controllers/Notification/SentNotificationController.php:105
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:104
  * @route '/notifications/sent/{message}'
  */
 show.get = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -390,7 +390,7 @@ show.get = (args: { message: string | number | { id: string | number } } | [mess
 })
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::show
- * @see app/Http/Controllers/Notification/SentNotificationController.php:105
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:104
  * @route '/notifications/sent/{message}'
  */
 show.head = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -400,7 +400,7 @@ show.head = (args: { message: string | number | { id: string | number } } | [mes
 
     /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::show
- * @see app/Http/Controllers/Notification/SentNotificationController.php:105
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:104
  * @route '/notifications/sent/{message}'
  */
     const showForm = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -410,7 +410,7 @@ show.head = (args: { message: string | number | { id: string | number } } | [mes
 
             /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::show
- * @see app/Http/Controllers/Notification/SentNotificationController.php:105
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:104
  * @route '/notifications/sent/{message}'
  */
         showForm.get = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -419,7 +419,7 @@ show.head = (args: { message: string | number | { id: string | number } } | [mes
         })
             /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::show
- * @see app/Http/Controllers/Notification/SentNotificationController.php:105
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:104
  * @route '/notifications/sent/{message}'
  */
         showForm.head = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -435,7 +435,7 @@ show.head = (args: { message: string | number | { id: string | number } } | [mes
     show.form = showForm
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::resend
- * @see app/Http/Controllers/Notification/SentNotificationController.php:118
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:117
  * @route '/notifications/sent/{message}/resend'
  */
 export const resend = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -450,7 +450,7 @@ resend.definition = {
 
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::resend
- * @see app/Http/Controllers/Notification/SentNotificationController.php:118
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:117
  * @route '/notifications/sent/{message}/resend'
  */
 resend.url = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -483,7 +483,7 @@ resend.url = (args: { message: string | number | { id: string | number } } | [me
 
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::resend
- * @see app/Http/Controllers/Notification/SentNotificationController.php:118
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:117
  * @route '/notifications/sent/{message}/resend'
  */
 resend.post = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -493,7 +493,7 @@ resend.post = (args: { message: string | number | { id: string | number } } | [m
 
     /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::resend
- * @see app/Http/Controllers/Notification/SentNotificationController.php:118
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:117
  * @route '/notifications/sent/{message}/resend'
  */
     const resendForm = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -503,7 +503,7 @@ resend.post = (args: { message: string | number | { id: string | number } } | [m
 
             /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::resend
- * @see app/Http/Controllers/Notification/SentNotificationController.php:118
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:117
  * @route '/notifications/sent/{message}/resend'
  */
         resendForm.post = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

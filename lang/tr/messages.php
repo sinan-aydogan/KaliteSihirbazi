@@ -207,7 +207,9 @@ return [
         'immediateActionRecorded' => 'Anlık aksiyon kaydedildi.',
         'markedUnderReview' => 'Uygunsuzluk inceleme durumuna alındı.',
         'closedWithoutCapa' => 'Uygunsuzluk DÖF gerektirmeden kapatıldı.',
-        'closed' => 'Uygunsuzluk kapatıldı.'
+        'closed' => 'Uygunsuzluk kapatıldı.',
+        'dispositionRecorded' => 'Uygunsuz ürün kararı kaydedildi.',
+        'openedFromMeasurement' => ':problem kodlu uygunsuzluk kaydı ölçümden açıldı.',
     ],
     'auditFirm' => [
         'created' => ':auditFirm isimli denetim firması oluşturuldu.',

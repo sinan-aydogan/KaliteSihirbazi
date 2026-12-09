@@ -32,6 +32,10 @@ const props = defineProps({
     educationPlans: {
         type: Array,
         default: () => []
+    },
+    dispositions: {
+        type: Array,
+        default: () => []
     }
 })
 
@@ -104,6 +108,28 @@ const submitImmediateAction = async () => {
         preserveScroll: true,
     })
 }
+
+/* ---------- Product nonconformity: disposition ---------- */
+const hasProduct = computed(() => !!(props.problem.product_name || props.problem.lot_number || props.problem.quantity || props.problem.quality_measurement))
+const dispositionLabel = computed(() => props.dispositions.find(d => d.id === props.problem.disposition)?.label)
+const showDispositionModal = ref(false)
+const dispositionForm = useForm({
+    disposition: props.problem.disposition ?? null,
+    disposition_note: props.problem.disposition_note ?? '',
+})
+const openDisposition = () => {
+    dispositionForm.disposition = props.problem.disposition ?? null
+    dispositionForm.disposition_note = props.problem.disposition_note ?? ''
+    dispositionForm.clearErrors()
+    showDispositionModal.value = true
+}
+const submitDisposition = () => {
+    dispositionForm.post(route('problem.disposition', props.problem.id), {
+        onSuccess: () => showDispositionModal.value = false,
+        preserveScroll: true,
+    })
+}
+const formatQuantity = (value) => value === null || value === undefined ? '-' : Number(value).toLocaleString('tr-TR', {maximumFractionDigits: 3})
 
 /* ---------- Workflow ---------- */
 const markUnderReview = () => {
@@ -229,6 +255,13 @@ const submitRaiseTraining = async () => {
                             {{ problem.risk.code }} — {{ problem.risk.title }}
                         </span>
                     </div>
+                    <div v-if="problem.quality_measurement" class="mt-2 text-xs text-slate-400">
+                        {{ tm('term.measurement') }}:
+                        <span class="text-sky-600 cursor-pointer hover:underline" @click="router.visit(route('quality-measurement.show', problem.quality_measurement.id))">
+                            #{{ problem.quality_measurement.id }} — {{ problem.quality_measurement.form?.code }} {{ problem.quality_measurement.form?.name }}
+                            · {{ problem.quality_measurement.quality_point?.name }} · {{ formatDateTime(problem.quality_measurement.measured_at) }}
+                        </span>
+                    </div>
                     <div v-if="problem.customer_complaint" class="mt-2 text-xs text-slate-400">
                         Müşteri Şikayeti:
                         <span class="text-sky-600 cursor-pointer hover:underline" @click="router.visit(route('customer-complaint.show', problem.customer_complaint.id))">
@@ -256,6 +289,10 @@ const submitRaiseTraining = async () => {
                     <simple-button v-if="problem.status === 'capa_raised'" color="orange" @click="closeProblem">
                         <span v-text="tm('action.close')"/>
                     </simple-button>
+                    <simple-button color="orange" @click="openDisposition">
+                        <font-awesome-icon icon="boxes-stacked" class="mr-2"/>
+                        <span v-text="problem.disposition ? tm('action.editDisposition') : tm('action.recordDisposition')"/>
+                    </simple-button>
                     <simple-button color="blue" @click="openRaiseTraining">
                         <font-awesome-icon icon="chalkboard-user" class="mr-2"/>
                         <span v-text="tm('action.raiseTraining')"/>
@@ -273,7 +310,24 @@ const submitRaiseTraining = async () => {
 
             <div class="mt-4 text-sm">
                 <span class="text-slate-400 block" v-text="tm('term.description')"/>
-                <p>{{ problem.description }}</p>
+                <p class="whitespace-pre-line">{{ problem.description }}</p>
+            </div>
+
+            <!-- Product nonconformity -->
+            <div v-if="hasProduct || problem.disposition" class="mt-4 rounded border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950 p-3 text-sm">
+                <span class="text-amber-600 font-medium block mb-2" v-text="tm('term.productNonconformity')"/>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <div><span class="text-slate-400 block text-xs" v-text="tm('term.productName')"/>{{ problem.product_name ?? '-' }}</div>
+                    <div><span class="text-slate-400 block text-xs" v-text="tm('term.lotNumber')"/>{{ problem.lot_number ?? '-' }}</div>
+                    <div><span class="text-slate-400 block text-xs" v-text="tm('term.quantity')"/>{{ formatQuantity(problem.quantity) }} {{ problem.unit ?? '' }}</div>
+                    <div>
+                        <span class="text-slate-400 block text-xs" v-text="tm('term.disposition')"/>
+                        <span v-if="dispositionLabel" class="font-semibold" v-text="dispositionLabel"/>
+                        <span v-else class="text-amber-600" v-text="tm('term.dispositionPending')"/>
+                    </div>
+                </div>
+                <p v-if="problem.disposition_note" class="mt-2" v-text="problem.disposition_note"/>
+                <p v-if="problem.disposition_at" class="text-xs text-slate-400 mt-1">{{ problem.disposition_by?.name ?? '-' }} — {{ formatDateTime(problem.disposition_at) }}</p>
             </div>
 
             <div v-if="problem.immediate_action" class="mt-4 text-sm bg-rose-50 dark:bg-rose-950 rounded p-3">
@@ -416,6 +470,26 @@ const submitRaiseTraining = async () => {
                 </Form>
                 <template #footer>
                     <SimpleButton :label="tm('action.raiseTraining')" color="green" @click="submitRaiseTraining" :loading="trainingForm.processing"/>
+                </template>
+            </Modal>
+        </teleport>
+        <!-- Disposition modal -->
+        <teleport to="body">
+            <Modal v-model="showDispositionModal" :header="tm('title.disposition')" :sub-header="tm('title.dispositionSub')"
+                   closeable close-button max-width="xl">
+                <Form full-size>
+                    <FormSection bg-less grid>
+                        <input-group class="col-span-12" labelFor="disposition" :label="tm('term.disposition')"
+                                     :errors="dispositionForm.errors.disposition ? [{$message: dispositionForm.errors.disposition}] : []">
+                            <select-input v-model="dispositionForm.disposition" :options="dispositions"/>
+                        </input-group>
+                        <input-group class="col-span-12" labelFor="disposition_note" :label="tm('term.dispositionNote')">
+                            <text-area-input v-model="dispositionForm.disposition_note" :placeholder="tm('term.dispositionNotePlaceholder')"/>
+                        </input-group>
+                    </FormSection>
+                </Form>
+                <template #footer>
+                    <SimpleButton :label="t('action.update')" color="green" @click="submitDisposition" :loading="dispositionForm.processing"/>
                 </template>
             </Modal>
         </teleport>

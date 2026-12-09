@@ -24,6 +24,7 @@ class QualityFormService
     public function __construct(
         private QualityFormSchema $schema,
         private QualityRuleEngine $rules,
+        private QualityNonconformityService $nonconformities,
     ) {}
 
     /** @param  array<string, mixed>  $data */
@@ -145,6 +146,10 @@ class QualityFormService
 
         if ($triggered) {
             $this->rules->notify($measurement);
+        }
+
+        if (collect($triggered)->contains(fn (array $rule) => $rule['open_problem'] ?? false)) {
+            $this->nonconformities->open($measurement, $user);
         }
 
         return $measurement;

@@ -4,13 +4,28 @@ import SimpleButton from "@/Components/Button/SimpleButton.vue";
 import StatusBadge from "../Components/StatusBadge.vue";
 import Translates from "../translates";
 import {useFormat} from "@/Stores/useFormat.js";
+import {router} from "@inertiajs/vue3";
+import {ref} from "vue";
 
 const {t, tm} = Translates();
 const format = useFormat();
 
-defineProps({
+const props = defineProps({
     measurement: {type: Object, required: true},
+    canOpenProblem: {type: Boolean, default: false},
 })
+
+const opening = ref(false)
+const openProblem = () => {
+    if (props.measurement.problems.length) {
+        router.visit(route('problem.show', props.measurement.problems[0].id))
+        return
+    }
+    router.post(route('quality-measurement.problem', props.measurement.id), {}, {
+        onStart: () => opening.value = true,
+        onFinish: () => opening.value = false,
+    })
+}
 
 const display = (field) => {
     if (field.value === null || field.value === undefined || field.value === '') return '-'
@@ -33,6 +48,13 @@ const back = () => window.history.length > 1 ? window.history.back() : null
 <template>
     <app-layout :title="tm('title.measurement')" :sub-title="`${measurement.form.code} · ${measurement.form.name}`">
         <template #actionArea>
+            <simple-button v-if="canOpenProblem || measurement.problems.length" :color="measurement.problems.length ? 'blue' : 'red'"
+                           :loading="opening" @click="openProblem">
+                <font-awesome-icon icon="triangle-exclamation" class="mr-2"/>
+                <span v-text="measurement.problems.length
+                    ? `${tm('action.goToProblem')}: ${measurement.problems[0].code}`
+                    : tm('action.openProblem')"/>
+            </simple-button>
             <simple-button @click="back">
                 <font-awesome-icon icon="fa-solid fa-left-long" class="mr-2"/>
                 <span v-text="t('action.goBack')"/>

@@ -58,6 +58,7 @@ class QualityFormSchema
             'rules.*.role_ids.*' => ['integer', 'exists:roles,id'],
             'rules.*.notify_point_manager' => ['boolean'],
             'rules.*.send_mail' => ['boolean'],
+            'rules.*.open_problem' => ['boolean'],
         ];
     }
 
@@ -156,8 +157,9 @@ class QualityFormSchema
             $userIds = array_values(array_map('intval', $rule['user_ids'] ?? []));
             $roleIds = array_values(array_map('intval', $rule['role_ids'] ?? []));
             $pointManager = (bool) ($rule['notify_point_manager'] ?? false);
-            if (! $userIds && ! $roleIds && ! $pointManager) {
-                $errors["rules.{$i}.user_ids"] = 'Bildirimin kime gideceğini seçin.';
+            $openProblem = (bool) ($rule['open_problem'] ?? false);
+            if (! $userIds && ! $roleIds && ! $pointManager && ! $openProblem) {
+                $errors["rules.{$i}.user_ids"] = 'Bildirimin kime gideceğini seçin veya uygunsuzluk kaydı açılmasını işaretleyin.';
             }
 
             $cleanRules[] = [
@@ -172,6 +174,7 @@ class QualityFormSchema
                 'role_ids' => $roleIds,
                 'notify_point_manager' => $pointManager,
                 'send_mail' => (bool) ($rule['send_mail'] ?? true),
+                'open_problem' => $openProblem,
             ];
         }
 

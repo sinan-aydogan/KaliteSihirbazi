@@ -21,6 +21,10 @@ class UpdateProblemRequest extends FormRequest
             'problem_source_type_id' => 'required|exists:problem_source_types,id',
             'severity' => ['required', Rule::enum(ProblemSeverity::class)],
             'department_id' => 'nullable|exists:departments,id',
+            'product_name' => 'nullable|string|max:255',
+            'lot_number' => 'nullable|string|max:100',
+            'quantity' => 'nullable|numeric|min:0',
+            'unit' => 'nullable|string|max:20',
             'detected_date' => 'required|date|before_or_equal:today',
         ];
     }

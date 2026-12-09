@@ -17,6 +17,7 @@ class SourceTypeDefinitionSeeder extends Seeder
             ['key' => 'supplier', 'name' => 'Tedarikçi', 'sort_order' => 4],
             ['key' => 'risk_realization', 'name' => 'Risk Gerçekleşmesi', 'sort_order' => 5],
             ['key' => 'other', 'name' => 'Diğer', 'sort_order' => 6],
+            ['key' => 'production_control', 'name' => 'Üretim Kontrolü', 'sort_order' => 7],
         ];
 
         foreach ($problemSourceTypes as $type) {

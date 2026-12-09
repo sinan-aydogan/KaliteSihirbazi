@@ -97,7 +97,7 @@ const operatorOptionsFor = (rule) => {
 
 const addRule = () => design.rules.push({
     key: null, name: '', field: fieldOptions.value[0]?.id ?? null, operator: 'lt', value: null,
-    message: '', priority: 'high', user_ids: [], role_ids: [], notify_point_manager: true, send_mail: true,
+    message: '', priority: 'high', user_ids: [], role_ids: [], notify_point_manager: true, send_mail: true, open_problem: false,
 })
 
 const err = (path) => design.errors[path] ? [{$message: design.errors[path]}] : []
@@ -163,6 +163,7 @@ const recipientText = (rule) => [
     ...props.users.filter(u => (rule.user_ids ?? []).includes(u.id)).map(u => u.name),
     ...props.roles.filter(r => (rule.role_ids ?? []).includes(r.id)).map(r => `${r.name} (rol)`),
     ...(rule.notify_point_manager ? [tm('term.notifyPointManager')] : []),
+    ...(rule.open_problem ? [tm('term.openProblemShort')] : []),
 ].join(', ')
 </script>
 
@@ -329,13 +330,16 @@ const recipientText = (rule) => [
                             <input-group class="col-span-6" :label="tm('term.roles')">
                                 <multi-select-input v-model="rule.role_ids" :options="roleOptions"/>
                             </input-group>
-                            <input-group class="col-span-5" :label="tm('term.notifyPointManager')">
+                            <input-group class="col-span-4" :label="tm('term.notifyPointManager')">
                                 <switch-input v-model="rule.notify_point_manager"/>
                             </input-group>
-                            <input-group class="col-span-3" :label="tm('term.sendMail')">
+                            <input-group class="col-span-2" :label="tm('term.sendMail')">
                                 <switch-input v-model="rule.send_mail"/>
                             </input-group>
-                            <input-group class="col-span-4" :label="tm('term.priority')">
+                            <input-group class="col-span-3" :label="tm('term.openProblem')">
+                                <switch-input v-model="rule.open_problem"/>
+                            </input-group>
+                            <input-group class="col-span-3" :label="tm('term.priority')">
                                 <select-input v-model="rule.priority" :options="priorityOptions"/>
                             </input-group>
                             <input-group class="col-span-12" :label="tm('term.message')">

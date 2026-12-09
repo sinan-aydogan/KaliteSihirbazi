@@ -85,6 +85,10 @@ const form = useForm({
     severity: "medium",
     department_id: null,
     detected_date: "",
+    product_name: "",
+    lot_number: "",
+    quantity: null,
+    unit: "",
 })
 
 const rules = ref({
@@ -150,6 +154,10 @@ const getRowInfo = (id) => {
         form.severity = response.data.severity;
         form.department_id = response.data.department_id;
         form.detected_date = response.data.detected_date?.substring(0, 10);
+        form.product_name = response.data.product_name ?? "";
+        form.lot_number = response.data.lot_number ?? "";
+        form.quantity = response.data.quantity;
+        form.unit = response.data.unit ?? "";
     })
     showModal.value = true;
     formType.value = "update"
@@ -240,6 +248,23 @@ const handleDelete = (id) => {
 
                         <input-group class="col-span-3" labelFor="detected_date" :label="tm('term.detectedDate')" :errors="v$.detected_date.$errors">
                             <text-input input-type="date" v-model="form.detected_date"/>
+                        </input-group>
+
+                        <!-- Product nonconformity (optional) -->
+                        <p class="col-span-12 text-sm font-medium mt-2" v-text="tm('term.productNonconformityOptional')"/>
+                        <input-group class="col-span-6" labelFor="product_name" :label="tm('term.productName')"
+                                     :errors="form.errors.product_name ? [{$message: form.errors.product_name}] : []">
+                            <text-input v-model="form.product_name"/>
+                        </input-group>
+                        <input-group class="col-span-2" labelFor="lot_number" :label="tm('term.lotNumber')">
+                            <text-input v-model="form.lot_number"/>
+                        </input-group>
+                        <input-group class="col-span-2" labelFor="quantity" :label="tm('term.quantity')"
+                                     :errors="form.errors.quantity ? [{$message: form.errors.quantity}] : []">
+                            <text-input input-type="number" v-model="form.quantity"/>
+                        </input-group>
+                        <input-group class="col-span-2" labelFor="unit" :label="tm('term.unit')">
+                            <text-input v-model="form.unit" placeholder="adet, kg"/>
                         </input-group>
                     </FormSection>
                 </Form>

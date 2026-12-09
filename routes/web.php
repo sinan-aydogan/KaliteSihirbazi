@@ -194,6 +194,7 @@ Route::middleware([
 
     Route::get('quality-measurement', [QualityMeasurementController::class, 'index'])->name('quality-measurement.index')->middleware('module.permission:quality-measurement,view');
     Route::get('quality-measurement/export', [QualityMeasurementController::class, 'export'])->name('quality-measurement.export')->middleware('module.permission:quality-measurement,view');
+    Route::post('quality-measurement/{qualityMeasurement}/problem', [QualityMeasurementController::class, 'openProblem'])->name('quality-measurement.problem')->middleware('module.permission:problem,create');
     // No module middleware: rule notification recipients and point operators may open a record; the controller checks.
     Route::get('quality-measurement/{qualityMeasurement}', [QualityMeasurementController::class, 'show'])->name('quality-measurement.show');
 
@@ -408,6 +409,7 @@ Route::middleware([
     Route::post('problem/{problem}/mark-under-review', [ProblemWorkflowController::class, 'markUnderReview'])->name('problem.mark-under-review')->middleware('module.permission:problem,update');
     Route::post('problem/{problem}/close-without-capa', [ProblemWorkflowController::class, 'closeWithoutCapa'])->name('problem.close-without-capa')->middleware('module.permission:problem,update');
     Route::post('problem/{problem}/close', [ProblemWorkflowController::class, 'close'])->name('problem.close')->middleware('module.permission:problem,update');
+    Route::post('problem/{problem}/disposition', [ProblemWorkflowController::class, 'recordDisposition'])->name('problem.disposition')->middleware('module.permission:problem,update');
 
     // Audit Workflow (start / complete / cancel)
     Route::post('audit/{audit}/start', [AuditWorkflowController::class, 'start'])->name('audit.start')->middleware('module.permission:audit,update');

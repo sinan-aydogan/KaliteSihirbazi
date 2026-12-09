@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\ProblemWorkflowController::recordImmediateAction
- * @see app/Http/Controllers/ProblemWorkflowController.php:16
+ * @see app/Http/Controllers/ProblemWorkflowController.php:17
  * @route '/problem/{problem}/immediate-action'
  */
 export const recordImmediateAction = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ recordImmediateAction.definition = {
 
 /**
 * @see \App\Http\Controllers\ProblemWorkflowController::recordImmediateAction
- * @see app/Http/Controllers/ProblemWorkflowController.php:16
+ * @see app/Http/Controllers/ProblemWorkflowController.php:17
  * @route '/problem/{problem}/immediate-action'
  */
 recordImmediateAction.url = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ recordImmediateAction.url = (args: { problem: number | { id: number } } | [probl
 
 /**
 * @see \App\Http\Controllers\ProblemWorkflowController::recordImmediateAction
- * @see app/Http/Controllers/ProblemWorkflowController.php:16
+ * @see app/Http/Controllers/ProblemWorkflowController.php:17
  * @route '/problem/{problem}/immediate-action'
  */
 recordImmediateAction.post = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -59,7 +59,7 @@ recordImmediateAction.post = (args: { problem: number | { id: number } } | [prob
 
     /**
 * @see \App\Http\Controllers\ProblemWorkflowController::recordImmediateAction
- * @see app/Http/Controllers/ProblemWorkflowController.php:16
+ * @see app/Http/Controllers/ProblemWorkflowController.php:17
  * @route '/problem/{problem}/immediate-action'
  */
     const recordImmediateActionForm = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -69,7 +69,7 @@ recordImmediateAction.post = (args: { problem: number | { id: number } } | [prob
 
             /**
 * @see \App\Http\Controllers\ProblemWorkflowController::recordImmediateAction
- * @see app/Http/Controllers/ProblemWorkflowController.php:16
+ * @see app/Http/Controllers/ProblemWorkflowController.php:17
  * @route '/problem/{problem}/immediate-action'
  */
         recordImmediateActionForm.post = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -80,7 +80,7 @@ recordImmediateAction.post = (args: { problem: number | { id: number } } | [prob
     recordImmediateAction.form = recordImmediateActionForm
 /**
 * @see \App\Http\Controllers\ProblemWorkflowController::markUnderReview
- * @see app/Http/Controllers/ProblemWorkflowController.php:24
+ * @see app/Http/Controllers/ProblemWorkflowController.php:25
  * @route '/problem/{problem}/mark-under-review'
  */
 export const markUnderReview = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -95,7 +95,7 @@ markUnderReview.definition = {
 
 /**
 * @see \App\Http\Controllers\ProblemWorkflowController::markUnderReview
- * @see app/Http/Controllers/ProblemWorkflowController.php:24
+ * @see app/Http/Controllers/ProblemWorkflowController.php:25
  * @route '/problem/{problem}/mark-under-review'
  */
 markUnderReview.url = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -128,7 +128,7 @@ markUnderReview.url = (args: { problem: number | { id: number } } | [problem: nu
 
 /**
 * @see \App\Http\Controllers\ProblemWorkflowController::markUnderReview
- * @see app/Http/Controllers/ProblemWorkflowController.php:24
+ * @see app/Http/Controllers/ProblemWorkflowController.php:25
  * @route '/problem/{problem}/mark-under-review'
  */
 markUnderReview.post = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -138,7 +138,7 @@ markUnderReview.post = (args: { problem: number | { id: number } } | [problem: n
 
     /**
 * @see \App\Http\Controllers\ProblemWorkflowController::markUnderReview
- * @see app/Http/Controllers/ProblemWorkflowController.php:24
+ * @see app/Http/Controllers/ProblemWorkflowController.php:25
  * @route '/problem/{problem}/mark-under-review'
  */
     const markUnderReviewForm = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -148,7 +148,7 @@ markUnderReview.post = (args: { problem: number | { id: number } } | [problem: n
 
             /**
 * @see \App\Http\Controllers\ProblemWorkflowController::markUnderReview
- * @see app/Http/Controllers/ProblemWorkflowController.php:24
+ * @see app/Http/Controllers/ProblemWorkflowController.php:25
  * @route '/problem/{problem}/mark-under-review'
  */
         markUnderReviewForm.post = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -159,7 +159,7 @@ markUnderReview.post = (args: { problem: number | { id: number } } | [problem: n
     markUnderReview.form = markUnderReviewForm
 /**
 * @see \App\Http\Controllers\ProblemWorkflowController::closeWithoutCapa
- * @see app/Http/Controllers/ProblemWorkflowController.php:32
+ * @see app/Http/Controllers/ProblemWorkflowController.php:33
  * @route '/problem/{problem}/close-without-capa'
  */
 export const closeWithoutCapa = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -174,7 +174,7 @@ closeWithoutCapa.definition = {
 
 /**
 * @see \App\Http\Controllers\ProblemWorkflowController::closeWithoutCapa
- * @see app/Http/Controllers/ProblemWorkflowController.php:32
+ * @see app/Http/Controllers/ProblemWorkflowController.php:33
  * @route '/problem/{problem}/close-without-capa'
  */
 closeWithoutCapa.url = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -207,7 +207,7 @@ closeWithoutCapa.url = (args: { problem: number | { id: number } } | [problem: n
 
 /**
 * @see \App\Http\Controllers\ProblemWorkflowController::closeWithoutCapa
- * @see app/Http/Controllers/ProblemWorkflowController.php:32
+ * @see app/Http/Controllers/ProblemWorkflowController.php:33
  * @route '/problem/{problem}/close-without-capa'
  */
 closeWithoutCapa.post = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -217,7 +217,7 @@ closeWithoutCapa.post = (args: { problem: number | { id: number } } | [problem: 
 
     /**
 * @see \App\Http\Controllers\ProblemWorkflowController::closeWithoutCapa
- * @see app/Http/Controllers/ProblemWorkflowController.php:32
+ * @see app/Http/Controllers/ProblemWorkflowController.php:33
  * @route '/problem/{problem}/close-without-capa'
  */
     const closeWithoutCapaForm = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -227,7 +227,7 @@ closeWithoutCapa.post = (args: { problem: number | { id: number } } | [problem: 
 
             /**
 * @see \App\Http\Controllers\ProblemWorkflowController::closeWithoutCapa
- * @see app/Http/Controllers/ProblemWorkflowController.php:32
+ * @see app/Http/Controllers/ProblemWorkflowController.php:33
  * @route '/problem/{problem}/close-without-capa'
  */
         closeWithoutCapaForm.post = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -238,7 +238,7 @@ closeWithoutCapa.post = (args: { problem: number | { id: number } } | [problem: 
     closeWithoutCapa.form = closeWithoutCapaForm
 /**
 * @see \App\Http\Controllers\ProblemWorkflowController::close
- * @see app/Http/Controllers/ProblemWorkflowController.php:40
+ * @see app/Http/Controllers/ProblemWorkflowController.php:41
  * @route '/problem/{problem}/close'
  */
 export const close = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -253,7 +253,7 @@ close.definition = {
 
 /**
 * @see \App\Http\Controllers\ProblemWorkflowController::close
- * @see app/Http/Controllers/ProblemWorkflowController.php:40
+ * @see app/Http/Controllers/ProblemWorkflowController.php:41
  * @route '/problem/{problem}/close'
  */
 close.url = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -286,7 +286,7 @@ close.url = (args: { problem: number | { id: number } } | [problem: number | { i
 
 /**
 * @see \App\Http\Controllers\ProblemWorkflowController::close
- * @see app/Http/Controllers/ProblemWorkflowController.php:40
+ * @see app/Http/Controllers/ProblemWorkflowController.php:41
  * @route '/problem/{problem}/close'
  */
 close.post = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -296,7 +296,7 @@ close.post = (args: { problem: number | { id: number } } | [problem: number | { 
 
     /**
 * @see \App\Http\Controllers\ProblemWorkflowController::close
- * @see app/Http/Controllers/ProblemWorkflowController.php:40
+ * @see app/Http/Controllers/ProblemWorkflowController.php:41
  * @route '/problem/{problem}/close'
  */
     const closeForm = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -306,7 +306,7 @@ close.post = (args: { problem: number | { id: number } } | [problem: number | { 
 
             /**
 * @see \App\Http\Controllers\ProblemWorkflowController::close
- * @see app/Http/Controllers/ProblemWorkflowController.php:40
+ * @see app/Http/Controllers/ProblemWorkflowController.php:41
  * @route '/problem/{problem}/close'
  */
         closeForm.post = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -315,6 +315,85 @@ close.post = (args: { problem: number | { id: number } } | [problem: number | { 
         })
     
     close.form = closeForm
-const ProblemWorkflowController = { recordImmediateAction, markUnderReview, closeWithoutCapa, close }
+/**
+* @see \App\Http\Controllers\ProblemWorkflowController::recordDisposition
+ * @see app/Http/Controllers/ProblemWorkflowController.php:49
+ * @route '/problem/{problem}/disposition'
+ */
+export const recordDisposition = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: recordDisposition.url(args, options),
+    method: 'post',
+})
+
+recordDisposition.definition = {
+    methods: ["post"],
+    url: '/problem/{problem}/disposition',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\ProblemWorkflowController::recordDisposition
+ * @see app/Http/Controllers/ProblemWorkflowController.php:49
+ * @route '/problem/{problem}/disposition'
+ */
+recordDisposition.url = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { problem: args }
+    }
+
+            if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+            args = { problem: args.id }
+        }
+    
+    if (Array.isArray(args)) {
+        args = {
+                    problem: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        problem: typeof args.problem === 'object'
+                ? args.problem.id
+                : args.problem,
+                }
+
+    return recordDisposition.definition.url
+            .replace('{problem}', parsedArgs.problem.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\ProblemWorkflowController::recordDisposition
+ * @see app/Http/Controllers/ProblemWorkflowController.php:49
+ * @route '/problem/{problem}/disposition'
+ */
+recordDisposition.post = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: recordDisposition.url(args, options),
+    method: 'post',
+})
+
+    /**
+* @see \App\Http\Controllers\ProblemWorkflowController::recordDisposition
+ * @see app/Http/Controllers/ProblemWorkflowController.php:49
+ * @route '/problem/{problem}/disposition'
+ */
+    const recordDispositionForm = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: recordDisposition.url(args, options),
+        method: 'post',
+    })
+
+            /**
+* @see \App\Http\Controllers\ProblemWorkflowController::recordDisposition
+ * @see app/Http/Controllers/ProblemWorkflowController.php:49
+ * @route '/problem/{problem}/disposition'
+ */
+        recordDispositionForm.post = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: recordDisposition.url(args, options),
+            method: 'post',
+        })
+    
+    recordDisposition.form = recordDispositionForm
+const ProblemWorkflowController = { recordImmediateAction, markUnderReview, closeWithoutCapa, close, recordDisposition }
 
 export default ProblemWorkflowController

@@ -2,6 +2,7 @@
 
 namespace App\Services\Problem;
 
+use App\Enums\NonconformityDisposition;
 use App\Enums\ProblemStatus;
 use App\Models\Problem;
 use App\Models\User;
@@ -95,6 +96,23 @@ class ProblemWorkflowService
         $problem->update([
             'status' => ProblemStatus::Closed,
             'closed_at' => now(),
+        ]);
+
+        return $problem;
+    }
+
+    /**
+     * Disposition of nonconforming product (scrap, rework, concession ...).
+     * Recorded whatever the workflow state; it can be changed later and the
+     * last decision with its author and time is kept.
+     */
+    public function recordDisposition(Problem $problem, NonconformityDisposition $disposition, ?string $note, User $author): Problem
+    {
+        $problem->update([
+            'disposition' => $disposition,
+            'disposition_note' => $note,
+            'disposition_by_id' => $author->id,
+            'disposition_at' => now(),
         ]);
 
         return $problem;

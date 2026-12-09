@@ -96,10 +96,28 @@
     "yes": "Uygun",
     "no": "Uygun değil",
     "exportHint": "CSV indirmek için bir form seçin.",
-    "statuses": {"ok": "Uygun", "nonconforming": "Uygunsuz"},
-    "evaluations": {"ok": "Tolerans içinde", "low": "Alt sınırın altında", "high": "Üst sınırın üstünde", "fail": "Uygun değil"},
-    "priorities": {"normal": "Normal", "high": "Yüksek", "urgent": "Acil"},
-    "versionStatuses": {"draft": "Taslak", "published": "Yayında", "retired": "Yürürlükten kalktı"}
+    "statuses": {
+      "ok": "Uygun",
+      "nonconforming": "Uygunsuz"
+    },
+    "evaluations": {
+      "ok": "Tolerans içinde",
+      "low": "Alt sınırın altında",
+      "high": "Üst sınırın üstünde",
+      "fail": "Uygun değil"
+    },
+    "priorities": {
+      "normal": "Normal",
+      "high": "Yüksek",
+      "urgent": "Acil"
+    },
+    "versionStatuses": {
+      "draft": "Taslak",
+      "published": "Yayında",
+      "retired": "Yürürlükten kalktı"
+    },
+    "openProblem": "Uygunsuzluk kaydı aç",
+    "openProblemShort": "uygunsuzluk kaydı açılır"
   },
   "action": {
     "newForm": "Yeni Form",
@@ -124,6 +142,8 @@
     "editInfo": "Bilgileri Düzenle",
     "terminal": "Kalite Noktası Ekranı",
     "logout": "Çıkış",
-    "showVersion": "İncele"
+    "showVersion": "İncele",
+    "openProblem": "Uygunsuzluk Aç",
+    "goToProblem": "Uygunsuzluk"
   }
 }

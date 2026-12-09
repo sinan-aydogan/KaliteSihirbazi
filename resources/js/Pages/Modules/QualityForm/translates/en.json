@@ -96,10 +96,28 @@
     "yes": "OK",
     "no": "Not OK",
     "exportHint": "Select a form to download CSV.",
-    "statuses": {"ok": "Conforming", "nonconforming": "Nonconforming"},
-    "evaluations": {"ok": "Within tolerance", "low": "Below lower limit", "high": "Above upper limit", "fail": "Not OK"},
-    "priorities": {"normal": "Normal", "high": "High", "urgent": "Urgent"},
-    "versionStatuses": {"draft": "Draft", "published": "Published", "retired": "Retired"}
+    "statuses": {
+      "ok": "Conforming",
+      "nonconforming": "Nonconforming"
+    },
+    "evaluations": {
+      "ok": "Within tolerance",
+      "low": "Below lower limit",
+      "high": "Above upper limit",
+      "fail": "Not OK"
+    },
+    "priorities": {
+      "normal": "Normal",
+      "high": "High",
+      "urgent": "Urgent"
+    },
+    "versionStatuses": {
+      "draft": "Draft",
+      "published": "Published",
+      "retired": "Retired"
+    },
+    "openProblem": "Open nonconformity",
+    "openProblemShort": "nonconformity is opened"
   },
   "action": {
     "newForm": "New Form",
@@ -124,6 +142,8 @@
     "editInfo": "Edit Details",
     "terminal": "Quality Point Screen",
     "logout": "Log out",
-    "showVersion": "View"
+    "showVersion": "View",
+    "openProblem": "Open Nonconformity",
+    "goToProblem": "Nonconformity"
   }
 }

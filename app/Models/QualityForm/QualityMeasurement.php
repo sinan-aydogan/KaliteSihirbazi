@@ -3,9 +3,11 @@
 namespace App\Models\QualityForm;
 
 use App\Enums\QualityForm\MeasurementStatus;
+use App\Models\Problem;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 
 /**
@@ -66,5 +68,11 @@ class QualityMeasurement extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /** @return HasMany<Problem, $this> nonconformity records opened from this measurement */
+    public function problems(): HasMany
+    {
+        return $this->hasMany(Problem::class);
     }
 }

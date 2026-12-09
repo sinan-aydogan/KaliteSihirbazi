@@ -206,7 +206,9 @@ return [
         'immediateActionRecorded' => 'Immediate action recorded.',
         'markedUnderReview' => 'Problem marked under review.',
         'closedWithoutCapa' => 'Problem closed without a CAPA.',
-        'closed' => 'Problem closed.'
+        'closed' => 'Problem closed.',
+        'dispositionRecorded' => 'Disposition of the nonconforming product recorded.',
+        'openedFromMeasurement' => 'Nonconformity :problem opened from the measurement.',
     ],
     'auditFirm' => [
         'created' => 'Audit firm :auditFirm created.',

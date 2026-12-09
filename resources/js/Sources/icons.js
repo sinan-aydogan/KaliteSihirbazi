@@ -153,7 +153,8 @@ import {
     faBookmark,
     faChevronUp,
     faRotateRight,
-    faMobileScreen
+    faMobileScreen,
+    faBoxesStacked
 } from "@fortawesome/free-solid-svg-icons";
 
 library.add(
@@ -324,5 +325,6 @@ library.add(
     faBookmark,
     faChevronUp,
     faRotateRight,
-    faMobileScreen
+    faMobileScreen,
+    faBoxesStacked
 );

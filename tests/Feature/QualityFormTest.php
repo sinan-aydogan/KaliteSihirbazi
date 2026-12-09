@@ -1,7 +1,9 @@
 <?php
 
 use App\Enums\Document\DocumentVersionStatus;
+use App\Enums\NonconformityDisposition;
 use App\Enums\Notification\NotificationCategory;
+use App\Enums\ProblemSeverity;
 use App\Enums\QualityForm\MeasurementStatus;
 use App\Enums\QualityForm\QualityFormVersionStatus;
 use App\Models\Department;
@@ -9,6 +11,7 @@ use App\Models\Document\Document;
 use App\Models\Document\DocumentType;
 use App\Models\HumanResources\Employee\Employee;
 use App\Models\Notification\NotificationMessage;
+use App\Models\Problem;
 use App\Models\QualityForm\QualityForm;
 use App\Models\QualityForm\QualityMeasurement;
 use App\Models\QualityForm\QualityPoint;
@@ -230,4 +233,83 @@ test('an operator without module permissions lands on the terminal', function ()
 
     $this->actingAs($this->operator)->get(route('dashboard'))->assertRedirect(route('terminal.index'));
     $this->actingAs($this->designer)->get(route('dashboard'))->assertOk();
+});
+
+test('a rule can open a nonconformity record automatically, once per measurement', function () {
+    approveDocument($this->document);
+    $this->actingAs($this->designer)->post(route('quality-form.store'), ['code' => 'KF-01', 'name' => 'Alçı yoğunluk kontrolü', 'document_id' => $this->document->id]);
+    $form = QualityForm::sole();
+    $design = densityDesign();
+    // No recipients at all: opening a record is enough for a rule
+    $design['rules'][0] = [...$design['rules'][0], 'notify_point_manager' => false, 'open_problem' => true];
+    $this->put(route('quality-form.draft.save', $form), $design)->assertSessionHasNoErrors();
+    $this->post(route('quality-form.publish', $form))->assertSessionHasNoErrors();
+    $this->point->forms()->attach($form);
+    $this->point->users()->attach($this->operator, ['can_view_history' => false]);
+
+    $this->actingAs($this->operator)
+        ->post(route('terminal.store', [$this->point, $form]), ['values' => ['alci_yogunlugu' => 1.42, 'yuzey_gorunumu' => true]])
+        ->assertSessionHasNoErrors();
+
+    $measurement = QualityMeasurement::sole();
+    $problem = Problem::sole();
+    expect($problem->quality_measurement_id)->toBe($measurement->id)
+        ->and($problem->title)->toBe('Alçı yoğunluk kontrolü: Alçı yoğunluğu uygun değil')
+        ->and($problem->description)->toContain('Alçı yoğunluğu: 1.42 g/cm³ (alt tolerans 1.5 g/cm³)')
+        ->and($problem->description)->toContain('Hattı durdurun.')
+        ->and($problem->department_id)->toBe($this->department->id)
+        ->and($problem->detected_by_id)->toBe($this->operator->id)
+        ->and($problem->severity)->toBe(ProblemSeverity::High)
+        ->and($problem->problemSourceType->key)->toBe('production_control');
+
+    // Opening it by hand later goes to the same record
+    $this->actingAs($this->manager)->post(route('quality-measurement.problem', $measurement))
+        ->assertRedirect(route('problem.show', $problem));
+    expect(Problem::count())->toBe(1);
+});
+
+test('a nonconformity is opened from a measurement by hand and the product disposition is recorded', function () {
+    $form = publishedDensityForm($this);
+    $this->actingAs($this->operator)->post(route('terminal.store', [$this->point, $form]), ['values' => ['alci_yogunlugu' => 1.95, 'yuzey_gorunumu' => false]]);
+    $measurement = QualityMeasurement::sole();
+    expect(Problem::count())->toBe(0);
+
+    $this->actingAs($this->manager)->get(route('quality-measurement.show', $measurement))
+        ->assertInertia(fn ($page) => $page->where('canOpenProblem', true)->where('measurement.problems', []));
+
+    $this->post(route('quality-measurement.problem', $measurement))->assertRedirect();
+    $problem = Problem::sole();
+    expect($problem->title)->toBe('Alçı yoğunluk kontrolü: Alçı yoğunluğu, Yüzey görünümü uygun değil');
+
+    $this->put(route('problem.update', $problem), [
+        'title' => $problem->title,
+        'description' => $problem->description,
+        'problem_source_type_id' => $problem->problem_source_type_id,
+        'severity' => 'high',
+        'detected_date' => now()->toDateString(),
+        'product_name' => 'Alçı levha 12,5 mm',
+        'lot_number' => 'P-77',
+        'quantity' => 120,
+        'unit' => 'adet',
+    ])->assertSessionHasNoErrors();
+
+    $this->post(route('problem.disposition', $problem), ['disposition' => 'nope'])->assertSessionHasErrors('disposition');
+    $this->post(route('problem.disposition', $problem), ['disposition' => 'scrap', 'disposition_note' => '120 adet hurdaya ayrıldı'])
+        ->assertSessionHasNoErrors();
+
+    $problem->refresh();
+    expect($problem->lot_number)->toBe('P-77')
+        ->and((float) $problem->quantity)->toBe(120.0)
+        ->and($problem->disposition)->toBe(NonconformityDisposition::Scrap)
+        ->and($problem->disposition_by_id)->toBe($this->manager->id)
+        ->and($problem->disposition_at)->not->toBeNull();
+
+    $this->get(route('problem.show', $problem))->assertOk()
+        ->assertInertia(fn ($page) => $page
+            ->where('problem.quality_measurement.id', $measurement->id)
+            ->where('problem.disposition', 'scrap')
+            ->has('dispositions', 6));
+
+    $this->get(route('quality-measurement.show', $measurement))
+        ->assertInertia(fn ($page) => $page->where('measurement.problems.0.code', $problem->code));
 });

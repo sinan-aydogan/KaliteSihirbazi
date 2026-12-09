@@ -9,8 +9,10 @@ use App\Models\QualityForm\QualityForm;
 use App\Models\QualityForm\QualityMeasurement;
 use App\Models\QualityForm\QualityPoint;
 use App\Models\User;
+use App\Services\QualityForm\QualityNonconformityService;
 use App\Support\ModulePermission;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -51,7 +53,21 @@ class QualityMeasurementController extends Controller
 
         return Inertia::render('Modules/QualityForm/Measurement/ShowPage', [
             'measurement' => self::present($qualityMeasurement),
+            'canOpenProblem' => ModulePermission::allows($request->user(), 'problem', 'create'),
         ]);
+    }
+
+    /** Open (or go to) the nonconformity record for this measurement. */
+    public function openProblem(Request $request, QualityMeasurement $qualityMeasurement, QualityNonconformityService $nonconformities): RedirectResponse
+    {
+        $existed = $qualityMeasurement->problems()->exists();
+        $problem = $nonconformities->open($qualityMeasurement, $request->user());
+
+        if (! $existed) {
+            session()->flash('message', ['type' => 'success', 'content' => __('messages.problem.openedFromMeasurement', ['problem' => $problem->code])]);
+        }
+
+        return redirect()->route('problem.show', $problem);
     }
 
     /** CSV of the filtered records, one column per form field, for audits and Excel. */
@@ -106,6 +122,11 @@ class QualityMeasurementController extends Controller
             'document_revision' => $m->version->documentVersion?->version,
             'point' => $m->qualityPoint->only('id', 'code', 'name'),
             'version' => $m->version->version,
+            'problems' => $m->problems()->get(['id', 'code', 'status'])->map(fn ($p) => [
+                'id' => $p->id,
+                'code' => $p->code,
+                'status_label' => $p->status->label(),
+            ]),
             'fields' => collect($m->version->fields)->map(fn ($field) => [
                 ...$field,
                 'value' => $m->values[$field['key']] ?? null,

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::store
- * @see app/Http/Controllers/Notification/SentNotificationController.php:148
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:147
  * @route '/notifications/sent/lists'
  */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::store
- * @see app/Http/Controllers/Notification/SentNotificationController.php:148
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:147
  * @route '/notifications/sent/lists'
  */
 store.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::store
- * @see app/Http/Controllers/Notification/SentNotificationController.php:148
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:147
  * @route '/notifications/sent/lists'
  */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::store
- * @see app/Http/Controllers/Notification/SentNotificationController.php:148
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:147
  * @route '/notifications/sent/lists'
  */
     const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -45,7 +45,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::store
- * @see app/Http/Controllers/Notification/SentNotificationController.php:148
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:147
  * @route '/notifications/sent/lists'
  */
         storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -56,7 +56,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::destroy
- * @see app/Http/Controllers/Notification/SentNotificationController.php:169
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:168
  * @route '/notifications/sent/lists/{list}'
  */
 export const destroy = (args: { list: string | number | { id: string | number } } | [list: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -71,7 +71,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::destroy
- * @see app/Http/Controllers/Notification/SentNotificationController.php:169
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:168
  * @route '/notifications/sent/lists/{list}'
  */
 destroy.url = (args: { list: string | number | { id: string | number } } | [list: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -104,7 +104,7 @@ destroy.url = (args: { list: string | number | { id: string | number } } | [list
 
 /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::destroy
- * @see app/Http/Controllers/Notification/SentNotificationController.php:169
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:168
  * @route '/notifications/sent/lists/{list}'
  */
 destroy.delete = (args: { list: string | number | { id: string | number } } | [list: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -114,7 +114,7 @@ destroy.delete = (args: { list: string | number | { id: string | number } } | [l
 
     /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::destroy
- * @see app/Http/Controllers/Notification/SentNotificationController.php:169
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:168
  * @route '/notifications/sent/lists/{list}'
  */
     const destroyForm = (args: { list: string | number | { id: string | number } } | [list: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -129,7 +129,7 @@ destroy.delete = (args: { list: string | number | { id: string | number } } | [l
 
             /**
 * @see \App\Http\Controllers\Notification\SentNotificationController::destroy
- * @see app/Http/Controllers/Notification/SentNotificationController.php:169
+ * @see app/Http/Controllers/Notification/SentNotificationController.php:168
  * @route '/notifications/sent/lists/{list}'
  */
         destroyForm.delete = (args: { list: string | number | { id: string | number } } | [list: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

@@ -1,59 +1,74 @@
 {
-    "title": {
-        "indexPage": {
-            "title": "Uygunsuzluklar",
-            "subTitle": "Denetim, müşteri şikayeti veya iç gözlemlerden gelen uygunsuzluk kayıtlarını buradan yönetebilirsiniz"
-        },
-        "createPage": {
-            "title": "Uygunsuzluk Kaydı Oluştur",
-            "subTitle": "Yeni bir uygunsuzluk/bulgu kaydı açın"
-        },
-        "showPage": {
-            "title": "Uygunsuzluk Detayı",
-            "subTitle": "Bu uygunsuzluğa bağlı DÖF kayıtlarını buradan yönetin"
-        },
-        "raiseCapaPage": {
-            "title": "DÖF Aç",
-            "subTitle": "Bu uygunsuzluk için bir düzeltici/önleyici faaliyet kaydı açın"
-        }
+  "title": {
+    "indexPage": {
+      "title": "Uygunsuzluklar",
+      "subTitle": "Denetim, müşteri şikayeti veya iç gözlemlerden gelen uygunsuzluk kayıtlarını buradan yönetebilirsiniz"
     },
-    "term": {
-        "code": "Uygunsuzluk No",
-        "title": "Başlık",
-        "description": "Açıklama",
-        "sourceType": "Kaynak",
-        "severity": "Önem Derecesi",
-        "status": "Durum",
-        "detectedBy": "Tespit Eden",
-        "department": "Birim",
-        "detectedDate": "Tespit Tarihi",
-        "closedAt": "Kapanış Tarihi",
-        "capaCount": "DÖF",
-        "trainings": "Bağlı Eğitimler",
-        "educationPlan": "Eğitim Planı",
-        "immediateAction": "Anlık Aksiyon (Düzeltme)",
-        "problemSeverity": {
-            "low": "Düşük",
-            "medium": "Orta",
-            "high": "Yüksek",
-            "critical": "Kritik"
-        },
-        "problemStatus": {
-            "open": "Açık",
-            "under_review": "İnceleniyor",
-            "capa_raised": "DÖF Açıldı",
-            "closed_without_capa": "DÖF Gerektirmeden Kapatıldı",
-            "closed": "Kapatıldı"
-        }
+    "createPage": {
+      "title": "Uygunsuzluk Kaydı Oluştur",
+      "subTitle": "Yeni bir uygunsuzluk/bulgu kaydı açın"
     },
-    "action": {
-        "viewDetails": "Detay / Yönet",
-        "recordImmediateAction": "Anlık Aksiyon Kaydet",
-        "editImmediateAction": "Anlık Aksiyonu Düzenle",
-        "markUnderReview": "İncelemeye Al",
-        "raiseCapa": "DÖF Aç",
-        "raiseTraining": "Eğitim Aç",
-        "closeWithoutCapa": "DÖF Gerektirmeden Kapat",
-        "close": "Kapat"
-    }
+    "showPage": {
+      "title": "Uygunsuzluk Detayı",
+      "subTitle": "Bu uygunsuzluğa bağlı DÖF kayıtlarını buradan yönetin"
+    },
+    "raiseCapaPage": {
+      "title": "DÖF Aç",
+      "subTitle": "Bu uygunsuzluk için bir düzeltici/önleyici faaliyet kaydı açın"
+    },
+    "disposition": "Uygunsuz Ürün Kararı",
+    "dispositionSub": "Etkilenen ürüne ne yapılacağını kaydedin"
+  },
+  "term": {
+    "code": "Uygunsuzluk No",
+    "title": "Başlık",
+    "description": "Açıklama",
+    "sourceType": "Kaynak",
+    "severity": "Önem Derecesi",
+    "status": "Durum",
+    "detectedBy": "Tespit Eden",
+    "department": "Birim",
+    "detectedDate": "Tespit Tarihi",
+    "closedAt": "Kapanış Tarihi",
+    "capaCount": "DÖF",
+    "trainings": "Bağlı Eğitimler",
+    "educationPlan": "Eğitim Planı",
+    "immediateAction": "Anlık Aksiyon (Düzeltme)",
+    "problemSeverity": {
+      "low": "Düşük",
+      "medium": "Orta",
+      "high": "Yüksek",
+      "critical": "Kritik"
+    },
+    "problemStatus": {
+      "open": "Açık",
+      "under_review": "İnceleniyor",
+      "capa_raised": "DÖF Açıldı",
+      "closed_without_capa": "DÖF Gerektirmeden Kapatıldı",
+      "closed": "Kapatıldı"
+    },
+    "measurement": "Ölçüm kaydı",
+    "productNonconformity": "Uygunsuz Ürün",
+    "productNonconformityOptional": "Uygunsuz ürün bilgileri (isteğe bağlı)",
+    "productName": "Ürün / Malzeme",
+    "lotNumber": "Parti / Lot",
+    "quantity": "Miktar",
+    "unit": "Birim",
+    "disposition": "Karar",
+    "dispositionPending": "Karar bekleniyor",
+    "dispositionNote": "Karar açıklaması",
+    "dispositionNotePlaceholder": "Örn. 120 adet hurdaya ayrıldı, sapma izni no: SI-2026-04"
+  },
+  "action": {
+    "viewDetails": "Detay / Yönet",
+    "recordImmediateAction": "Anlık Aksiyon Kaydet",
+    "editImmediateAction": "Anlık Aksiyonu Düzenle",
+    "markUnderReview": "İncelemeye Al",
+    "raiseCapa": "DÖF Aç",
+    "raiseTraining": "Eğitim Aç",
+    "closeWithoutCapa": "DÖF Gerektirmeden Kapat",
+    "close": "Kapat",
+    "recordDisposition": "Ürün Kararı Ver",
+    "editDisposition": "Ürün Kararını Değiştir"
+  }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\NonconformityDisposition;
 use App\Http\Requests\StoreProblemRequest;
 use App\Http\Requests\UpdateProblemRequest;
 use App\Models\CustomerComplaint;
@@ -74,12 +75,17 @@ class ProblemController extends Controller
             'problemSourceType:id,name',
             'immediateActionBy:id,name',
             'trainings.educationPlan:id,name',
+            'qualityMeasurement:id,quality_point_id,quality_form_id,measured_at,status',
+            'qualityMeasurement.qualityPoint:id,code,name',
+            'qualityMeasurement.form:id,code,name',
+            'dispositionBy:id,name',
         ]);
 
         return Inertia::render('Modules/Problem/ShowPage', [
             'problem' => $problem,
             'users' => User::all(['id', 'name']),
             'educationPlans' => EducationPlan::where('end_date', '>=', now())->get(['id', 'name']),
+            'dispositions' => NonconformityDisposition::options(),
         ]);
     }
 

@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
+use App\Enums\NonconformityDisposition;
 use App\Enums\ProblemSeverity;
 use App\Enums\ProblemStatus;
 use App\Models\HumanResources\Education\Education;
+use App\Models\QualityForm\QualityMeasurement;
 use App\Traits\HasSequentialCode;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -20,6 +22,7 @@ class Problem extends Model
         'audit_checklist_answer_id',
         'risk_id',
         'customer_complaint_id',
+        'quality_measurement_id',
         'title',
         'description',
         'immediate_action',
@@ -32,6 +35,14 @@ class Problem extends Model
         'department_id',
         'detected_date',
         'closed_at',
+        'product_name',
+        'lot_number',
+        'quantity',
+        'unit',
+        'disposition',
+        'disposition_note',
+        'disposition_by_id',
+        'disposition_at',
     ];
 
     protected $casts = [
@@ -40,6 +51,9 @@ class Problem extends Model
         'detected_date' => 'date',
         'closed_at' => 'datetime',
         'immediate_action_at' => 'datetime',
+        'quantity' => 'decimal:3',
+        'disposition' => NonconformityDisposition::class,
+        'disposition_at' => 'datetime',
     ];
 
     protected static function booted(): void
@@ -104,5 +118,17 @@ class Problem extends Model
     public function department(): BelongsTo
     {
         return $this->belongsTo(Department::class);
+    }
+
+    /** @return BelongsTo<QualityMeasurement, $this> */
+    public function qualityMeasurement(): BelongsTo
+    {
+        return $this->belongsTo(QualityMeasurement::class);
+    }
+
+    /** @return BelongsTo<User, $this> */
+    public function dispositionBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'disposition_by_id');
     }
 }
