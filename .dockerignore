@@ -47,3 +47,7 @@ tests/
 !README.md
 .tmp/
 *.log
+
+# Locally generated Laravel caches (built with dev packages such as Pail;
+# copying them breaks `artisan` in the --no-dev image)
+bootstrap/cache/*.php

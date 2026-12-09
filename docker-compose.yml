@@ -3,7 +3,7 @@
 # bu yüzden Docker Desktop'ta "File Sharing" ayarı gerekmez.
 #
 # Kullanım:  docker compose up -d --build
-# Uygulama:  http://localhost:${KS_APP_PORT:-8080}
+# Uygulama:  http://localhost:${KS_APP_PORT:-8090}
 # Mailpit:   http://localhost:${KS_MAIL_UI_PORT:-8025}
 #
 # Not: Yerel .env dosyası (native geliştirme) bu ortamı etkilemez; değişkenler
@@ -17,14 +17,14 @@ services:
             dockerfile: Dockerfile
         image: kalitesihirbazi:local
         ports:
-            - '${KS_APP_PORT:-8080}:8000'
+            - '${KS_APP_PORT:-8090}:8000'
         environment:
             APP_NAME: 'Kalite Sihirbazı'
             APP_ENV: local
             APP_DEBUG: 'true'
             # Yalnızca yerel geliştirme anahtarı; production'da kullanmayın.
             APP_KEY: '${KS_APP_KEY:-base64:Ae3cTggWLyMbu7blFtN13K+5CLVrUJj1aC+8rIHmkVg=}'
-            APP_URL: 'http://localhost:${KS_APP_PORT:-8080}'
+            APP_URL: 'http://localhost:${KS_APP_PORT:-8090}'
             APP_LOCALE: tr
             APP_FALLBACK_LOCALE: tr
             LOG_CHANNEL: stderr
