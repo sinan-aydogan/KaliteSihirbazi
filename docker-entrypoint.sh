@@ -25,10 +25,30 @@ fi
 echo "Veritabanı migration'ları çalıştırılıyor..."
 php artisan migrate --force
 
-# Run seeders if requested via environment variable
-if [ "$SEED_DATABASE" = "true" ] || [ "$DEMO_MODE" = "true" ]; then
-    echo "🌱 Veritabanı seeder'ları çalıştırılıyor..."
+# Run seeders if requested via environment variable.
+# SEED_DATABASE=true seeds only ONCE: a marker in the persistent storage volume
+# makes later restarts skip it (a container cannot change its own env vars).
+# Starting once with SEED_DATABASE unset/false clears the marker, so setting
+# it back to true seeds again. DEMO_MODE=true keeps seeding on every start.
+SEED_MARKER=/app/storage/app/.database-seeded
+if [ "$DEMO_MODE" = "true" ]; then
+    echo "🌱 Demo modu: veritabanı seeder'ları çalıştırılıyor..."
     php artisan db:seed --force
+elif [ "$SEED_DATABASE" = "true" ]; then
+    if [ -f "$SEED_MARKER" ]; then
+        echo "ℹ️  Örnek veriler daha önce yüklendi, seeder atlanıyor. Yeniden yüklemek için konteyneri bir kez SEED_DATABASE=false ile başlatın, sonra tekrar true yapın."
+    else
+        echo "🌱 Veritabanı seeder'ları çalıştırılıyor (tek seferlik)..."
+        # Seeders are not idempotent: on a DB that already has data they fail.
+        # Don't take the whole container down for that; record the attempt so
+        # it is not retried on every restart.
+        if ! php artisan db:seed --force; then
+            echo "⚠️  Seeder tamamlanamadı (veritabanında veriler zaten olabilir). Örnek veriler yalnızca boş bir veritabanına yüklenebilir; uygulama yine de başlatılıyor."
+        fi
+        date > "$SEED_MARKER"
+    fi
+else
+    rm -f "$SEED_MARKER"
 fi
 
 # Ensure the public/storage symlink exists (Spatie MediaLibrary uploads)

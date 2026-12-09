@@ -71,10 +71,14 @@ Yerel `.env` dosyanız bu ortamı etkilemez. Ayarları `KS_` önekli değişkenl
 | `KS_APP_PORT` | `8090` | Uygulamanın bilgisayarınızda açılacağı port |
 | `KS_DB_PORT` | `5433` | PostgreSQL'in bilgisayarınıza açılan portu |
 | `KS_MAIL_UI_PORT` | `8025` | Mailpit arayüzü portu |
-| `KS_SEED_DATABASE` | `false` | `true` ise açılışta örnek veriler eklenir |
+| `KS_SEED_DATABASE` | `false` | `true` ise örnek veriler **bir kez** eklenir (aşağıya bakın) |
 | `KS_APP_KEY` | yerel anahtar | Uygulama şifreleme anahtarı |
 
 Örnek: ```KS_APP_PORT=9000 KS_SEED_DATABASE=true docker compose up -d```
+
+**Örnek veriler tek seferlik yüklenir:** `KS_SEED_DATABASE=true` ile ilk açılışta seeder'lar çalışır ve bu durum kalıcı storage volume'una kaydedilir. Değişken `true` kalsa bile sonraki açılışlarda seeder tekrar çalışmaz. Örnek verileri yeniden yüklemek için konteyneri bir kez değişken olmadan (ya da `false` ile) başlatın, ardından tekrar `true` yapın.
+
+Seeder'lar yalnızca **boş** bir veritabanına veri ekleyebilir; veritabanında zaten veri varsa seeder atlanır ve uygulama normal şekilde açılır. Yerelde her şeyi sıfırdan kurmak için ```docker compose down -v``` (veritabanı ve dosyalar silinir) ardından ```KS_SEED_DATABASE=true docker compose up -d``` kullanın.
 
 Kurulum / Docker imajı (PANELICA ve sunucular)
 ------
@@ -86,7 +90,8 @@ PANELICA'daki imaj kökteki `Dockerfile`'dan derlenir. Konteyner içinde uygulam
 | `APP_KEY` | boş | Mutlaka sabit bir değer verin; boşsa her açılışta yeni anahtar üretilir ve oturumlar düşer |
 | `APP_URL` | | Uygulamanın dışarıdan erişilen adresi |
 | `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | | PostgreSQL bağlantısı (`DB_CONNECTION=pgsql`) |
-| `SEED_DATABASE` / `DEMO_MODE` | | `true` ise açılışta seeder'lar çalışır |
+| `SEED_DATABASE` | | `true` ise seeder'lar **bir kez** çalışır; tekrar için bir kez `false` ile başlatıp yeniden `true` yapın |
+| `DEMO_MODE` | | `true` ise seeder'lar her açılışta çalışır (demo sıfırlama) |
 | `PHP_CLI_SERVER_WORKERS` | `4` | Eşzamanlı PHP işçi sayısı |
 
 Kalıcı veri için `/app/storage` dizinini bir volume'a bağlayın.
