@@ -56,13 +56,41 @@ const routeScore = (link) => {
     const prefix = link.replace(/\.[^.]+$/, '')
     return currentRoute.startsWith(prefix + '.') ? prefix.length : -1
 }
-const activeLink = (() => {
+/*
+ * Module settings pages have route names of their own (vehicle-setting.index,
+ * vehicle-type.index, problem-source-type.index ...). They belong to the link
+ * whose resource name they start with ("vehicle" -> "vehicle-type").
+ */
+const familyScore = (link) => {
+    if (!link || !currentRoute) return -1
+    const base = link.split('.')[0]
+    return currentRoute.split('.')[0].startsWith(base + '-') ? base.length : -1
+}
+const findLink = (score) => {
     let best = {main: undefined, sub: null, score: -1}
     links.value.forEach(ml => (ml.links ?? []).forEach(sl => {
-        const score = routeScore(sl.link)
-        if (score > best.score) best = {main: ml.id, sub: sl.id, score}
+        const value = score(sl.link)
+        if (value > best.score) best = {main: ml.id, sub: sl.id, score: value}
     }))
-    return best
+    return best.score >= 0 ? best : null
+}
+/*
+ * Pages that no link describes (a settings page reached from a module header,
+ * a deleted-records page ...) keep the menu the user came from.
+ */
+const MENU_KEY = 'ks.activeMenu'
+const remembered = () => {
+    try { return JSON.parse(sessionStorage.getItem(MENU_KEY) ?? 'null') } catch { return null }
+}
+const activeLink = (() => {
+    const found = findLink(routeScore) ?? findLink(familyScore)
+    if (found) {
+        sessionStorage.setItem(MENU_KEY, JSON.stringify({main: found.main, sub: found.sub}))
+        return found
+    }
+    const last = remembered()
+    const valid = last && links.value.some(ml => ml.id === last.main)
+    return valid && currentRoute !== 'dashboard' ? last : {main: undefined, sub: null}
 })()
 const activeSubLinkId = activeLink.sub
 
