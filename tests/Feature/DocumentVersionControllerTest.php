@@ -151,3 +151,24 @@ test('a revision without a new file keeps the previous file', function () {
     $v2 = $this->document->versions()->latest('version')->first();
     expect($this->document->fresh()->fileFor($v2)->file_name)->toBe('manual.pdf');
 });
+
+test('superseded revisions are kept for the retention years of their type', function () {
+    $this->travelTo(now()->subYears(3));
+    $this->documentType->update(['retention_years' => 2]);
+    $this->actingAs($this->author)->post(route('document-version.store', $this->document), ['revision_reason' => 'Yeni'])->assertSessionHasNoErrors();
+    $v2 = $this->document->versions()->latest('version')->first();
+    $v2->update(['status' => DocumentVersionStatus::PendingApproval]);
+    $approver = User::factory()->create();
+    DocumentTypeAuthority::create(['document_type_id' => $this->documentType->id, 'user_id' => $approver->id, 'role' => DocumentAuthorityRole::Approver, 'granted_by' => $this->author->id]);
+    $this->actingAs($approver)->post(route('document-version.approve', $v2))->assertSessionHasNoErrors();
+    $this->travelBack();
+
+    $v1 = $this->document->versions()->where('version', 1)->sole();
+    expect($v1->status)->toBe(DocumentVersionStatus::Obsolete)
+        ->and($v1->obsoleted_at)->not->toBeNull()
+        ->and($v1->retentionUntil()->isPast())->toBeTrue();
+
+    $this->actingAs($this->author)->get(route('document-retention.index'))
+        ->assertInertia(fn ($p) => $p->component('Modules/Document/Setting/RetentionPage')
+            ->where('expiredCount', 1)->where('rows.0.version', 1)->where('rows.0.expired', true));
+});

@@ -369,7 +369,7 @@ show.head = (args: { document: number | { id: number } } | [document: number | {
     show.form = showForm
 /**
 * @see \App\Http\Controllers\Document\DocumentController::edit
- * @see app/Http/Controllers/Document/DocumentController.php:243
+ * @see app/Http/Controllers/Document/DocumentController.php:244
  * @route '/document/{document}/edit'
  */
 export const edit = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -384,7 +384,7 @@ edit.definition = {
 
 /**
 * @see \App\Http\Controllers\Document\DocumentController::edit
- * @see app/Http/Controllers/Document/DocumentController.php:243
+ * @see app/Http/Controllers/Document/DocumentController.php:244
  * @route '/document/{document}/edit'
  */
 edit.url = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -417,7 +417,7 @@ edit.url = (args: { document: number | { id: number } } | [document: number | { 
 
 /**
 * @see \App\Http\Controllers\Document\DocumentController::edit
- * @see app/Http/Controllers/Document/DocumentController.php:243
+ * @see app/Http/Controllers/Document/DocumentController.php:244
  * @route '/document/{document}/edit'
  */
 edit.get = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -426,7 +426,7 @@ edit.get = (args: { document: number | { id: number } } | [document: number | { 
 })
 /**
 * @see \App\Http\Controllers\Document\DocumentController::edit
- * @see app/Http/Controllers/Document/DocumentController.php:243
+ * @see app/Http/Controllers/Document/DocumentController.php:244
  * @route '/document/{document}/edit'
  */
 edit.head = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -436,7 +436,7 @@ edit.head = (args: { document: number | { id: number } } | [document: number | {
 
     /**
 * @see \App\Http\Controllers\Document\DocumentController::edit
- * @see app/Http/Controllers/Document/DocumentController.php:243
+ * @see app/Http/Controllers/Document/DocumentController.php:244
  * @route '/document/{document}/edit'
  */
     const editForm = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -446,7 +446,7 @@ edit.head = (args: { document: number | { id: number } } | [document: number | {
 
             /**
 * @see \App\Http\Controllers\Document\DocumentController::edit
- * @see app/Http/Controllers/Document/DocumentController.php:243
+ * @see app/Http/Controllers/Document/DocumentController.php:244
  * @route '/document/{document}/edit'
  */
         editForm.get = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -455,7 +455,7 @@ edit.head = (args: { document: number | { id: number } } | [document: number | {
         })
             /**
 * @see \App\Http\Controllers\Document\DocumentController::edit
- * @see app/Http/Controllers/Document/DocumentController.php:243
+ * @see app/Http/Controllers/Document/DocumentController.php:244
  * @route '/document/{document}/edit'
  */
         editForm.head = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -471,7 +471,7 @@ edit.head = (args: { document: number | { id: number } } | [document: number | {
     edit.form = editForm
 /**
 * @see \App\Http\Controllers\Document\DocumentController::update
- * @see app/Http/Controllers/Document/DocumentController.php:253
+ * @see app/Http/Controllers/Document/DocumentController.php:254
  * @route '/document/{document}'
  */
 export const update = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -486,7 +486,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Document\DocumentController::update
- * @see app/Http/Controllers/Document/DocumentController.php:253
+ * @see app/Http/Controllers/Document/DocumentController.php:254
  * @route '/document/{document}'
  */
 update.url = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -519,7 +519,7 @@ update.url = (args: { document: number | { id: number } } | [document: number | 
 
 /**
 * @see \App\Http\Controllers\Document\DocumentController::update
- * @see app/Http/Controllers/Document/DocumentController.php:253
+ * @see app/Http/Controllers/Document/DocumentController.php:254
  * @route '/document/{document}'
  */
 update.put = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -528,7 +528,7 @@ update.put = (args: { document: number | { id: number } } | [document: number | 
 })
 /**
 * @see \App\Http\Controllers\Document\DocumentController::update
- * @see app/Http/Controllers/Document/DocumentController.php:253
+ * @see app/Http/Controllers/Document/DocumentController.php:254
  * @route '/document/{document}'
  */
 update.patch = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -538,7 +538,7 @@ update.patch = (args: { document: number | { id: number } } | [document: number 
 
     /**
 * @see \App\Http\Controllers\Document\DocumentController::update
- * @see app/Http/Controllers/Document/DocumentController.php:253
+ * @see app/Http/Controllers/Document/DocumentController.php:254
  * @route '/document/{document}'
  */
     const updateForm = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -553,7 +553,7 @@ update.patch = (args: { document: number | { id: number } } | [document: number 
 
             /**
 * @see \App\Http\Controllers\Document\DocumentController::update
- * @see app/Http/Controllers/Document/DocumentController.php:253
+ * @see app/Http/Controllers/Document/DocumentController.php:254
  * @route '/document/{document}'
  */
         updateForm.put = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -567,7 +567,7 @@ update.patch = (args: { document: number | { id: number } } | [document: number 
         })
             /**
 * @see \App\Http\Controllers\Document\DocumentController::update
- * @see app/Http/Controllers/Document/DocumentController.php:253
+ * @see app/Http/Controllers/Document/DocumentController.php:254
  * @route '/document/{document}'
  */
         updateForm.patch = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -583,7 +583,7 @@ update.patch = (args: { document: number | { id: number } } | [document: number 
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\Document\DocumentController::destroy
- * @see app/Http/Controllers/Document/DocumentController.php:263
+ * @see app/Http/Controllers/Document/DocumentController.php:264
  * @route '/document/{document}'
  */
 export const destroy = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -598,7 +598,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Document\DocumentController::destroy
- * @see app/Http/Controllers/Document/DocumentController.php:263
+ * @see app/Http/Controllers/Document/DocumentController.php:264
  * @route '/document/{document}'
  */
 destroy.url = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -631,7 +631,7 @@ destroy.url = (args: { document: number | { id: number } } | [document: number |
 
 /**
 * @see \App\Http\Controllers\Document\DocumentController::destroy
- * @see app/Http/Controllers/Document/DocumentController.php:263
+ * @see app/Http/Controllers/Document/DocumentController.php:264
  * @route '/document/{document}'
  */
 destroy.delete = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -641,7 +641,7 @@ destroy.delete = (args: { document: number | { id: number } } | [document: numbe
 
     /**
 * @see \App\Http\Controllers\Document\DocumentController::destroy
- * @see app/Http/Controllers/Document/DocumentController.php:263
+ * @see app/Http/Controllers/Document/DocumentController.php:264
  * @route '/document/{document}'
  */
     const destroyForm = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -656,7 +656,7 @@ destroy.delete = (args: { document: number | { id: number } } | [document: numbe
 
             /**
 * @see \App\Http\Controllers\Document\DocumentController::destroy
- * @see app/Http/Controllers/Document/DocumentController.php:263
+ * @see app/Http/Controllers/Document/DocumentController.php:264
  * @route '/document/{document}'
  */
         destroyForm.delete = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -672,7 +672,7 @@ destroy.delete = (args: { document: number | { id: number } } | [document: numbe
     destroy.form = destroyForm
 /**
 * @see \App\Http\Controllers\Document\DocumentController::cancel
- * @see app/Http/Controllers/Document/DocumentController.php:277
+ * @see app/Http/Controllers/Document/DocumentController.php:278
  * @route '/document/{document}/cancel'
  */
 export const cancel = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -687,7 +687,7 @@ cancel.definition = {
 
 /**
 * @see \App\Http\Controllers\Document\DocumentController::cancel
- * @see app/Http/Controllers/Document/DocumentController.php:277
+ * @see app/Http/Controllers/Document/DocumentController.php:278
  * @route '/document/{document}/cancel'
  */
 cancel.url = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -720,7 +720,7 @@ cancel.url = (args: { document: number | { id: number } } | [document: number | 
 
 /**
 * @see \App\Http\Controllers\Document\DocumentController::cancel
- * @see app/Http/Controllers/Document/DocumentController.php:277
+ * @see app/Http/Controllers/Document/DocumentController.php:278
  * @route '/document/{document}/cancel'
  */
 cancel.post = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -730,7 +730,7 @@ cancel.post = (args: { document: number | { id: number } } | [document: number |
 
     /**
 * @see \App\Http\Controllers\Document\DocumentController::cancel
- * @see app/Http/Controllers/Document/DocumentController.php:277
+ * @see app/Http/Controllers/Document/DocumentController.php:278
  * @route '/document/{document}/cancel'
  */
     const cancelForm = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -740,7 +740,7 @@ cancel.post = (args: { document: number | { id: number } } | [document: number |
 
             /**
 * @see \App\Http\Controllers\Document\DocumentController::cancel
- * @see app/Http/Controllers/Document/DocumentController.php:277
+ * @see app/Http/Controllers/Document/DocumentController.php:278
  * @route '/document/{document}/cancel'
  */
         cancelForm.post = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

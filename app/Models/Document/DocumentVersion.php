@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 class DocumentVersion extends Model
 {
@@ -25,6 +26,7 @@ class DocumentVersion extends Model
         'status',
         'reviewed_at',
         'published_at',
+        'obsoleted_at',
     ];
 
     protected $casts = [
@@ -32,7 +34,16 @@ class DocumentVersion extends Model
         'status' => DocumentVersionStatus::class,
         'reviewed_at' => 'datetime',
         'published_at' => 'datetime',
+        'obsoleted_at' => 'datetime',
     ];
+
+    /** End of the retention of a superseded revision, by its document type */
+    public function retentionUntil(): ?Carbon
+    {
+        $years = $this->document->documentType->retention_years ?? null;
+
+        return $years && $this->obsoleted_at ? $this->obsoleted_at->copy()->addYears($years) : null;
+    }
 
     /** @return BelongsTo<Document, $this> */
     public function document(): BelongsTo

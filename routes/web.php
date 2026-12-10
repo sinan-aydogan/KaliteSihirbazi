@@ -50,6 +50,7 @@ use App\Http\Controllers\DistributorController;
 use App\Http\Controllers\Document\DistributionPointController;
 use App\Http\Controllers\Document\DocumentActionController;
 use App\Http\Controllers\Document\DocumentController;
+use App\Http\Controllers\Document\DocumentRetentionController;
 use App\Http\Controllers\Document\DocumentRevisionRequestController;
 use App\Http\Controllers\Document\DocumentSettingController;
 use App\Http\Controllers\Document\DocumentTagSettingController;
@@ -440,6 +441,7 @@ Route::middleware([
 
     // New document revisions (versions) and document cancellation/supersession
     Route::post('document/{document}/versions', [DocumentVersionController::class, 'store'])->name('document-version.store')->middleware('module.permission:document,update');
+    Route::get('document-retention', [DocumentRetentionController::class, 'index'])->name('document-retention.index')->middleware('module.permission:document,update');
     Route::post('document/{document}/cancel', [DocumentController::class, 'cancel'])->name('document.cancel')->middleware('module.permission:document,update');
 
     // Document Version Workflow (submit / review / approve / reject / acknowledge)

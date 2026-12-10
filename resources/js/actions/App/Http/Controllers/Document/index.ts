@@ -7,6 +7,7 @@ import DocumentTagSettingController from './DocumentTagSettingController'
 import DocumentRevisionRequestController from './DocumentRevisionRequestController'
 import DocumentActionController from './DocumentActionController'
 import DocumentVersionController from './DocumentVersionController'
+import DocumentRetentionController from './DocumentRetentionController'
 import DocumentVersionWorkflowController from './DocumentVersionWorkflowController'
 const Document = {
     DocumentSettingController: Object.assign(DocumentSettingController, DocumentSettingController),
@@ -18,6 +19,7 @@ DocumentTagSettingController: Object.assign(DocumentTagSettingController, Docume
 DocumentRevisionRequestController: Object.assign(DocumentRevisionRequestController, DocumentRevisionRequestController),
 DocumentActionController: Object.assign(DocumentActionController, DocumentActionController),
 DocumentVersionController: Object.assign(DocumentVersionController, DocumentVersionController),
+DocumentRetentionController: Object.assign(DocumentRetentionController, DocumentRetentionController),
 DocumentVersionWorkflowController: Object.assign(DocumentVersionWorkflowController, DocumentVersionWorkflowController),
 }
 

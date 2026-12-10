@@ -14,6 +14,7 @@ class DocumentType extends Model
     protected $fillable = [
         'code',
         'name',
+        'retention_years',
     ];
 
     /* Documents */

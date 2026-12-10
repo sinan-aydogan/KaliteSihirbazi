@@ -363,6 +363,7 @@ const documentIcon = computed(() => iconFor(showDocument.document?.file))
                                     <font-awesome-icon :icon="iconFor(revision.file)"/>
                                 </a>
                                 <Badge :color="versionStatusColor(revision.status)">{{ revision.status_label }}</Badge>
+                                <span v-if="revision.retention_until" class="text-xs text-slate-400" title="Saklama sonu">Saklama: {{ format.date(revision.retention_until) }}</span>
                                 <span class="text-slate-500" v-text="format.dateTime(revision.created_at)"></span>
                             </div>
                         </div>

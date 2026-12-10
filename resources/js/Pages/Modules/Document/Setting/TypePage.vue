@@ -34,6 +34,11 @@ const headers = [
   {
     id: 'name',
     label: tm('term.typeName')
+  },
+  {
+    id: 'retention_years',
+    label: 'Saklama süresi (yıl)',
+    width: 'w-40'
   }
 ]
 const {links} = Menu()
@@ -46,6 +51,7 @@ const form = useForm({
   id: null,
   code: "",
   name: "",
+  retention_years: null,
 })
 
 /*Related Data with select*/
@@ -114,6 +120,7 @@ const getRowInfo = (id) => {
     form.id = response.data.id;
     form.code = response.data.code;
     form.name = response.data.name;
+    form.retention_years = response.data.retention_years;
   })
   showModal.value = true;
   formType.value = "update"
@@ -190,6 +197,14 @@ const handleDelete = (id) => {
                          :errors="v$.name.$errors">
               <text-input v-model="form.name"/>
             </input-group>
+
+            <!-- Retention of superseded revisions (ISO 9001 7.5.3.2) -->
+            <input-group class="col-span-3" labelFor="retention_years" label="Eski revizyonların saklama süresi (yıl)"
+                         :errors="form.errors.retention_years ? [{$message: form.errors.retention_years}] : []">
+              <input id="retention_years" v-model.number="form.retention_years" type="number" min="1" max="100"
+                     class="w-full h-10 rounded-lg border-slate-300 dark:bg-slate-900/30 dark:border-slate-600 text-sm"/>
+            </input-group>
+            <p class="col-span-6 text-xs text-slate-500">Boş bırakılırsa süre takip edilmez. Süre, revizyonun geçersiz olduğu tarihten başlar; dolan revizyonlar "Saklama Süreleri" listesinde görünür.</p>
           </FormSection>
         </Form>
         <template #footer>

@@ -34,6 +34,12 @@ export default function (){
                     type: "link",
                     link: 'document-tag-setting.index'
                 },
+                {
+                    'id': 'gb-retention',
+                    'label': 'Saklama Süreleri',
+                    type: "link",
+                    link: 'document-retention.index'
+                },
             ]
         },
 

@@ -200,6 +200,7 @@ class DocumentController extends Controller
             ...$version->toArray(),
             'status_label' => $version->status->label(),
             'file' => $seesRevisionFiles ? $document->fileFor($version)?->getUrl() : null,
+            'retention_until' => $version->retentionUntil()?->toDateString(),
         ]);
         // People see the approved revision's file; authors and approvers also the pending one
         $document['file'] = $document->publishedFile()?->getUrl();

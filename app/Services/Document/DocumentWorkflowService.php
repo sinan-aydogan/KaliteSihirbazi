@@ -83,7 +83,7 @@ class DocumentWorkflowService
             ->where('status', DocumentVersionStatus::Approved)
             ->get()
             ->each(function (DocumentVersion $version) {
-                $version->update(['status' => DocumentVersionStatus::Obsolete]);
+                $version->update(['status' => DocumentVersionStatus::Obsolete, 'obsoleted_at' => now()]);
             });
 
         DocumentActivityLog::record($document, DocumentActivityAction::Cancelled, $actor, null, [
@@ -214,7 +214,7 @@ class DocumentWorkflowService
             ->where('status', DocumentVersionStatus::Approved)
             ->get()
             ->each(function (DocumentVersion $previous) use ($actor) {
-                $previous->update(['status' => DocumentVersionStatus::Obsolete]);
+                $previous->update(['status' => DocumentVersionStatus::Obsolete, 'obsoleted_at' => now()]);
                 DocumentActivityLog::record($previous->document, DocumentActivityAction::Obsoleted, $actor, $previous);
             });
 
