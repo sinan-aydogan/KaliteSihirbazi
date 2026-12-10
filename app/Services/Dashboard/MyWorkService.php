@@ -14,7 +14,9 @@ use App\Models\CapaAction;
 use App\Models\ContinuousImprovement\KaizenSuggestion;
 use App\Models\Document\DocumentReadAcknowledgment;
 use App\Models\Document\DocumentVersion;
+use App\Models\Department;
 use App\Models\HumanResources\Education\EducationParticipation;
+use App\Models\HumanResources\Employee\Employee;
 use App\Models\ManagementReviewDecision;
 use App\Models\Notification\NotificationRecipient;
 use App\Models\Risk;
@@ -43,6 +45,7 @@ class MyWorkService
             ...$this->capaActions($user),
             ...$this->audits($user),
             ...$this->trainings($user),
+            ...$this->trainingEffectiveness($user),
             ...$this->reviewDecisions($user),
             ...$this->riskReviews($user),
             ...$this->kaizens($user),
@@ -171,6 +174,42 @@ class MyWorkService
             ->map(fn (EducationParticipation $p) => $this->item('training', null, $p->education->name, 'Eğitim geçerliliği bitiyor; tazeleme gerekli', $p->expires_at, route('education.show', $p->education_id, false)));
 
         return [...$upcoming->all(), ...$expiring->all()];
+    }
+
+    /**
+     * Trainings of the people in the departments the user manages whose
+     * effectiveness (ISO 9001 7.2 c) is still to be evaluated, from 30 days
+     * after the training, one item per training.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function trainingEffectiveness(User $user): array
+    {
+        $employee = $user->accountable;
+        if (! $employee instanceof Employee) {
+            return [];
+        }
+        $departments = Department::where('employee_id', $employee->id)->pluck('id');
+        if ($departments->isEmpty()) {
+            return [];
+        }
+
+        return EducationParticipation::query()
+            ->where('is_attend', true)
+            ->where(fn ($q) => $q->whereNull('effectiveness_rating')->orWhere('effectiveness_rating', 'not_evaluated'))
+            ->where('user_id', '!=', $user->id)
+            ->whereHas('education', fn ($q) => $q->where('is_completed', true)
+                ->whereDate('performed_date', '<=', today()->subDays(30))
+                ->whereDate('performed_date', '>=', today()->subDays(180)))
+            ->whereHas('user', fn ($q) => $q->whereHasMorph('accountable', [Employee::class], fn ($e) => $e->whereIn('department_id', $departments)))
+            ->with('education:id,name,performed_date')
+            ->get()
+            ->groupBy('education_id')
+            ->map(fn ($group) => $this->item('training_effectiveness', null, $group->first()->education->name,
+                'Eğitim etkinliğini değerlendirin ('.$group->count().' kişi)',
+                $group->first()->education->performed_date?->copy()->addDays(30), route('education.show', $group->first()->education_id, false)))
+            ->values()
+            ->all();
     }
 
     /** @return array<int, array<string, mixed>> */

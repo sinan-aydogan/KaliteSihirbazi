@@ -23,6 +23,10 @@ const props = defineProps({
     candidateUsers: {
         type: Array,
         default: () => []
+    },
+    evaluableUserIds: {
+        type: Array,
+        default: () => []
     }
 })
 
@@ -81,7 +85,9 @@ const effectivenessColorClasses = {
     effective: 'green',
 }
 
+const canEvaluate = (participation) => (props.evaluableUserIds ?? []).includes(participation.user_id)
 const openEvaluateEffectiveness = (participation) => {
+    if (!canEvaluate(participation)) return;
     evaluatingParticipation.value = participation;
     effectivenessForm.value = {
         rating: participation.effectiveness_rating ?? 'not_evaluated',
@@ -91,10 +97,7 @@ const openEvaluateEffectiveness = (participation) => {
 }
 
 const submitEffectiveness = () => {
-    router.put(route('education.update-participant', [props.data.id, evaluatingParticipation.value.user_id]), {
-        is_attend: evaluatingParticipation.value.is_attend,
-        status: evaluatingParticipation.value.status,
-        score: evaluatingParticipation.value.score,
+    router.put(route('education.evaluate-effectiveness', [props.data.id, evaluatingParticipation.value.user_id]), {
         effectiveness_rating: effectivenessForm.value.rating,
         effectiveness_note: effectivenessForm.value.note,
     }, {
@@ -377,7 +380,7 @@ const formatDuration = (minutes) => {
                                     </div>
                                     <div class="flex flex-wrap items-center gap-2 text-xs mt-1">
                                         <Badge
-                                            class="cursor-pointer"
+                                            :class="canEvaluate(participation) ? 'cursor-pointer' : ''"
                                             :color="effectivenessColorClasses[participation.effectiveness_rating ?? 'not_evaluated']"
                                             size="sm"
                                             @click="openEvaluateEffectiveness(participation)"

@@ -6,6 +6,7 @@ use App\Enums\RiskControlEffectiveness;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\HumanResources\Education\StoreEducationRequest;
 use App\Http\Requests\HumanResources\Education\UpdateEducationRequest;
+use App\Models\Department;
 use App\Models\HumanResources\Education\Education;
 use App\Models\HumanResources\Education\EducationInstructor;
 use App\Models\HumanResources\Education\EducationParticipation;
@@ -14,6 +15,7 @@ use App\Models\HumanResources\Education\EducationType;
 use App\Models\HumanResources\Employee\Employee;
 use App\Models\User;
 use App\Services\FileUploadSettingService;
+use App\Support\ModulePermission;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -136,6 +138,7 @@ class EducationController extends Controller
                     'name' => $employee->account->name ?: $employee->name,
                 ])
                 ->values(),
+            'evaluableUserIds' => $this->evaluableUserIds(request()->user(), $education),
         ]);
     }
 
@@ -303,6 +306,50 @@ class EducationController extends Controller
         session()->flash('message', ['type' => 'success', 'content' => __('messages.education.participantUpdated')]);
 
         return redirect()->back();
+    }
+
+    /**
+     * Training effectiveness (ISO 9001 7.2 c): by the education managers or
+     * by the manager of the participant's department, who sees the person
+     * at work but has only read access to the education module.
+     */
+    public function evaluateEffectiveness(Request $request, Education $education, User $user): RedirectResponse
+    {
+        abort_unless($education->participants()->whereKey($user->id)->exists(), 404);
+        abort_unless(in_array($user->id, $this->evaluableUserIds($request->user(), $education), true), 403);
+
+        $data = $request->validate([
+            'effectiveness_rating' => ['required', Rule::enum(RiskControlEffectiveness::class)],
+            'effectiveness_note' => 'nullable|string|max:1000',
+        ]);
+
+        $education->participants()->updateExistingPivot($user->id, [
+            ...$data,
+            'effectiveness_evaluated_at' => now()->toDateString(),
+            'effectiveness_evaluated_by_id' => $request->user()->id,
+        ]);
+
+        session()->flash('message', ['type' => 'success', 'content' => __('messages.education.participantUpdated')]);
+
+        return redirect()->back();
+    }
+
+    /** @return array<int, int> participants whose effectiveness the user may evaluate */
+    private function evaluableUserIds(User $viewer, Education $education): array
+    {
+        $participantIds = $education->participations()->pluck('user_id')->map(fn ($id) => (int) $id);
+        if (ModulePermission::allows($viewer, 'education', 'update')) {
+            return $participantIds->values()->all();
+        }
+        $employee = $viewer->accountable;
+        if (! $employee instanceof Employee) {
+            return [];
+        }
+        $departments = Department::where('employee_id', $employee->id)->pluck('id');
+
+        return $departments->isEmpty() ? [] : User::whereIn('id', $participantIds)->where('id', '!=', $viewer->id)
+            ->whereHasMorph('accountable', [Employee::class], fn ($q) => $q->whereIn('department_id', $departments))
+            ->pluck('id')->map(fn ($id) => (int) $id)->values()->all();
     }
 
     /**

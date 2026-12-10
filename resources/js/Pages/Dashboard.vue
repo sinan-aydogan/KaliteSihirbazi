@@ -25,6 +25,7 @@ const TYPES = {
     capa_action: {label: 'DÖF aksiyonu', icon: 'list-check', color: 'text-orange-600'},
     audit: {label: 'Denetim', icon: 'clipboard-check', color: 'text-teal-600'},
     training: {label: 'Eğitim', icon: 'graduation-cap', color: 'text-emerald-600'},
+    training_effectiveness: {label: 'Eğitim etkinliği', icon: 'graduation-cap', color: 'text-teal-600'},
     review_decision: {label: 'YGG kararı', icon: 'people-group', color: 'text-purple-600'},
     risk: {label: 'Risk gözden geçirme', icon: 'triangle-exclamation', color: 'text-red-600'},
     kaizen: {label: 'Kaizen', icon: 'lightbulb', color: 'text-amber-500'},
