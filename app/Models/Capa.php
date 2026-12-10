@@ -25,6 +25,7 @@ class Capa extends Model
         'capa_source_type_id',
         'source_id',
         'root_cause',
+        'root_cause_analysis',
         'status',
         'opened_by_id',
         'responsible_id',
@@ -37,6 +38,7 @@ class Capa extends Model
         'status' => CapaStatus::class,
         'due_date' => 'date',
         'closed_at' => 'datetime',
+        'root_cause_analysis' => 'array',
     ];
 
     protected static function booted(): void

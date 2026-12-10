@@ -22,6 +22,7 @@ use App\Http\Controllers\BusinessManagement\Vehicle\VehicleTypeController;
 use App\Http\Controllers\CalibrationTechnicianController;
 use App\Http\Controllers\CapaActionController;
 use App\Http\Controllers\CapaController;
+use App\Http\Controllers\CapaRootCauseController;
 use App\Http\Controllers\CapaSourceTypeController;
 use App\Http\Controllers\CapaWorkflowController;
 use App\Http\Controllers\CompanyAccreditationController;
@@ -461,6 +462,7 @@ Route::middleware([
     Route::post('capa/{capa}/submit-for-verification', [CapaWorkflowController::class, 'submitForVerification'])->name('capa.submit-for-verification')->middleware('module.permission:capa,update');
     Route::post('capa/{capa}/verify', [CapaWorkflowController::class, 'verify'])->name('capa.verify')->middleware('module.permission:capa,update');
     Route::post('capa/{capa}/reopen', [CapaWorkflowController::class, 'reopen'])->name('capa.reopen')->middleware('module.permission:capa,update');
+    Route::put('capa/{capa}/root-cause-analysis', [CapaRootCauseController::class, 'update'])->name('capa.root-cause-analysis')->middleware('module.permission:capa,update');
 
     // Problem (Uygunsuzluk) Workflow
     Route::post('problem/{problem}/immediate-action', [ProblemWorkflowController::class, 'recordImmediateAction'])->name('problem.immediate-action')->middleware('module.permission:problem,update');

@@ -15,6 +15,7 @@ import TextAreaInput from "@/Components/Form/TextAreaInput.vue"
 import SelectInput from "@/Components/Form/SelectInput.vue"
 import SwitchInput from "@/Components/Form/SwitchInput.vue"
 import HelpButton from "@/Components/Help/HelpButton.vue"
+import RootCauseAnalysis from "./Components/RootCauseAnalysis.vue"
 
 // Multi-lang
 import Translates from "./translates"
@@ -332,6 +333,9 @@ const submitRaiseTraining = async () => {
                 <p>{{ capa.root_cause }}</p>
             </div>
         </div>
+
+        <!--Root cause analysis: 5 Whys / fishbone-->
+        <RootCauseAnalysis :capa="capa"/>
 
         <!--Actions-->
         <div class="bg-slate-100 dark:bg-slate-600 rounded-lg p-6 mb-6">

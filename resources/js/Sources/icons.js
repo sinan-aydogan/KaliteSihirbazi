@@ -185,6 +185,9 @@ import {
     faPeopleArrows,
     faCalendarCheck,
     faTableList,
+    faCube,
+    faRuler,
+    faArrowTurnUp,
     faFlagCheckered
 } from "@fortawesome/free-solid-svg-icons";
 
@@ -388,5 +391,8 @@ library.add(
     faPeopleArrows,
     faCalendarCheck,
     faTableList,
+    faCube,
+    faRuler,
+    faArrowTurnUp,
     faFlagCheckered
 );

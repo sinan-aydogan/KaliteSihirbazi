@@ -907,6 +907,95 @@ reopen.post = (args: { capa: number | { id: number } } | [capa: number | { id: n
         })
     
     reopen.form = reopenForm
+/**
+* @see \App\Http\Controllers\CapaRootCauseController::rootCauseAnalysis
+ * @see app/Http/Controllers/CapaRootCauseController.php:18
+ * @route '/capa/{capa}/root-cause-analysis'
+ */
+export const rootCauseAnalysis = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+    url: rootCauseAnalysis.url(args, options),
+    method: 'put',
+})
+
+rootCauseAnalysis.definition = {
+    methods: ["put"],
+    url: '/capa/{capa}/root-cause-analysis',
+} satisfies RouteDefinition<["put"]>
+
+/**
+* @see \App\Http\Controllers\CapaRootCauseController::rootCauseAnalysis
+ * @see app/Http/Controllers/CapaRootCauseController.php:18
+ * @route '/capa/{capa}/root-cause-analysis'
+ */
+rootCauseAnalysis.url = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { capa: args }
+    }
+
+            if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+            args = { capa: args.id }
+        }
+    
+    if (Array.isArray(args)) {
+        args = {
+                    capa: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        capa: typeof args.capa === 'object'
+                ? args.capa.id
+                : args.capa,
+                }
+
+    return rootCauseAnalysis.definition.url
+            .replace('{capa}', parsedArgs.capa.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\CapaRootCauseController::rootCauseAnalysis
+ * @see app/Http/Controllers/CapaRootCauseController.php:18
+ * @route '/capa/{capa}/root-cause-analysis'
+ */
+rootCauseAnalysis.put = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+    url: rootCauseAnalysis.url(args, options),
+    method: 'put',
+})
+
+    /**
+* @see \App\Http\Controllers\CapaRootCauseController::rootCauseAnalysis
+ * @see app/Http/Controllers/CapaRootCauseController.php:18
+ * @route '/capa/{capa}/root-cause-analysis'
+ */
+    const rootCauseAnalysisForm = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: rootCauseAnalysis.url(args, {
+                    [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                        _method: 'PUT',
+                        ...(options?.query ?? options?.mergeQuery ?? {}),
+                    }
+                }),
+        method: 'post',
+    })
+
+            /**
+* @see \App\Http\Controllers\CapaRootCauseController::rootCauseAnalysis
+ * @see app/Http/Controllers/CapaRootCauseController.php:18
+ * @route '/capa/{capa}/root-cause-analysis'
+ */
+        rootCauseAnalysisForm.put = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: rootCauseAnalysis.url(args, {
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'PUT',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'post',
+        })
+    
+    rootCauseAnalysis.form = rootCauseAnalysisForm
 const capa = {
     search: Object.assign(search, search),
 index: Object.assign(index, index),
@@ -919,6 +1008,7 @@ destroy: Object.assign(destroy, destroy),
 submitForVerification: Object.assign(submitForVerification, submitForVerification),
 verify: Object.assign(verify, verify),
 reopen: Object.assign(reopen, reopen),
+rootCauseAnalysis: Object.assign(rootCauseAnalysis, rootCauseAnalysis),
 }
 
 export default capa
