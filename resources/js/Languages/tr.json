@@ -245,6 +245,12 @@
         "qualityPlanning": "Kalite Planlama",
         "compliance": "Uyum Yönetimi",
     "legalRequirements": "Yasal Şartlar",
+    "ohs": "İş Sağlığı ve Güvenliği",
+    "ohsIncidents": "Kaza / Ramak Kala",
+    "ohsRiskAssessments": "Risk Değerlendirmesi (Fine-Kinney)",
+    "ppeAssignments": "KKD Zimmetleri",
+    "healthExaminations": "Sağlık Muayeneleri",
+    "emergencyDrills": "Acil Durum Tatbikatları",
     "qualityObjectives": "Kalite Hedefleri",
         "managementReviews": "Yönetimin Gözden Geçirmesi"
     },

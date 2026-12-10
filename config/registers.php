@@ -1,6 +1,11 @@
 <?php
 
 use App\Registers\Compliance\LegalRequirementRegister;
+use App\Registers\Ohs\EmergencyDrillRegister;
+use App\Registers\Ohs\HealthExaminationRegister;
+use App\Registers\Ohs\OhsIncidentRegister;
+use App\Registers\Ohs\OhsRiskAssessmentRegister;
+use App\Registers\Ohs\PpeAssignmentRegister;
 
 /*
  * Registers: modules made of one record type, described by a class in
@@ -11,4 +16,11 @@ use App\Registers\Compliance\LegalRequirementRegister;
  */
 return [
     LegalRequirementRegister::class,
+
+    // Occupational health and safety (ISO 45001)
+    OhsIncidentRegister::class,
+    OhsRiskAssessmentRegister::class,
+    PpeAssignmentRegister::class,
+    HealthExaminationRegister::class,
+    EmergencyDrillRegister::class,
 ];

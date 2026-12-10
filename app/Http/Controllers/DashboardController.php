@@ -68,6 +68,7 @@ class DashboardController extends Controller
     private function quickActions(User $user): array
     {
         $actions = [
+            ['module' => 'ohs-incident', 'action' => 'create', 'label' => 'Kaza / ramak kala bildir', 'icon' => 'person-falling', 'route' => 'ohs-incident.index', 'params' => ['new' => 1]],
             ['module' => 'kaizen-suggestion', 'action' => 'create', 'label' => 'Kaizen önerisi ver', 'icon' => 'lightbulb', 'route' => 'kaizen-suggestion.create'],
             ['module' => 'problem', 'action' => 'create', 'label' => 'Uygunsuzluk bildir', 'icon' => 'triangle-exclamation', 'route' => 'problem.create'],
             ['module' => 'customer-complaint', 'action' => 'create', 'label' => 'Şikâyet kaydet', 'icon' => 'comment-dots', 'route' => 'customer-complaint.create'],
@@ -76,7 +77,7 @@ class DashboardController extends Controller
 
         return collect($actions)
             ->filter(fn ($a) => ModulePermission::allows($user, $a['module'], $a['action']) && app('router')->has($a['route']))
-            ->map(fn ($a) => ['label' => $a['label'], 'icon' => $a['icon'], 'url' => route($a['route'], [], false)])
+            ->map(fn ($a) => ['label' => $a['label'], 'icon' => $a['icon'], 'url' => route($a['route'], $a['params'] ?? [], false)])
             ->values()
             ->all();
     }

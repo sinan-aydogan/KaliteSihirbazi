@@ -20,7 +20,10 @@ const extensions = computed(() => props.register.extensions
     .map(name => modules[`./Extensions/${name}.vue`] ? {name, component: defineAsyncComponent(modules[`./Extensions/${name}.vue`])} : null)
     .filter(Boolean))
 
-const title = computed(() => props.record[props.register.titleField] ?? props.record.code)
+const title = computed(() => {
+    const field = props.register.fields.find(f => f.key === props.register.titleField)
+    return (field ? display(field, props.record) : props.record[props.register.titleField]) || props.record.code
+})
 const groups = computed(() => {
     const list = []
     props.register.fields.forEach(f => {

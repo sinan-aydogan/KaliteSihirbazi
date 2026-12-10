@@ -81,6 +81,15 @@ return [
     // Integrated management system: legal and other requirements (Kalite, İSG, Çevre)
     'legal-requirement' => 'Yasal Şartlar',
 
+    // Occupational health and safety (ISO 45001)
+    // ohs-incident.view+create = report and see one's own reports; .update = investigate every report
+    'ohs-incident' => 'Kaza ve Ramak Kala Bildirimleri',
+    'ohs-risk-assessment' => 'İSG Risk Değerlendirmesi',
+    // ppe / health-examination .view alone = only one's own records
+    'ppe' => 'KKD Zimmetleri',
+    'health-examination' => 'Sağlık Muayeneleri',
+    'emergency-drill' => 'Acil Durum Tatbikatları',
+
     // Production Management
     'product' => 'Ürünler',
     'product-tree' => 'Ürün Ağaçları',

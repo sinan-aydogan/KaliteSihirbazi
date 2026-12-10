@@ -22,7 +22,7 @@ const errorsOf = (key) => props.form.errors[key] ? [{$message: props.form.errors
 /* Fields grouped by their section heading, in order */
 const groups = computed(() => {
     const list = []
-    props.register.fields.filter(f => !f.readonly).forEach(f => {
+    props.register.fields.filter(f => !f.readonly && (props.register.can.update || !f.managerOnly)).forEach(f => {
         const name = f.section ?? ''
         let group = list.find(g => g.name === name)
         if (!group) list.push(group = {name, fields: []})
@@ -43,6 +43,7 @@ const span = (f) => f.wide || f.type === 'textarea' ? 'col-span-12' : 'col-span-
                         <text-area-input v-if="f.type === 'textarea'" v-model="form[f.key]"/>
                         <text-input v-else-if="f.type === 'number'" input-type="number" v-model="form[f.key]"/>
                         <text-input v-else-if="f.type === 'date'" input-type="date" v-model="form[f.key]"/>
+                        <text-input v-else-if="f.type === 'datetime'" input-type="datetime-local" v-model="form[f.key]"/>
                         <switch-input v-else-if="f.type === 'boolean'" v-model="form[f.key]"/>
                         <select-input v-else-if="f.options?.length || ['select', 'user', 'department', 'employee', 'model'].includes(f.type)"
                                       v-model="form[f.key]" :options="f.options" searchable/>

@@ -26,6 +26,9 @@ return [
                 'kaizen-suggestion' => ['view', 'create'],
                 'continuous-improvement' => $read,
                 'ohs-incident' => ['view', 'create'],
+                // Only their own records (the registers narrow the list)
+                'ppe' => $read,
+                'health-examination' => $read,
             ],
         ],
         'Birim Yöneticisi' => [

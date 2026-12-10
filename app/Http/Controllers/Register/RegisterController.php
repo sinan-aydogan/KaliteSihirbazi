@@ -49,7 +49,7 @@ class RegisterController extends Controller
     {
         $register = $this->register($request);
         $user = $this->user($request);
-        $data = $register->prepare($request->validate($register->rules()), null, $user);
+        $data = $register->prepare($request->validate($register->rules($register->canManage($user))), null, $user);
 
         $record = DB::transaction(function () use ($register, $data, $user) {
             $record = $register->model()::create($data);
@@ -98,7 +98,7 @@ class RegisterController extends Controller
         $register = $this->register($request);
         $record = $this->find($register, $request, $id);
         $user = $this->user($request);
-        $data = $register->prepare($request->validate($register->rules()), $record, $user);
+        $data = $register->prepare($request->validate($register->rules($register->canManage($user))), $record, $user);
 
         DB::transaction(function () use ($register, $record, $data, $user) {
             $record->update($data);

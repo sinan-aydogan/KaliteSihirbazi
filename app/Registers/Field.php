@@ -7,6 +7,7 @@ use App\Models\HumanResources\Employee\Employee;
 use App\Models\User;
 use BackedEnum;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 /**
@@ -28,7 +29,7 @@ class Field
 
     public mixed $default = null;
 
-    /** @var list<array{id: string|int, label: string, color?: string}> */
+    /** @var list<array{id: string|int|float, label: string, color?: string}> */
     public array $options = [];
 
     /** @var class-string<Model>|null */
@@ -45,6 +46,9 @@ class Field
 
     /** Shown but not entered: filled by the register (computed scores, codes) */
     public bool $readonly = false;
+
+    /** Entered only by users who may update the register (investigation, approval fields) */
+    public bool $managerOnly = false;
 
     /** Group heading in the form and on the detail page */
     public ?string $section = null;
@@ -71,13 +75,18 @@ class Field
         return new static($key, $label, 'date');
     }
 
+    public static function datetime(string $key, string $label): static
+    {
+        return new static($key, $label, 'datetime');
+    }
+
     public static function boolean(string $key, string $label): static
     {
         return (new static($key, $label, 'boolean'))->default(false);
     }
 
     /**
-     * @param  class-string<BackedEnum>|list<array{id: string|int, label: string, color?: string}>  $options
+     * @param  class-string<BackedEnum>|list<array{id: string|int|float, label: string, color?: string}>  $options
      */
     public static function select(string $key, string $label, string|array $options): static
     {
@@ -175,6 +184,13 @@ class Field
         return $this;
     }
 
+    public function manager(): static
+    {
+        $this->managerOnly = true;
+
+        return $this;
+    }
+
     public function section(string $section): static
     {
         $this->section = $section;
@@ -197,7 +213,7 @@ class Field
             return null;
         }
 
-        return str_ends_with($this->key, '_id') ? substr($this->key, 0, -3) : null;
+        return str_ends_with($this->key, '_id') ? Str::camel(substr($this->key, 0, -3)) : null;
     }
 
     /** @return list<mixed> */
@@ -209,7 +225,7 @@ class Field
             'text' => ['string', 'max:255'],
             'textarea' => ['string', 'max:10000'],
             'number' => array_values(array_filter(['numeric', $this->min !== null ? 'min:'.$this->min : null, $this->max !== null ? 'max:'.$this->max : null])),
-            'date' => ['date'],
+            'date', 'datetime' => ['date'],
             'boolean' => ['boolean'],
             'select' => [Rule::in(array_map(fn ($o) => $o['id'], $this->options))],
             default => $this->relatedModel ? [Rule::exists((new $this->relatedModel)->getTable(), 'id')] : [],
@@ -241,9 +257,11 @@ class Field
             'help' => $this->help,
             'default' => $this->default,
             'options' => $options,
-            'relation' => $this->relation(),
+            // relations arrive in JSON snake_cased (reportedBy => reported_by)
+            'relation' => $this->relation() ? Str::snake($this->relation()) : null,
             'relatedLabel' => $this->relatedLabel,
             'readonly' => $this->readonly,
+            'managerOnly' => $this->managerOnly,
             'section' => $this->section,
             'min' => $this->min,
             'max' => $this->max,

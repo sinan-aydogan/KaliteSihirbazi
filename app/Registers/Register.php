@@ -2,7 +2,9 @@
 
 namespace App\Registers;
 
+use App\Models\HumanResources\Employee\Employee;
 use App\Models\User;
+use App\Support\ModulePermission;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
@@ -168,12 +170,29 @@ abstract class Register
         return $map;
     }
 
-    /** @return array<string, list<mixed>> */
-    public function rules(): array
+    /** May the user manage every record (investigate, approve, see others' records)? */
+    public function canManage(User $user): bool
+    {
+        return ModulePermission::allows($user, $this->module(), 'update');
+    }
+
+    /** Employee card behind a user account, for "my own records" lists */
+    protected function employeeIdOf(User $user): ?int
+    {
+        return $user->accountable_type === (new Employee)->getMorphClass() ? (int) $user->accountable_id : null;
+    }
+
+    /**
+     * Rules of the fields the user may enter; manager-only fields are left
+     * out for the others.
+     *
+     * @return array<string, list<mixed>>
+     */
+    public function rules(bool $manager = true): array
     {
         $rules = [];
         foreach ($this->fields() as $field) {
-            if (! $field->readonly) {
+            if (! $field->readonly && ($manager || ! $field->managerOnly)) {
                 $rules[$field->key] = $field->validationRules();
             }
         }

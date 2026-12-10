@@ -179,6 +179,8 @@ import {
     faFileSignature,
     faGraduationCap,
     faCalendar,
+    faMitten,
+    faStethoscope,
     faFlagCheckered
 } from "@fortawesome/free-solid-svg-icons";
 
@@ -376,5 +378,7 @@ library.add(
     faFileSignature,
     faGraduationCap,
     faCalendar,
+    faMitten,
+    faStethoscope,
     faFlagCheckered
 );

@@ -1,6 +1,7 @@
 /* Shared helpers of the generic register pages */
 
-export const optionOf = (field, value) => field.options?.find(o => String(o.id) === String(value))
+const same = (a, b) => a !== null && a !== '' && b !== null && b !== '' && !isNaN(a) && !isNaN(b) ? Number(a) === Number(b) : String(a) === String(b)
+export const optionOf = (field, value) => field.options?.find(o => same(o.id, value))
 
 export const BADGE = {
     red: 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300',
@@ -19,6 +20,8 @@ export const display = (field, record) => {
     switch (field.type) {
         case 'date':
             return new Date(value).toLocaleDateString('tr-TR')
+        case 'datetime':
+            return new Date(value).toLocaleString('tr-TR', {dateStyle: 'short', timeStyle: 'short'})
         case 'boolean':
             return value ? 'Evet' : 'Hayır'
         case 'number':
@@ -59,6 +62,9 @@ export const formFromRecord = (fields, record) => {
     fields.filter(f => !f.readonly).forEach(f => {
         let v = record[f.key]
         if (f.type === 'date' && v) v = String(v).slice(0, 10)
+        if (f.type === 'datetime' && v) v = String(v).replace(' ', 'T').slice(0, 16)
+        // Keep the option's own id ("0.50" from the database is option 0.5)
+        if (f.options?.length && v !== null && v !== undefined) v = optionOf(f, v)?.id ?? v
         if (['text', 'textarea'].includes(f.type) && v === null) v = ''
         values[f.key] = v
     })

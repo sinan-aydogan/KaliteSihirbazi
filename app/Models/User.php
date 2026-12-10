@@ -26,6 +26,10 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\Permission\Traits\HasRoles;
 
+/**
+ * @property ?string $accountable_type
+ * @property ?int $accountable_id
+ */
 class User extends Authenticatable implements HasMedia
 {
     use Auditable, HasApiTokens;

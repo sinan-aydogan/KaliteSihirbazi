@@ -221,6 +221,50 @@ export default function ({roles, permissions}) {
                     }
                 ]
             },
+            /*Occupational health and safety (ISO 45001)*/
+            {
+                id: 'ohs',
+                label: t('mainMenu.ohs'),
+                icon: 'helmet-safety',
+                type: "dropdown",
+                links: [
+                    {
+                        id: 'ohs-inc',
+                        label: t('mainMenu.ohsIncidents'),
+                        icon: 'triangle-exclamation',
+                        type: "route",
+                        link: 'ohs-incident.index'
+                    },
+                    {
+                        id: 'ohs-ra',
+                        label: t('mainMenu.ohsRiskAssessments'),
+                        icon: 'helmet-safety',
+                        type: "route",
+                        link: 'ohs-risk-assessment.index'
+                    },
+                    {
+                        id: 'ohs-ppe',
+                        label: t('mainMenu.ppeAssignments'),
+                        icon: 'mitten',
+                        type: "route",
+                        link: 'ppe.index'
+                    },
+                    {
+                        id: 'ohs-he',
+                        label: t('mainMenu.healthExaminations'),
+                        icon: 'stethoscope',
+                        type: "route",
+                        link: 'health-examination.index'
+                    },
+                    {
+                        id: 'ohs-ed',
+                        label: t('mainMenu.emergencyDrills'),
+                        icon: 'fire-extinguisher',
+                        type: "route",
+                        link: 'emergency-drill.index'
+                    }
+                ]
+            },
             /*Risk Management*/
             {
                 id: 'risk',

@@ -1,5 +1,5 @@
 <script setup>
-import {computed, ref} from "vue"
+import {computed, onMounted, ref} from "vue"
 import {router, useForm} from "@inertiajs/vue3"
 import AppLayout from "@/Layouts/AppLayout.vue"
 import SimpleButton from "@/Components/Button/SimpleButton.vue"
@@ -44,6 +44,14 @@ const remove = (id) => {
         router.delete(route(`${props.register.key}.destroy`, id), {preserveScroll: true})
     }
 }
+// "?new=1" (e.g. a start page shortcut) opens the form right away
+onMounted(() => {
+    const url = new URL(window.location.href)
+    if (url.searchParams.get('new') !== '1') return
+    url.searchParams.delete('new')
+    window.history.replaceState(window.history.state, '', url)
+    if (props.register.can.create) openCreate()
+})
 const open = (row) => router.visit(route(`${props.register.key}.show`, row.id))
 </script>
 
