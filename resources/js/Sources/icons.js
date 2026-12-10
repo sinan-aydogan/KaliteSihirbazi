@@ -176,6 +176,9 @@ import {
     faTemperatureHalf,
     faFire,
     faGavel,
+    faFileSignature,
+    faGraduationCap,
+    faCalendar,
     faFlagCheckered
 } from "@fortawesome/free-solid-svg-icons";
 
@@ -370,5 +373,8 @@ library.add(
     faTemperatureHalf,
     faFire,
     faGavel,
+    faFileSignature,
+    faGraduationCap,
+    faCalendar,
     faFlagCheckered
 );

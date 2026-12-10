@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
+/** @property-read Education $education */
 class EducationParticipation extends Pivot implements HasMedia
 {
     use InteractsWithMedia;
@@ -39,6 +40,8 @@ class EducationParticipation extends Pivot implements HasMedia
 
     /**
      * Education ilişkisi
+     *
+     * @return BelongsTo<Education, $this>
      */
     public function education(): BelongsTo
     {

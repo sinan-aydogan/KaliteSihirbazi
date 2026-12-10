@@ -40,6 +40,7 @@ use App\Http\Controllers\CustomerComplaintController;
 use App\Http\Controllers\CustomerComplaintSettingController;
 use App\Http\Controllers\CustomerComplaintWorkflowController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\DeviceController;
 use App\Http\Controllers\DeviceTypeController;
@@ -118,7 +119,6 @@ use App\Http\Controllers\VehicleController;
 use App\Http\Controllers\Warehouse\WarehouseController;
 use App\Http\Controllers\Warehouse\WarehouseSettingController;
 use App\Http\Controllers\Warehouse\WarehouseTypeController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -154,20 +154,10 @@ Route::middleware([
     Route::put('/user/api-tokens/{token}', [ApiTokenController::class, 'update'])->name('api-tokens.update');
     Route::delete('/user/api-tokens/{token}', [ApiTokenController::class, 'destroy'])->name('api-tokens.destroy');
 
-    Route::get('/', function () {
-        return Inertia::render('Dashboard');
-    });
+    Route::get('/', fn () => redirect()->route('dashboard'));
 
-    // Dashboard
-    Route::get('/dashboard', function (Request $request) {
-        // Line operators with no module permissions only use the quality point terminal.
-        $user = $request->user();
-        if ($user->getAllPermissions()->isEmpty() && $user->qualityPoints()->where('quality_points.is_active', true)->exists()) {
-            return redirect()->route('terminal.index');
-        }
-
-        return Inertia::render('Dashboard');
-    })->name('dashboard');
+    // Dashboard: personal pending work
+    Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
     /* Settings */
     Route::prefix('settings')->group(function () {

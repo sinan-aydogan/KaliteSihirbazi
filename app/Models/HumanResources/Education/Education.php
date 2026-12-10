@@ -12,9 +12,17 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
+/**
+ * @property int $id
+ * @property string $name
+ * @property Carbon|null $planned_date
+ * @property bool $is_completed
+ * @property bool $is_cancelled
+ */
 class Education extends Model implements HasMedia
 {
     use Auditable, HasFactory, InteractsWithMedia, SoftDeletes;

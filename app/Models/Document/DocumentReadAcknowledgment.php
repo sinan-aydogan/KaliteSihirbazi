@@ -21,6 +21,7 @@ class DocumentReadAcknowledgment extends Model
         'acknowledged_at' => 'datetime',
     ];
 
+    /** @return BelongsTo<DocumentVersion, $this> */
     public function documentVersion(): BelongsTo
     {
         return $this->belongsTo(DocumentVersion::class);

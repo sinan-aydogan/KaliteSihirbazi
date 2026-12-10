@@ -2,6 +2,7 @@ import HumanResources from './HumanResources'
 import Auth from './Auth'
 import AccountController from './AccountController'
 import ApiTokenController from './ApiTokenController'
+import DashboardController from './DashboardController'
 import Setting from './Setting'
 import Tag from './Tag'
 import QualityForm from './QualityForm'
@@ -69,6 +70,7 @@ const Controllers = {
 Auth: Object.assign(Auth, Auth),
 AccountController: Object.assign(AccountController, AccountController),
 ApiTokenController: Object.assign(ApiTokenController, ApiTokenController),
+DashboardController: Object.assign(DashboardController, DashboardController),
 Setting: Object.assign(Setting, Setting),
 Tag: Object.assign(Tag, Tag),
 QualityForm: Object.assign(QualityForm, QualityForm),
