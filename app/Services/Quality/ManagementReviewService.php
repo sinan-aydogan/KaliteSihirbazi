@@ -45,7 +45,7 @@ class ManagementReviewService
     /** Input sections in the order of ISO 9001 9.3.2; the ones not listed in collect() are written by hand. */
     public const SECTIONS = [
         'previous_actions', 'context_changes', 'customer', 'objectives', 'process_conformity',
-        'nonconformity_capa', 'monitoring', 'audits', 'suppliers', 'resources', 'risks', 'improvement', 'training',
+        'nonconformity_capa', 'monitoring', 'audits', 'suppliers', 'resources', 'training', 'risks', 'improvement',
     ];
 
     public function __construct(

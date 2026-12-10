@@ -53,10 +53,10 @@
       "monitoring": "c5) İzleme ve ölçme sonuçları (kalibrasyon)",
       "audits": "c6) Denetim sonuçları",
       "suppliers": "c7) Dış tedarikçilerin performansı",
-      "resources": "d) Kaynakların yeterliliği",
+      "resources": "d1) Kaynakların yeterliliği",
       "risks": "e) Risk ve fırsatlar için alınan önlemlerin etkinliği",
       "improvement": "f) İyileştirme fırsatları",
-      "training": "Yetkinlik ve eğitim (kaynak girdisini destekler)"
+      "training": "d2) Yetkinlik ve eğitim (kaynak yeterliliğini destekler)"
     },
     "metrics": {
       "total": "Toplam aksiyon",
@@ -111,7 +111,20 @@
       "due_date": "Termin",
       "status": "Durum"
     },
-    "capaTitle": "DÖF Başlığı"
+    "capaTitle": "DÖF Başlığı",
+    "minutesTitle": "Yönetimin Gözden Geçirmesi Toplantı Tutanağı",
+    "docNo": "Tutanak No",
+    "meetingInfo": "Toplantı Bilgileri",
+    "attendance": "Katılım",
+    "role": "Görev",
+    "signature": "İmza",
+    "chairRole": "Başkan",
+    "participantRole": "Katılımcı",
+    "approval": "Onay",
+    "preparedBy": "Hazırlayan",
+    "approvedBy": "Onaylayan (Başkan)",
+    "page": "Sayfa",
+    "printedAt": "Yazdırılma"
   },
   "action": {
     "addNew": "Yeni Gözden Geçirme",
