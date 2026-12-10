@@ -13,6 +13,7 @@ use App\Registers\Ohs\HealthExaminationRegister;
 use App\Registers\Ohs\OhsIncidentRegister;
 use App\Registers\Ohs\OhsRiskAssessmentRegister;
 use App\Registers\Ohs\PpeAssignmentRegister;
+use App\Registers\Process\ProcessRegister;
 
 /*
  * Registers: modules made of one record type, described by a class in
@@ -45,4 +46,7 @@ return [
     // Context of the organization (4.1–4.2)
     ContextIssueRegister::class,
     InterestedPartyRegister::class,
+
+    // Processes (4.4)
+    ProcessRegister::class,
 ];

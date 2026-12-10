@@ -203,6 +203,14 @@ export default function ({roles, permissions}) {
                         type: "route",
                         link: 'interested-party.index'
                     },
+                    /*Processes and process map (4.4)*/
+                    {
+                        id: 'qp-pr',
+                        label: t('mainMenu.processes'),
+                        icon: 'diagram-project',
+                        type: "route",
+                        link: 'process.index'
+                    },
                     /*Quality Objectives*/
                     {
                         id: 'qp-obj',

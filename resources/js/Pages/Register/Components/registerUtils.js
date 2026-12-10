@@ -28,6 +28,8 @@ export const display = (field, record) => {
             return Number(value).toLocaleString('tr-TR', {maximumFractionDigits: 3})
         case 'select':
             return optionOf(field, value)?.label ?? value
+        case 'models':
+            return (Array.isArray(value) ? value : []).map(id => optionOf(field, id)?.label ?? id).join(', ')
         case 'user':
         case 'department':
         case 'employee':
@@ -52,7 +54,7 @@ const toCamel = (s) => s.replace(/_([a-z])/g, (_, c) => c.toUpperCase())
 export const blankForm = (fields) => {
     const values = {id: null}
     fields.filter(f => !f.readonly).forEach(f => {
-        values[f.key] = f.default ?? (f.type === 'boolean' ? false : (['text', 'textarea'].includes(f.type) ? '' : null))
+        values[f.key] = f.type === 'models' ? [...(f.default ?? [])] : f.default ?? (f.type === 'boolean' ? false : (['text', 'textarea'].includes(f.type) ? '' : null))
     })
     return values
 }
@@ -64,8 +66,9 @@ export const formFromRecord = (fields, record) => {
         if (f.type === 'date' && v) v = String(v).slice(0, 10)
         if (f.type === 'datetime' && v) v = String(v).replace(' ', 'T').slice(0, 16)
         // Keep the option's own id ("0.50" from the database is option 0.5)
-        if (f.options?.length && v !== null && v !== undefined) v = optionOf(f, v)?.id ?? v
+        if (f.type !== 'models' && f.options?.length && v !== null && v !== undefined) v = optionOf(f, v)?.id ?? v
         if (['text', 'textarea'].includes(f.type) && v === null) v = ''
+        if (f.type === 'models') v = Array.isArray(v) ? v.map(Number) : []
         values[f.key] = v
     })
     return values

@@ -104,6 +104,7 @@ return [
     // Context of the organization (ISO 9001 / 14001 / 45001 4.1–4.2)
     'context-issue' => 'Bağlam (SWOT / PESTLE)',
     'interested-party' => 'İlgili Taraflar',
+    'process' => 'Süreçler',
 
     // Production Management
     'product' => 'Ürünler',

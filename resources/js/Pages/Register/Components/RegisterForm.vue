@@ -7,6 +7,7 @@ import InputGroup from "@/Components/Form/InputGroup.vue"
 import TextInput from "@/Components/Form/TextInput.vue"
 import TextAreaInput from "@/Components/Form/TextAreaInput.vue"
 import SelectInput from "@/Components/Form/SelectInput.vue"
+import MultiSelectInput from "@/Components/Form/MultiSelectInput.vue"
 import SwitchInput from "@/Components/Form/SwitchInput.vue"
 import SimpleButton from "@/Components/Button/SimpleButton.vue"
 
@@ -30,7 +31,7 @@ const groups = computed(() => {
     })
     return list
 })
-const span = (f) => f.wide || f.type === 'textarea' ? 'col-span-12' : 'col-span-12 md:col-span-6'
+const span = (f) => f.wide || ['textarea', 'models'].includes(f.type) ? 'col-span-12' : 'col-span-12 md:col-span-6'
 </script>
 
 <template>
@@ -45,6 +46,7 @@ const span = (f) => f.wide || f.type === 'textarea' ? 'col-span-12' : 'col-span-
                         <text-input v-else-if="f.type === 'date'" input-type="date" v-model="form[f.key]"/>
                         <text-input v-else-if="f.type === 'datetime'" input-type="datetime-local" v-model="form[f.key]"/>
                         <switch-input v-else-if="f.type === 'boolean'" v-model="form[f.key]"/>
+                        <multi-select-input v-else-if="f.type === 'models'" v-model="form[f.key]" :options="f.options"/>
                         <select-input v-else-if="f.options?.length || ['select', 'user', 'department', 'employee', 'model'].includes(f.type)"
                                       v-model="form[f.key]" :options="f.options" searchable/>
                         <text-input v-else v-model="form[f.key]"/>

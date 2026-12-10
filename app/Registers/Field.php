@@ -127,6 +127,17 @@ class Field
         return $field;
     }
 
+    /**
+     * Several records of a model, kept as a JSON list of ids in the column
+     * (cast it to array on the model).
+     *
+     * @param  class-string<Model>  $model
+     */
+    public static function models(string $key, string $label, string $model, string $labelColumn = 'name'): static
+    {
+        return static::model($key, $label, $model, $labelColumn)->typed('models')->default([]);
+    }
+
     public function typed(string $type): static
     {
         $this->type = $type;
@@ -213,6 +224,10 @@ class Field
             return null;
         }
 
+        if ($this->type === 'models') {
+            return null;
+        }
+
         return str_ends_with($this->key, '_id') ? Str::camel(substr($this->key, 0, -3)) : null;
     }
 
@@ -228,10 +243,21 @@ class Field
             'date', 'datetime' => ['date'],
             'boolean' => ['boolean'],
             'select' => [Rule::in(array_map(fn ($o) => $o['id'], $this->options))],
+            'models' => ['array'],
             default => $this->relatedModel ? [Rule::exists((new $this->relatedModel)->getTable(), 'id')] : [],
         }];
 
         return [...$rules, ...$this->extraRules];
+    }
+
+    /**
+     * Rules of each id of a "models" field.
+     *
+     * @return list<mixed>
+     */
+    public function elementRules(): array
+    {
+        return $this->relatedModel ? ['integer', Rule::exists((new $this->relatedModel)->getTable(), 'id')] : [];
     }
 
     /** @return array<string, mixed> */

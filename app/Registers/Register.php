@@ -243,6 +243,9 @@ abstract class Register
         foreach ($this->fields() as $field) {
             if (! $field->readonly && ($manager || ! $field->managerOnly)) {
                 $rules[$field->key] = $field->validationRules();
+                if ($field->type === 'models') {
+                    $rules[$field->key.'.*'] = $field->elementRules();
+                }
             }
         }
 
