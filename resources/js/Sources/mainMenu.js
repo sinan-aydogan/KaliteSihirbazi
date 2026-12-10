@@ -442,6 +442,14 @@ export default function ({roles, permissions}) {
                         type: "route",
                         link: 'document.index'
                     },
+                    /*Organizational knowledge and lessons learned (ISO 9001 7.1.6)*/
+                    {
+                        id: 'dc-kn',
+                        label: t('mainMenu.knowledge'),
+                        icon: 'book-open',
+                        type: "route",
+                        link: 'knowledge.index'
+                    },
                     /*Revision Requests*/
                     {
                         id: 'dc-rr',

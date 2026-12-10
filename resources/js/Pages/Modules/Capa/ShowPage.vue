@@ -2,7 +2,7 @@
 import AuditTrailButton from "@/Components/AuditTrail/AuditTrailButton.vue";
 import AppLayout from "@/Layouts/AppLayout.vue";
 import {computed, ref} from "vue"
-import {useForm, router} from "@inertiajs/vue3";
+import {useForm, router, usePage} from "@inertiajs/vue3";
 
 /*Components*/
 import SimpleButton from "@/Components/Button/SimpleButton.vue"
@@ -40,6 +40,18 @@ const props = defineProps({
         default: () => []
     }
 })
+
+// A closed CAPA can be kept as a lesson learned (ISO 9001 7.1.6)
+const canKeepLesson = computed(() => String(props.capa?.status ?? '').startsWith('closed')
+    && (usePage().props.auth?.permissions ?? []).includes('knowledge.create'))
+const keepLesson = () => router.visit(route('knowledge.index', {
+    new: 1,
+    title: props.capa.title,
+    category: props.capa.status === 'closed_effective' ? 'lesson_learned' : 'failure',
+    summary: props.capa.root_cause ? `Kök neden: ${props.capa.root_cause}` : (props.capa.description ?? ''),
+    source_type: 'capa',
+    source_ref: props.capa.code,
+}))
 
 const educationPlanOptions = computed(() => props.educationPlans.map(p => ({id: p.id, label: p.name})))
 
@@ -244,6 +256,10 @@ const submitRaiseTraining = async () => {
     <app-layout :title="tm('title.showPage.title') + ' — ' + capa.code" :sub-title="tm('title.showPage.subTitle')">
         <template #actionArea>
             <audit-trail-button v-if="capa?.id" model="capa" :id="capa.id"/>
+            <simple-button v-if="canKeepLesson" color="green" @click="keepLesson">
+                <font-awesome-icon icon="book-open" class="mr-2"/>
+                <span>Alınan Ders Olarak Kaydet</span>
+            </simple-button>
             <help-button title="DÖF Detayı — Nasıl Çalışır?" subtitle="Aksiyon planı, doğrulama ve durum akışını buradan yönetin">
                 <p><strong>Aksiyon Planı:</strong> Bir DÖF, kök nedeni ortadan kaldırmak için bir veya birden çok aksiyondan oluşur. İlk aksiyon eklendiğinde DÖF otomatik olarak "Aksiyon Planlandı" durumuna, ilk aksiyon başlatıldığında ise "Devam Ediyor" durumuna geçer.</p>
                 <p><strong>Doğrulamaya Gönder:</strong> Tüm aksiyonlar tamamlanmadan DÖF doğrulamaya gönderilemez. Doğrulama, aksiyonların kök nedeni gerçekten ortadan kaldırıp kaldırmadığını (etkinliğini) kontrol eden ayrı bir adımdır.</p>

@@ -48,9 +48,16 @@ const remove = (id) => {
 onMounted(() => {
     const url = new URL(window.location.href)
     if (url.searchParams.get('new') !== '1') return
-    url.searchParams.delete('new')
-    window.history.replaceState(window.history.state, '', url)
-    if (props.register.can.create) openCreate()
+    // Other parameters named after fields fill the form (e.g. a lesson learned from a CAPA)
+    const prefill = {}
+    props.register.fields.forEach(f => {
+        if (url.searchParams.has(f.key)) prefill[f.key] = url.searchParams.get(f.key)
+    })
+    window.history.replaceState(window.history.state, '', url.pathname)
+    if (props.register.can.create) {
+        openCreate()
+        Object.assign(form, prefill)
+    }
 })
 const open = (row) => router.visit(route(`${props.register.key}.show`, row.id))
 </script>

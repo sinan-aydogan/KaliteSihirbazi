@@ -29,6 +29,7 @@ return [
                 // Only their own records (the registers narrow the list)
                 'ppe' => $read,
                 'health-examination' => $read,
+                'knowledge' => ['view', 'create'],
             ],
         ],
         'Birim Yöneticisi' => [
@@ -52,6 +53,7 @@ return [
                 'ohs-incident' => $write,
                 'ohs-risk-assessment' => $read,
                 'environmental-aspect' => $read,
+                'knowledge' => $write,
             ],
         ],
         'Kalite Yöneticisi' => [
@@ -62,7 +64,7 @@ return [
                 'customer-complaint' => $all, 'customer-complaint-analytics' => $read, 'supplier' => $all, 'supplier-evaluation' => $all,
                 'quality-objective' => $all, 'management-review' => $all, 'quality-form' => $all, 'quality-point' => $all,
                 'quality-measurement' => $all, 'measurement-device' => $all, 'measurement-device-calibration' => $all,
-                'education' => $all, 'education-plan' => $all, 'legal-requirement' => $all, 'audit-trail' => $read,
+                'education' => $all, 'education-plan' => $all, 'legal-requirement' => $all, 'knowledge' => $all, 'audit-trail' => $read,
                 'notification' => ['view', 'create'], 'notification-center' => $read,
             ],
         ],

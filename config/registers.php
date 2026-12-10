@@ -4,6 +4,7 @@ use App\Registers\Compliance\LegalRequirementRegister;
 use App\Registers\Environment\EnvironmentalAspectRegister;
 use App\Registers\Environment\ResourceConsumptionRegister;
 use App\Registers\Environment\WasteRecordRegister;
+use App\Registers\Knowledge\KnowledgeArticleRegister;
 use App\Registers\Ohs\EmergencyDrillRegister;
 use App\Registers\Ohs\HealthExaminationRegister;
 use App\Registers\Ohs\OhsIncidentRegister;
@@ -31,4 +32,7 @@ return [
     EnvironmentalAspectRegister::class,
     WasteRecordRegister::class,
     ResourceConsumptionRegister::class,
+
+    // Organizational knowledge (ISO 9001 7.1.6)
+    KnowledgeArticleRegister::class,
 ];

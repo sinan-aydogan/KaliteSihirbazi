@@ -95,6 +95,9 @@ return [
     'waste' => 'Atık Kayıtları',
     'consumption' => 'Kaynak Tüketimleri',
 
+    // Organizational knowledge (ISO 9001 7.1.6); .view+create = read published, propose; .update = publish
+    'knowledge' => 'Kurumsal Bilgi',
+
     // Production Management
     'product' => 'Ürünler',
     'product-tree' => 'Ürün Ağaçları',
