@@ -168,12 +168,12 @@ Route::middleware([
     Route::prefix('settings')->group(function () {
         Route::get('/', [GlobalSettingController::class, 'index'])->name('global-setting.index');
         /* Logo Upload */
-        Route::post('media-upload/{type}', [GlobalSettingController::class, 'mediaUpload'])->name('global-setting.media-upload');
+        Route::post('media-upload/{type}', [GlobalSettingController::class, 'mediaUpload'])->name('global-setting.media-upload')->middleware('module.permission:role,update');
         /* Get Setting */
         Route::get('get-setting', [GlobalSettingController::class, 'getSetting'])->name('global-setting.get-setting');
         /* Time Setting */
         Route::get('time', [GlobalSettingController::class, 'time'])->name('global-setting.time');
-        Route::post('time', [GlobalSettingController::class, 'updateTime'])->name('global-setting.time.update');
+        Route::post('time', [GlobalSettingController::class, 'updateTime'])->name('global-setting.time.update')->middleware('module.permission:role,update');
         /* Tag Management (global pool: types + tags) */
         Route::resource('tag-type', TagTypeController::class)->only(['index', 'store', 'update', 'destroy'])->middleware('module.permission:tag-type');
         Route::post('tag', [TagController::class, 'store'])->name('tag.store')->middleware('module.permission:tag-type,update');

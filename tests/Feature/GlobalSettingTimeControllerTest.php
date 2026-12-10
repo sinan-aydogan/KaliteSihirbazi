@@ -43,3 +43,12 @@ test('it rejects an unknown time format value', function () {
         'global_time_format' => ['value' => 'not-a-real-format', 'type' => 'string'],
     ])->assertSessionHasErrors('global_time_format.value');
 });
+
+test('only system administrators may change the app-wide settings', function () {
+    $this->seed(\Database\Seeders\PermissionSeeder::class);
+    config(['permission_modules.enforced' => true]);
+    $this->actingAs(User::factory()->create());
+
+    $this->post(route('global-setting.time.update'), ['global_date_format' => ['value' => DateFormat::DMY_DOT->value, 'type' => 'string']])->assertForbidden();
+    $this->post(route('global-setting.media-upload', 'image'), [])->assertForbidden();
+});
