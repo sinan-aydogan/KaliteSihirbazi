@@ -20,6 +20,11 @@ const extensions = computed(() => props.register.extensions
     .map(name => modules[`./Extensions/${name}.vue`] ? {name, component: defineAsyncComponent(modules[`./Extensions/${name}.vue`])} : null)
     .filter(Boolean))
 
+// Workflow panels (meta.extensionsOnTop) come before the record's fields
+const onTop = (ext) => (props.register.meta?.extensionsOnTop ?? []).includes(ext.name)
+const topExtensions = computed(() => extensions.value.filter(onTop))
+const bottomExtensions = computed(() => extensions.value.filter(e => !onTop(e)))
+
 const title = computed(() => {
     const field = props.register.fields.find(f => f.key === props.register.titleField)
     return (field ? display(field, props.record) : props.record[props.register.titleField]) || props.record.code
@@ -67,6 +72,8 @@ const remove = () => {
         </template>
 
         <div class="space-y-6">
+            <component v-for="ext in topExtensions" :key="ext.name" :is="ext.component" :register="register" :record="record" :extra="extra"/>
+
             <section v-for="group in groups" :key="group.name" class="rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-4">
                 <h2 class="font-semibold text-slate-700 dark:text-slate-200 mb-3">{{ group.name }}</h2>
                 <dl class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 text-sm">
@@ -80,7 +87,7 @@ const remove = () => {
                 </dl>
             </section>
 
-            <component v-for="ext in extensions" :key="ext.name" :is="ext.component" :register="register" :record="record" :extra="extra"/>
+            <component v-for="ext in bottomExtensions" :key="ext.name" :is="ext.component" :register="register" :record="record" :extra="extra"/>
         </div>
 
         <register-form v-model="showModal" :form="form" :register="register" @submit="submit"/>

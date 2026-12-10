@@ -1,5 +1,6 @@
 <?php
 
+use App\Registers\Change\ChangeRequestRegister;
 use App\Registers\Compliance\LegalRequirementRegister;
 use App\Registers\Environment\EnvironmentalAspectRegister;
 use App\Registers\Environment\ResourceConsumptionRegister;
@@ -35,4 +36,7 @@ return [
 
     // Organizational knowledge (ISO 9001 7.1.6)
     KnowledgeArticleRegister::class,
+
+    // Change management (ISO 9001 6.3, 8.5.6)
+    ChangeRequestRegister::class,
 ];

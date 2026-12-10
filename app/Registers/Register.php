@@ -113,6 +113,33 @@ abstract class Register
         return trim(($record->getAttribute('code') ?? '').' '.$record->getAttribute($this->titleField()));
     }
 
+    /**
+     * Record actions beyond editing (approve, acknowledge, ...): action name
+     * => validation rules. Posted to {key}/{id}/action/{action}.
+     *
+     * @return array<string, array<string, list<mixed>>>
+     */
+    public function actions(): array
+    {
+        return [];
+    }
+
+    /** May the user run the action on the record? (module view is already checked) */
+    public function canRunAction(string $action, Model $record, User $user): bool
+    {
+        return $this->canManage($user);
+    }
+
+    /**
+     * Runs an action and returns the message to show.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    public function runAction(string $action, Model $record, array $data, User $user): string
+    {
+        return '';
+    }
+
     /** Refuse deletion with a reason, or null to allow */
     public function deleteBlocker(Model $record): ?string
     {

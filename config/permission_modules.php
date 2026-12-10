@@ -98,6 +98,9 @@ return [
     // Organizational knowledge (ISO 9001 7.1.6); .view+create = read published, propose; .update = publish
     'knowledge' => 'Kurumsal Bilgi',
 
+    // Change management (ISO 9001 6.3, 8.5.6); .view+create = request and follow one's own; .update = analyse; .delete = decide any
+    'change-request' => 'Değişiklik Talepleri',
+
     // Production Management
     'product' => 'Ürünler',
     'product-tree' => 'Ürün Ağaçları',

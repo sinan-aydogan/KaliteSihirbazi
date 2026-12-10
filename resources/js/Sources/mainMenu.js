@@ -202,6 +202,14 @@ export default function ({roles, permissions}) {
                         icon: 'people-group',
                         type: "route",
                         link: 'management-review.index'
+                    },
+                    /*Change management (ISO 9001 6.3, 8.5.6)*/
+                    {
+                        id: 'qp-ch',
+                        label: t('mainMenu.changeRequests'),
+                        icon: 'code-branch',
+                        type: "route",
+                        link: 'change-request.index'
                     }
                 ]
             },

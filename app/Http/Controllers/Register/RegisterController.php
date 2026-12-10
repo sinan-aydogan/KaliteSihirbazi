@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
+use RuntimeException;
 
 /**
  * List, form and detail page of every register (see App\Registers). The
@@ -125,6 +126,29 @@ class RegisterController extends Controller
         session()->flash('message', ['type' => 'success', 'content' => $register->singular().' silindi.']);
 
         return redirect()->route($register->key().'.index');
+    }
+
+    /** Runs a record action of the register (approve, acknowledge, ...). */
+    public function action(Request $request, string $id, string $action): RedirectResponse
+    {
+        $register = $this->register($request);
+        $rules = $register->actions()[$action] ?? null;
+        abort_if($rules === null, 404);
+        $record = $this->find($register, $request, $id);
+        $user = $this->user($request);
+        abort_unless($register->canRunAction($action, $record, $user), 403);
+
+        $data = $request->validate($rules);
+        try {
+            $message = DB::transaction(fn () => $register->runAction($action, $record, $data, $user));
+        } catch (RuntimeException $e) {
+            session()->flash('message', ['type' => 'danger', 'content' => $e->getMessage()]);
+
+            return back(303);
+        }
+        session()->flash('message', ['type' => 'success', 'content' => $message ?: $register->singular().' güncellendi.']);
+
+        return back(303);
     }
 
     /** Open a corrective action (DÖF) linked to the record. */

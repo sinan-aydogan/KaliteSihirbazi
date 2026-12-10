@@ -389,6 +389,7 @@ Route::middleware([
                 Route::put($key.'/{id}', 'update')->name($key.'.update')->whereNumber('id')->defaults('register', $key);
                 Route::delete($key.'/{id}', 'destroy')->name($key.'.destroy')->whereNumber('id')->defaults('register', $key);
                 Route::post($key.'/{id}/capa', 'raiseCapa')->name($key.'.capa')->whereNumber('id')->defaults('register', $key);
+                Route::post($key.'/{id}/action/{action}', 'action')->name($key.'.action')->whereNumber('id')->whereAlpha('action')->defaults('register', $key);
             });
     }
 
