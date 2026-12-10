@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Document;
 
 use App\Enums\Document\DocumentAuthorityRole;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Document\CancelDocumentRequest;
 use App\Http\Requests\StoreDocumentRequest;
 use App\Http\Requests\UpdateDocumentRequest;
 use App\Models\Department;
@@ -11,13 +12,16 @@ use App\Models\Document\DistributionPoint;
 use App\Models\Document\Document;
 use App\Models\Document\DocumentType;
 use App\Models\User;
-use App\Http\Requests\Document\CancelDocumentRequest;
 use App\Services\Document\DocumentWorkflowService;
+use App\Services\ElectronicSignatureService;
 use App\Services\FileUploadSettingService;
 use App\Services\Tag\TagService;
-use Inertia\Inertia;
 use App\Traits\Document\DocumentCodeTrait;
 use App\Traits\Document\DocumentVersionTrait;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
+use Inertia\Inertia;
+use Inertia\Response;
 use RuntimeException;
 
 class DocumentController extends Controller
@@ -33,8 +37,7 @@ class DocumentController extends Controller
         private readonly FileUploadSettingService $fileUploadSettingService,
         private readonly TagService $tagService,
         private readonly DocumentWorkflowService $documentWorkflowService,
-    ) {
-    }
+    ) {}
 
     /**
      * The allowed file types / max file size settings, shaped for sharing
@@ -70,7 +73,7 @@ class DocumentController extends Controller
     /**
      * Display a listing of the resource.
      *
-     * @return \Inertia\Response
+     * @return Response
      */
     public function index()
     {
@@ -107,7 +110,7 @@ class DocumentController extends Controller
     /**
      * Show the form for creating a new resource.
      *
-     * @return \Inertia\Response
+     * @return Response
      */
     public function create()
     {
@@ -129,15 +132,14 @@ class DocumentController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \App\Http\Requests\StoreDocumentRequest  $request
-     * @return \Illuminate\Http\RedirectResponse
+     * @return RedirectResponse
      */
     public function store(StoreDocumentRequest $request)
     {
         $documentType = DocumentType::findOrFail($request['document_type_id']);
         $this->authorize('createDocumentOfType', [Document::class, $documentType]);
 
-        $document = new Document();
+        $document = new Document;
         $document['code'] = $this->getDocumentCode($request->all());
         $document['name'] = $request['name'];
         $document['department_id'] = $request['department_id'];
@@ -148,22 +150,22 @@ class DocumentController extends Controller
 
         $document->save();
 
-        /*Sync Distribution Points*/
+        /* Sync Distribution Points */
         $document->distributionPoints()->sync($request['distribution_points']);
 
-        /*Sync Tags*/
+        /* Sync Tags */
         $this->tagService->syncTags($document, $request->input('tag_ids', []));
 
-        /*Attachment kontrolü*/
+        /* Attachment kontrolü */
         if ($request->hasFile('file')) {
             $document->addMedia($request->file('file'))
                 ->toMediaCollection('document');
         }
 
-        /*Revison Creating*/
+        /* Revison Creating */
         $this->createVersion($document, $request);
 
-        session()->flash('message', ['type'=> 'success', 'content'=>__('messages.document.created', ['document' => $document->name])]);
+        session()->flash('message', ['type' => 'success', 'content' => __('messages.document.created', ['document' => $document->name])]);
 
         return redirect()->back();
     }
@@ -171,8 +173,7 @@ class DocumentController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\Document\Document  $document
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function show(Document $document)
     {
@@ -216,7 +217,9 @@ class DocumentController extends Controller
             'canResolveRevisionRequest' => $user->can('resolveRevisionRequest', $document),
             'canSubmitNewVersion' => $user->can('submitNewVersion', $document),
             'canCancel' => $user->can('cancel', $document),
+            'requiresSignature' => app(ElectronicSignatureService::class)->required('document'),
         ];
+        $document['signatures'] = $latestVersion ? app(ElectronicSignatureService::class)->listFor($latestVersion) : [];
         $document['other_documents'] = Document::where('id', '!=', $document->id)->get(['id', 'name', 'code']);
 
         return response()->json($document);
@@ -225,7 +228,6 @@ class DocumentController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\Document\Document  $document
      * @return \Illuminate\Http\Response
      */
     public function edit(Document $document)
@@ -236,8 +238,6 @@ class DocumentController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \App\Http\Requests\UpdateDocumentRequest  $request
-     * @param  \App\Models\Document\Document  $document
      * @return \Illuminate\Http\Response
      */
     public function update(UpdateDocumentRequest $request, Document $document)
@@ -248,14 +248,13 @@ class DocumentController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\Document\Document  $document
-     * @return \Illuminate\Http\RedirectResponse
+     * @return RedirectResponse
      */
     public function destroy(Document $document)
     {
         $this->authorize('delete', $document);
 
-        session()->flash('message', ['type'=> 'danger', 'content'=>__('messages.document.deleted', ['document' => $document->name])]);
+        session()->flash('message', ['type' => 'danger', 'content' => __('messages.document.deleted', ['document' => $document->name])]);
 
         $document->delete();
 

@@ -36,6 +36,10 @@ const settingObject = ()=>{
 }
 
 const form = useForm(settingObject());
+const signatureOptions = [
+    {id: 'off', label: 'Kapalı'},
+    {id: 'on', label: 'Açık: şifreyle imza zorunlu'},
+];
 
 const documentNamingRuleOptions = [
     {
@@ -162,6 +166,35 @@ const updateSettings = () => {
                                 @click="updateSettings"
                             />
                             <!--Success Message-->
+                            <FormActionMessage v-else :on="form.recentlySuccessful">
+                                {{ t('message.feedback.saved') }}
+                            </FormActionMessage>
+                        </transition>
+                    </div>
+                </div>
+            </FormSection>
+
+            <!--Electronic signature-->
+            <FormSection v-if="form.document_electronic_signature"
+                title="Elektronik İmza"
+                description="Açık olduğunda doküman inceleme, onay ve reddi kullanıcının şifresiyle imzalanır; kim, ne zaman, hangi anlamla imzaladığı kayıt altına alınır."
+            >
+                <div class="flex justify-between items-center">
+                    <div class="mr-4">
+                        <input-group>
+                            <select-input v-model="form.document_electronic_signature.value" :options="signatureOptions" option-key="id"/>
+                        </input-group>
+                    </div>
+
+                    <div class="flex items-center space-x-2">
+                        <transition mode="out-in" name="fade">
+                            <SimpleButton
+                                v-if="form.document_electronic_signature.value !== settingObject().document_electronic_signature.value"
+                                :label="t('action.saveChanges')"
+                                :loading="form.processing"
+                                :disabled="form.processing"
+                                @click="updateSettings"
+                            />
                             <FormActionMessage v-else :on="form.recentlySuccessful">
                                 {{ t('message.feedback.saved') }}
                             </FormActionMessage>

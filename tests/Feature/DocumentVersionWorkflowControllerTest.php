@@ -6,9 +6,13 @@ use App\Models\Department;
 use App\Models\Document\Document;
 use App\Models\Document\DocumentType;
 use App\Models\Document\DocumentTypeAuthority;
+use App\Models\Document\DocumentVersion;
+use App\Models\ElectronicSignature;
+use App\Models\Setting;
 use App\Models\User;
+use Spatie\Permission\Models\Role;
 
-function grantDocumentAuthority(App\Models\Document\DocumentType $documentType, App\Models\User $user, DocumentAuthorityRole $role): void
+function grantDocumentAuthority(DocumentType $documentType, User $user, DocumentAuthorityRole $role): void
 {
     DocumentTypeAuthority::create([
         'document_type_id' => $documentType->id,
@@ -18,7 +22,7 @@ function grantDocumentAuthority(App\Models\Document\DocumentType $documentType, 
     ]);
 }
 
-function versionInStatus(string $status): App\Models\Document\DocumentVersion
+function versionInStatus(string $status): DocumentVersion
 {
     $department = Department::create(['code' => 'QA-'.uniqid(), 'name' => 'Quality', 'type' => 'main']);
     $documentType = DocumentType::create(['code' => 'PR-'.uniqid(), 'name' => 'Procedure']);
@@ -137,7 +141,7 @@ test('a user with no assigned read acknowledgment cannot acknowledge', function 
 });
 
 test('a global admin attempting an invalid transition gets a graceful error instead of a crash', function () {
-    \Spatie\Permission\Models\Role::findOrCreate('Sistem Yöneticisi');
+    Role::findOrCreate('Sistem Yöneticisi');
     $admin = User::factory()->create();
     $admin->assignRole('Sistem Yöneticisi');
 
@@ -150,4 +154,43 @@ test('a global admin attempting an invalid transition gets a graceful error inst
         ->assertSessionHas('message.type', 'danger');
 
     expect($version->fresh()->status)->toBe(DocumentVersionStatus::Approved);
+});
+
+test('with electronic signatures on, approval needs the password and leaves a signature', function () {
+    Setting::updateOrCreate(['code' => 'document_electronic_signature'], ['module' => 'document', 'type' => 'string', 'value' => 'on']);
+    $version = versionInStatus(DocumentVersionStatus::PendingApproval->value);
+    $approver = User::factory()->create(['password' => bcrypt('dogru-sifre')]);
+    grantDocumentAuthority($version->document->documentType, $approver, DocumentAuthorityRole::Approver);
+
+    $this->actingAs($approver)->post(route('document-version.approve', $version), ['password' => 'yanlis'])->assertSessionHasErrors('password');
+    $this->post(route('document-version.approve', $version))->assertSessionHasErrors('password');
+    expect($version->fresh()->status)->toBe(DocumentVersionStatus::PendingApproval)
+        ->and(ElectronicSignature::count())->toBe(0);
+
+    $this->post(route('document-version.approve', $version), ['password' => 'dogru-sifre'])->assertSessionHasNoErrors();
+    expect($version->fresh()->status)->toBe(DocumentVersionStatus::Approved);
+
+    $signature = ElectronicSignature::sole();
+    expect($signature->user_id)->toBe($approver->id)
+        ->and($signature->meaning)->toBe('approved')
+        ->and($signature->signable->is($version))->toBeTrue()
+        ->and($signature->isIntact())->toBeTrue();
+
+    // Editing a signed record breaks its integrity check
+    $signature->update(['meaning' => 'rejected']);
+    expect($signature->fresh()->isIntact())->toBeFalse();
+
+    $this->getJson(route('document.show', $version->document_id))
+        ->assertJsonPath('permissions.requiresSignature', true)
+        ->assertJsonPath('signatures.0.signer', $approver->name);
+});
+
+test('with electronic signatures off, approval needs no password and leaves no signature', function () {
+    $version = versionInStatus(DocumentVersionStatus::PendingApproval->value);
+    $approver = User::factory()->create();
+    grantDocumentAuthority($version->document->documentType, $approver, DocumentAuthorityRole::Approver);
+
+    $this->actingAs($approver)->post(route('document-version.approve', $version))->assertSessionHasNoErrors();
+    expect($version->fresh()->status)->toBe(DocumentVersionStatus::Approved)
+        ->and(ElectronicSignature::count())->toBe(0);
 });

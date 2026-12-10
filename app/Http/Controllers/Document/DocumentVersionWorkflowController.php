@@ -7,15 +7,20 @@ use App\Http\Requests\Document\RejectDocumentVersionRequest;
 use App\Http\Requests\Document\ReviewDocumentVersionRequest;
 use App\Models\Document\DocumentVersion;
 use App\Services\Document\DocumentWorkflowService;
+use App\Services\ElectronicSignatureService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
 class DocumentVersionWorkflowController extends Controller
 {
-    public function __construct(private readonly DocumentWorkflowService $documentWorkflowService)
-    {
-    }
+    public function __construct(
+        private readonly DocumentWorkflowService $documentWorkflowService,
+        private readonly ElectronicSignatureService $signatures,
+    ) {}
 
-    public function submit(DocumentVersion $documentVersion)
+    public function submit(DocumentVersion $documentVersion): RedirectResponse
     {
         $this->authorize('submitForReview', $documentVersion);
 
@@ -25,42 +30,45 @@ class DocumentVersionWorkflowController extends Controller
         );
     }
 
-    public function review(ReviewDocumentVersionRequest $request, DocumentVersion $documentVersion)
+    public function review(ReviewDocumentVersionRequest $request, DocumentVersion $documentVersion): RedirectResponse
     {
         $this->authorize('review', $documentVersion);
+        $request->validate($this->signatures->rules('document'));
 
         return $this->runWorkflowAction(
-            fn () => $this->documentWorkflowService->review(
+            fn () => $this->signed($documentVersion, $request->boolean('approved') ? 'reviewed' : 'review_rejected', $request->validated('note'), fn () => $this->documentWorkflowService->review(
                 $documentVersion,
                 auth()->user(),
                 $request->boolean('approved'),
                 $request->validated('note'),
-            ),
+            )),
             'messages.documentVersion.reviewed',
         );
     }
 
-    public function approve(DocumentVersion $documentVersion)
+    public function approve(Request $request, DocumentVersion $documentVersion): RedirectResponse
     {
         $this->authorize('approve', $documentVersion);
+        $request->validate($this->signatures->rules('document'));
 
         return $this->runWorkflowAction(
-            fn () => $this->documentWorkflowService->approve($documentVersion, auth()->user()),
+            fn () => $this->signed($documentVersion, 'approved', null, fn () => $this->documentWorkflowService->approve($documentVersion, auth()->user())),
             'messages.documentVersion.approved',
         );
     }
 
-    public function reject(RejectDocumentVersionRequest $request, DocumentVersion $documentVersion)
+    public function reject(RejectDocumentVersionRequest $request, DocumentVersion $documentVersion): RedirectResponse
     {
         $this->authorize('reject', $documentVersion);
+        $request->validate($this->signatures->rules('document'));
 
         return $this->runWorkflowAction(
-            fn () => $this->documentWorkflowService->reject($documentVersion, auth()->user(), $request->validated('reason')),
+            fn () => $this->signed($documentVersion, 'rejected', $request->validated('reason'), fn () => $this->documentWorkflowService->reject($documentVersion, auth()->user(), $request->validated('reason'))),
             'messages.documentVersion.rejected',
         );
     }
 
-    public function acknowledge(DocumentVersion $documentVersion)
+    public function acknowledge(DocumentVersion $documentVersion): RedirectResponse
     {
         $this->authorize('acknowledge', $documentVersion);
 
@@ -70,6 +78,19 @@ class DocumentVersionWorkflowController extends Controller
         );
     }
 
+    /** Runs the step and, when signatures are switched on, signs it in the same transaction. */
+    private function signed(DocumentVersion $version, string $meaning, ?string $note, callable $step): mixed
+    {
+        return DB::transaction(function () use ($version, $meaning, $note, $step) {
+            $result = $step();
+            if ($this->signatures->required('document')) {
+                $this->signatures->sign(request()->user(), $version, $meaning, $note, request());
+            }
+
+            return $result;
+        });
+    }
+
     /**
      * The Policy layer lets a global admin attempt any workflow action
      * regardless of the version's current state (their `before()` bypass
@@ -77,7 +98,7 @@ class DocumentVersionWorkflowController extends Controller
      * enforces valid transitions, so an admin acting on a stale/mismatched
      * state hits this guard instead of an uncaught 500.
      */
-    private function runWorkflowAction(callable $action, string $successMessageKey)
+    private function runWorkflowAction(callable $action, string $successMessageKey): RedirectResponse
     {
         try {
             $action();

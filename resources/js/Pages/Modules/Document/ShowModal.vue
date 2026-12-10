@@ -32,12 +32,22 @@ const submitForReview = () => {
     router.post(route('document-version.submit', latestVersion.value.id), {}, {onSuccess: refresh});
 }
 
+/*Electronic signature: the approval steps carry the user's password when switched on*/
+const signaturePassword = ref('');
+const signatureError = ref('');
+const signed = (data) => permissions.value.requiresSignature ? {...data, password: signaturePassword.value} : data;
+const signedOptions = (onSuccess) => ({
+    preserveScroll: true,
+    onSuccess: () => { signaturePassword.value = ''; signatureError.value = ''; onSuccess(); },
+    onError: (errors) => { signatureError.value = errors.password ?? Object.values(errors)[0] ?? ''; },
+});
+
 const approveReview = () => {
-    router.post(route('document-version.review', latestVersion.value.id), {approved: true}, {onSuccess: refresh});
+    router.post(route('document-version.review', latestVersion.value.id), signed({approved: true}), signedOptions(refresh));
 }
 
 const approveAndPublish = () => {
-    router.post(route('document-version.approve', latestVersion.value.id), {}, {onSuccess: refresh});
+    router.post(route('document-version.approve', latestVersion.value.id), signed({}), signedOptions(refresh));
 }
 
 const acknowledge = () => {
@@ -47,13 +57,11 @@ const acknowledge = () => {
 const showRejectForm = ref(false);
 const rejectReason = ref('');
 const confirmReject = () => {
-    router.post(route('document-version.reject', latestVersion.value.id), {reason: rejectReason.value}, {
-        onSuccess: () => {
-            showRejectForm.value = false;
-            rejectReason.value = '';
-            refresh();
-        }
-    });
+    router.post(route('document-version.reject', latestVersion.value.id), signed({reason: rejectReason.value}), signedOptions(() => {
+        showRejectForm.value = false;
+        rejectReason.value = '';
+        refresh();
+    }));
 }
 
 /*Revision Requests*/
@@ -258,6 +266,30 @@ const documentIcon = computed(()=>{
                 <div v-if="showRejectForm" class="flex flex-col gap-2">
                     <TextAreaInput v-model="rejectReason"/>
                     <SimpleButton :label="tm('action.confirmReject')" color="red" size="slim" @click="confirmReject" :disabled="!rejectReason"/>
+                </div>
+
+                <!--Electronic signature-->
+                <div v-if="permissions.requiresSignature && (permissions.canReview || permissions.canApprove || permissions.canReject)"
+                     class="flex flex-col gap-1 rounded-lg bg-slate-50 dark:bg-slate-900/40 p-2">
+                    <label class="text-xs text-slate-500 flex items-center gap-1">
+                        <font-awesome-icon icon="signature"/>Elektronik imza: inceleme, onay ve ret için şifrenizi girin
+                    </label>
+                    <input v-model="signaturePassword" type="password" autocomplete="current-password"
+                           class="h-9 rounded-lg border-slate-300 dark:bg-slate-900/30 dark:border-slate-600 text-sm"/>
+                    <p v-if="signatureError" class="text-xs text-red-600" v-text="signatureError"></p>
+                </div>
+            </div>
+
+            <!--Signatures of the latest version-->
+            <div v-if="showDocument.document.signatures?.length" class="flex flex-col gap-1 mt-4 pt-3 border-t border-slate-200 dark:border-slate-700">
+                <h5 class="text-xs font-semibold uppercase tracking-wide text-slate-400">Elektronik İmzalar</h5>
+                <div v-for="sig in showDocument.document.signatures" :key="sig.id" class="flex flex-wrap items-center gap-2 text-sm">
+                    <font-awesome-icon :icon="sig.intact ? 'signature' : 'triangle-exclamation'" :class="sig.intact ? 'text-emerald-600' : 'text-red-600'"/>
+                    <span class="font-semibold" v-text="sig.signer"></span>
+                    <span v-text="sig.meaning"></span>
+                    <span class="text-slate-400" v-text="new Date(sig.signed_at).toLocaleString('tr-TR')"></span>
+                    <span v-if="!sig.intact" class="text-xs text-red-600">bütünlük doğrulanamadı</span>
+                    <span v-if="sig.note" class="text-xs text-slate-500 w-full pl-6" v-text="sig.note"></span>
                 </div>
             </div>
 

@@ -80,7 +80,7 @@ store.post = (args: { document: number | { id: number } } | [document: number | 
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::submit
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:18
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:23
  * @route '/document-version/{documentVersion}/submit'
  */
 export const submit = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -95,7 +95,7 @@ submit.definition = {
 
 /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::submit
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:18
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:23
  * @route '/document-version/{documentVersion}/submit'
  */
 submit.url = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -128,7 +128,7 @@ submit.url = (args: { documentVersion: number | { id: number } } | [documentVers
 
 /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::submit
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:18
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:23
  * @route '/document-version/{documentVersion}/submit'
  */
 submit.post = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -138,7 +138,7 @@ submit.post = (args: { documentVersion: number | { id: number } } | [documentVer
 
     /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::submit
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:18
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:23
  * @route '/document-version/{documentVersion}/submit'
  */
     const submitForm = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -148,7 +148,7 @@ submit.post = (args: { documentVersion: number | { id: number } } | [documentVer
 
             /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::submit
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:18
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:23
  * @route '/document-version/{documentVersion}/submit'
  */
         submitForm.post = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -159,7 +159,7 @@ submit.post = (args: { documentVersion: number | { id: number } } | [documentVer
     submit.form = submitForm
 /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::review
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:28
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:33
  * @route '/document-version/{documentVersion}/review'
  */
 export const review = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -174,7 +174,7 @@ review.definition = {
 
 /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::review
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:28
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:33
  * @route '/document-version/{documentVersion}/review'
  */
 review.url = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -207,7 +207,7 @@ review.url = (args: { documentVersion: number | { id: number } } | [documentVers
 
 /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::review
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:28
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:33
  * @route '/document-version/{documentVersion}/review'
  */
 review.post = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -217,7 +217,7 @@ review.post = (args: { documentVersion: number | { id: number } } | [documentVer
 
     /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::review
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:28
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:33
  * @route '/document-version/{documentVersion}/review'
  */
     const reviewForm = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -227,7 +227,7 @@ review.post = (args: { documentVersion: number | { id: number } } | [documentVer
 
             /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::review
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:28
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:33
  * @route '/document-version/{documentVersion}/review'
  */
         reviewForm.post = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -238,7 +238,7 @@ review.post = (args: { documentVersion: number | { id: number } } | [documentVer
     review.form = reviewForm
 /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::approve
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:43
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:49
  * @route '/document-version/{documentVersion}/approve'
  */
 export const approve = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -253,7 +253,7 @@ approve.definition = {
 
 /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::approve
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:43
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:49
  * @route '/document-version/{documentVersion}/approve'
  */
 approve.url = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -286,7 +286,7 @@ approve.url = (args: { documentVersion: number | { id: number } } | [documentVer
 
 /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::approve
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:43
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:49
  * @route '/document-version/{documentVersion}/approve'
  */
 approve.post = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -296,7 +296,7 @@ approve.post = (args: { documentVersion: number | { id: number } } | [documentVe
 
     /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::approve
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:43
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:49
  * @route '/document-version/{documentVersion}/approve'
  */
     const approveForm = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -306,7 +306,7 @@ approve.post = (args: { documentVersion: number | { id: number } } | [documentVe
 
             /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::approve
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:43
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:49
  * @route '/document-version/{documentVersion}/approve'
  */
         approveForm.post = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -317,7 +317,7 @@ approve.post = (args: { documentVersion: number | { id: number } } | [documentVe
     approve.form = approveForm
 /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::reject
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:53
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:60
  * @route '/document-version/{documentVersion}/reject'
  */
 export const reject = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -332,7 +332,7 @@ reject.definition = {
 
 /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::reject
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:53
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:60
  * @route '/document-version/{documentVersion}/reject'
  */
 reject.url = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -365,7 +365,7 @@ reject.url = (args: { documentVersion: number | { id: number } } | [documentVers
 
 /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::reject
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:53
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:60
  * @route '/document-version/{documentVersion}/reject'
  */
 reject.post = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -375,7 +375,7 @@ reject.post = (args: { documentVersion: number | { id: number } } | [documentVer
 
     /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::reject
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:53
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:60
  * @route '/document-version/{documentVersion}/reject'
  */
     const rejectForm = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -385,7 +385,7 @@ reject.post = (args: { documentVersion: number | { id: number } } | [documentVer
 
             /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::reject
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:53
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:60
  * @route '/document-version/{documentVersion}/reject'
  */
         rejectForm.post = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -396,7 +396,7 @@ reject.post = (args: { documentVersion: number | { id: number } } | [documentVer
     reject.form = rejectForm
 /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::acknowledge
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:63
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:71
  * @route '/document-version/{documentVersion}/acknowledge'
  */
 export const acknowledge = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -411,7 +411,7 @@ acknowledge.definition = {
 
 /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::acknowledge
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:63
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:71
  * @route '/document-version/{documentVersion}/acknowledge'
  */
 acknowledge.url = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -444,7 +444,7 @@ acknowledge.url = (args: { documentVersion: number | { id: number } } | [documen
 
 /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::acknowledge
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:63
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:71
  * @route '/document-version/{documentVersion}/acknowledge'
  */
 acknowledge.post = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -454,7 +454,7 @@ acknowledge.post = (args: { documentVersion: number | { id: number } } | [docume
 
     /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::acknowledge
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:63
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:71
  * @route '/document-version/{documentVersion}/acknowledge'
  */
     const acknowledgeForm = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -464,7 +464,7 @@ acknowledge.post = (args: { documentVersion: number | { id: number } } | [docume
 
             /**
 * @see \App\Http\Controllers\Document\DocumentVersionWorkflowController::acknowledge
- * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:63
+ * @see app/Http/Controllers/Document/DocumentVersionWorkflowController.php:71
  * @route '/document-version/{documentVersion}/acknowledge'
  */
         acknowledgeForm.post = (args: { documentVersion: number | { id: number } } | [documentVersion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
