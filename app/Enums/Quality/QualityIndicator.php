@@ -23,6 +23,21 @@ enum QualityIndicator: string
     case SupplierAverageScore = 'supplier_average_score';
     case KaizenSuggestionCount = 'kaizen_suggestion_count';
 
+    // Occupational health and safety
+    case WorkAccidentCount = 'work_accident_count';
+    case NearMissCount = 'near_miss_count';
+    case LostWorkDays = 'lost_work_days';
+    case HighOhsRiskCount = 'high_ohs_risk_count';
+
+    // Environment and compliance
+    case WasteQuantity = 'waste_quantity';
+    case HazardousWasteQuantity = 'hazardous_waste_quantity';
+    case RecycledWasteRate = 'recycled_waste_rate';
+    case ElectricityConsumption = 'electricity_consumption';
+    case NaturalGasConsumption = 'natural_gas_consumption';
+    case WaterConsumption = 'water_consumption';
+    case LegalComplianceRate = 'legal_compliance_rate';
+
     public function label(): string
     {
         return match ($this) {
@@ -40,6 +55,17 @@ enum QualityIndicator: string
             self::TrainingCompletionRate => 'Planlı eğitimlerin tamamlanma oranı',
             self::SupplierAverageScore => 'Ortalama tedarikçi değerlendirme puanı',
             self::KaizenSuggestionCount => 'Kaizen önerisi sayısı',
+            self::WorkAccidentCount => 'İSG: iş kazası sayısı',
+            self::NearMissCount => 'İSG: ramak kala bildirimi sayısı',
+            self::LostWorkDays => 'İSG: kayıp iş günü',
+            self::HighOhsRiskCount => 'İSG: açık yüksek / kabul edilemez risk sayısı',
+            self::WasteQuantity => 'Çevre: atık miktarı',
+            self::HazardousWasteQuantity => 'Çevre: tehlikeli atık miktarı',
+            self::RecycledWasteRate => 'Çevre: geri kazanılan atık oranı',
+            self::ElectricityConsumption => 'Çevre: elektrik tüketimi',
+            self::NaturalGasConsumption => 'Çevre: doğal gaz tüketimi',
+            self::WaterConsumption => 'Çevre: su tüketimi',
+            self::LegalComplianceRate => 'Yasal şartlara uyum oranı',
         };
     }
 
@@ -50,6 +76,12 @@ enum QualityIndicator: string
             self::ComplaintOnTimeResponseRate, self::CapaOnTimeClosureRate, self::CapaEffectivenessRate,
             self::ProductConformityRate, self::CalibrationOnTimeRate, self::TrainingCompletionRate => '%',
             self::SupplierAverageScore => 'puan',
+            self::RecycledWasteRate, self::LegalComplianceRate => '%',
+            self::LostWorkDays => 'gün',
+            self::WasteQuantity, self::HazardousWasteQuantity => 'kg',
+            self::ElectricityConsumption => 'kWh',
+            self::NaturalGasConsumption => 'Sm³',
+            self::WaterConsumption => 'm³',
             default => 'adet',
         };
     }
@@ -59,7 +91,9 @@ enum QualityIndicator: string
     {
         return match ($this) {
             self::ComplaintCount, self::NonconformityCount, self::SupplierNonconformityCount,
-            self::AuditFindingCount, self::OverdueCapaCount => 'lower',
+            self::AuditFindingCount, self::OverdueCapaCount,
+            self::WorkAccidentCount, self::LostWorkDays, self::HighOhsRiskCount, self::WasteQuantity, self::HazardousWasteQuantity,
+            self::ElectricityConsumption, self::NaturalGasConsumption, self::WaterConsumption => 'lower',
             default => 'higher',
         };
     }

@@ -32,6 +32,7 @@ use App\Models\Supplier;
 use App\Models\SupplierEvaluation;
 use App\Models\User;
 use App\Services\Capa\CapaWorkflowService;
+use App\Services\Ims\ImsMetrics;
 use Carbon\CarbonImmutable;
 use RuntimeException;
 
@@ -46,12 +47,15 @@ class ManagementReviewService
     public const SECTIONS = [
         'previous_actions', 'context_changes', 'customer', 'objectives', 'process_conformity',
         'nonconformity_capa', 'monitoring', 'audits', 'suppliers', 'resources', 'training', 'risks', 'improvement',
+        // Integrated system: ISO 45001 / 14001 9.3 inputs
+        'legal_compliance', 'ohs', 'environment',
     ];
 
     public function __construct(
         private readonly QualityIndicatorCalculator $calculator,
         private readonly QualityObjectiveService $objectives,
         private readonly CapaWorkflowService $capaWorkflow,
+        private readonly ImsMetrics $ims,
     ) {}
 
     /** Collects the inputs again; only while the review is being prepared. */
@@ -75,6 +79,9 @@ class ManagementReviewService
                 'risks' => $this->risks($from, $to),
                 'improvement' => $this->improvement($from, $to),
                 'training' => $this->training($from, $to),
+                'legal_compliance' => $this->ims->legalSummary(),
+                'ohs' => $this->ims->ohsSummary($from, $to),
+                'environment' => $this->ims->environmentSummary($from, $to),
             ],
             'inputs_collected_at' => now(),
         ]);

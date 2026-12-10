@@ -13,6 +13,7 @@ use App\Models\MeasurementDevice\Calibration\MeasurementDeviceCalibrationTask;
 use App\Models\Problem;
 use App\Models\QualityForm\QualityMeasurement;
 use App\Models\SupplierEvaluation;
+use App\Services\Ims\ImsMetrics;
 use Carbon\CarbonInterface;
 
 /**
@@ -23,6 +24,8 @@ use Carbon\CarbonInterface;
 class QualityIndicatorCalculator
 {
     private const CLOSED_CAPA = [CapaStatus::ClosedEffective, CapaStatus::ClosedIneffective];
+
+    public function __construct(private readonly ImsMetrics $ims) {}
 
     public function value(QualityIndicator $indicator, CarbonInterface $from, CarbonInterface $to): ?float
     {
@@ -83,6 +86,19 @@ class QualityIndicatorCalculator
                 : round((float) $avg, 2),
 
             QualityIndicator::KaizenSuggestionCount => (float) KaizenSuggestion::whereBetween('created_at', $range)->count(),
+
+            QualityIndicator::WorkAccidentCount => (float) $this->ims->incidentCount('accident', $from, $to),
+            QualityIndicator::NearMissCount => (float) $this->ims->incidentCount('near_miss', $from, $to),
+            QualityIndicator::LostWorkDays => (float) $this->ims->lostDays($from, $to),
+            // A snapshot: open risks when the value is taken
+            QualityIndicator::HighOhsRiskCount => (float) $this->ims->highOhsRiskCount(),
+            QualityIndicator::WasteQuantity => $this->ims->wasteKg($from, $to),
+            QualityIndicator::HazardousWasteQuantity => $this->ims->wasteKg($from, $to, true),
+            QualityIndicator::RecycledWasteRate => $this->ims->recycledRate($from, $to),
+            QualityIndicator::ElectricityConsumption => $this->ims->consumption('electricity', $from, $to),
+            QualityIndicator::NaturalGasConsumption => $this->ims->consumption('natural_gas', $from, $to),
+            QualityIndicator::WaterConsumption => $this->ims->consumption('water', $from, $to),
+            QualityIndicator::LegalComplianceRate => $this->ims->legalComplianceRate(),
         };
     }
 

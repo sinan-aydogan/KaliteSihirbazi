@@ -57,7 +57,7 @@ test('creating a review collects the 9.3.2 inputs for the period', function () {
 
     $this->get(route('management-review.show', $review))->assertInertia(fn ($page) => $page
         ->component('Modules/ManagementReview/ShowPage')
-        ->has('sections', 13));
+        ->has('sections', 16));
     $this->get(route('management-review.print', $review))->assertInertia(fn ($page) => $page
         ->component('Modules/ManagementReview/PrintPage'));
 });
