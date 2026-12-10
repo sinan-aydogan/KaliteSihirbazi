@@ -16,6 +16,7 @@ use App\Models\QualityForm\QualityForm;
 use App\Models\QualityForm\QualityMeasurement;
 use App\Models\QualityForm\QualityPoint;
 use App\Models\User;
+use App\Services\QualityForm\SpcService;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 
@@ -361,4 +362,40 @@ test('a form can carry several procedures from document management, shown inside
     $this->actingAs($this->designer)->put(route('quality-form.update', $form), [...$info, 'procedure_ids' => []]);
     $this->actingAs($this->operator)->get(route('terminal.form', [$this->point, $form]))
         ->assertInertia(fn ($page) => $page->has('form.procedures', 1)->where('form.procedures.0.code', 'URT.FR.01'));
+});
+
+test('spc computes control limits, capability and rule signals', function () {
+    $spc = app(SpcService::class);
+
+    // mean 10, moving ranges all 1 => sigma 1/1.128
+    $stats = $spc->statistics([10, 11, 10, 9, 10, 11, 10, 9, 10], 7.0, 13.0);
+    expect(round($stats['mean'], 3))->toBe(10.0)
+        ->and(round($stats['sigma_within'], 4))->toBe(round(1 / 1.128, 4))
+        ->and(round($stats['ucl'], 3))->toBe(round(10 + 3 / 1.128, 3))
+        ->and($stats['cp'])->toBe(round(6 / (6 / 1.128), 3))
+        ->and($stats['cpk'])->toBe($stats['cp']);
+
+    // one-sided tolerance: only Cpk
+    expect($spc->statistics([1, 2, 3], null, 10.0)['cp'])->toBeNull();
+
+    $signals = collect($spc->signals([10, 10.1, 9.9, 10, 20, 10, 11, 12, 13, 14, 15], 10.0, 0.5));
+    expect($signals->where('rule', 1)->pluck('index')->all())->toContain(4)
+        ->and($signals->where('rule', 4)->pluck('index')->all())->toContain(10);
+});
+
+test('the spc page charts a numeric field of the measurements', function () {
+    $form = publishedDensityForm($this);
+    foreach ([1.7, 1.72, 1.69, 1.71, 1.95] as $i => $v) {
+        QualityMeasurement::create(['quality_point_id' => $this->point->id, 'quality_form_id' => $form->id,
+            'quality_form_version_id' => $form->current_version_id, 'values' => ['alci_yogunlugu' => $v, 'yuzey_gorunumu' => true],
+            'status' => 'ok', 'measured_at' => now()->subHours(10 - $i)]);
+    }
+
+    $this->actingAs($this->designer)->get(route('quality-spc.index', ['form' => $form->id, 'field' => 'alci_yogunlugu']))
+        ->assertInertia(fn ($p) => $p->component('Modules/QualityForm/Spc/IndexPage')
+            ->where('forms.0.fields.0.id', 'alci_yogunlugu')
+            ->where('result.stats.n', 5)
+            ->where('result.stats.usl', 1.9)
+            ->where('result.stats.out_of_spec', 1)
+            ->where('result.points.4.value', 1.95));
 });

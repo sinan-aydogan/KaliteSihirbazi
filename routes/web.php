@@ -96,6 +96,7 @@ use App\Http\Controllers\ProblemWorkflowController;
 use App\Http\Controllers\QualityForm\QualityFormController;
 use App\Http\Controllers\QualityForm\QualityMeasurementController;
 use App\Http\Controllers\QualityForm\QualityPointController;
+use App\Http\Controllers\QualityForm\SpcController;
 use App\Http\Controllers\QualityForm\TerminalController;
 use App\Http\Controllers\QualityObjectiveController;
 use App\Http\Controllers\Register\RegisterController;
@@ -206,6 +207,7 @@ Route::middleware([
 
     Route::get('quality-measurement', [QualityMeasurementController::class, 'index'])->name('quality-measurement.index')->middleware('module.permission:quality-measurement,view');
     Route::get('quality-measurement/export', [QualityMeasurementController::class, 'export'])->name('quality-measurement.export')->middleware('module.permission:quality-measurement,view');
+    Route::get('quality-spc', [SpcController::class, 'index'])->name('quality-spc.index')->middleware('module.permission:quality-measurement,view');
     Route::post('quality-measurement/{qualityMeasurement}/problem', [QualityMeasurementController::class, 'openProblem'])->name('quality-measurement.problem')->middleware('module.permission:problem,create');
     // No module middleware: rule notification recipients and point operators may open a record; the controller checks.
     Route::get('quality-measurement/{qualityMeasurement}', [QualityMeasurementController::class, 'show'])->name('quality-measurement.show');

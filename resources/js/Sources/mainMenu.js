@@ -722,6 +722,15 @@ export default function ({roles, permissions}) {
                         type: "route",
                         link: 'quality-measurement.index'
                     },
+                    /*SPC: control charts and capability*/
+                    {
+                        id: 'pq-spc',
+                        label: t('mainMenu.spc'),
+                        icon: 'chart-line',
+                        type: "route",
+                        link: 'quality-spc.index',
+                        permission: 'quality-measurement.view'
+                    },
                     {
                         id: 'pq-terminal',
                         label: t('mainMenu.qualityTerminal'),
