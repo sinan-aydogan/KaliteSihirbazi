@@ -89,6 +89,21 @@ export default function ({roles, permissions}) {
                         type: "route",
                         link: 'machine.index'
                     },
+                    /*Maintenance plans and breakdown records (7.1.3)*/
+                    {
+                        id: 'bm-mp',
+                        label: t('mainMenu.maintenancePlans'),
+                        icon: 'calendar-check',
+                        type: "route",
+                        link: 'maintenance-plan.index'
+                    },
+                    {
+                        id: 'bm-mr',
+                        label: t('mainMenu.maintenanceRecords'),
+                        icon: 'screwdriver-wrench',
+                        type: "route",
+                        link: 'maintenance-record.index'
+                    },
                     /*Customers*/
                     {
                         id: 'bm-cus',

@@ -8,6 +8,8 @@ use App\Registers\Environment\EnvironmentalAspectRegister;
 use App\Registers\Environment\ResourceConsumptionRegister;
 use App\Registers\Environment\WasteRecordRegister;
 use App\Registers\Knowledge\KnowledgeArticleRegister;
+use App\Registers\Maintenance\MaintenancePlanRegister;
+use App\Registers\Maintenance\MaintenanceRecordRegister;
 use App\Registers\Ohs\EmergencyDrillRegister;
 use App\Registers\Ohs\HealthExaminationRegister;
 use App\Registers\Ohs\OhsIncidentRegister;
@@ -49,4 +51,8 @@ return [
 
     // Processes (4.4)
     ProcessRegister::class,
+
+    // Machine maintenance (7.1.3)
+    MaintenancePlanRegister::class,
+    MaintenanceRecordRegister::class,
 ];

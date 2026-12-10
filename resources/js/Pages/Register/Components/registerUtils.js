@@ -54,6 +54,12 @@ const toCamel = (s) => s.replace(/_([a-z])/g, (_, c) => c.toUpperCase())
 export const blankForm = (fields) => {
     const values = {id: null}
     fields.filter(f => !f.readonly).forEach(f => {
+        // default 'now' / 'today' is the moment the form opens (local time)
+        if (f.default === 'now' || f.default === 'today') {
+            const d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString()
+            values[f.key] = f.default === 'now' ? d.slice(0, 16) : d.slice(0, 10)
+            return
+        }
         values[f.key] = f.type === 'models' ? [...(f.default ?? [])] : f.default ?? (f.type === 'boolean' ? false : (['text', 'textarea'].includes(f.type) ? '' : null))
     })
     return values

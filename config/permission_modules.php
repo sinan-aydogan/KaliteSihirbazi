@@ -106,6 +106,10 @@ return [
     'interested-party' => 'İlgili Taraflar',
     'process' => 'Süreçler',
 
+    // Machine maintenance (ISO 9001 7.1.3); maintenance-record.view+create lets operators report breakdowns
+    'maintenance-plan' => 'Bakım Planları',
+    'maintenance-record' => 'Bakım ve Arıza Kayıtları',
+
     // Production Management
     'product' => 'Ürünler',
     'product-tree' => 'Ürün Ağaçları',
