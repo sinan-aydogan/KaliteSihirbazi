@@ -21,6 +21,12 @@ export default function () {
                     type: "link",
                     link: 'capa-source-type.index'
                 },
+                {
+                    'id': 'gb-capa-signature',
+                    'label': 'Elektronik İmza',
+                    type: "link",
+                    link: 'capa-signature-setting.index'
+                },
             ]
         },
     ])

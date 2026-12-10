@@ -39,7 +39,9 @@ const props = defineProps({
     educationPlans: {
         type: Array,
         default: () => []
-    }
+    },
+    requiresSignature: {type: Boolean, default: false},
+    signatures: {type: Array, default: () => []},
 })
 
 // A closed CAPA can be kept as a lesson learned (ISO 9001 7.1.6)
@@ -204,6 +206,7 @@ const showVerifyModal = ref(false)
 const verifyForm = useForm({
     is_effective: true,
     notes: "",
+    password: "",
 })
 
 const openVerify = () => {
@@ -212,9 +215,11 @@ const openVerify = () => {
 }
 
 const submitVerify = () => {
-    verifyForm.post(route('capa.verify', props.capa.id), {
-        onSuccess: () => showVerifyModal.value = false,
-    })
+    verifyForm.transform(data => props.requiresSignature ? data : {is_effective: data.is_effective, notes: data.notes})
+        .post(route('capa.verify', props.capa.id), {
+            onSuccess: () => showVerifyModal.value = false,
+            onFinish: () => verifyForm.reset('password'),
+        })
 }
 
 /* ---------- Raise Training (Education) ---------- */
@@ -331,6 +336,16 @@ const submitRaiseTraining = async () => {
             <div v-if="capa.root_cause" class="mt-4 text-sm">
                 <span class="text-slate-400 block" v-text="tm('term.rootCause')"/>
                 <p>{{ capa.root_cause }}</p>
+            </div>
+            <div v-if="signatures.length" class="mt-4 text-sm">
+                <span class="text-slate-400 block">Elektronik imzalar</span>
+                <div v-for="sig in signatures" :key="sig.id" class="flex flex-wrap items-center gap-2">
+                    <font-awesome-icon :icon="sig.intact ? 'signature' : 'triangle-exclamation'" :class="sig.intact ? 'text-emerald-600' : 'text-red-600'"/>
+                    <span class="font-semibold">{{ sig.signer }}</span>
+                    <span>{{ sig.meaning }}</span>
+                    <span class="text-slate-400">{{ new Date(sig.signed_at).toLocaleString('tr-TR') }}</span>
+                    <span v-if="!sig.intact" class="text-xs text-red-600">bütünlük doğrulanamadı</span>
+                </div>
             </div>
         </div>
 
@@ -513,6 +528,12 @@ const submitRaiseTraining = async () => {
 
                         <input-group class="col-span-6" labelFor="notes" :label="tm('term.notes')">
                             <text-area-input v-model="verifyForm.notes"/>
+                        </input-group>
+
+                        <input-group v-if="requiresSignature" class="col-span-6" labelFor="signature_password" label="Elektronik imza: şifreniz"
+                                     :errors="verifyForm.errors.password ? [{$message: verifyForm.errors.password}] : []">
+                            <input id="signature_password" v-model="verifyForm.password" type="password" autocomplete="current-password"
+                                   class="w-full h-10 rounded-lg border-slate-300 dark:bg-slate-900/30 dark:border-slate-600 text-sm"/>
                         </input-group>
                     </FormSection>
                 </Form>

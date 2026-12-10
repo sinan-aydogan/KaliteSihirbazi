@@ -23,6 +23,7 @@ use App\Http\Controllers\CalibrationTechnicianController;
 use App\Http\Controllers\CapaActionController;
 use App\Http\Controllers\CapaController;
 use App\Http\Controllers\CapaRootCauseController;
+use App\Http\Controllers\CapaSignatureSettingController;
 use App\Http\Controllers\CapaSourceTypeController;
 use App\Http\Controllers\CapaWorkflowController;
 use App\Http\Controllers\CompanyAccreditationController;
@@ -464,6 +465,8 @@ Route::middleware([
     // CAPA Workflow (submit for verification / verify / reopen)
     Route::post('capa/{capa}/submit-for-verification', [CapaWorkflowController::class, 'submitForVerification'])->name('capa.submit-for-verification')->middleware('module.permission:capa,update');
     Route::post('capa/{capa}/verify', [CapaWorkflowController::class, 'verify'])->name('capa.verify')->middleware('module.permission:capa,update');
+    Route::get('capa-setting/signature', [CapaSignatureSettingController::class, 'index'])->name('capa-signature-setting.index')->middleware('module.permission:capa,update');
+    Route::post('capa-setting/signature', [CapaSignatureSettingController::class, 'update'])->name('capa-signature-setting.update')->middleware('module.permission:capa,update');
     Route::post('capa/{capa}/reopen', [CapaWorkflowController::class, 'reopen'])->name('capa.reopen')->middleware('module.permission:capa,update');
     Route::put('capa/{capa}/root-cause-analysis', [CapaRootCauseController::class, 'update'])->name('capa.root-cause-analysis')->middleware('module.permission:capa,update');
 

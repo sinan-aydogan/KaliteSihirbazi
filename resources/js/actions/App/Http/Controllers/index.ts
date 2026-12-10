@@ -53,6 +53,7 @@ import Register from './Register'
 import CompanyAccreditationController from './CompanyAccreditationController'
 import CapaActionController from './CapaActionController'
 import CapaWorkflowController from './CapaWorkflowController'
+import CapaSignatureSettingController from './CapaSignatureSettingController'
 import CapaRootCauseController from './CapaRootCauseController'
 import ProblemWorkflowController from './ProblemWorkflowController'
 import AuditWorkflowController from './AuditWorkflowController'
@@ -123,6 +124,7 @@ Register: Object.assign(Register, Register),
 CompanyAccreditationController: Object.assign(CompanyAccreditationController, CompanyAccreditationController),
 CapaActionController: Object.assign(CapaActionController, CapaActionController),
 CapaWorkflowController: Object.assign(CapaWorkflowController, CapaWorkflowController),
+CapaSignatureSettingController: Object.assign(CapaSignatureSettingController, CapaSignatureSettingController),
 CapaRootCauseController: Object.assign(CapaRootCauseController, CapaRootCauseController),
 ProblemWorkflowController: Object.assign(ProblemWorkflowController, ProblemWorkflowController),
 AuditWorkflowController: Object.assign(AuditWorkflowController, AuditWorkflowController),

@@ -12,6 +12,7 @@ use App\Models\Problem;
 use App\Models\Supplier;
 use App\Models\User;
 use App\Services\Capa\CapaWorkflowService;
+use App\Services\ElectronicSignatureService;
 use Inertia\Inertia;
 
 class CapaController extends Controller
@@ -71,6 +72,8 @@ class CapaController extends Controller
             'users' => User::all(['id', 'name']),
             'capaSourceTypes' => CapaSourceType::orderBy('sort_order')->get(['id', 'name']),
             'educationPlans' => EducationPlan::where('end_date', '>=', now())->get(['id', 'name']),
+            'requiresSignature' => app(ElectronicSignatureService::class)->required('capa'),
+            'signatures' => app(ElectronicSignatureService::class)->listFor($capa),
         ]);
     }
 

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\CapaWorkflowController::submitForVerification
- * @see app/Http/Controllers/CapaWorkflowController.php:16
+ * @see app/Http/Controllers/CapaWorkflowController.php:20
  * @route '/capa/{capa}/submit-for-verification'
  */
 export const submitForVerification = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ submitForVerification.definition = {
 
 /**
 * @see \App\Http\Controllers\CapaWorkflowController::submitForVerification
- * @see app/Http/Controllers/CapaWorkflowController.php:16
+ * @see app/Http/Controllers/CapaWorkflowController.php:20
  * @route '/capa/{capa}/submit-for-verification'
  */
 submitForVerification.url = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ submitForVerification.url = (args: { capa: number | { id: number } } | [capa: nu
 
 /**
 * @see \App\Http\Controllers\CapaWorkflowController::submitForVerification
- * @see app/Http/Controllers/CapaWorkflowController.php:16
+ * @see app/Http/Controllers/CapaWorkflowController.php:20
  * @route '/capa/{capa}/submit-for-verification'
  */
 submitForVerification.post = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -59,7 +59,7 @@ submitForVerification.post = (args: { capa: number | { id: number } } | [capa: n
 
     /**
 * @see \App\Http\Controllers\CapaWorkflowController::submitForVerification
- * @see app/Http/Controllers/CapaWorkflowController.php:16
+ * @see app/Http/Controllers/CapaWorkflowController.php:20
  * @route '/capa/{capa}/submit-for-verification'
  */
     const submitForVerificationForm = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -69,7 +69,7 @@ submitForVerification.post = (args: { capa: number | { id: number } } | [capa: n
 
             /**
 * @see \App\Http\Controllers\CapaWorkflowController::submitForVerification
- * @see app/Http/Controllers/CapaWorkflowController.php:16
+ * @see app/Http/Controllers/CapaWorkflowController.php:20
  * @route '/capa/{capa}/submit-for-verification'
  */
         submitForVerificationForm.post = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -80,7 +80,7 @@ submitForVerification.post = (args: { capa: number | { id: number } } | [capa: n
     submitForVerification.form = submitForVerificationForm
 /**
 * @see \App\Http\Controllers\CapaWorkflowController::verify
- * @see app/Http/Controllers/CapaWorkflowController.php:24
+ * @see app/Http/Controllers/CapaWorkflowController.php:28
  * @route '/capa/{capa}/verify'
  */
 export const verify = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -95,7 +95,7 @@ verify.definition = {
 
 /**
 * @see \App\Http\Controllers\CapaWorkflowController::verify
- * @see app/Http/Controllers/CapaWorkflowController.php:24
+ * @see app/Http/Controllers/CapaWorkflowController.php:28
  * @route '/capa/{capa}/verify'
  */
 verify.url = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -128,7 +128,7 @@ verify.url = (args: { capa: number | { id: number } } | [capa: number | { id: nu
 
 /**
 * @see \App\Http\Controllers\CapaWorkflowController::verify
- * @see app/Http/Controllers/CapaWorkflowController.php:24
+ * @see app/Http/Controllers/CapaWorkflowController.php:28
  * @route '/capa/{capa}/verify'
  */
 verify.post = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -138,7 +138,7 @@ verify.post = (args: { capa: number | { id: number } } | [capa: number | { id: n
 
     /**
 * @see \App\Http\Controllers\CapaWorkflowController::verify
- * @see app/Http/Controllers/CapaWorkflowController.php:24
+ * @see app/Http/Controllers/CapaWorkflowController.php:28
  * @route '/capa/{capa}/verify'
  */
     const verifyForm = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -148,7 +148,7 @@ verify.post = (args: { capa: number | { id: number } } | [capa: number | { id: n
 
             /**
 * @see \App\Http\Controllers\CapaWorkflowController::verify
- * @see app/Http/Controllers/CapaWorkflowController.php:24
+ * @see app/Http/Controllers/CapaWorkflowController.php:28
  * @route '/capa/{capa}/verify'
  */
         verifyForm.post = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -159,7 +159,7 @@ verify.post = (args: { capa: number | { id: number } } | [capa: number | { id: n
     verify.form = verifyForm
 /**
 * @see \App\Http\Controllers\CapaWorkflowController::reopen
- * @see app/Http/Controllers/CapaWorkflowController.php:37
+ * @see app/Http/Controllers/CapaWorkflowController.php:48
  * @route '/capa/{capa}/reopen'
  */
 export const reopen = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -174,7 +174,7 @@ reopen.definition = {
 
 /**
 * @see \App\Http\Controllers\CapaWorkflowController::reopen
- * @see app/Http/Controllers/CapaWorkflowController.php:37
+ * @see app/Http/Controllers/CapaWorkflowController.php:48
  * @route '/capa/{capa}/reopen'
  */
 reopen.url = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -207,7 +207,7 @@ reopen.url = (args: { capa: number | { id: number } } | [capa: number | { id: nu
 
 /**
 * @see \App\Http\Controllers\CapaWorkflowController::reopen
- * @see app/Http/Controllers/CapaWorkflowController.php:37
+ * @see app/Http/Controllers/CapaWorkflowController.php:48
  * @route '/capa/{capa}/reopen'
  */
 reopen.post = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -217,7 +217,7 @@ reopen.post = (args: { capa: number | { id: number } } | [capa: number | { id: n
 
     /**
 * @see \App\Http\Controllers\CapaWorkflowController::reopen
- * @see app/Http/Controllers/CapaWorkflowController.php:37
+ * @see app/Http/Controllers/CapaWorkflowController.php:48
  * @route '/capa/{capa}/reopen'
  */
     const reopenForm = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -227,7 +227,7 @@ reopen.post = (args: { capa: number | { id: number } } | [capa: number | { id: n
 
             /**
 * @see \App\Http\Controllers\CapaWorkflowController::reopen
- * @see app/Http/Controllers/CapaWorkflowController.php:37
+ * @see app/Http/Controllers/CapaWorkflowController.php:48
  * @route '/capa/{capa}/reopen'
  */
         reopenForm.post = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

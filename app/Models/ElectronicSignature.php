@@ -29,6 +29,8 @@ class ElectronicSignature extends Model
         'review_rejected' => 'İnceledim, uygun değildir',
         'approved' => 'Onaylıyorum',
         'rejected' => 'Reddediyorum',
+        'verified_effective' => 'Doğruladım: etkili',
+        'verified_ineffective' => 'Doğruladım: etkisiz',
     ];
 
     protected $guarded = ['id'];

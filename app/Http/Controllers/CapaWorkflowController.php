@@ -5,15 +5,19 @@ namespace App\Http\Controllers;
 use App\Http\Requests\VerifyCapaRequest;
 use App\Models\Capa;
 use App\Services\Capa\CapaWorkflowService;
+use App\Services\ElectronicSignatureService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
 class CapaWorkflowController extends Controller
 {
-    public function __construct(private readonly CapaWorkflowService $capaWorkflowService)
-    {
-    }
+    public function __construct(
+        private readonly CapaWorkflowService $capaWorkflowService,
+        private readonly ElectronicSignatureService $signatures,
+    ) {}
 
-    public function submitForVerification(Capa $capa)
+    public function submitForVerification(Capa $capa): RedirectResponse
     {
         return $this->runWorkflowAction(
             fn () => $this->capaWorkflowService->submitForVerification($capa),
@@ -21,20 +25,27 @@ class CapaWorkflowController extends Controller
         );
     }
 
-    public function verify(VerifyCapaRequest $request, Capa $capa)
+    public function verify(VerifyCapaRequest $request, Capa $capa): RedirectResponse
     {
+        $request->validate($this->signatures->rules('capa'));
+
         return $this->runWorkflowAction(
-            fn () => $this->capaWorkflowService->verify(
-                $capa,
-                auth()->user(),
-                $request->boolean('is_effective'),
-                $request->validated('notes'),
-            ),
+            fn () => DB::transaction(function () use ($request, $capa) {
+                $this->capaWorkflowService->verify(
+                    $capa,
+                    auth()->user(),
+                    $request->boolean('is_effective'),
+                    $request->validated('notes'),
+                );
+                if ($this->signatures->required('capa')) {
+                    $this->signatures->sign($request->user(), $capa, $request->boolean('is_effective') ? 'verified_effective' : 'verified_ineffective', $request->validated('notes'), $request);
+                }
+            }),
             'messages.capa.verified',
         );
     }
 
-    public function reopen(Capa $capa)
+    public function reopen(Capa $capa): RedirectResponse
     {
         return $this->runWorkflowAction(
             fn () => $this->capaWorkflowService->reopen($capa),
@@ -42,7 +53,7 @@ class CapaWorkflowController extends Controller
         );
     }
 
-    private function runWorkflowAction(callable $action, string $successMessageKey)
+    private function runWorkflowAction(callable $action, string $successMessageKey): RedirectResponse
     {
         try {
             $action();
