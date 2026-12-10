@@ -187,6 +187,22 @@ export default function ({roles, permissions}) {
                 icon: 'bullseye',
                 type: "dropdown",
                 links: [
+                    /*Context of the organization: SWOT / PESTLE (4.1)*/
+                    {
+                        id: 'qp-ctx',
+                        label: t('mainMenu.contextIssues'),
+                        icon: 'compass',
+                        type: "route",
+                        link: 'context-issue.index'
+                    },
+                    /*Interested parties (4.2)*/
+                    {
+                        id: 'qp-ip',
+                        label: t('mainMenu.interestedParties'),
+                        icon: 'people-arrows',
+                        type: "route",
+                        link: 'interested-party.index'
+                    },
                     /*Quality Objectives*/
                     {
                         id: 'qp-obj',

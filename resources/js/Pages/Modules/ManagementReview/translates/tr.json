@@ -126,7 +126,15 @@
       "hazardous_waste_kg": "Tehlikeli atık (kg)",
       "recycled_rate": "Geri kazanım oranı (%)",
       "hazardous_storage_overdue": "Depolama süresi aşan tehlikeli atık",
-      "consumption": "Kaynak tüketimi"
+      "consumption": "Kaynak tüketimi",
+      "active_issues": "Geçerli bağlam hususu",
+      "high_impact_issues": "Yüksek etkili husus",
+      "issues_added": "Dönemde eklenen husus",
+      "issues_changed": "Dönemde güncellenen husus",
+      "interested_parties": "İlgili taraf",
+      "parties_added": "Dönemde eklenen ilgili taraf",
+      "compliance_obligations": "Uyum yükümlülüğü olan taraf",
+      "issues_by_swot": "SWOT dağılımı"
     },
     "objectiveCols": {
       "target": "Hedef",

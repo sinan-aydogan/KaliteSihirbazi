@@ -12,7 +12,8 @@ const props = defineProps({
     print: Boolean,
 })
 
-const MANUAL = ['context_changes', 'resources']
+// context_changes is collected from the context register; older reviews without it show the hint
+const MANUAL = ['resources']
 const number = (value) => value === null || value === undefined ? t('term.noData') : Number(value).toLocaleString('tr-TR', {maximumFractionDigits: 2})
 const metricLabel = (key) => te(`term.metrics.${key}`) ? t(`term.metrics.${key}`) : key
 const scalarEntries = (data) => Object.entries(data ?? {}).filter(([k, v]) => k !== 'items' && (v === null || typeof v !== 'object'))
@@ -27,7 +28,7 @@ const formatDate = (value) => value ? new Date(value).toLocaleDateString('tr-TR'
             <h4 class="font-bold mb-3" v-text="t(`term.sections.${section}`)"/>
 
             <!-- Inputs written by hand -->
-            <p v-if="MANUAL.includes(section) && !print" class="text-xs text-slate-400 mb-2" v-text="t('term.manualInput')"/>
+            <p v-if="(MANUAL.includes(section) || (section === 'context_changes' && !inputs.context_changes)) && !print" class="text-xs text-slate-400 mb-2" v-text="t('term.manualInput')"/>
 
             <!-- Quality objectives -->
             <template v-else-if="section === 'objectives'">

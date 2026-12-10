@@ -13,7 +13,8 @@ const props = defineProps({
     company: {type: String, default: ''},
 })
 
-const MANUAL = ['context_changes', 'resources']
+// context_changes is collected since the context register; older reviews keep the blank lines
+const manual = (section) => section === 'resources' || (section === 'context_changes' && !inputs.value?.context_changes)
 const logo = computed(() => usePage().props.theme?.logoImage || '/assets/images/default/darkLogo.svg')
 const label = (list, id) => list.find(x => x.id === id)?.label ?? id
 const formatDate = (value) => value ? new Date(value).toLocaleDateString('tr-TR') : '-'
@@ -170,7 +171,7 @@ onMounted(() => setTimeout(printNow, 500))
                 </template>
 
                 <!-- Collected figures -->
-                <template v-else-if="!MANUAL.includes(section)">
+                <template v-else-if="!manual(section)">
                     <tr v-for="(row, i) in figureRows(section)" :key="i">
                         <template v-for="pair in row" :key="pair.label">
                             <th class="w-key">{{ pair.label }}</th>
@@ -209,7 +210,7 @@ onMounted(() => setTimeout(printNow, 500))
                         <span v-if="notes[section]" class="pre">{{ notes[section] }}</span>
                         <template v-else>
                             <span class="line"></span>
-                            <span v-if="MANUAL.includes(section)" class="line"></span>
+                            <span v-if="manual(section)" class="line"></span>
                         </template>
                     </td>
                 </tr>

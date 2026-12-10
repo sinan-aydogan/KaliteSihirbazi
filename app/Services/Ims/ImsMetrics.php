@@ -4,6 +4,8 @@ namespace App\Services\Ims;
 
 use App\Enums\Compliance\ComplianceStatus;
 use App\Models\Compliance\LegalRequirement;
+use App\Models\Context\ContextIssue;
+use App\Models\Context\InterestedParty;
 use App\Models\Environment\EnvironmentalAspect;
 use App\Models\Environment\ResourceConsumption;
 use App\Models\Environment\WasteRecord;
@@ -12,6 +14,7 @@ use App\Models\Ohs\HealthExamination;
 use App\Models\Ohs\OhsIncident;
 use App\Models\Ohs\OhsRiskAssessment;
 use App\Models\Ohs\PpeAssignment;
+use App\Registers\Context\ContextIssueRegister;
 use App\Registers\Environment\ResourceConsumptionRegister;
 use App\Registers\Environment\WasteRecordRegister;
 use App\Registers\Ohs\OhsIncidentRegister;
@@ -161,6 +164,30 @@ class ImsMetrics
             'hazardous_storage_overdue' => WasteRecord::where('hazardous', true)->whereNull('disposed_at')
                 ->whereDate('stored_at', '<', today()->subMonthsNoOverflow(WasteRecordRegister::HAZARDOUS_STORAGE_MONTHS))->count(),
             'consumption' => $consumption,
+        ];
+    }
+
+    /**
+     * Context issues and interested parties for the review (9.3.2 b):
+     * what is in force and what changed in the period.
+     *
+     * @return array<string, mixed>
+     */
+    public function contextSummary(CarbonInterface $from, CarbonInterface $to): array
+    {
+        $range = [$from->copy()->startOfDay(), $to->copy()->endOfDay()];
+        $issues = ContextIssue::where('is_active', true)->get(['swot', 'impact']);
+        $swot = array_column(ContextIssueRegister::SWOT, 'label', 'id');
+
+        return [
+            'active_issues' => $issues->count(),
+            'high_impact_issues' => $issues->where('impact', 'high')->count(),
+            'issues_added' => ContextIssue::whereBetween('created_at', $range)->count(),
+            'issues_changed' => ContextIssue::whereBetween('updated_at', $range)->whereColumn('updated_at', '>', 'created_at')->count(),
+            'interested_parties' => InterestedParty::where('is_active', true)->count(),
+            'parties_added' => InterestedParty::whereBetween('created_at', $range)->count(),
+            'compliance_obligations' => InterestedParty::where('is_active', true)->where('compliance_obligation', true)->count(),
+            'issues_by_swot' => $issues->groupBy(fn (ContextIssue $i) => $swot[$i->swot] ?? $i->swot)->map->count()->all(),
         ];
     }
 

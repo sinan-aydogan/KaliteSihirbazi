@@ -40,9 +40,12 @@ class RegisterController extends Controller
             ->paginate(15)
             ->withQueryString();
 
+        $user = $this->user($request);
+
         return Inertia::render('Register/IndexPage', [
             'register' => $this->describe($register, $request),
             'tableData' => $records,
+            'extra' => $register->indexData($register->scope($register->model()::query(), $user), $user),
         ]);
     }
 
@@ -214,6 +217,7 @@ class RegisterController extends Controller
             'titleField' => $register->titleField(),
             'help' => $register->help(),
             'fields' => array_map(fn (Field $f) => $f->schema(), $register->fields()),
+            'indexExtensions' => $register->indexExtensions(),
             'extensions' => [...$register->extensions(), ...($register->capaSource() ? ['LinkedCapas'] : [])],
             'meta' => $register->meta(),
             'can' => [

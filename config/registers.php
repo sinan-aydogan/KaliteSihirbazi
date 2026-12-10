@@ -2,6 +2,8 @@
 
 use App\Registers\Change\ChangeRequestRegister;
 use App\Registers\Compliance\LegalRequirementRegister;
+use App\Registers\Context\ContextIssueRegister;
+use App\Registers\Context\InterestedPartyRegister;
 use App\Registers\Environment\EnvironmentalAspectRegister;
 use App\Registers\Environment\ResourceConsumptionRegister;
 use App\Registers\Environment\WasteRecordRegister;
@@ -39,4 +41,8 @@ return [
 
     // Change management (ISO 9001 6.3, 8.5.6)
     ChangeRequestRegister::class,
+
+    // Context of the organization (4.1–4.2)
+    ContextIssueRegister::class,
+    InterestedPartyRegister::class,
 ];

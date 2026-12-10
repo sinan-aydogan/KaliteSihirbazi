@@ -280,6 +280,8 @@
     "consumptions": "Resource Consumption",
     "knowledge": "Knowledge & Lessons Learned",
     "changeRequests": "Change Management",
+    "contextIssues": "Context (SWOT / PESTLE)",
+    "interestedParties": "Interested Parties",
     "qualityObjectives": "Quality Objectives",
         "managementReviews": "Management Reviews"
     },

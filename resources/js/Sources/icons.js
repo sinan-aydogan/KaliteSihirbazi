@@ -181,6 +181,8 @@ import {
     faCalendar,
     faMitten,
     faStethoscope,
+    faCompass,
+    faPeopleArrows,
     faFlagCheckered
 } from "@fortawesome/free-solid-svg-icons";
 
@@ -380,5 +382,7 @@ library.add(
     faCalendar,
     faMitten,
     faStethoscope,
+    faCompass,
+    faPeopleArrows,
     faFlagCheckered
 );

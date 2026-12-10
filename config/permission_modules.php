@@ -101,6 +101,10 @@ return [
     // Change management (ISO 9001 6.3, 8.5.6); .view+create = request and follow one's own; .update = analyse; .delete = decide any
     'change-request' => 'Değişiklik Talepleri',
 
+    // Context of the organization (ISO 9001 / 14001 / 45001 4.1–4.2)
+    'context-issue' => 'Bağlam (SWOT / PESTLE)',
+    'interested-party' => 'İlgili Taraflar',
+
     // Production Management
     'product' => 'Ürünler',
     'product-tree' => 'Ürün Ağaçları',

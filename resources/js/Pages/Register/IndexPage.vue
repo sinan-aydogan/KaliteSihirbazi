@@ -1,5 +1,5 @@
 <script setup>
-import {computed, onMounted, ref} from "vue"
+import {computed, defineAsyncComponent, onMounted, ref} from "vue"
 import {router, useForm} from "@inertiajs/vue3"
 import AppLayout from "@/Layouts/AppLayout.vue"
 import SimpleButton from "@/Components/Button/SimpleButton.vue"
@@ -11,7 +11,14 @@ import {badgeClass, blankForm, display, formFromRecord} from "./Components/regis
 const props = defineProps({
     register: Object,
     tableData: {type: Object, default: () => ({})},
+    extra: {type: Object, default: () => ({})},
 })
+
+/* Panels above the table (Pages/Register/Extensions/*.vue) */
+const modules = import.meta.glob('./Extensions/*.vue')
+const panels = computed(() => (props.register.indexExtensions ?? [])
+    .filter(name => modules[`./Extensions/${name}.vue`])
+    .map(name => ({name, component: defineAsyncComponent(modules[`./Extensions/${name}.vue`])})))
 
 const tableFields = computed(() => props.register.fields.filter(f => f.inTable))
 const headers = computed(() => [
@@ -69,6 +76,8 @@ const open = (row) => router.visit(route(`${props.register.key}.show`, row.id))
                 <div v-html="register.help"/>
             </help-button>
         </template>
+
+        <component v-for="panel in panels" :key="panel.name" :is="panel.component" :register="register" :extra="extra" class="mb-6"/>
 
         <Table
             :data="tableData"

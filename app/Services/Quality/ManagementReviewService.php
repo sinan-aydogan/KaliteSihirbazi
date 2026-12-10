@@ -43,7 +43,7 @@ use RuntimeException;
  */
 class ManagementReviewService
 {
-    /** Input sections in the order of ISO 9001 9.3.2; the ones not listed in collect() are written by hand. */
+    /** Input sections in the order of ISO 9001 9.3.2; the ones not listed in collect() (resources) are written by hand. */
     public const SECTIONS = [
         'previous_actions', 'context_changes', 'customer', 'objectives', 'process_conformity',
         'nonconformity_capa', 'monitoring', 'audits', 'suppliers', 'resources', 'training', 'risks', 'improvement',
@@ -69,6 +69,7 @@ class ManagementReviewService
         $review->update([
             'inputs' => [
                 'previous_actions' => $this->previousActions($review),
+                'context_changes' => $this->ims->contextSummary($from, $to),
                 'customer' => $this->customer($from, $to),
                 'objectives' => $this->objectiveResults($from, $to),
                 'process_conformity' => $this->processConformity($from, $to),

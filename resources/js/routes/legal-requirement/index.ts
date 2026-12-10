@@ -79,7 +79,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\Register\RegisterController::store
- * @see app/Http/Controllers/Register/RegisterController.php:49
+ * @see app/Http/Controllers/Register/RegisterController.php:52
  * @route '/legal-requirement'
  */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -94,7 +94,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Register\RegisterController::store
- * @see app/Http/Controllers/Register/RegisterController.php:49
+ * @see app/Http/Controllers/Register/RegisterController.php:52
  * @route '/legal-requirement'
  */
 store.url = (options?: RouteQueryOptions) => {
@@ -103,7 +103,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Register\RegisterController::store
- * @see app/Http/Controllers/Register/RegisterController.php:49
+ * @see app/Http/Controllers/Register/RegisterController.php:52
  * @route '/legal-requirement'
  */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -113,7 +113,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Register\RegisterController::store
- * @see app/Http/Controllers/Register/RegisterController.php:49
+ * @see app/Http/Controllers/Register/RegisterController.php:52
  * @route '/legal-requirement'
  */
     const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -123,7 +123,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Register\RegisterController::store
- * @see app/Http/Controllers/Register/RegisterController.php:49
+ * @see app/Http/Controllers/Register/RegisterController.php:52
  * @route '/legal-requirement'
  */
         storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -134,7 +134,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\Register\RegisterController::show
- * @see app/Http/Controllers/Register/RegisterController.php:67
+ * @see app/Http/Controllers/Register/RegisterController.php:70
  * @route '/legal-requirement/{id}'
  */
 export const show = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -149,7 +149,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\Register\RegisterController::show
- * @see app/Http/Controllers/Register/RegisterController.php:67
+ * @see app/Http/Controllers/Register/RegisterController.php:70
  * @route '/legal-requirement/{id}'
  */
 show.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -177,7 +177,7 @@ show.url = (args: { id: string | number } | [id: string | number ] | string | nu
 
 /**
 * @see \App\Http\Controllers\Register\RegisterController::show
- * @see app/Http/Controllers/Register/RegisterController.php:67
+ * @see app/Http/Controllers/Register/RegisterController.php:70
  * @route '/legal-requirement/{id}'
  */
 show.get = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -186,7 +186,7 @@ show.get = (args: { id: string | number } | [id: string | number ] | string | nu
 })
 /**
 * @see \App\Http\Controllers\Register\RegisterController::show
- * @see app/Http/Controllers/Register/RegisterController.php:67
+ * @see app/Http/Controllers/Register/RegisterController.php:70
  * @route '/legal-requirement/{id}'
  */
 show.head = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -196,7 +196,7 @@ show.head = (args: { id: string | number } | [id: string | number ] | string | n
 
     /**
 * @see \App\Http\Controllers\Register\RegisterController::show
- * @see app/Http/Controllers/Register/RegisterController.php:67
+ * @see app/Http/Controllers/Register/RegisterController.php:70
  * @route '/legal-requirement/{id}'
  */
     const showForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -206,7 +206,7 @@ show.head = (args: { id: string | number } | [id: string | number ] | string | n
 
             /**
 * @see \App\Http\Controllers\Register\RegisterController::show
- * @see app/Http/Controllers/Register/RegisterController.php:67
+ * @see app/Http/Controllers/Register/RegisterController.php:70
  * @route '/legal-requirement/{id}'
  */
         showForm.get = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -215,7 +215,7 @@ show.head = (args: { id: string | number } | [id: string | number ] | string | n
         })
             /**
 * @see \App\Http\Controllers\Register\RegisterController::show
- * @see app/Http/Controllers/Register/RegisterController.php:67
+ * @see app/Http/Controllers/Register/RegisterController.php:70
  * @route '/legal-requirement/{id}'
  */
         showForm.head = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -231,7 +231,7 @@ show.head = (args: { id: string | number } | [id: string | number ] | string | n
     show.form = showForm
 /**
 * @see \App\Http\Controllers\Register\RegisterController::edit
- * @see app/Http/Controllers/Register/RegisterController.php:90
+ * @see app/Http/Controllers/Register/RegisterController.php:93
  * @route '/legal-requirement/{id}/edit'
  */
 export const edit = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -246,7 +246,7 @@ edit.definition = {
 
 /**
 * @see \App\Http\Controllers\Register\RegisterController::edit
- * @see app/Http/Controllers/Register/RegisterController.php:90
+ * @see app/Http/Controllers/Register/RegisterController.php:93
  * @route '/legal-requirement/{id}/edit'
  */
 edit.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -274,7 +274,7 @@ edit.url = (args: { id: string | number } | [id: string | number ] | string | nu
 
 /**
 * @see \App\Http\Controllers\Register\RegisterController::edit
- * @see app/Http/Controllers/Register/RegisterController.php:90
+ * @see app/Http/Controllers/Register/RegisterController.php:93
  * @route '/legal-requirement/{id}/edit'
  */
 edit.get = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -283,7 +283,7 @@ edit.get = (args: { id: string | number } | [id: string | number ] | string | nu
 })
 /**
 * @see \App\Http\Controllers\Register\RegisterController::edit
- * @see app/Http/Controllers/Register/RegisterController.php:90
+ * @see app/Http/Controllers/Register/RegisterController.php:93
  * @route '/legal-requirement/{id}/edit'
  */
 edit.head = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -293,7 +293,7 @@ edit.head = (args: { id: string | number } | [id: string | number ] | string | n
 
     /**
 * @see \App\Http\Controllers\Register\RegisterController::edit
- * @see app/Http/Controllers/Register/RegisterController.php:90
+ * @see app/Http/Controllers/Register/RegisterController.php:93
  * @route '/legal-requirement/{id}/edit'
  */
     const editForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -303,7 +303,7 @@ edit.head = (args: { id: string | number } | [id: string | number ] | string | n
 
             /**
 * @see \App\Http\Controllers\Register\RegisterController::edit
- * @see app/Http/Controllers/Register/RegisterController.php:90
+ * @see app/Http/Controllers/Register/RegisterController.php:93
  * @route '/legal-requirement/{id}/edit'
  */
         editForm.get = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -312,7 +312,7 @@ edit.head = (args: { id: string | number } | [id: string | number ] | string | n
         })
             /**
 * @see \App\Http\Controllers\Register\RegisterController::edit
- * @see app/Http/Controllers/Register/RegisterController.php:90
+ * @see app/Http/Controllers/Register/RegisterController.php:93
  * @route '/legal-requirement/{id}/edit'
  */
         editForm.head = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -328,7 +328,7 @@ edit.head = (args: { id: string | number } | [id: string | number ] | string | n
     edit.form = editForm
 /**
 * @see \App\Http\Controllers\Register\RegisterController::update
- * @see app/Http/Controllers/Register/RegisterController.php:97
+ * @see app/Http/Controllers/Register/RegisterController.php:100
  * @route '/legal-requirement/{id}'
  */
 export const update = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -343,7 +343,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Register\RegisterController::update
- * @see app/Http/Controllers/Register/RegisterController.php:97
+ * @see app/Http/Controllers/Register/RegisterController.php:100
  * @route '/legal-requirement/{id}'
  */
 update.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -371,7 +371,7 @@ update.url = (args: { id: string | number } | [id: string | number ] | string | 
 
 /**
 * @see \App\Http\Controllers\Register\RegisterController::update
- * @see app/Http/Controllers/Register/RegisterController.php:97
+ * @see app/Http/Controllers/Register/RegisterController.php:100
  * @route '/legal-requirement/{id}'
  */
 update.put = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -381,7 +381,7 @@ update.put = (args: { id: string | number } | [id: string | number ] | string | 
 
     /**
 * @see \App\Http\Controllers\Register\RegisterController::update
- * @see app/Http/Controllers/Register/RegisterController.php:97
+ * @see app/Http/Controllers/Register/RegisterController.php:100
  * @route '/legal-requirement/{id}'
  */
     const updateForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -396,7 +396,7 @@ update.put = (args: { id: string | number } | [id: string | number ] | string | 
 
             /**
 * @see \App\Http\Controllers\Register\RegisterController::update
- * @see app/Http/Controllers/Register/RegisterController.php:97
+ * @see app/Http/Controllers/Register/RegisterController.php:100
  * @route '/legal-requirement/{id}'
  */
         updateForm.put = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -412,7 +412,7 @@ update.put = (args: { id: string | number } | [id: string | number ] | string | 
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\Register\RegisterController::destroy
- * @see app/Http/Controllers/Register/RegisterController.php:114
+ * @see app/Http/Controllers/Register/RegisterController.php:117
  * @route '/legal-requirement/{id}'
  */
 export const destroy = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -427,7 +427,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Register\RegisterController::destroy
- * @see app/Http/Controllers/Register/RegisterController.php:114
+ * @see app/Http/Controllers/Register/RegisterController.php:117
  * @route '/legal-requirement/{id}'
  */
 destroy.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -455,7 +455,7 @@ destroy.url = (args: { id: string | number } | [id: string | number ] | string |
 
 /**
 * @see \App\Http\Controllers\Register\RegisterController::destroy
- * @see app/Http/Controllers/Register/RegisterController.php:114
+ * @see app/Http/Controllers/Register/RegisterController.php:117
  * @route '/legal-requirement/{id}'
  */
 destroy.delete = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -465,7 +465,7 @@ destroy.delete = (args: { id: string | number } | [id: string | number ] | strin
 
     /**
 * @see \App\Http\Controllers\Register\RegisterController::destroy
- * @see app/Http/Controllers/Register/RegisterController.php:114
+ * @see app/Http/Controllers/Register/RegisterController.php:117
  * @route '/legal-requirement/{id}'
  */
     const destroyForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -480,7 +480,7 @@ destroy.delete = (args: { id: string | number } | [id: string | number ] | strin
 
             /**
 * @see \App\Http\Controllers\Register\RegisterController::destroy
- * @see app/Http/Controllers/Register/RegisterController.php:114
+ * @see app/Http/Controllers/Register/RegisterController.php:117
  * @route '/legal-requirement/{id}'
  */
         destroyForm.delete = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -496,7 +496,7 @@ destroy.delete = (args: { id: string | number } | [id: string | number ] | strin
     destroy.form = destroyForm
 /**
 * @see \App\Http\Controllers\Register\RegisterController::capa
- * @see app/Http/Controllers/Register/RegisterController.php:155
+ * @see app/Http/Controllers/Register/RegisterController.php:158
  * @route '/legal-requirement/{id}/capa'
  */
 export const capa = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -511,7 +511,7 @@ capa.definition = {
 
 /**
 * @see \App\Http\Controllers\Register\RegisterController::capa
- * @see app/Http/Controllers/Register/RegisterController.php:155
+ * @see app/Http/Controllers/Register/RegisterController.php:158
  * @route '/legal-requirement/{id}/capa'
  */
 capa.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -539,7 +539,7 @@ capa.url = (args: { id: string | number } | [id: string | number ] | string | nu
 
 /**
 * @see \App\Http\Controllers\Register\RegisterController::capa
- * @see app/Http/Controllers/Register/RegisterController.php:155
+ * @see app/Http/Controllers/Register/RegisterController.php:158
  * @route '/legal-requirement/{id}/capa'
  */
 capa.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -549,7 +549,7 @@ capa.post = (args: { id: string | number } | [id: string | number ] | string | n
 
     /**
 * @see \App\Http\Controllers\Register\RegisterController::capa
- * @see app/Http/Controllers/Register/RegisterController.php:155
+ * @see app/Http/Controllers/Register/RegisterController.php:158
  * @route '/legal-requirement/{id}/capa'
  */
     const capaForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -559,7 +559,7 @@ capa.post = (args: { id: string | number } | [id: string | number ] | string | n
 
             /**
 * @see \App\Http\Controllers\Register\RegisterController::capa
- * @see app/Http/Controllers/Register/RegisterController.php:155
+ * @see app/Http/Controllers/Register/RegisterController.php:158
  * @route '/legal-requirement/{id}/capa'
  */
         capaForm.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -570,7 +570,7 @@ capa.post = (args: { id: string | number } | [id: string | number ] | string | n
     capa.form = capaForm
 /**
 * @see \App\Http\Controllers\Register\RegisterController::action
- * @see app/Http/Controllers/Register/RegisterController.php:132
+ * @see app/Http/Controllers/Register/RegisterController.php:135
  * @route '/legal-requirement/{id}/action/{action}'
  */
 export const action = (args: { id: string | number, action: string | number } | [id: string | number, action: string | number ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -585,7 +585,7 @@ action.definition = {
 
 /**
 * @see \App\Http\Controllers\Register\RegisterController::action
- * @see app/Http/Controllers/Register/RegisterController.php:132
+ * @see app/Http/Controllers/Register/RegisterController.php:135
  * @route '/legal-requirement/{id}/action/{action}'
  */
 action.url = (args: { id: string | number, action: string | number } | [id: string | number, action: string | number ], options?: RouteQueryOptions) => {
@@ -611,7 +611,7 @@ action.url = (args: { id: string | number, action: string | number } | [id: stri
 
 /**
 * @see \App\Http\Controllers\Register\RegisterController::action
- * @see app/Http/Controllers/Register/RegisterController.php:132
+ * @see app/Http/Controllers/Register/RegisterController.php:135
  * @route '/legal-requirement/{id}/action/{action}'
  */
 action.post = (args: { id: string | number, action: string | number } | [id: string | number, action: string | number ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -621,7 +621,7 @@ action.post = (args: { id: string | number, action: string | number } | [id: str
 
     /**
 * @see \App\Http\Controllers\Register\RegisterController::action
- * @see app/Http/Controllers/Register/RegisterController.php:132
+ * @see app/Http/Controllers/Register/RegisterController.php:135
  * @route '/legal-requirement/{id}/action/{action}'
  */
     const actionForm = (args: { id: string | number, action: string | number } | [id: string | number, action: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -631,7 +631,7 @@ action.post = (args: { id: string | number, action: string | number } | [id: str
 
             /**
 * @see \App\Http\Controllers\Register\RegisterController::action
- * @see app/Http/Controllers/Register/RegisterController.php:132
+ * @see app/Http/Controllers/Register/RegisterController.php:135
  * @route '/legal-requirement/{id}/action/{action}'
  */
         actionForm.post = (args: { id: string | number, action: string | number } | [id: string | number, action: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

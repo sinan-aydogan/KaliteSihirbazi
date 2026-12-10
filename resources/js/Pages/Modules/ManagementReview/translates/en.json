@@ -126,7 +126,15 @@
       "hazardous_waste_kg": "Hazardous waste (kg)",
       "recycled_rate": "Recovery rate (%)",
       "hazardous_storage_overdue": "Hazardous waste stored too long",
-      "consumption": "Resource consumption"
+      "consumption": "Resource consumption",
+      "active_issues": "Active context issues",
+      "high_impact_issues": "High-impact issues",
+      "issues_added": "Issues added in period",
+      "issues_changed": "Issues updated in period",
+      "interested_parties": "Interested parties",
+      "parties_added": "Parties added in period",
+      "compliance_obligations": "Parties with compliance obligations",
+      "issues_by_swot": "By SWOT"
     },
     "objectiveCols": {
       "target": "Hedef",

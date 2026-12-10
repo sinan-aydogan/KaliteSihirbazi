@@ -157,6 +157,28 @@ abstract class Register
     }
 
     /**
+     * List page panels above the table: Vue component names in
+     * Pages/Register/Extensions, fed with indexData().
+     *
+     * @return list<string>
+     */
+    public function indexExtensions(): array
+    {
+        return [];
+    }
+
+    /**
+     * Extra props for the list page panels (already narrowed by scope()).
+     *
+     * @param  Builder<Model>  $query
+     * @return array<string, mixed>
+     */
+    public function indexData(Builder $query, User $user): array
+    {
+        return [];
+    }
+
+    /**
      * Extra props for the detail page.
      *
      * @return array<string, mixed>
