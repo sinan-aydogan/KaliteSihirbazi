@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../wayfinder'
 /**
 * @see \App\Http\Controllers\AuditChecklistAnswerController::updateMany
- * @see app/Http/Controllers/AuditChecklistAnswerController.php:39
+ * @see app/Http/Controllers/AuditChecklistAnswerController.php:40
  * @route '/audit/{audit}/answers'
  */
 export const updateMany = (args: { audit: number | { id: number } } | [audit: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -16,7 +16,7 @@ updateMany.definition = {
 
 /**
 * @see \App\Http\Controllers\AuditChecklistAnswerController::updateMany
- * @see app/Http/Controllers/AuditChecklistAnswerController.php:39
+ * @see app/Http/Controllers/AuditChecklistAnswerController.php:40
  * @route '/audit/{audit}/answers'
  */
 updateMany.url = (args: { audit: number | { id: number } } | [audit: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ updateMany.url = (args: { audit: number | { id: number } } | [audit: number | { 
 
 /**
 * @see \App\Http\Controllers\AuditChecklistAnswerController::updateMany
- * @see app/Http/Controllers/AuditChecklistAnswerController.php:39
+ * @see app/Http/Controllers/AuditChecklistAnswerController.php:40
  * @route '/audit/{audit}/answers'
  */
 updateMany.put = (args: { audit: number | { id: number } } | [audit: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -59,7 +59,7 @@ updateMany.put = (args: { audit: number | { id: number } } | [audit: number | { 
 
     /**
 * @see \App\Http\Controllers\AuditChecklistAnswerController::updateMany
- * @see app/Http/Controllers/AuditChecklistAnswerController.php:39
+ * @see app/Http/Controllers/AuditChecklistAnswerController.php:40
  * @route '/audit/{audit}/answers'
  */
     const updateManyForm = (args: { audit: number | { id: number } } | [audit: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -74,7 +74,7 @@ updateMany.put = (args: { audit: number | { id: number } } | [audit: number | { 
 
             /**
 * @see \App\Http\Controllers\AuditChecklistAnswerController::updateMany
- * @see app/Http/Controllers/AuditChecklistAnswerController.php:39
+ * @see app/Http/Controllers/AuditChecklistAnswerController.php:40
  * @route '/audit/{audit}/answers'
  */
         updateManyForm.put = (args: { audit: number | { id: number } } | [audit: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -90,7 +90,7 @@ updateMany.put = (args: { audit: number | { id: number } } | [audit: number | { 
     updateMany.form = updateManyForm
 /**
 * @see \App\Http\Controllers\AuditChecklistAnswerController::update
- * @see app/Http/Controllers/AuditChecklistAnswerController.php:18
+ * @see app/Http/Controllers/AuditChecklistAnswerController.php:19
  * @route '/audit-checklist-answer/{auditChecklistAnswer}'
  */
 export const update = (args: { auditChecklistAnswer: number | { id: number } } | [auditChecklistAnswer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -105,7 +105,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\AuditChecklistAnswerController::update
- * @see app/Http/Controllers/AuditChecklistAnswerController.php:18
+ * @see app/Http/Controllers/AuditChecklistAnswerController.php:19
  * @route '/audit-checklist-answer/{auditChecklistAnswer}'
  */
 update.url = (args: { auditChecklistAnswer: number | { id: number } } | [auditChecklistAnswer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -138,7 +138,7 @@ update.url = (args: { auditChecklistAnswer: number | { id: number } } | [auditCh
 
 /**
 * @see \App\Http\Controllers\AuditChecklistAnswerController::update
- * @see app/Http/Controllers/AuditChecklistAnswerController.php:18
+ * @see app/Http/Controllers/AuditChecklistAnswerController.php:19
  * @route '/audit-checklist-answer/{auditChecklistAnswer}'
  */
 update.put = (args: { auditChecklistAnswer: number | { id: number } } | [auditChecklistAnswer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -148,7 +148,7 @@ update.put = (args: { auditChecklistAnswer: number | { id: number } } | [auditCh
 
     /**
 * @see \App\Http\Controllers\AuditChecklistAnswerController::update
- * @see app/Http/Controllers/AuditChecklistAnswerController.php:18
+ * @see app/Http/Controllers/AuditChecklistAnswerController.php:19
  * @route '/audit-checklist-answer/{auditChecklistAnswer}'
  */
     const updateForm = (args: { auditChecklistAnswer: number | { id: number } } | [auditChecklistAnswer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -163,7 +163,7 @@ update.put = (args: { auditChecklistAnswer: number | { id: number } } | [auditCh
 
             /**
 * @see \App\Http\Controllers\AuditChecklistAnswerController::update
- * @see app/Http/Controllers/AuditChecklistAnswerController.php:18
+ * @see app/Http/Controllers/AuditChecklistAnswerController.php:19
  * @route '/audit-checklist-answer/{auditChecklistAnswer}'
  */
         updateForm.put = (args: { auditChecklistAnswer: number | { id: number } } | [auditChecklistAnswer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
