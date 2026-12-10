@@ -44,6 +44,13 @@ return [
             'throw' => false,
         ],
 
+        // Uploaded files; served by MediaFileController, never by the web server
+        'private_media' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private-media'),
+            'throw' => false,
+        ],
+
         'media' => [
             'driver' => 'local',
             'root' => public_path('media'),

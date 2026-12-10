@@ -90,6 +90,7 @@ use App\Http\Controllers\MeasurementDevice\MeasurementDeviceController;
 use App\Http\Controllers\MeasurementDevice\MeasurementDeviceTypeController;
 use App\Http\Controllers\MeasurementDevice\MeasurementDeviceWorkflowController;
 use App\Http\Controllers\MeasurementDeviceSettingController;
+use App\Http\Controllers\MediaFileController;
 use App\Http\Controllers\Notification\NotificationCenterController;
 use App\Http\Controllers\Notification\NotificationController;
 use App\Http\Controllers\Notification\SentNotificationController;
@@ -406,6 +407,9 @@ Route::middleware([
     Route::get('employee/{employee}/time-off', [TimeOffController::class, 'index'])->name('employee-time-off.index')->middleware('module.permission:employee,view');
     Route::get('employee/{employee}/debt', [DebtController::class, 'index'])->name('employee-debt.index')->middleware('module.permission:employee,view');
     Route::get('employee/{employee}/education', [App\Http\Controllers\HumanResources\Employee\EducationController::class, 'index'])->name('employee-education.index')->middleware('module.permission:employee,view');
+
+    // Uploaded files: signed links given out by the modules, for signed-in users
+    Route::get('media-file/{media}/{name}', [MediaFileController::class, 'show'])->name('media-file.show')->middleware('signed:relative')->whereNumber('media');
 
     // Education Participant Management
     Route::post('education/{education}/participants', [EducationController::class, 'addParticipant'])->name('education.add-participant')->middleware('module.permission:education,update');

@@ -132,10 +132,10 @@ test('each revision keeps its own file and readers only get the approved one', f
         ->assertJsonPath('pending_file', null)
         ->assertJsonMissingPath('media')
         ->assertJsonPath('revisions.1.file', null);
-    expect($this->actingAs($reader)->getJson(route('document.show', $this->document))->json('file'))->toEndWith('manual.pdf');
+    expect($this->actingAs($reader)->getJson(route('document.show', $this->document))->json('file'))->toContain('/manual.pdf?');
 
     // The author also gets the pending revision's file
-    expect($this->actingAs($this->author)->getJson(route('document.show', $this->document))->json('pending_file'))->toEndWith('manual-v2.pdf');
+    expect($this->actingAs($this->author)->getJson(route('document.show', $this->document))->json('pending_file'))->toContain('/manual-v2.pdf?');
 
     // Once approved, the new file becomes the published one and the old one is kept
     $v2->update(['status' => DocumentVersionStatus::Approved]);
