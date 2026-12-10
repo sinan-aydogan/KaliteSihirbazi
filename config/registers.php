@@ -4,6 +4,7 @@ use App\Registers\Change\ChangeRequestRegister;
 use App\Registers\Compliance\LegalRequirementRegister;
 use App\Registers\Context\ContextIssueRegister;
 use App\Registers\Context\InterestedPartyRegister;
+use App\Registers\Customer\CustomerSurveyRegister;
 use App\Registers\Environment\EnvironmentalAspectRegister;
 use App\Registers\Environment\ResourceConsumptionRegister;
 use App\Registers\Environment\WasteRecordRegister;
@@ -61,4 +62,7 @@ return [
     // FMEA (6.1, IATF 16949)
     FmeaRegister::class,
     FmeaItemRegister::class,
+
+    // Customer satisfaction (9.1.2)
+    CustomerSurveyRegister::class,
 ];

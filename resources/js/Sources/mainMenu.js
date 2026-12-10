@@ -398,6 +398,14 @@ export default function ({roles, permissions}) {
                         type: "route",
                         link: 'customer-complaint.index'
                     },
+                    /*Customer satisfaction surveys (9.1.2)*/
+                    {
+                        id: 'cc-sv',
+                        label: t('mainMenu.customerSurveys'),
+                        icon: 'face-smile',
+                        type: "route",
+                        link: 'customer-survey.index'
+                    },
                     /*Customers*/
                     {
                         id: 'cc-customers',

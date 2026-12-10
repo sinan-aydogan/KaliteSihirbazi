@@ -70,7 +70,7 @@ return [
                 'quality-objective' => $all, 'management-review' => $all, 'quality-form' => $all, 'quality-point' => $all,
                 'quality-measurement' => $all, 'measurement-device' => $all, 'measurement-device-calibration' => $all,
                 'education' => $all, 'education-plan' => $all, 'legal-requirement' => $all, 'knowledge' => $all, 'change-request' => $all, 'context-issue' => $all, 'interested-party' => $all, 'process' => $all, 'audit-trail' => $read,
-                'maintenance-plan' => $read, 'maintenance-record' => $read, 'fmea' => $all,
+                'maintenance-plan' => $read, 'maintenance-record' => $read, 'fmea' => $all, 'customer-survey' => $all,
                 'notification' => ['view', 'create'], 'notification-center' => $read,
             ],
         ],

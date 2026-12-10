@@ -113,6 +113,9 @@ return [
     // FMEA studies and their rows (one module)
     'fmea' => 'FMEA',
 
+    // Customer satisfaction surveys (ISO 9001 9.1.2)
+    'customer-survey' => 'Müşteri Memnuniyeti',
+
     // Production Management
     'product' => 'Ürünler',
     'product-tree' => 'Ürün Ağaçları',

@@ -134,7 +134,10 @@
       "interested_parties": "İlgili taraf",
       "parties_added": "Dönemde eklenen ilgili taraf",
       "compliance_obligations": "Uyum yükümlülüğü olan taraf",
-      "issues_by_swot": "SWOT dağılımı"
+      "issues_by_swot": "SWOT dağılımı",
+      "survey_count": "Memnuniyet anketi yanıtı",
+      "satisfaction_average": "Memnuniyet ortalaması (1-5)",
+      "nps": "Net tavsiye skoru (NPS)"
     },
     "objectiveCols": {
       "target": "Hedef",

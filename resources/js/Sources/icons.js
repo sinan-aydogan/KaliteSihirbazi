@@ -188,6 +188,7 @@ import {
     faCube,
     faRuler,
     faArrowTurnUp,
+    faFaceSmile,
     faFlagCheckered
 } from "@fortawesome/free-solid-svg-icons";
 
@@ -394,5 +395,6 @@ library.add(
     faCube,
     faRuler,
     faArrowTurnUp,
+    faFaceSmile,
     faFlagCheckered
 );

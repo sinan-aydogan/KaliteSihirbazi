@@ -134,7 +134,10 @@
       "interested_parties": "Interested parties",
       "parties_added": "Parties added in period",
       "compliance_obligations": "Parties with compliance obligations",
-      "issues_by_swot": "By SWOT"
+      "issues_by_swot": "By SWOT",
+      "survey_count": "Satisfaction survey answers",
+      "satisfaction_average": "Satisfaction average (1-5)",
+      "nps": "Net promoter score"
     },
     "objectiveCols": {
       "target": "Hedef",

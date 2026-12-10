@@ -183,6 +183,9 @@ class ManagementReviewService
             'open' => CustomerComplaint::whereNotIn('status', ['resolved', 'closed'])->count(),
             'by_severity' => $complaints->groupBy(fn (CustomerComplaint $c) => $c->severity->label())->map->count()->all(),
             'on_time_response_rate' => $this->calculator->value(QualityIndicator::ComplaintOnTimeResponseRate, $from, $to),
+            'survey_count' => ($survey = $this->ims->surveySummary($from, $to))['count'],
+            'satisfaction_average' => $survey['average'],
+            'nps' => $survey['nps'],
         ];
     }
 

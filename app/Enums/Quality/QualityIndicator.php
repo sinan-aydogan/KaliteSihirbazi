@@ -11,6 +11,8 @@ enum QualityIndicator: string
     case Manual = 'manual';
     case ComplaintCount = 'complaint_count';
     case ComplaintOnTimeResponseRate = 'complaint_on_time_response_rate';
+    case CustomerSatisfactionScore = 'customer_satisfaction_score';
+    case NetPromoterScore = 'net_promoter_score';
     case NonconformityCount = 'nonconformity_count';
     case SupplierNonconformityCount = 'supplier_nonconformity_count';
     case AuditFindingCount = 'audit_finding_count';
@@ -44,6 +46,8 @@ enum QualityIndicator: string
             self::Manual => 'Elle girilen değer',
             self::ComplaintCount => 'Müşteri şikâyeti sayısı',
             self::ComplaintOnTimeResponseRate => 'Şikâyetlere zamanında yanıt oranı',
+            self::CustomerSatisfactionScore => 'Müşteri memnuniyeti ortalaması (1-5)',
+            self::NetPromoterScore => 'Net tavsiye skoru (NPS)',
             self::NonconformityCount => 'Uygunsuzluk sayısı',
             self::SupplierNonconformityCount => 'Tedarikçi kaynaklı uygunsuzluk sayısı',
             self::AuditFindingCount => 'Denetim bulgusu sayısı',
@@ -75,7 +79,7 @@ enum QualityIndicator: string
             self::Manual => '',
             self::ComplaintOnTimeResponseRate, self::CapaOnTimeClosureRate, self::CapaEffectivenessRate,
             self::ProductConformityRate, self::CalibrationOnTimeRate, self::TrainingCompletionRate => '%',
-            self::SupplierAverageScore => 'puan',
+            self::SupplierAverageScore, self::CustomerSatisfactionScore, self::NetPromoterScore => 'puan',
             self::RecycledWasteRate, self::LegalComplianceRate => '%',
             self::LostWorkDays => 'gün',
             self::WasteQuantity, self::HazardousWasteQuantity => 'kg',

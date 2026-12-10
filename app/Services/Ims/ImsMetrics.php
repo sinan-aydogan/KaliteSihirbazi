@@ -6,6 +6,7 @@ use App\Enums\Compliance\ComplianceStatus;
 use App\Models\Compliance\LegalRequirement;
 use App\Models\Context\ContextIssue;
 use App\Models\Context\InterestedParty;
+use App\Models\Customer\CustomerSurvey;
 use App\Models\Environment\EnvironmentalAspect;
 use App\Models\Environment\ResourceConsumption;
 use App\Models\Environment\WasteRecord;
@@ -15,6 +16,7 @@ use App\Models\Ohs\OhsIncident;
 use App\Models\Ohs\OhsRiskAssessment;
 use App\Models\Ohs\PpeAssignment;
 use App\Registers\Context\ContextIssueRegister;
+use App\Registers\Customer\CustomerSurveyRegister;
 use App\Registers\Environment\ResourceConsumptionRegister;
 use App\Registers\Environment\WasteRecordRegister;
 use App\Registers\Ohs\OhsIncidentRegister;
@@ -188,6 +190,27 @@ class ImsMetrics
             'parties_added' => InterestedParty::whereBetween('created_at', $range)->count(),
             'compliance_obligations' => InterestedParty::where('is_active', true)->where('compliance_obligation', true)->count(),
             'issues_by_swot' => $issues->groupBy(fn (ContextIssue $i) => $swot[$i->swot] ?? $i->swot)->map->count()->all(),
+        ];
+    }
+
+    /**
+     * Customer satisfaction in the period: criterion averages, overall
+     * average (mean of the answers' averages) and NPS (% promoters − % detractors).
+     *
+     * @return array<string, mixed>
+     */
+    public function surveySummary(CarbonInterface $from, CarbonInterface $to): array
+    {
+        $surveys = CustomerSurvey::whereDate('survey_date', '>=', $from->toDateString())->whereDate('survey_date', '<=', $to->toDateString())->get();
+        $avg = fn ($values) => ($values = $values->filter(fn ($v) => $v !== null))->isEmpty() ? null : round((float) $values->avg(), 2);
+        $nps = $surveys->whereNotNull('nps_group');
+
+        return [
+            'count' => $surveys->count(),
+            'average' => $avg($surveys->pluck('average')),
+            'nps' => $nps->isEmpty() ? null : (int) round(($nps->where('nps_group', 'promoter')->count() - $nps->where('nps_group', 'detractor')->count()) / $nps->count() * 100),
+            'nps_responses' => $nps->count(),
+            'criteria' => collect(CustomerSurveyRegister::CRITERIA)->map(fn ($label, $key) => ['key' => $key, 'label' => $label, 'average' => $avg($surveys->pluck('score_'.$key))])->values()->all(),
         ];
     }
 

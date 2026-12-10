@@ -99,6 +99,8 @@ class QualityIndicatorCalculator
             QualityIndicator::NaturalGasConsumption => $this->ims->consumption('natural_gas', $from, $to),
             QualityIndicator::WaterConsumption => $this->ims->consumption('water', $from, $to),
             QualityIndicator::LegalComplianceRate => $this->ims->legalComplianceRate(),
+            QualityIndicator::CustomerSatisfactionScore => $this->ims->surveySummary($from, $to)['average'],
+            QualityIndicator::NetPromoterScore => ($nps = $this->ims->surveySummary($from, $to)['nps']) === null ? null : (float) $nps,
         };
     }
 
