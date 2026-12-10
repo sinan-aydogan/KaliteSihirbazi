@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::index
- * @see app/Http/Controllers/QualityForm/TerminalController.php:34
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:33
  * @route '/terminal'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::index
- * @see app/Http/Controllers/QualityForm/TerminalController.php:34
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:33
  * @route '/terminal'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::index
- * @see app/Http/Controllers/QualityForm/TerminalController.php:34
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:33
  * @route '/terminal'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::index
- * @see app/Http/Controllers/QualityForm/TerminalController.php:34
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:33
  * @route '/terminal'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::index
- * @see app/Http/Controllers/QualityForm/TerminalController.php:34
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:33
  * @route '/terminal'
  */
     const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -54,7 +54,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::index
- * @see app/Http/Controllers/QualityForm/TerminalController.php:34
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:33
  * @route '/terminal'
  */
         indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -63,7 +63,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::index
- * @see app/Http/Controllers/QualityForm/TerminalController.php:34
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:33
  * @route '/terminal'
  */
         indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -79,7 +79,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::point
- * @see app/Http/Controllers/QualityForm/TerminalController.php:47
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:46
  * @route '/terminal/{qualityPoint}'
  */
 export const point = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -94,7 +94,7 @@ point.definition = {
 
 /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::point
- * @see app/Http/Controllers/QualityForm/TerminalController.php:47
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:46
  * @route '/terminal/{qualityPoint}'
  */
 point.url = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -127,7 +127,7 @@ point.url = (args: { qualityPoint: number | { id: number } } | [qualityPoint: nu
 
 /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::point
- * @see app/Http/Controllers/QualityForm/TerminalController.php:47
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:46
  * @route '/terminal/{qualityPoint}'
  */
 point.get = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -136,7 +136,7 @@ point.get = (args: { qualityPoint: number | { id: number } } | [qualityPoint: nu
 })
 /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::point
- * @see app/Http/Controllers/QualityForm/TerminalController.php:47
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:46
  * @route '/terminal/{qualityPoint}'
  */
 point.head = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -146,7 +146,7 @@ point.head = (args: { qualityPoint: number | { id: number } } | [qualityPoint: n
 
     /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::point
- * @see app/Http/Controllers/QualityForm/TerminalController.php:47
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:46
  * @route '/terminal/{qualityPoint}'
  */
     const pointForm = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -156,7 +156,7 @@ point.head = (args: { qualityPoint: number | { id: number } } | [qualityPoint: n
 
             /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::point
- * @see app/Http/Controllers/QualityForm/TerminalController.php:47
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:46
  * @route '/terminal/{qualityPoint}'
  */
         pointForm.get = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -165,7 +165,7 @@ point.head = (args: { qualityPoint: number | { id: number } } | [qualityPoint: n
         })
             /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::point
- * @see app/Http/Controllers/QualityForm/TerminalController.php:47
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:46
  * @route '/terminal/{qualityPoint}'
  */
         pointForm.head = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -181,7 +181,7 @@ point.head = (args: { qualityPoint: number | { id: number } } | [qualityPoint: n
     point.form = pointForm
 /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::form
- * @see app/Http/Controllers/QualityForm/TerminalController.php:77
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:76
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
 export const form = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -196,7 +196,7 @@ form.definition = {
 
 /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::form
- * @see app/Http/Controllers/QualityForm/TerminalController.php:77
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:76
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
 form.url = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -226,7 +226,7 @@ form.url = (args: { qualityPoint: number | { id: number }, qualityForm: number |
 
 /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::form
- * @see app/Http/Controllers/QualityForm/TerminalController.php:77
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:76
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
 form.get = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -235,7 +235,7 @@ form.get = (args: { qualityPoint: number | { id: number }, qualityForm: number |
 })
 /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::form
- * @see app/Http/Controllers/QualityForm/TerminalController.php:77
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:76
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
 form.head = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -245,7 +245,7 @@ form.head = (args: { qualityPoint: number | { id: number }, qualityForm: number 
 
     /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::form
- * @see app/Http/Controllers/QualityForm/TerminalController.php:77
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:76
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
     const formForm = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -255,7 +255,7 @@ form.head = (args: { qualityPoint: number | { id: number }, qualityForm: number 
 
             /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::form
- * @see app/Http/Controllers/QualityForm/TerminalController.php:77
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:76
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
         formForm.get = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -264,7 +264,7 @@ form.head = (args: { qualityPoint: number | { id: number }, qualityForm: number 
         })
             /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::form
- * @see app/Http/Controllers/QualityForm/TerminalController.php:77
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:76
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
         formForm.head = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -280,7 +280,7 @@ form.head = (args: { qualityPoint: number | { id: number }, qualityForm: number 
     form.form = formForm
 /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::store
- * @see app/Http/Controllers/QualityForm/TerminalController.php:108
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:107
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
 export const store = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -295,7 +295,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::store
- * @see app/Http/Controllers/QualityForm/TerminalController.php:108
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:107
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
 store.url = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -325,7 +325,7 @@ store.url = (args: { qualityPoint: number | { id: number }, qualityForm: number 
 
 /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::store
- * @see app/Http/Controllers/QualityForm/TerminalController.php:108
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:107
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
 store.post = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -335,7 +335,7 @@ store.post = (args: { qualityPoint: number | { id: number }, qualityForm: number
 
     /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::store
- * @see app/Http/Controllers/QualityForm/TerminalController.php:108
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:107
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
     const storeForm = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -345,7 +345,7 @@ store.post = (args: { qualityPoint: number | { id: number }, qualityForm: number
 
             /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::store
- * @see app/Http/Controllers/QualityForm/TerminalController.php:108
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:107
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
         storeForm.post = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -356,7 +356,7 @@ store.post = (args: { qualityPoint: number | { id: number }, qualityForm: number
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::history
- * @see app/Http/Controllers/QualityForm/TerminalController.php:124
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:123
  * @route '/terminal/{qualityPoint}/{qualityForm}/history'
  */
 export const history = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -371,7 +371,7 @@ history.definition = {
 
 /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::history
- * @see app/Http/Controllers/QualityForm/TerminalController.php:124
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:123
  * @route '/terminal/{qualityPoint}/{qualityForm}/history'
  */
 history.url = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -401,7 +401,7 @@ history.url = (args: { qualityPoint: number | { id: number }, qualityForm: numbe
 
 /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::history
- * @see app/Http/Controllers/QualityForm/TerminalController.php:124
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:123
  * @route '/terminal/{qualityPoint}/{qualityForm}/history'
  */
 history.get = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -410,7 +410,7 @@ history.get = (args: { qualityPoint: number | { id: number }, qualityForm: numbe
 })
 /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::history
- * @see app/Http/Controllers/QualityForm/TerminalController.php:124
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:123
  * @route '/terminal/{qualityPoint}/{qualityForm}/history'
  */
 history.head = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -420,7 +420,7 @@ history.head = (args: { qualityPoint: number | { id: number }, qualityForm: numb
 
     /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::history
- * @see app/Http/Controllers/QualityForm/TerminalController.php:124
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:123
  * @route '/terminal/{qualityPoint}/{qualityForm}/history'
  */
     const historyForm = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -430,7 +430,7 @@ history.head = (args: { qualityPoint: number | { id: number }, qualityForm: numb
 
             /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::history
- * @see app/Http/Controllers/QualityForm/TerminalController.php:124
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:123
  * @route '/terminal/{qualityPoint}/{qualityForm}/history'
  */
         historyForm.get = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -439,7 +439,7 @@ history.head = (args: { qualityPoint: number | { id: number }, qualityForm: numb
         })
             /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::history
- * @see app/Http/Controllers/QualityForm/TerminalController.php:124
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:123
  * @route '/terminal/{qualityPoint}/{qualityForm}/history'
  */
         historyForm.head = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -455,7 +455,7 @@ history.head = (args: { qualityPoint: number | { id: number }, qualityForm: numb
     history.form = historyForm
 /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::procedure
- * @see app/Http/Controllers/QualityForm/TerminalController.php:159
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:158
  * @route '/terminal/{qualityPoint}/{qualityForm}/procedure/{document}'
  */
 export const procedure = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -470,7 +470,7 @@ procedure.definition = {
 
 /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::procedure
- * @see app/Http/Controllers/QualityForm/TerminalController.php:159
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:158
  * @route '/terminal/{qualityPoint}/{qualityForm}/procedure/{document}'
  */
 procedure.url = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -505,7 +505,7 @@ procedure.url = (args: { qualityPoint: number | { id: number }, qualityForm: num
 
 /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::procedure
- * @see app/Http/Controllers/QualityForm/TerminalController.php:159
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:158
  * @route '/terminal/{qualityPoint}/{qualityForm}/procedure/{document}'
  */
 procedure.get = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -514,7 +514,7 @@ procedure.get = (args: { qualityPoint: number | { id: number }, qualityForm: num
 })
 /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::procedure
- * @see app/Http/Controllers/QualityForm/TerminalController.php:159
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:158
  * @route '/terminal/{qualityPoint}/{qualityForm}/procedure/{document}'
  */
 procedure.head = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -524,7 +524,7 @@ procedure.head = (args: { qualityPoint: number | { id: number }, qualityForm: nu
 
     /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::procedure
- * @see app/Http/Controllers/QualityForm/TerminalController.php:159
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:158
  * @route '/terminal/{qualityPoint}/{qualityForm}/procedure/{document}'
  */
     const procedureForm = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -534,7 +534,7 @@ procedure.head = (args: { qualityPoint: number | { id: number }, qualityForm: nu
 
             /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::procedure
- * @see app/Http/Controllers/QualityForm/TerminalController.php:159
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:158
  * @route '/terminal/{qualityPoint}/{qualityForm}/procedure/{document}'
  */
         procedureForm.get = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -543,7 +543,7 @@ procedure.head = (args: { qualityPoint: number | { id: number }, qualityForm: nu
         })
             /**
 * @see \App\Http\Controllers\QualityForm\TerminalController::procedure
- * @see app/Http/Controllers/QualityForm/TerminalController.php:159
+ * @see app/Http/Controllers/QualityForm/TerminalController.php:158
  * @route '/terminal/{qualityPoint}/{qualityForm}/procedure/{document}'
  */
         procedureForm.head = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

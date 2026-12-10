@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\QualityForm;
 
-use App\Enums\Document\DocumentVersionStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Document\Document;
 use App\Models\QualityForm\QualityForm;
@@ -161,9 +160,7 @@ class TerminalController extends Controller
         $this->access($request->user(), $qualityPoint, $qualityForm);
 
         abort_unless($this->proceduresOf($qualityForm)->contains('id', $document->id), 404);
-        abort_unless($document->versions()->where('status', DocumentVersionStatus::Approved)->exists(), 404);
-
-        $media = $document->getFirstMedia('document');
+        $media = $document->publishedFile();
         abort_unless($media !== null, 404);
 
         $path = $media->getPath();
@@ -201,15 +198,14 @@ class TerminalController extends Controller
     {
         $list = [];
         foreach ($this->proceduresOf($form) as $d) {
-            $media = $d->getFirstMedia('document');
-            $approved = $d->versions()->where('status', DocumentVersionStatus::Approved)->exists();
+            $media = $d->publishedFile();
 
             $list[] = [
                 'id' => $d->id,
                 'code' => $d->code,
                 'name' => $d->name,
                 'type' => $d->documentType?->getAttribute('name'),
-                'available' => $approved && $media !== null,
+                'available' => $media !== null,
                 'mime' => $media?->mime_type,
                 'file_name' => $media?->file_name,
                 'url' => route('terminal.procedure', [$point, $form, $d]),

@@ -189,19 +189,11 @@ const versionStatusColor = (status) => ({
     obsolete: 'neutral',
 }[status] ?? 'neutral')
 
-const documentIcon = computed(()=>{
-    if(showDocument.document?.media?.length){
-        switch (showDocument.document.media[0].mime_type) {
-            case 'application/pdf':
-                return 'fa-file-pdf'
-            case 'application/msword':
-                return 'fa-file-word'
-            default:
-                return 'fa-file'
-        }
-    }
-
-})
+const iconFor = (url) => {
+    const ext = (url ?? '').split('?')[0].split('.').pop().toLowerCase()
+    return ext === 'pdf' ? 'fa-file-pdf' : ['doc', 'docx'].includes(ext) ? 'fa-file-word' : ['xls', 'xlsx'].includes(ext) ? 'fa-file-excel' : 'fa-file'
+}
+const documentIcon = computed(() => iconFor(showDocument.document?.file))
 </script>
 
 <template>
@@ -367,6 +359,9 @@ const documentIcon = computed(()=>{
                         <div class="flex justify-between items-center gap-2 p-3 text-sm">
                             <span class="font-medium" v-text="t('term.revisionNumber', [revision.version])"></span>
                             <div class="flex items-center gap-2">
+                                <a v-if="revision.file" :href="revision.file" target="_blank" class="text-sky-600 hover:text-sky-800" title="Bu revizyonun dosyası">
+                                    <font-awesome-icon :icon="iconFor(revision.file)"/>
+                                </a>
                                 <Badge :color="versionStatusColor(revision.status)">{{ revision.status_label }}</Badge>
                                 <span class="text-slate-500" v-text="format.dateTime(revision.created_at)"></span>
                             </div>
@@ -377,10 +372,15 @@ const documentIcon = computed(()=>{
         </template>
 
         <template #footer>
-            <!--Download-->
-            <div v-if="showDocument.document.media?.length">
-
-                <SimpleButton :link="showDocument.document.media[0].original_url" type="external" download>
+            <!--Download: the approved revision's file; the pending one for its authors and approvers-->
+            <div class="flex flex-wrap gap-2">
+                <SimpleButton v-if="showDocument.document.pending_file" :link="showDocument.document.pending_file" type="external" color="orange" download>
+                    <div class="flex gap-2 items-center">
+                        <font-awesome-icon :icon="iconFor(showDocument.document.pending_file)"/>
+                        <span>Bekleyen revizyon dosyası</span>
+                    </div>
+                </SimpleButton>
+                <SimpleButton v-if="showDocument.document.file" :link="showDocument.document.file" type="external" download>
                     <div class="flex gap-2 items-center">
                         <font-awesome-icon :icon="documentIcon"/>
                         <span v-text="$t('term.download')"></span>

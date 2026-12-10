@@ -3,6 +3,7 @@
 namespace App\Traits\Document;
 
 use App\Enums\Document\DocumentVersionStatus;
+use App\Models\Document\DocumentVersion;
 
 trait DocumentVersionTrait
 {
@@ -16,9 +17,9 @@ trait DocumentVersionTrait
         return $this->getCurrentVersion($document) + 1;
     }
 
-    public function createVersion($document, $request): void
+    public function createVersion($document, $request): DocumentVersion
     {
-        $document->versions()->create([
+        return $document->versions()->create([
             'revised_by' => auth()->id(),
             'version' => $this->newVersionNumber($document),
             'revision_reason' => $request->revision_reason,

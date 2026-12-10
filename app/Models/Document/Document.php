@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class Document extends Model implements HasMedia
 {
@@ -77,6 +78,46 @@ class Document extends Model implements HasMedia
     public function currentVersion(): HasOne
     {
         return $this->hasOne(DocumentVersion::class)->where('status', DocumentVersionStatus::Approved);
+    }
+
+    /**
+     * The file of a version (ISO 9001 7.5.3: earlier revisions stay
+     * retrievable). Each upload carries the version it belongs to; a version
+     * uploaded without a file keeps the previous version's file. Files from
+     * before this tagging belong to no version and are used as the fallback.
+     */
+    public function fileFor(?DocumentVersion $version): ?Media
+    {
+        if (! $version) {
+            return null;
+        }
+        $media = $this->getMedia('document');
+        $byVersion = $media->filter(fn (Media $m) => $m->getCustomProperty('document_version_id') !== null)
+            ->keyBy(fn (Media $m) => (int) $m->getCustomProperty('document_version_id'));
+
+        $candidates = $this->versions()->where('version', '<=', $version->version)->orderByDesc('version')->pluck('id');
+        foreach ($candidates as $id) {
+            if ($byVersion->has($id)) {
+                return $byVersion->get($id);
+            }
+        }
+
+        return $media->filter(fn (Media $m) => $m->getCustomProperty('document_version_id') === null)->sortByDesc('id')->first();
+    }
+
+    /** The file people work with: that of the approved (current) version only */
+    public function publishedFile(): ?Media
+    {
+        /** @var ?DocumentVersion $approved */
+        $approved = $this->versions()->where('status', DocumentVersionStatus::Approved)->orderByDesc('version')->first();
+
+        return $this->fileFor($approved);
+    }
+
+    /** Stores an uploaded file as the file of the version */
+    public function attachVersionFile(mixed $file, DocumentVersion $version): Media
+    {
+        return $this->addMedia($file)->withCustomProperties(['document_version_id' => $version->id])->toMediaCollection('document');
     }
 
     /* Activity log */

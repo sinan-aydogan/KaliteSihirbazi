@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Document;
 
 use App\Enums\Document\DocumentAuthorityRole;
+use App\Enums\Document\DocumentVersionStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Document\CancelDocumentRequest;
 use App\Http\Requests\StoreDocumentRequest;
@@ -156,14 +157,13 @@ class DocumentController extends Controller
         /* Sync Tags */
         $this->tagService->syncTags($document, $request->input('tag_ids', []));
 
+        /* Revison Creating */
+        $version = $this->createVersion($document, $request);
+
         /* Attachment kontrolü */
         if ($request->hasFile('file')) {
-            $document->addMedia($request->file('file'))
-                ->toMediaCollection('document');
+            $document->attachVersionFile($request->file('file'), $version);
         }
-
-        /* Revison Creating */
-        $this->createVersion($document, $request);
 
         session()->flash('message', ['type' => 'success', 'content' => __('messages.document.created', ['document' => $document->name])]);
 
@@ -194,11 +194,18 @@ class DocumentController extends Controller
         );
         $document['department'] = $document->department()->first(['id', 'name']);
         $document['document_type'] = $document->documentType()->first(['id', 'name']);
+        // Earlier revisions' files, for the people who maintain the document
+        $seesRevisionFiles = $user->can('submitNewVersion', $document) || $user->can('manageAuthorities', [Document::class, $document->documentType]);
         $document['revisions'] = $document->versions->map(fn ($version) => [
             ...$version->toArray(),
             'status_label' => $version->status->label(),
+            'file' => $seesRevisionFiles ? $document->fileFor($version)?->getUrl() : null,
         ]);
-        $document['file'] = $document->getFirstMediaUrl('document') ?: null;
+        // People see the approved revision's file; authors and approvers also the pending one
+        $document['file'] = $document->publishedFile()?->getUrl();
+        $document['pending_file'] = $latestVersion && $latestVersion->status !== DocumentVersionStatus::Approved
+            && ($user->can('review', $latestVersion) || $user->can('approve', $latestVersion) || $user->can('submitForReview', $latestVersion))
+            ? $document->fileFor($latestVersion)?->getUrl() : null;
         $document['latest_version'] = $latestVersion ? [
             'id' => $latestVersion->id,
             'version' => $latestVersion->version,
@@ -221,6 +228,9 @@ class DocumentController extends Controller
         ];
         $document['signatures'] = $latestVersion ? app(ElectronicSignatureService::class)->listFor($latestVersion) : [];
         $document['other_documents'] = Document::where('id', '!=', $document->id)->get(['id', 'name', 'code']);
+
+        // Files go out only through the fields above, never as the raw media list
+        $document->unsetRelation('media');
 
         return response()->json($document);
     }

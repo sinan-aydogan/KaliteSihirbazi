@@ -110,3 +110,44 @@ test('submitting a new revision completes the accepted revision request it fulfi
     expect($revisionRequest->status)->toBe(DocumentRevisionRequestStatus::Completed);
     expect($revisionRequest->resulting_version_id)->toBe($this->document->versions()->latest('version')->first()->id);
 });
+
+test('each revision keeps its own file and readers only get the approved one', function () {
+    $this->actingAs($this->author)->post(route('document-version.store', $this->document), [
+        'file' => UploadedFile::fake()->create('manual-v2.pdf', 50, 'application/pdf'),
+        'revision_reason' => 'Kapsam güncellendi',
+    ])->assertSessionHasNoErrors();
+
+    $document = $this->document->fresh();
+    [$v1, $v2] = $document->versions()->orderBy('version')->get()->all();
+    expect($document->getMedia('document'))->toHaveCount(2)
+        // The legacy, untagged file stays the approved revision's file
+        ->and($document->publishedFile()->file_name)->toBe('manual.pdf')
+        ->and($document->fileFor($v2)->file_name)->toBe('manual-v2.pdf')
+        ->and($document->fileFor($v1)->file_name)->toBe('manual.pdf');
+
+    // A reader sees no pending file and no raw media list
+    $reader = User::factory()->create();
+    DocumentTypeAuthority::create(['document_type_id' => $this->documentType->id, 'user_id' => $reader->id, 'role' => DocumentAuthorityRole::Viewer, 'granted_by' => $this->author->id]);
+    $this->actingAs($reader)->getJson(route('document.show', $this->document))
+        ->assertJsonPath('pending_file', null)
+        ->assertJsonMissingPath('media')
+        ->assertJsonPath('revisions.1.file', null);
+    expect($this->actingAs($reader)->getJson(route('document.show', $this->document))->json('file'))->toEndWith('manual.pdf');
+
+    // The author also gets the pending revision's file
+    expect($this->actingAs($this->author)->getJson(route('document.show', $this->document))->json('pending_file'))->toEndWith('manual-v2.pdf');
+
+    // Once approved, the new file becomes the published one and the old one is kept
+    $v2->update(['status' => DocumentVersionStatus::Approved]);
+    $v1->update(['status' => DocumentVersionStatus::Obsolete]);
+    $document = $document->fresh();
+    expect($document->publishedFile()->file_name)->toBe('manual-v2.pdf')
+        ->and($document->fileFor($v1)->file_name)->toBe('manual.pdf');
+});
+
+test('a revision without a new file keeps the previous file', function () {
+    $this->actingAs($this->author)->post(route('document-version.store', $this->document), ['revision_reason' => 'Yalnız metin'])
+        ->assertSessionHasNoErrors();
+    $v2 = $this->document->versions()->latest('version')->first();
+    expect($this->document->fresh()->fileFor($v2)->file_name)->toBe('manual.pdf');
+});

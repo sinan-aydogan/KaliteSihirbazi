@@ -42,6 +42,7 @@ class DocumentWorkflowService
             ));
         }
 
+        /** @var DocumentVersion $version */
         $version = $document->versions()->create([
             'revised_by' => $author->id,
             'version' => $latest ? $latest->version + 1 : 1,
@@ -51,8 +52,8 @@ class DocumentWorkflowService
         ]);
 
         if ($file) {
-            $document->clearMediaCollection('document');
-            $document->addMedia($file)->toMediaCollection('document');
+            // Earlier revisions keep their own files (ISO 9001 7.5.3)
+            $document->attachVersionFile($file, $version);
         }
 
         DocumentActivityLog::record($document, DocumentActivityAction::VersionCreated, $author, $version);
@@ -81,7 +82,7 @@ class DocumentWorkflowService
         $document->versions()
             ->where('status', DocumentVersionStatus::Approved)
             ->get()
-            ->each(function (DocumentVersion $version) use ($actor) {
+            ->each(function (DocumentVersion $version) {
                 $version->update(['status' => DocumentVersionStatus::Obsolete]);
             });
 
@@ -110,10 +111,10 @@ class DocumentWorkflowService
 
     public function acceptRevisionRequest(DocumentRevisionRequest $request, User $actor): DocumentRevisionRequest
     {
-        $this->assertRevisionRequestStatus($request, [\App\Enums\Document\DocumentRevisionRequestStatus::Pending]);
+        $this->assertRevisionRequestStatus($request, [DocumentRevisionRequestStatus::Pending]);
 
         $request->update([
-            'status' => \App\Enums\Document\DocumentRevisionRequestStatus::Accepted,
+            'status' => DocumentRevisionRequestStatus::Accepted,
             'resolved_by' => $actor->id,
             'resolved_at' => now(),
         ]);
@@ -127,10 +128,10 @@ class DocumentWorkflowService
 
     public function rejectRevisionRequest(DocumentRevisionRequest $request, User $actor, string $note): DocumentRevisionRequest
     {
-        $this->assertRevisionRequestStatus($request, [\App\Enums\Document\DocumentRevisionRequestStatus::Pending]);
+        $this->assertRevisionRequestStatus($request, [DocumentRevisionRequestStatus::Pending]);
 
         $request->update([
-            'status' => \App\Enums\Document\DocumentRevisionRequestStatus::Rejected,
+            'status' => DocumentRevisionRequestStatus::Rejected,
             'resolved_by' => $actor->id,
             'resolved_at' => now(),
             'resolution_note' => $note,
@@ -150,10 +151,10 @@ class DocumentWorkflowService
      */
     public function completeRevisionRequest(DocumentRevisionRequest $request, DocumentVersion $version): DocumentRevisionRequest
     {
-        $this->assertRevisionRequestStatus($request, [\App\Enums\Document\DocumentRevisionRequestStatus::Accepted]);
+        $this->assertRevisionRequestStatus($request, [DocumentRevisionRequestStatus::Accepted]);
 
         $request->update([
-            'status' => \App\Enums\Document\DocumentRevisionRequestStatus::Completed,
+            'status' => DocumentRevisionRequestStatus::Completed,
             'resulting_version_id' => $version->id,
         ]);
 
@@ -161,7 +162,7 @@ class DocumentWorkflowService
     }
 
     /**
-     * @param  \App\Enums\Document\DocumentRevisionRequestStatus[]  $allowed
+     * @param  DocumentRevisionRequestStatus[]  $allowed
      */
     private function assertRevisionRequestStatus(DocumentRevisionRequest $request, array $allowed): void
     {
