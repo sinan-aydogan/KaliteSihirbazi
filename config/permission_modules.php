@@ -119,6 +119,9 @@ return [
     // Gauge R&R studies of measuring devices
     'msa-study' => 'Ölçüm Sistemi Analizi (MSA)',
 
+    // Lot traceability (ISO 9001 8.5.2)
+    'production-lot' => 'Lot İzlenebilirliği',
+
     // Production Management
     'product' => 'Ürünler',
     'product-tree' => 'Ürün Ağaçları',

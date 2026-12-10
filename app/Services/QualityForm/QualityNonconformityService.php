@@ -53,6 +53,7 @@ class QualityNonconformityService
             'title' => mb_substr($title, 0, 255),
             'description' => $description,
             'quality_measurement_id' => $measurement->id,
+            'lot_number' => $measurement->lot_number,
             'problem_source_type_id' => ProblemSourceType::where('key', 'production_control')->value('id'),
             'severity' => $measurement->status === MeasurementStatus::Nonconforming ? ProblemSeverity::High : ProblemSeverity::Medium,
             'department_id' => $measurement->qualityPoint->department_id,

@@ -191,6 +191,7 @@ import {
     faFaceSmile,
     faSignature,
     faFileExcel,
+    faBarcode,
     faFlagCheckered
 } from "@fortawesome/free-solid-svg-icons";
 
@@ -400,5 +401,6 @@ library.add(
     faFaceSmile,
     faSignature,
     faFileExcel,
+    faBarcode,
     faFlagCheckered
 );

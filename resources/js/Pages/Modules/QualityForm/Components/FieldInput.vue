@@ -67,7 +67,7 @@ const onNumber = (event) => {
             <span v-if="field.unit" class="text-slate-500 whitespace-nowrap" :class="large ? 'text-lg' : 'text-sm'" v-text="field.unit"/>
         </div>
 
-        <input v-else-if="field.type === 'text'" :class="inputClass" type="text" v-model="value"/>
+        <input v-else-if="['text', 'lot'].includes(field.type)" :class="inputClass" type="text" v-model="value"/>
 
         <textarea v-else-if="field.type === 'textarea'" :class="inputClass" rows="3" v-model="value"/>
 

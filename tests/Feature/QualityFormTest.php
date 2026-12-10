@@ -16,6 +16,7 @@ use App\Models\QualityForm\QualityForm;
 use App\Models\QualityForm\QualityMeasurement;
 use App\Models\QualityForm\QualityPoint;
 use App\Models\User;
+use App\Services\QualityForm\QualityNonconformityService;
 use App\Services\QualityForm\SpcService;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
@@ -398,4 +399,20 @@ test('the spc page charts a numeric field of the measurements', function () {
             ->where('result.stats.usl', 1.9)
             ->where('result.stats.out_of_spec', 1)
             ->where('result.points.4.value', 1.95));
+});
+
+test('the lot field links the measurement and its nonconformity to the lot', function () {
+    $design = densityDesign();
+    $design['fields'][2] = ['label' => 'Parti no', 'type' => 'lot', 'required' => true];
+    $form = publishedDensityForm($this);
+    $this->actingAs($this->designer)->post(route('quality-form.draft.open', $form));
+    $this->put(route('quality-form.draft.save', $form), $design)->assertSessionHasNoErrors();
+    $this->post(route('quality-form.publish', $form))->assertSessionHasNoErrors();
+
+    $this->actingAs($this->operator)
+        ->post(route('terminal.store', [$this->point, $form]), ['values' => ['alci_yogunlugu' => 1.2, 'yuzey_gorunumu' => true, 'parti_no' => ' U-1 ']])
+        ->assertSessionHasNoErrors();
+    $measurement = QualityMeasurement::sole();
+    expect($measurement->lot_number)->toBe('U-1')
+        ->and(app(QualityNonconformityService::class)->open($measurement, $this->operator)->lot_number)->toBe('U-1');
 });

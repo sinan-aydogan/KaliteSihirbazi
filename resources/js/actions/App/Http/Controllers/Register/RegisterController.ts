@@ -1559,6 +1559,84 @@ indexd46a6f9d961f2964520d5fee70f1977b.head = (options?: RouteQueryOptions): Rout
         })
     
     indexd46a6f9d961f2964520d5fee70f1977b.form = indexd46a6f9d961f2964520d5fee70f1977bForm
+    /**
+* @see \App\Http\Controllers\Register\RegisterController::index
+ * @see app/Http/Controllers/Register/RegisterController.php:33
+ * @route '/production-lot'
+ */
+const indexbd504764a74c15cd73d6c9a75f4e5917 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: indexbd504764a74c15cd73d6c9a75f4e5917.url(options),
+    method: 'get',
+})
+
+indexbd504764a74c15cd73d6c9a75f4e5917.definition = {
+    methods: ["get","head"],
+    url: '/production-lot',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\Register\RegisterController::index
+ * @see app/Http/Controllers/Register/RegisterController.php:33
+ * @route '/production-lot'
+ */
+indexbd504764a74c15cd73d6c9a75f4e5917.url = (options?: RouteQueryOptions) => {
+    return indexbd504764a74c15cd73d6c9a75f4e5917.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Register\RegisterController::index
+ * @see app/Http/Controllers/Register/RegisterController.php:33
+ * @route '/production-lot'
+ */
+indexbd504764a74c15cd73d6c9a75f4e5917.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: indexbd504764a74c15cd73d6c9a75f4e5917.url(options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\Register\RegisterController::index
+ * @see app/Http/Controllers/Register/RegisterController.php:33
+ * @route '/production-lot'
+ */
+indexbd504764a74c15cd73d6c9a75f4e5917.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: indexbd504764a74c15cd73d6c9a75f4e5917.url(options),
+    method: 'head',
+})
+
+    /**
+* @see \App\Http\Controllers\Register\RegisterController::index
+ * @see app/Http/Controllers/Register/RegisterController.php:33
+ * @route '/production-lot'
+ */
+    const indexbd504764a74c15cd73d6c9a75f4e5917Form = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: indexbd504764a74c15cd73d6c9a75f4e5917.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \App\Http\Controllers\Register\RegisterController::index
+ * @see app/Http/Controllers/Register/RegisterController.php:33
+ * @route '/production-lot'
+ */
+        indexbd504764a74c15cd73d6c9a75f4e5917Form.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: indexbd504764a74c15cd73d6c9a75f4e5917.url(options),
+            method: 'get',
+        })
+            /**
+* @see \App\Http\Controllers\Register\RegisterController::index
+ * @see app/Http/Controllers/Register/RegisterController.php:33
+ * @route '/production-lot'
+ */
+        indexbd504764a74c15cd73d6c9a75f4e5917Form.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: indexbd504764a74c15cd73d6c9a75f4e5917.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    indexbd504764a74c15cd73d6c9a75f4e5917.form = indexbd504764a74c15cd73d6c9a75f4e5917Form
 
 /**
 * Multiple routes resolve to \App\Http\Controllers\Register\RegisterController::index, so this export is a
@@ -1586,6 +1664,7 @@ export const index = {
     '/fmea-item': indexded1b7801d5abbaf89e9319ecf31443c,
     '/customer-survey': indexa83145dddb5e4881b82e307353955ff6,
     '/msa-study': indexd46a6f9d961f2964520d5fee70f1977b,
+    '/production-lot': indexbd504764a74c15cd73d6c9a75f4e5917,
 }
 
 /**
@@ -2688,6 +2767,61 @@ stored46a6f9d961f2964520d5fee70f1977b.post = (options?: RouteQueryOptions): Rout
         })
     
     stored46a6f9d961f2964520d5fee70f1977b.form = stored46a6f9d961f2964520d5fee70f1977bForm
+    /**
+* @see \App\Http\Controllers\Register\RegisterController::store
+ * @see app/Http/Controllers/Register/RegisterController.php:52
+ * @route '/production-lot'
+ */
+const storebd504764a74c15cd73d6c9a75f4e5917 = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: storebd504764a74c15cd73d6c9a75f4e5917.url(options),
+    method: 'post',
+})
+
+storebd504764a74c15cd73d6c9a75f4e5917.definition = {
+    methods: ["post"],
+    url: '/production-lot',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\Register\RegisterController::store
+ * @see app/Http/Controllers/Register/RegisterController.php:52
+ * @route '/production-lot'
+ */
+storebd504764a74c15cd73d6c9a75f4e5917.url = (options?: RouteQueryOptions) => {
+    return storebd504764a74c15cd73d6c9a75f4e5917.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Register\RegisterController::store
+ * @see app/Http/Controllers/Register/RegisterController.php:52
+ * @route '/production-lot'
+ */
+storebd504764a74c15cd73d6c9a75f4e5917.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: storebd504764a74c15cd73d6c9a75f4e5917.url(options),
+    method: 'post',
+})
+
+    /**
+* @see \App\Http\Controllers\Register\RegisterController::store
+ * @see app/Http/Controllers/Register/RegisterController.php:52
+ * @route '/production-lot'
+ */
+    const storebd504764a74c15cd73d6c9a75f4e5917Form = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: storebd504764a74c15cd73d6c9a75f4e5917.url(options),
+        method: 'post',
+    })
+
+            /**
+* @see \App\Http\Controllers\Register\RegisterController::store
+ * @see app/Http/Controllers/Register/RegisterController.php:52
+ * @route '/production-lot'
+ */
+        storebd504764a74c15cd73d6c9a75f4e5917Form.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: storebd504764a74c15cd73d6c9a75f4e5917.url(options),
+            method: 'post',
+        })
+    
+    storebd504764a74c15cd73d6c9a75f4e5917.form = storebd504764a74c15cd73d6c9a75f4e5917Form
 
 /**
 * Multiple routes resolve to \App\Http\Controllers\Register\RegisterController::store, so this export is a
@@ -2715,6 +2849,7 @@ export const store = {
     '/fmea-item': storeded1b7801d5abbaf89e9319ecf31443c,
     '/customer-survey': storea83145dddb5e4881b82e307353955ff6,
     '/msa-study': stored46a6f9d961f2964520d5fee70f1977b,
+    '/production-lot': storebd504764a74c15cd73d6c9a75f4e5917,
 }
 
 /**
@@ -4657,6 +4792,103 @@ show34dd1ec6a0db9195fffa5cc0c9df7b6e.head = (args: { id: string | number } | [id
         })
     
     show34dd1ec6a0db9195fffa5cc0c9df7b6e.form = show34dd1ec6a0db9195fffa5cc0c9df7b6eForm
+    /**
+* @see \App\Http\Controllers\Register\RegisterController::show
+ * @see app/Http/Controllers/Register/RegisterController.php:70
+ * @route '/production-lot/{id}'
+ */
+const show0b6a73dfb8d71f0885b6f465ff267df5 = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: show0b6a73dfb8d71f0885b6f465ff267df5.url(args, options),
+    method: 'get',
+})
+
+show0b6a73dfb8d71f0885b6f465ff267df5.definition = {
+    methods: ["get","head"],
+    url: '/production-lot/{id}',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\Register\RegisterController::show
+ * @see app/Http/Controllers/Register/RegisterController.php:70
+ * @route '/production-lot/{id}'
+ */
+show0b6a73dfb8d71f0885b6f465ff267df5.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { id: args }
+    }
+
+    
+    if (Array.isArray(args)) {
+        args = {
+                    id: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        id: args.id,
+                }
+
+    return show0b6a73dfb8d71f0885b6f465ff267df5.definition.url
+            .replace('{id}', parsedArgs.id.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Register\RegisterController::show
+ * @see app/Http/Controllers/Register/RegisterController.php:70
+ * @route '/production-lot/{id}'
+ */
+show0b6a73dfb8d71f0885b6f465ff267df5.get = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: show0b6a73dfb8d71f0885b6f465ff267df5.url(args, options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\Register\RegisterController::show
+ * @see app/Http/Controllers/Register/RegisterController.php:70
+ * @route '/production-lot/{id}'
+ */
+show0b6a73dfb8d71f0885b6f465ff267df5.head = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: show0b6a73dfb8d71f0885b6f465ff267df5.url(args, options),
+    method: 'head',
+})
+
+    /**
+* @see \App\Http\Controllers\Register\RegisterController::show
+ * @see app/Http/Controllers/Register/RegisterController.php:70
+ * @route '/production-lot/{id}'
+ */
+    const show0b6a73dfb8d71f0885b6f465ff267df5Form = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: show0b6a73dfb8d71f0885b6f465ff267df5.url(args, options),
+        method: 'get',
+    })
+
+            /**
+* @see \App\Http\Controllers\Register\RegisterController::show
+ * @see app/Http/Controllers/Register/RegisterController.php:70
+ * @route '/production-lot/{id}'
+ */
+        show0b6a73dfb8d71f0885b6f465ff267df5Form.get = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: show0b6a73dfb8d71f0885b6f465ff267df5.url(args, options),
+            method: 'get',
+        })
+            /**
+* @see \App\Http\Controllers\Register\RegisterController::show
+ * @see app/Http/Controllers/Register/RegisterController.php:70
+ * @route '/production-lot/{id}'
+ */
+        show0b6a73dfb8d71f0885b6f465ff267df5Form.head = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: show0b6a73dfb8d71f0885b6f465ff267df5.url(args, {
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    show0b6a73dfb8d71f0885b6f465ff267df5.form = show0b6a73dfb8d71f0885b6f465ff267df5Form
 
 /**
 * Multiple routes resolve to \App\Http\Controllers\Register\RegisterController::show, so this export is a
@@ -4684,6 +4916,7 @@ export const show = {
     '/fmea-item/{id}': show2ad77b7f23b5d9f9df23c96e515fb413,
     '/customer-survey/{id}': show4f1a9413c8e74f404e62d7bf61947ba2,
     '/msa-study/{id}': show34dd1ec6a0db9195fffa5cc0c9df7b6e,
+    '/production-lot/{id}': show0b6a73dfb8d71f0885b6f465ff267df5,
 }
 
 /**
@@ -6626,6 +6859,103 @@ edit2555317eb57111d259d64c600be37aa0.head = (args: { id: string | number } | [id
         })
     
     edit2555317eb57111d259d64c600be37aa0.form = edit2555317eb57111d259d64c600be37aa0Form
+    /**
+* @see \App\Http\Controllers\Register\RegisterController::edit
+ * @see app/Http/Controllers/Register/RegisterController.php:93
+ * @route '/production-lot/{id}/edit'
+ */
+const edit27f9c068d34d4d49efe181e4a697f348 = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: edit27f9c068d34d4d49efe181e4a697f348.url(args, options),
+    method: 'get',
+})
+
+edit27f9c068d34d4d49efe181e4a697f348.definition = {
+    methods: ["get","head"],
+    url: '/production-lot/{id}/edit',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\Register\RegisterController::edit
+ * @see app/Http/Controllers/Register/RegisterController.php:93
+ * @route '/production-lot/{id}/edit'
+ */
+edit27f9c068d34d4d49efe181e4a697f348.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { id: args }
+    }
+
+    
+    if (Array.isArray(args)) {
+        args = {
+                    id: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        id: args.id,
+                }
+
+    return edit27f9c068d34d4d49efe181e4a697f348.definition.url
+            .replace('{id}', parsedArgs.id.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Register\RegisterController::edit
+ * @see app/Http/Controllers/Register/RegisterController.php:93
+ * @route '/production-lot/{id}/edit'
+ */
+edit27f9c068d34d4d49efe181e4a697f348.get = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: edit27f9c068d34d4d49efe181e4a697f348.url(args, options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\Register\RegisterController::edit
+ * @see app/Http/Controllers/Register/RegisterController.php:93
+ * @route '/production-lot/{id}/edit'
+ */
+edit27f9c068d34d4d49efe181e4a697f348.head = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: edit27f9c068d34d4d49efe181e4a697f348.url(args, options),
+    method: 'head',
+})
+
+    /**
+* @see \App\Http\Controllers\Register\RegisterController::edit
+ * @see app/Http/Controllers/Register/RegisterController.php:93
+ * @route '/production-lot/{id}/edit'
+ */
+    const edit27f9c068d34d4d49efe181e4a697f348Form = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: edit27f9c068d34d4d49efe181e4a697f348.url(args, options),
+        method: 'get',
+    })
+
+            /**
+* @see \App\Http\Controllers\Register\RegisterController::edit
+ * @see app/Http/Controllers/Register/RegisterController.php:93
+ * @route '/production-lot/{id}/edit'
+ */
+        edit27f9c068d34d4d49efe181e4a697f348Form.get = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: edit27f9c068d34d4d49efe181e4a697f348.url(args, options),
+            method: 'get',
+        })
+            /**
+* @see \App\Http\Controllers\Register\RegisterController::edit
+ * @see app/Http/Controllers/Register/RegisterController.php:93
+ * @route '/production-lot/{id}/edit'
+ */
+        edit27f9c068d34d4d49efe181e4a697f348Form.head = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: edit27f9c068d34d4d49efe181e4a697f348.url(args, {
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    edit27f9c068d34d4d49efe181e4a697f348.form = edit27f9c068d34d4d49efe181e4a697f348Form
 
 /**
 * Multiple routes resolve to \App\Http\Controllers\Register\RegisterController::edit, so this export is a
@@ -6653,6 +6983,7 @@ export const edit = {
     '/fmea-item/{id}/edit': edit55c26cd5337580b899c4a817a54a82f3,
     '/customer-survey/{id}/edit': editc4f6acd50bf6319d87b44ec6f18094f2,
     '/msa-study/{id}/edit': edit2555317eb57111d259d64c600be37aa0,
+    '/production-lot/{id}/edit': edit27f9c068d34d4d49efe181e4a697f348,
 }
 
 /**
@@ -8335,6 +8666,90 @@ update34dd1ec6a0db9195fffa5cc0c9df7b6e.put = (args: { id: string | number } | [i
         })
     
     update34dd1ec6a0db9195fffa5cc0c9df7b6e.form = update34dd1ec6a0db9195fffa5cc0c9df7b6eForm
+    /**
+* @see \App\Http\Controllers\Register\RegisterController::update
+ * @see app/Http/Controllers/Register/RegisterController.php:100
+ * @route '/production-lot/{id}'
+ */
+const update0b6a73dfb8d71f0885b6f465ff267df5 = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+    url: update0b6a73dfb8d71f0885b6f465ff267df5.url(args, options),
+    method: 'put',
+})
+
+update0b6a73dfb8d71f0885b6f465ff267df5.definition = {
+    methods: ["put"],
+    url: '/production-lot/{id}',
+} satisfies RouteDefinition<["put"]>
+
+/**
+* @see \App\Http\Controllers\Register\RegisterController::update
+ * @see app/Http/Controllers/Register/RegisterController.php:100
+ * @route '/production-lot/{id}'
+ */
+update0b6a73dfb8d71f0885b6f465ff267df5.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { id: args }
+    }
+
+    
+    if (Array.isArray(args)) {
+        args = {
+                    id: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        id: args.id,
+                }
+
+    return update0b6a73dfb8d71f0885b6f465ff267df5.definition.url
+            .replace('{id}', parsedArgs.id.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Register\RegisterController::update
+ * @see app/Http/Controllers/Register/RegisterController.php:100
+ * @route '/production-lot/{id}'
+ */
+update0b6a73dfb8d71f0885b6f465ff267df5.put = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+    url: update0b6a73dfb8d71f0885b6f465ff267df5.url(args, options),
+    method: 'put',
+})
+
+    /**
+* @see \App\Http\Controllers\Register\RegisterController::update
+ * @see app/Http/Controllers/Register/RegisterController.php:100
+ * @route '/production-lot/{id}'
+ */
+    const update0b6a73dfb8d71f0885b6f465ff267df5Form = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: update0b6a73dfb8d71f0885b6f465ff267df5.url(args, {
+                    [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                        _method: 'PUT',
+                        ...(options?.query ?? options?.mergeQuery ?? {}),
+                    }
+                }),
+        method: 'post',
+    })
+
+            /**
+* @see \App\Http\Controllers\Register\RegisterController::update
+ * @see app/Http/Controllers/Register/RegisterController.php:100
+ * @route '/production-lot/{id}'
+ */
+        update0b6a73dfb8d71f0885b6f465ff267df5Form.put = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: update0b6a73dfb8d71f0885b6f465ff267df5.url(args, {
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'PUT',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'post',
+        })
+    
+    update0b6a73dfb8d71f0885b6f465ff267df5.form = update0b6a73dfb8d71f0885b6f465ff267df5Form
 
 /**
 * Multiple routes resolve to \App\Http\Controllers\Register\RegisterController::update, so this export is a
@@ -8362,6 +8777,7 @@ export const update = {
     '/fmea-item/{id}': update2ad77b7f23b5d9f9df23c96e515fb413,
     '/customer-survey/{id}': update4f1a9413c8e74f404e62d7bf61947ba2,
     '/msa-study/{id}': update34dd1ec6a0db9195fffa5cc0c9df7b6e,
+    '/production-lot/{id}': update0b6a73dfb8d71f0885b6f465ff267df5,
 }
 
 /**
@@ -10044,6 +10460,90 @@ destroy34dd1ec6a0db9195fffa5cc0c9df7b6e.delete = (args: { id: string | number } 
         })
     
     destroy34dd1ec6a0db9195fffa5cc0c9df7b6e.form = destroy34dd1ec6a0db9195fffa5cc0c9df7b6eForm
+    /**
+* @see \App\Http\Controllers\Register\RegisterController::destroy
+ * @see app/Http/Controllers/Register/RegisterController.php:117
+ * @route '/production-lot/{id}'
+ */
+const destroy0b6a73dfb8d71f0885b6f465ff267df5 = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: destroy0b6a73dfb8d71f0885b6f465ff267df5.url(args, options),
+    method: 'delete',
+})
+
+destroy0b6a73dfb8d71f0885b6f465ff267df5.definition = {
+    methods: ["delete"],
+    url: '/production-lot/{id}',
+} satisfies RouteDefinition<["delete"]>
+
+/**
+* @see \App\Http\Controllers\Register\RegisterController::destroy
+ * @see app/Http/Controllers/Register/RegisterController.php:117
+ * @route '/production-lot/{id}'
+ */
+destroy0b6a73dfb8d71f0885b6f465ff267df5.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { id: args }
+    }
+
+    
+    if (Array.isArray(args)) {
+        args = {
+                    id: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        id: args.id,
+                }
+
+    return destroy0b6a73dfb8d71f0885b6f465ff267df5.definition.url
+            .replace('{id}', parsedArgs.id.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Register\RegisterController::destroy
+ * @see app/Http/Controllers/Register/RegisterController.php:117
+ * @route '/production-lot/{id}'
+ */
+destroy0b6a73dfb8d71f0885b6f465ff267df5.delete = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: destroy0b6a73dfb8d71f0885b6f465ff267df5.url(args, options),
+    method: 'delete',
+})
+
+    /**
+* @see \App\Http\Controllers\Register\RegisterController::destroy
+ * @see app/Http/Controllers/Register/RegisterController.php:117
+ * @route '/production-lot/{id}'
+ */
+    const destroy0b6a73dfb8d71f0885b6f465ff267df5Form = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: destroy0b6a73dfb8d71f0885b6f465ff267df5.url(args, {
+                    [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                        _method: 'DELETE',
+                        ...(options?.query ?? options?.mergeQuery ?? {}),
+                    }
+                }),
+        method: 'post',
+    })
+
+            /**
+* @see \App\Http\Controllers\Register\RegisterController::destroy
+ * @see app/Http/Controllers/Register/RegisterController.php:117
+ * @route '/production-lot/{id}'
+ */
+        destroy0b6a73dfb8d71f0885b6f465ff267df5Form.delete = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: destroy0b6a73dfb8d71f0885b6f465ff267df5.url(args, {
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'DELETE',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'post',
+        })
+    
+    destroy0b6a73dfb8d71f0885b6f465ff267df5.form = destroy0b6a73dfb8d71f0885b6f465ff267df5Form
 
 /**
 * Multiple routes resolve to \App\Http\Controllers\Register\RegisterController::destroy, so this export is a
@@ -10071,6 +10571,7 @@ export const destroy = {
     '/fmea-item/{id}': destroy2ad77b7f23b5d9f9df23c96e515fb413,
     '/customer-survey/{id}': destroy4f1a9413c8e74f404e62d7bf61947ba2,
     '/msa-study/{id}': destroy34dd1ec6a0db9195fffa5cc0c9df7b6e,
+    '/production-lot/{id}': destroy0b6a73dfb8d71f0885b6f465ff267df5,
 }
 
 /**
@@ -11553,6 +12054,80 @@ raiseCapa00f9c5c0a35bea4e76f172dbe307b3a7.post = (args: { id: string | number } 
         })
     
     raiseCapa00f9c5c0a35bea4e76f172dbe307b3a7.form = raiseCapa00f9c5c0a35bea4e76f172dbe307b3a7Form
+    /**
+* @see \App\Http\Controllers\Register\RegisterController::raiseCapa
+ * @see app/Http/Controllers/Register/RegisterController.php:158
+ * @route '/production-lot/{id}/capa'
+ */
+const raiseCapa23446aade960707fa1122ff295c3d8b5 = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: raiseCapa23446aade960707fa1122ff295c3d8b5.url(args, options),
+    method: 'post',
+})
+
+raiseCapa23446aade960707fa1122ff295c3d8b5.definition = {
+    methods: ["post"],
+    url: '/production-lot/{id}/capa',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\Register\RegisterController::raiseCapa
+ * @see app/Http/Controllers/Register/RegisterController.php:158
+ * @route '/production-lot/{id}/capa'
+ */
+raiseCapa23446aade960707fa1122ff295c3d8b5.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { id: args }
+    }
+
+    
+    if (Array.isArray(args)) {
+        args = {
+                    id: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        id: args.id,
+                }
+
+    return raiseCapa23446aade960707fa1122ff295c3d8b5.definition.url
+            .replace('{id}', parsedArgs.id.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Register\RegisterController::raiseCapa
+ * @see app/Http/Controllers/Register/RegisterController.php:158
+ * @route '/production-lot/{id}/capa'
+ */
+raiseCapa23446aade960707fa1122ff295c3d8b5.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: raiseCapa23446aade960707fa1122ff295c3d8b5.url(args, options),
+    method: 'post',
+})
+
+    /**
+* @see \App\Http\Controllers\Register\RegisterController::raiseCapa
+ * @see app/Http/Controllers/Register/RegisterController.php:158
+ * @route '/production-lot/{id}/capa'
+ */
+    const raiseCapa23446aade960707fa1122ff295c3d8b5Form = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: raiseCapa23446aade960707fa1122ff295c3d8b5.url(args, options),
+        method: 'post',
+    })
+
+            /**
+* @see \App\Http\Controllers\Register\RegisterController::raiseCapa
+ * @see app/Http/Controllers/Register/RegisterController.php:158
+ * @route '/production-lot/{id}/capa'
+ */
+        raiseCapa23446aade960707fa1122ff295c3d8b5Form.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: raiseCapa23446aade960707fa1122ff295c3d8b5.url(args, options),
+            method: 'post',
+        })
+    
+    raiseCapa23446aade960707fa1122ff295c3d8b5.form = raiseCapa23446aade960707fa1122ff295c3d8b5Form
 
 /**
 * Multiple routes resolve to \App\Http\Controllers\Register\RegisterController::raiseCapa, so this export is a
@@ -11580,6 +12155,7 @@ export const raiseCapa = {
     '/fmea-item/{id}/capa': raiseCapab141d9715dc698f5539165092feefea0,
     '/customer-survey/{id}/capa': raiseCapa3b0357e1b733815f63b85e3196bb0782,
     '/msa-study/{id}/capa': raiseCapa00f9c5c0a35bea4e76f172dbe307b3a7,
+    '/production-lot/{id}/capa': raiseCapa23446aade960707fa1122ff295c3d8b5,
 }
 
 /**
@@ -13022,6 +13598,78 @@ action3f4d2c25e6346d921cf1ba0763faaa64.post = (args: { id: string | number, acti
         })
     
     action3f4d2c25e6346d921cf1ba0763faaa64.form = action3f4d2c25e6346d921cf1ba0763faaa64Form
+    /**
+* @see \App\Http\Controllers\Register\RegisterController::action
+ * @see app/Http/Controllers/Register/RegisterController.php:135
+ * @route '/production-lot/{id}/action/{action}'
+ */
+const actionadf509e75dc684c934b79547765524ec = (args: { id: string | number, action: string | number } | [id: string | number, action: string | number ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: actionadf509e75dc684c934b79547765524ec.url(args, options),
+    method: 'post',
+})
+
+actionadf509e75dc684c934b79547765524ec.definition = {
+    methods: ["post"],
+    url: '/production-lot/{id}/action/{action}',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\Register\RegisterController::action
+ * @see app/Http/Controllers/Register/RegisterController.php:135
+ * @route '/production-lot/{id}/action/{action}'
+ */
+actionadf509e75dc684c934b79547765524ec.url = (args: { id: string | number, action: string | number } | [id: string | number, action: string | number ], options?: RouteQueryOptions) => {
+    if (Array.isArray(args)) {
+        args = {
+                    id: args[0],
+                    action: args[1],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        id: args.id,
+                                action: args.action,
+                }
+
+    return actionadf509e75dc684c934b79547765524ec.definition.url
+            .replace('{id}', parsedArgs.id.toString())
+            .replace('{action}', parsedArgs.action.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Register\RegisterController::action
+ * @see app/Http/Controllers/Register/RegisterController.php:135
+ * @route '/production-lot/{id}/action/{action}'
+ */
+actionadf509e75dc684c934b79547765524ec.post = (args: { id: string | number, action: string | number } | [id: string | number, action: string | number ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: actionadf509e75dc684c934b79547765524ec.url(args, options),
+    method: 'post',
+})
+
+    /**
+* @see \App\Http\Controllers\Register\RegisterController::action
+ * @see app/Http/Controllers/Register/RegisterController.php:135
+ * @route '/production-lot/{id}/action/{action}'
+ */
+    const actionadf509e75dc684c934b79547765524ecForm = (args: { id: string | number, action: string | number } | [id: string | number, action: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: actionadf509e75dc684c934b79547765524ec.url(args, options),
+        method: 'post',
+    })
+
+            /**
+* @see \App\Http\Controllers\Register\RegisterController::action
+ * @see app/Http/Controllers/Register/RegisterController.php:135
+ * @route '/production-lot/{id}/action/{action}'
+ */
+        actionadf509e75dc684c934b79547765524ecForm.post = (args: { id: string | number, action: string | number } | [id: string | number, action: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: actionadf509e75dc684c934b79547765524ec.url(args, options),
+            method: 'post',
+        })
+    
+    actionadf509e75dc684c934b79547765524ec.form = actionadf509e75dc684c934b79547765524ecForm
 
 /**
 * Multiple routes resolve to \App\Http\Controllers\Register\RegisterController::action, so this export is a
@@ -13049,6 +13697,7 @@ export const action = {
     '/fmea-item/{id}/action/{action}': actioncb8d3607d4241a6bda0c41510017fab5,
     '/customer-survey/{id}/action/{action}': actioncb91fc5b69f0d598c52ce65e1f139f7e,
     '/msa-study/{id}/action/{action}': action3f4d2c25e6346d921cf1ba0763faaa64,
+    '/production-lot/{id}/action/{action}': actionadf509e75dc684c934b79547765524ec,
 }
 
 const RegisterController = { index, store, show, edit, update, destroy, raiseCapa, action }

@@ -208,6 +208,7 @@ class QualityFormSchema
                 FormFieldType::Select => [Rule::in($field['options'] ?? [])],
                 FormFieldType::Boolean => ['boolean'],
                 FormFieldType::Date => ['date'],
+                FormFieldType::Lot => ['string', 'max:100'],
             }];
 
             $rules['values.'.$field['key']] = $fieldRules;
@@ -239,6 +240,7 @@ class QualityFormSchema
             $values[$field['key']] = $raw === null || $raw === '' ? null : match (FormFieldType::from($field['type'])) {
                 FormFieldType::Number => $raw + 0,
                 FormFieldType::Boolean => filter_var($raw, FILTER_VALIDATE_BOOLEAN),
+                FormFieldType::Lot => trim((string) $raw),
                 default => (string) $raw,
             };
         }

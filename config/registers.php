@@ -20,6 +20,7 @@ use App\Registers\Ohs\OhsIncidentRegister;
 use App\Registers\Ohs\OhsRiskAssessmentRegister;
 use App\Registers\Ohs\PpeAssignmentRegister;
 use App\Registers\Process\ProcessRegister;
+use App\Registers\Traceability\ProductionLotRegister;
 
 /*
  * Registers: modules made of one record type, described by a class in
@@ -69,4 +70,7 @@ return [
 
     // Measurement system analysis (IATF 16949 7.1.5.1.1)
     MsaStudyRegister::class,
+
+    // Lot traceability (8.5.2)
+    ProductionLotRegister::class,
 ];

@@ -10,6 +10,7 @@ enum FormFieldType: string
     case Select = 'select';
     case Boolean = 'boolean';
     case Date = 'date';
+    case Lot = 'lot';
 
     public function label(): string
     {
@@ -20,6 +21,7 @@ enum FormFieldType: string
             self::Select => 'Seçim listesi',
             self::Boolean => 'Uygun / Uygun değil',
             self::Date => 'Tarih',
+            self::Lot => 'Lot numarası',
         };
     }
 

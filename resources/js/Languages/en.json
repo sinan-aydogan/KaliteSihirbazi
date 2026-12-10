@@ -288,6 +288,7 @@
     "fmea": "FMEA",
     "customerSurveys": "Customer Satisfaction",
     "msa": "Measurement System Analysis",
+    "productionLots": "Lot Traceability",
     "spc": "SPC / Control Charts",
     "qualityObjectives": "Quality Objectives",
         "managementReviews": "Management Reviews"

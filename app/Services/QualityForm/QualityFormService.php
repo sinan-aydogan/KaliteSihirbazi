@@ -3,6 +3,7 @@
 namespace App\Services\QualityForm;
 
 use App\Enums\Document\DocumentVersionStatus;
+use App\Enums\QualityForm\FormFieldType;
 use App\Enums\QualityForm\QualityFormVersionStatus;
 use App\Models\Document\DocumentVersion;
 use App\Models\QualityForm\QualityForm;
@@ -131,6 +132,9 @@ class QualityFormService
         ['evaluations' => $evaluations, 'status' => $status] = $this->schema->evaluate($version, $values);
         $triggered = $this->rules->evaluate($version->rules, $values, $evaluations);
 
+        // The first lot field names the lot the measurement belongs to
+        $lotField = collect($version->fields)->firstWhere('type', FormFieldType::Lot->value);
+
         $measurement = QualityMeasurement::create([
             'quality_point_id' => $point->id,
             'quality_form_id' => $form->id,
@@ -141,6 +145,7 @@ class QualityFormService
             'triggered_rules' => $triggered,
             'status' => $status,
             'note' => $note,
+            'lot_number' => $lotField ? $values[$lotField['key']] : null,
             'measured_at' => now(),
         ]);
 

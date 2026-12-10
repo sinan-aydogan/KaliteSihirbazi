@@ -739,6 +739,14 @@ export default function ({roles, permissions}) {
                         link: 'quality-spc.index',
                         permission: 'quality-measurement.view'
                     },
+                    /*Lot traceability*/
+                    {
+                        id: 'pq-lots',
+                        label: t('mainMenu.productionLots'),
+                        icon: 'barcode',
+                        type: "route",
+                        link: 'production-lot.index'
+                    },
                     {
                         id: 'pq-terminal',
                         label: t('mainMenu.qualityTerminal'),

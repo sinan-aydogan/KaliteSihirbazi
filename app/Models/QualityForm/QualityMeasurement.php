@@ -15,6 +15,7 @@ use Illuminate\Support\Carbon;
  * One filled-in form. Values are stored against the exact form version, so a
  * later redesign never changes what a past record meant.
  *
+ * @property ?string $lot_number
  * @property Carbon $measured_at
  * @property MeasurementStatus $status
  * @property array<string, mixed> $values
@@ -35,6 +36,7 @@ class QualityMeasurement extends Model
         'triggered_rules',
         'status',
         'note',
+        'lot_number',
         'measured_at',
     ];
 

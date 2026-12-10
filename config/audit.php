@@ -65,6 +65,9 @@ return [
         Models\QualityForm\QualityPoint::class => ['alias' => 'quality-point', 'label' => 'Kalite Noktası', 'module' => 'quality-point'],
         Models\QualityForm\QualityMeasurement::class => ['alias' => 'quality-measurement', 'label' => 'Ölçüm Kaydı', 'module' => 'quality-measurement'],
 
+        Models\Traceability\ProductionLotInput::class => ['alias' => 'production-lot-input', 'label' => 'Lot Girdisi', 'module' => 'production-lot', 'parent' => 'lot'],
+        Models\Traceability\ProductionLotShipment::class => ['alias' => 'production-lot-shipment', 'label' => 'Lot Sevkiyatı', 'module' => 'production-lot', 'parent' => 'lot'],
+
         // Organisation and people
         Models\Department::class => ['alias' => 'department', 'label' => 'Departman', 'module' => 'department'],
         Models\Machine::class => ['alias' => 'machine', 'label' => 'Makine', 'module' => 'machine'],
