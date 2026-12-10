@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureAccountUsable;
 use App\Http\Middleware\EnsureModulePermission;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\UpdateLangMiddleware;
@@ -27,6 +28,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'module.permission' => EnsureModulePermission::class,
+            'account.usable' => EnsureAccountUsable::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

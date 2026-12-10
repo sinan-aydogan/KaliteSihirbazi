@@ -62,11 +62,11 @@ const submit = () => {
                 </div>
                 <form @submit.prevent="submit" class="space-y-6">
                     <div>
-                        <InputLabel for="email" :value="$t('auth.email')" />
+                        <InputLabel for="email" :value="$t('auth.emailOrUsername')" />
                         <TextInput
                             id="email"
                             v-model="form.email"
-                            type="email"
+                            type="text"
                             class="mt-1 block w-full"
                             required
                             autofocus

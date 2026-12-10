@@ -7,6 +7,7 @@ use App\Http\Requests\StoreEmployeeRequest;
 use App\Http\Requests\UpdateEmployeeRequest;
 use App\Models\Department;
 use App\Models\HumanResources\Employee\Employee;
+use App\Services\Account\EmployeeAccountService;
 use App\Support\TableFilter;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -105,6 +106,8 @@ class EmployeeController extends Controller
     {
         try {
             $employee->update($request->validated());
+            // Someone who left loses access
+            app(EmployeeAccountService::class)->employeeStatusChanged($employee);
 
             if ($employee->account && $request->name) {
                 $employee->account->name = $request->name;

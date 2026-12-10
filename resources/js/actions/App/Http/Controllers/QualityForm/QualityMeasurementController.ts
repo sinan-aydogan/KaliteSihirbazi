@@ -160,7 +160,7 @@ exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
  * @see app/Http/Controllers/QualityForm/QualityMeasurementController.php:61
  * @route '/quality-measurement/{qualityMeasurement}/problem'
  */
-export const openProblem = (args: { qualityMeasurement: string | number | { id: string | number } } | [qualityMeasurement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const openProblem = (args: { qualityMeasurement: number | { id: number } } | [qualityMeasurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: openProblem.url(args, options),
     method: 'post',
 })
@@ -175,7 +175,7 @@ openProblem.definition = {
  * @see app/Http/Controllers/QualityForm/QualityMeasurementController.php:61
  * @route '/quality-measurement/{qualityMeasurement}/problem'
  */
-openProblem.url = (args: { qualityMeasurement: string | number | { id: string | number } } | [qualityMeasurement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+openProblem.url = (args: { qualityMeasurement: number | { id: number } } | [qualityMeasurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { qualityMeasurement: args }
     }
@@ -208,7 +208,7 @@ openProblem.url = (args: { qualityMeasurement: string | number | { id: string | 
  * @see app/Http/Controllers/QualityForm/QualityMeasurementController.php:61
  * @route '/quality-measurement/{qualityMeasurement}/problem'
  */
-openProblem.post = (args: { qualityMeasurement: string | number | { id: string | number } } | [qualityMeasurement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+openProblem.post = (args: { qualityMeasurement: number | { id: number } } | [qualityMeasurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: openProblem.url(args, options),
     method: 'post',
 })
@@ -218,7 +218,7 @@ openProblem.post = (args: { qualityMeasurement: string | number | { id: string |
  * @see app/Http/Controllers/QualityForm/QualityMeasurementController.php:61
  * @route '/quality-measurement/{qualityMeasurement}/problem'
  */
-    const openProblemForm = (args: { qualityMeasurement: string | number | { id: string | number } } | [qualityMeasurement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const openProblemForm = (args: { qualityMeasurement: number | { id: number } } | [qualityMeasurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: openProblem.url(args, options),
         method: 'post',
     })
@@ -228,7 +228,7 @@ openProblem.post = (args: { qualityMeasurement: string | number | { id: string |
  * @see app/Http/Controllers/QualityForm/QualityMeasurementController.php:61
  * @route '/quality-measurement/{qualityMeasurement}/problem'
  */
-        openProblemForm.post = (args: { qualityMeasurement: string | number | { id: string | number } } | [qualityMeasurement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        openProblemForm.post = (args: { qualityMeasurement: number | { id: number } } | [qualityMeasurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: openProblem.url(args, options),
             method: 'post',
         })
@@ -239,7 +239,7 @@ openProblem.post = (args: { qualityMeasurement: string | number | { id: string |
  * @see app/Http/Controllers/QualityForm/QualityMeasurementController.php:50
  * @route '/quality-measurement/{qualityMeasurement}'
  */
-export const show = (args: { qualityMeasurement: string | number | { id: string | number } } | [qualityMeasurement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const show = (args: { qualityMeasurement: number | { id: number } } | [qualityMeasurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -254,7 +254,7 @@ show.definition = {
  * @see app/Http/Controllers/QualityForm/QualityMeasurementController.php:50
  * @route '/quality-measurement/{qualityMeasurement}'
  */
-show.url = (args: { qualityMeasurement: string | number | { id: string | number } } | [qualityMeasurement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+show.url = (args: { qualityMeasurement: number | { id: number } } | [qualityMeasurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { qualityMeasurement: args }
     }
@@ -287,7 +287,7 @@ show.url = (args: { qualityMeasurement: string | number | { id: string | number 
  * @see app/Http/Controllers/QualityForm/QualityMeasurementController.php:50
  * @route '/quality-measurement/{qualityMeasurement}'
  */
-show.get = (args: { qualityMeasurement: string | number | { id: string | number } } | [qualityMeasurement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+show.get = (args: { qualityMeasurement: number | { id: number } } | [qualityMeasurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -296,7 +296,7 @@ show.get = (args: { qualityMeasurement: string | number | { id: string | number 
  * @see app/Http/Controllers/QualityForm/QualityMeasurementController.php:50
  * @route '/quality-measurement/{qualityMeasurement}'
  */
-show.head = (args: { qualityMeasurement: string | number | { id: string | number } } | [qualityMeasurement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+show.head = (args: { qualityMeasurement: number | { id: number } } | [qualityMeasurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: show.url(args, options),
     method: 'head',
 })
@@ -306,7 +306,7 @@ show.head = (args: { qualityMeasurement: string | number | { id: string | number
  * @see app/Http/Controllers/QualityForm/QualityMeasurementController.php:50
  * @route '/quality-measurement/{qualityMeasurement}'
  */
-    const showForm = (args: { qualityMeasurement: string | number | { id: string | number } } | [qualityMeasurement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const showForm = (args: { qualityMeasurement: number | { id: number } } | [qualityMeasurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: show.url(args, options),
         method: 'get',
     })
@@ -316,7 +316,7 @@ show.head = (args: { qualityMeasurement: string | number | { id: string | number
  * @see app/Http/Controllers/QualityForm/QualityMeasurementController.php:50
  * @route '/quality-measurement/{qualityMeasurement}'
  */
-        showForm.get = (args: { qualityMeasurement: string | number | { id: string | number } } | [qualityMeasurement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        showForm.get = (args: { qualityMeasurement: number | { id: number } } | [qualityMeasurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: show.url(args, options),
             method: 'get',
         })
@@ -325,7 +325,7 @@ show.head = (args: { qualityMeasurement: string | number | { id: string | number
  * @see app/Http/Controllers/QualityForm/QualityMeasurementController.php:50
  * @route '/quality-measurement/{qualityMeasurement}'
  */
-        showForm.head = (args: { qualityMeasurement: string | number | { id: string | number } } | [qualityMeasurement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        showForm.head = (args: { qualityMeasurement: number | { id: number } } | [qualityMeasurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: show.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',

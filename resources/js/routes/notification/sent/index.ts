@@ -193,7 +193,7 @@ preview.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
  * @see app/Http/Controllers/Notification/SentNotificationController.php:104
  * @route '/notifications/sent/{message}'
  */
-export const show = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const show = (args: { message: number | { id: number } } | [message: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -208,7 +208,7 @@ show.definition = {
  * @see app/Http/Controllers/Notification/SentNotificationController.php:104
  * @route '/notifications/sent/{message}'
  */
-show.url = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+show.url = (args: { message: number | { id: number } } | [message: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { message: args }
     }
@@ -241,7 +241,7 @@ show.url = (args: { message: string | number | { id: string | number } } | [mess
  * @see app/Http/Controllers/Notification/SentNotificationController.php:104
  * @route '/notifications/sent/{message}'
  */
-show.get = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+show.get = (args: { message: number | { id: number } } | [message: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -250,7 +250,7 @@ show.get = (args: { message: string | number | { id: string | number } } | [mess
  * @see app/Http/Controllers/Notification/SentNotificationController.php:104
  * @route '/notifications/sent/{message}'
  */
-show.head = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+show.head = (args: { message: number | { id: number } } | [message: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: show.url(args, options),
     method: 'head',
 })
@@ -260,7 +260,7 @@ show.head = (args: { message: string | number | { id: string | number } } | [mes
  * @see app/Http/Controllers/Notification/SentNotificationController.php:104
  * @route '/notifications/sent/{message}'
  */
-    const showForm = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const showForm = (args: { message: number | { id: number } } | [message: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: show.url(args, options),
         method: 'get',
     })
@@ -270,7 +270,7 @@ show.head = (args: { message: string | number | { id: string | number } } | [mes
  * @see app/Http/Controllers/Notification/SentNotificationController.php:104
  * @route '/notifications/sent/{message}'
  */
-        showForm.get = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        showForm.get = (args: { message: number | { id: number } } | [message: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: show.url(args, options),
             method: 'get',
         })
@@ -279,7 +279,7 @@ show.head = (args: { message: string | number | { id: string | number } } | [mes
  * @see app/Http/Controllers/Notification/SentNotificationController.php:104
  * @route '/notifications/sent/{message}'
  */
-        showForm.head = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        showForm.head = (args: { message: number | { id: number } } | [message: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: show.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -295,7 +295,7 @@ show.head = (args: { message: string | number | { id: string | number } } | [mes
  * @see app/Http/Controllers/Notification/SentNotificationController.php:117
  * @route '/notifications/sent/{message}/resend'
  */
-export const resend = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const resend = (args: { message: number | { id: number } } | [message: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: resend.url(args, options),
     method: 'post',
 })
@@ -310,7 +310,7 @@ resend.definition = {
  * @see app/Http/Controllers/Notification/SentNotificationController.php:117
  * @route '/notifications/sent/{message}/resend'
  */
-resend.url = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+resend.url = (args: { message: number | { id: number } } | [message: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { message: args }
     }
@@ -343,7 +343,7 @@ resend.url = (args: { message: string | number | { id: string | number } } | [me
  * @see app/Http/Controllers/Notification/SentNotificationController.php:117
  * @route '/notifications/sent/{message}/resend'
  */
-resend.post = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+resend.post = (args: { message: number | { id: number } } | [message: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: resend.url(args, options),
     method: 'post',
 })
@@ -353,7 +353,7 @@ resend.post = (args: { message: string | number | { id: string | number } } | [m
  * @see app/Http/Controllers/Notification/SentNotificationController.php:117
  * @route '/notifications/sent/{message}/resend'
  */
-    const resendForm = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const resendForm = (args: { message: number | { id: number } } | [message: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: resend.url(args, options),
         method: 'post',
     })
@@ -363,7 +363,7 @@ resend.post = (args: { message: string | number | { id: string | number } } | [m
  * @see app/Http/Controllers/Notification/SentNotificationController.php:117
  * @route '/notifications/sent/{message}/resend'
  */
-        resendForm.post = (args: { message: string | number | { id: string | number } } | [message: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        resendForm.post = (args: { message: number | { id: number } } | [message: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: resend.url(args, options),
             method: 'post',
         })

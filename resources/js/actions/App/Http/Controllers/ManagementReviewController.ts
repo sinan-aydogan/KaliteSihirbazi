@@ -4,7 +4,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFo
  * @see app/Http/Controllers/ManagementReviewController.php:70
  * @route '/management-review/{managementReview}/print'
  */
-export const print = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const print = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: print.url(args, options),
     method: 'get',
 })
@@ -19,7 +19,7 @@ print.definition = {
  * @see app/Http/Controllers/ManagementReviewController.php:70
  * @route '/management-review/{managementReview}/print'
  */
-print.url = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+print.url = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { managementReview: args }
     }
@@ -52,7 +52,7 @@ print.url = (args: { managementReview: string | number | { id: string | number }
  * @see app/Http/Controllers/ManagementReviewController.php:70
  * @route '/management-review/{managementReview}/print'
  */
-print.get = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+print.get = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: print.url(args, options),
     method: 'get',
 })
@@ -61,7 +61,7 @@ print.get = (args: { managementReview: string | number | { id: string | number }
  * @see app/Http/Controllers/ManagementReviewController.php:70
  * @route '/management-review/{managementReview}/print'
  */
-print.head = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+print.head = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: print.url(args, options),
     method: 'head',
 })
@@ -71,7 +71,7 @@ print.head = (args: { managementReview: string | number | { id: string | number 
  * @see app/Http/Controllers/ManagementReviewController.php:70
  * @route '/management-review/{managementReview}/print'
  */
-    const printForm = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const printForm = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: print.url(args, options),
         method: 'get',
     })
@@ -81,7 +81,7 @@ print.head = (args: { managementReview: string | number | { id: string | number 
  * @see app/Http/Controllers/ManagementReviewController.php:70
  * @route '/management-review/{managementReview}/print'
  */
-        printForm.get = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        printForm.get = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: print.url(args, options),
             method: 'get',
         })
@@ -90,7 +90,7 @@ print.head = (args: { managementReview: string | number | { id: string | number 
  * @see app/Http/Controllers/ManagementReviewController.php:70
  * @route '/management-review/{managementReview}/print'
  */
-        printForm.head = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        printForm.head = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: print.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -106,7 +106,7 @@ print.head = (args: { managementReview: string | number | { id: string | number 
  * @see app/Http/Controllers/ManagementReviewController.php:117
  * @route '/management-review/{managementReview}/collect'
  */
-export const collect = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const collect = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: collect.url(args, options),
     method: 'post',
 })
@@ -121,7 +121,7 @@ collect.definition = {
  * @see app/Http/Controllers/ManagementReviewController.php:117
  * @route '/management-review/{managementReview}/collect'
  */
-collect.url = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+collect.url = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { managementReview: args }
     }
@@ -154,7 +154,7 @@ collect.url = (args: { managementReview: string | number | { id: string | number
  * @see app/Http/Controllers/ManagementReviewController.php:117
  * @route '/management-review/{managementReview}/collect'
  */
-collect.post = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+collect.post = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: collect.url(args, options),
     method: 'post',
 })
@@ -164,7 +164,7 @@ collect.post = (args: { managementReview: string | number | { id: string | numbe
  * @see app/Http/Controllers/ManagementReviewController.php:117
  * @route '/management-review/{managementReview}/collect'
  */
-    const collectForm = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const collectForm = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: collect.url(args, options),
         method: 'post',
     })
@@ -174,7 +174,7 @@ collect.post = (args: { managementReview: string | number | { id: string | numbe
  * @see app/Http/Controllers/ManagementReviewController.php:117
  * @route '/management-review/{managementReview}/collect'
  */
-        collectForm.post = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        collectForm.post = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: collect.url(args, options),
             method: 'post',
         })
@@ -185,7 +185,7 @@ collect.post = (args: { managementReview: string | number | { id: string | numbe
  * @see app/Http/Controllers/ManagementReviewController.php:126
  * @route '/management-review/{managementReview}/notes'
  */
-export const notes = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const notes = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: notes.url(args, options),
     method: 'post',
 })
@@ -200,7 +200,7 @@ notes.definition = {
  * @see app/Http/Controllers/ManagementReviewController.php:126
  * @route '/management-review/{managementReview}/notes'
  */
-notes.url = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+notes.url = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { managementReview: args }
     }
@@ -233,7 +233,7 @@ notes.url = (args: { managementReview: string | number | { id: string | number }
  * @see app/Http/Controllers/ManagementReviewController.php:126
  * @route '/management-review/{managementReview}/notes'
  */
-notes.post = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+notes.post = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: notes.url(args, options),
     method: 'post',
 })
@@ -243,7 +243,7 @@ notes.post = (args: { managementReview: string | number | { id: string | number 
  * @see app/Http/Controllers/ManagementReviewController.php:126
  * @route '/management-review/{managementReview}/notes'
  */
-    const notesForm = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const notesForm = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: notes.url(args, options),
         method: 'post',
     })
@@ -253,7 +253,7 @@ notes.post = (args: { managementReview: string | number | { id: string | number 
  * @see app/Http/Controllers/ManagementReviewController.php:126
  * @route '/management-review/{managementReview}/notes'
  */
-        notesForm.post = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        notesForm.post = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: notes.url(args, options),
             method: 'post',
         })
@@ -264,7 +264,7 @@ notes.post = (args: { managementReview: string | number | { id: string | number 
  * @see app/Http/Controllers/ManagementReviewController.php:143
  * @route '/management-review/{managementReview}/complete'
  */
-export const complete = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const complete = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: complete.url(args, options),
     method: 'post',
 })
@@ -279,7 +279,7 @@ complete.definition = {
  * @see app/Http/Controllers/ManagementReviewController.php:143
  * @route '/management-review/{managementReview}/complete'
  */
-complete.url = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+complete.url = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { managementReview: args }
     }
@@ -312,7 +312,7 @@ complete.url = (args: { managementReview: string | number | { id: string | numbe
  * @see app/Http/Controllers/ManagementReviewController.php:143
  * @route '/management-review/{managementReview}/complete'
  */
-complete.post = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+complete.post = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: complete.url(args, options),
     method: 'post',
 })
@@ -322,7 +322,7 @@ complete.post = (args: { managementReview: string | number | { id: string | numb
  * @see app/Http/Controllers/ManagementReviewController.php:143
  * @route '/management-review/{managementReview}/complete'
  */
-    const completeForm = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const completeForm = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: complete.url(args, options),
         method: 'post',
     })
@@ -332,7 +332,7 @@ complete.post = (args: { managementReview: string | number | { id: string | numb
  * @see app/Http/Controllers/ManagementReviewController.php:143
  * @route '/management-review/{managementReview}/complete'
  */
-        completeForm.post = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        completeForm.post = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: complete.url(args, options),
             method: 'post',
         })
@@ -343,7 +343,7 @@ complete.post = (args: { managementReview: string | number | { id: string | numb
  * @see app/Http/Controllers/ManagementReviewController.php:154
  * @route '/management-review/{managementReview}/decision'
  */
-export const storeDecision = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const storeDecision = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: storeDecision.url(args, options),
     method: 'post',
 })
@@ -358,7 +358,7 @@ storeDecision.definition = {
  * @see app/Http/Controllers/ManagementReviewController.php:154
  * @route '/management-review/{managementReview}/decision'
  */
-storeDecision.url = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+storeDecision.url = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { managementReview: args }
     }
@@ -391,7 +391,7 @@ storeDecision.url = (args: { managementReview: string | number | { id: string | 
  * @see app/Http/Controllers/ManagementReviewController.php:154
  * @route '/management-review/{managementReview}/decision'
  */
-storeDecision.post = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+storeDecision.post = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: storeDecision.url(args, options),
     method: 'post',
 })
@@ -401,7 +401,7 @@ storeDecision.post = (args: { managementReview: string | number | { id: string |
  * @see app/Http/Controllers/ManagementReviewController.php:154
  * @route '/management-review/{managementReview}/decision'
  */
-    const storeDecisionForm = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const storeDecisionForm = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: storeDecision.url(args, options),
         method: 'post',
     })
@@ -411,7 +411,7 @@ storeDecision.post = (args: { managementReview: string | number | { id: string |
  * @see app/Http/Controllers/ManagementReviewController.php:154
  * @route '/management-review/{managementReview}/decision'
  */
-        storeDecisionForm.post = (args: { managementReview: string | number | { id: string | number } } | [managementReview: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        storeDecisionForm.post = (args: { managementReview: number | { id: number } } | [managementReview: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: storeDecision.url(args, options),
             method: 'post',
         })
@@ -422,7 +422,7 @@ storeDecision.post = (args: { managementReview: string | number | { id: string |
  * @see app/Http/Controllers/ManagementReviewController.php:167
  * @route '/management-review-decision/{decision}'
  */
-export const updateDecision = (args: { decision: string | number | { id: string | number } } | [decision: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+export const updateDecision = (args: { decision: number | { id: number } } | [decision: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: updateDecision.url(args, options),
     method: 'put',
 })
@@ -437,7 +437,7 @@ updateDecision.definition = {
  * @see app/Http/Controllers/ManagementReviewController.php:167
  * @route '/management-review-decision/{decision}'
  */
-updateDecision.url = (args: { decision: string | number | { id: string | number } } | [decision: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+updateDecision.url = (args: { decision: number | { id: number } } | [decision: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { decision: args }
     }
@@ -470,7 +470,7 @@ updateDecision.url = (args: { decision: string | number | { id: string | number 
  * @see app/Http/Controllers/ManagementReviewController.php:167
  * @route '/management-review-decision/{decision}'
  */
-updateDecision.put = (args: { decision: string | number | { id: string | number } } | [decision: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+updateDecision.put = (args: { decision: number | { id: number } } | [decision: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: updateDecision.url(args, options),
     method: 'put',
 })
@@ -480,7 +480,7 @@ updateDecision.put = (args: { decision: string | number | { id: string | number 
  * @see app/Http/Controllers/ManagementReviewController.php:167
  * @route '/management-review-decision/{decision}'
  */
-    const updateDecisionForm = (args: { decision: string | number | { id: string | number } } | [decision: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const updateDecisionForm = (args: { decision: number | { id: number } } | [decision: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: updateDecision.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'PUT',
@@ -495,7 +495,7 @@ updateDecision.put = (args: { decision: string | number | { id: string | number 
  * @see app/Http/Controllers/ManagementReviewController.php:167
  * @route '/management-review-decision/{decision}'
  */
-        updateDecisionForm.put = (args: { decision: string | number | { id: string | number } } | [decision: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        updateDecisionForm.put = (args: { decision: number | { id: number } } | [decision: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: updateDecision.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PUT',
@@ -511,7 +511,7 @@ updateDecision.put = (args: { decision: string | number | { id: string | number 
  * @see app/Http/Controllers/ManagementReviewController.php:187
  * @route '/management-review-decision/{decision}'
  */
-export const destroyDecision = (args: { decision: string | number | { id: string | number } } | [decision: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const destroyDecision = (args: { decision: number | { id: number } } | [decision: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroyDecision.url(args, options),
     method: 'delete',
 })
@@ -526,7 +526,7 @@ destroyDecision.definition = {
  * @see app/Http/Controllers/ManagementReviewController.php:187
  * @route '/management-review-decision/{decision}'
  */
-destroyDecision.url = (args: { decision: string | number | { id: string | number } } | [decision: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+destroyDecision.url = (args: { decision: number | { id: number } } | [decision: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { decision: args }
     }
@@ -559,7 +559,7 @@ destroyDecision.url = (args: { decision: string | number | { id: string | number
  * @see app/Http/Controllers/ManagementReviewController.php:187
  * @route '/management-review-decision/{decision}'
  */
-destroyDecision.delete = (args: { decision: string | number | { id: string | number } } | [decision: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+destroyDecision.delete = (args: { decision: number | { id: number } } | [decision: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroyDecision.url(args, options),
     method: 'delete',
 })
@@ -569,7 +569,7 @@ destroyDecision.delete = (args: { decision: string | number | { id: string | num
  * @see app/Http/Controllers/ManagementReviewController.php:187
  * @route '/management-review-decision/{decision}'
  */
-    const destroyDecisionForm = (args: { decision: string | number | { id: string | number } } | [decision: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const destroyDecisionForm = (args: { decision: number | { id: number } } | [decision: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: destroyDecision.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'DELETE',
@@ -584,7 +584,7 @@ destroyDecision.delete = (args: { decision: string | number | { id: string | num
  * @see app/Http/Controllers/ManagementReviewController.php:187
  * @route '/management-review-decision/{decision}'
  */
-        destroyDecisionForm.delete = (args: { decision: string | number | { id: string | number } } | [decision: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        destroyDecisionForm.delete = (args: { decision: number | { id: number } } | [decision: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: destroyDecision.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'DELETE',
@@ -600,7 +600,7 @@ destroyDecision.delete = (args: { decision: string | number | { id: string | num
  * @see app/Http/Controllers/ManagementReviewController.php:197
  * @route '/management-review-decision/{decision}/capa'
  */
-export const decisionCapa = (args: { decision: string | number | { id: string | number } } | [decision: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const decisionCapa = (args: { decision: number | { id: number } } | [decision: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: decisionCapa.url(args, options),
     method: 'post',
 })
@@ -615,7 +615,7 @@ decisionCapa.definition = {
  * @see app/Http/Controllers/ManagementReviewController.php:197
  * @route '/management-review-decision/{decision}/capa'
  */
-decisionCapa.url = (args: { decision: string | number | { id: string | number } } | [decision: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+decisionCapa.url = (args: { decision: number | { id: number } } | [decision: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { decision: args }
     }
@@ -648,7 +648,7 @@ decisionCapa.url = (args: { decision: string | number | { id: string | number } 
  * @see app/Http/Controllers/ManagementReviewController.php:197
  * @route '/management-review-decision/{decision}/capa'
  */
-decisionCapa.post = (args: { decision: string | number | { id: string | number } } | [decision: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+decisionCapa.post = (args: { decision: number | { id: number } } | [decision: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: decisionCapa.url(args, options),
     method: 'post',
 })
@@ -658,7 +658,7 @@ decisionCapa.post = (args: { decision: string | number | { id: string | number }
  * @see app/Http/Controllers/ManagementReviewController.php:197
  * @route '/management-review-decision/{decision}/capa'
  */
-    const decisionCapaForm = (args: { decision: string | number | { id: string | number } } | [decision: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const decisionCapaForm = (args: { decision: number | { id: number } } | [decision: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: decisionCapa.url(args, options),
         method: 'post',
     })
@@ -668,7 +668,7 @@ decisionCapa.post = (args: { decision: string | number | { id: string | number }
  * @see app/Http/Controllers/ManagementReviewController.php:197
  * @route '/management-review-decision/{decision}/capa'
  */
-        decisionCapaForm.post = (args: { decision: string | number | { id: string | number } } | [decision: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        decisionCapaForm.post = (args: { decision: number | { id: number } } | [decision: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: decisionCapa.url(args, options),
             method: 'post',
         })
@@ -956,7 +956,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
  * @see app/Http/Controllers/ManagementReviewController.php:53
  * @route '/management-review/{management_review}'
  */
-export const show = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const show = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -971,7 +971,7 @@ show.definition = {
  * @see app/Http/Controllers/ManagementReviewController.php:53
  * @route '/management-review/{management_review}'
  */
-show.url = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+show.url = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { management_review: args }
     }
@@ -1004,7 +1004,7 @@ show.url = (args: { management_review: string | number | { id: string | number }
  * @see app/Http/Controllers/ManagementReviewController.php:53
  * @route '/management-review/{management_review}'
  */
-show.get = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+show.get = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -1013,7 +1013,7 @@ show.get = (args: { management_review: string | number | { id: string | number }
  * @see app/Http/Controllers/ManagementReviewController.php:53
  * @route '/management-review/{management_review}'
  */
-show.head = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+show.head = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: show.url(args, options),
     method: 'head',
 })
@@ -1023,7 +1023,7 @@ show.head = (args: { management_review: string | number | { id: string | number 
  * @see app/Http/Controllers/ManagementReviewController.php:53
  * @route '/management-review/{management_review}'
  */
-    const showForm = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const showForm = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: show.url(args, options),
         method: 'get',
     })
@@ -1033,7 +1033,7 @@ show.head = (args: { management_review: string | number | { id: string | number 
  * @see app/Http/Controllers/ManagementReviewController.php:53
  * @route '/management-review/{management_review}'
  */
-        showForm.get = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        showForm.get = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: show.url(args, options),
             method: 'get',
         })
@@ -1042,7 +1042,7 @@ show.head = (args: { management_review: string | number | { id: string | number 
  * @see app/Http/Controllers/ManagementReviewController.php:53
  * @route '/management-review/{management_review}'
  */
-        showForm.head = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        showForm.head = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: show.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -1058,7 +1058,7 @@ show.head = (args: { management_review: string | number | { id: string | number 
  * @see app/Http/Controllers/ManagementReviewController.php:86
  * @route '/management-review/{management_review}/edit'
  */
-export const edit = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const edit = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(args, options),
     method: 'get',
 })
@@ -1073,7 +1073,7 @@ edit.definition = {
  * @see app/Http/Controllers/ManagementReviewController.php:86
  * @route '/management-review/{management_review}/edit'
  */
-edit.url = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+edit.url = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { management_review: args }
     }
@@ -1106,7 +1106,7 @@ edit.url = (args: { management_review: string | number | { id: string | number }
  * @see app/Http/Controllers/ManagementReviewController.php:86
  * @route '/management-review/{management_review}/edit'
  */
-edit.get = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+edit.get = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(args, options),
     method: 'get',
 })
@@ -1115,7 +1115,7 @@ edit.get = (args: { management_review: string | number | { id: string | number }
  * @see app/Http/Controllers/ManagementReviewController.php:86
  * @route '/management-review/{management_review}/edit'
  */
-edit.head = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+edit.head = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: edit.url(args, options),
     method: 'head',
 })
@@ -1125,7 +1125,7 @@ edit.head = (args: { management_review: string | number | { id: string | number 
  * @see app/Http/Controllers/ManagementReviewController.php:86
  * @route '/management-review/{management_review}/edit'
  */
-    const editForm = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const editForm = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: edit.url(args, options),
         method: 'get',
     })
@@ -1135,7 +1135,7 @@ edit.head = (args: { management_review: string | number | { id: string | number 
  * @see app/Http/Controllers/ManagementReviewController.php:86
  * @route '/management-review/{management_review}/edit'
  */
-        editForm.get = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        editForm.get = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: edit.url(args, options),
             method: 'get',
         })
@@ -1144,7 +1144,7 @@ edit.head = (args: { management_review: string | number | { id: string | number 
  * @see app/Http/Controllers/ManagementReviewController.php:86
  * @route '/management-review/{management_review}/edit'
  */
-        editForm.head = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        editForm.head = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: edit.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -1160,7 +1160,7 @@ edit.head = (args: { management_review: string | number | { id: string | number 
  * @see app/Http/Controllers/ManagementReviewController.php:91
  * @route '/management-review/{management_review}'
  */
-export const update = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+export const update = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
@@ -1175,7 +1175,7 @@ update.definition = {
  * @see app/Http/Controllers/ManagementReviewController.php:91
  * @route '/management-review/{management_review}'
  */
-update.url = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+update.url = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { management_review: args }
     }
@@ -1208,7 +1208,7 @@ update.url = (args: { management_review: string | number | { id: string | number
  * @see app/Http/Controllers/ManagementReviewController.php:91
  * @route '/management-review/{management_review}'
  */
-update.put = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+update.put = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
@@ -1217,7 +1217,7 @@ update.put = (args: { management_review: string | number | { id: string | number
  * @see app/Http/Controllers/ManagementReviewController.php:91
  * @route '/management-review/{management_review}'
  */
-update.patch = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+update.patch = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: update.url(args, options),
     method: 'patch',
 })
@@ -1227,7 +1227,7 @@ update.patch = (args: { management_review: string | number | { id: string | numb
  * @see app/Http/Controllers/ManagementReviewController.php:91
  * @route '/management-review/{management_review}'
  */
-    const updateForm = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const updateForm = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: update.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'PUT',
@@ -1242,7 +1242,7 @@ update.patch = (args: { management_review: string | number | { id: string | numb
  * @see app/Http/Controllers/ManagementReviewController.php:91
  * @route '/management-review/{management_review}'
  */
-        updateForm.put = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        updateForm.put = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: update.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PUT',
@@ -1256,7 +1256,7 @@ update.patch = (args: { management_review: string | number | { id: string | numb
  * @see app/Http/Controllers/ManagementReviewController.php:91
  * @route '/management-review/{management_review}'
  */
-        updateForm.patch = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        updateForm.patch = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: update.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PATCH',
@@ -1272,7 +1272,7 @@ update.patch = (args: { management_review: string | number | { id: string | numb
  * @see app/Http/Controllers/ManagementReviewController.php:107
  * @route '/management-review/{management_review}'
  */
-export const destroy = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const destroy = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -1287,7 +1287,7 @@ destroy.definition = {
  * @see app/Http/Controllers/ManagementReviewController.php:107
  * @route '/management-review/{management_review}'
  */
-destroy.url = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+destroy.url = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { management_review: args }
     }
@@ -1320,7 +1320,7 @@ destroy.url = (args: { management_review: string | number | { id: string | numbe
  * @see app/Http/Controllers/ManagementReviewController.php:107
  * @route '/management-review/{management_review}'
  */
-destroy.delete = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+destroy.delete = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -1330,7 +1330,7 @@ destroy.delete = (args: { management_review: string | number | { id: string | nu
  * @see app/Http/Controllers/ManagementReviewController.php:107
  * @route '/management-review/{management_review}'
  */
-    const destroyForm = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const destroyForm = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: destroy.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'DELETE',
@@ -1345,7 +1345,7 @@ destroy.delete = (args: { management_review: string | number | { id: string | nu
  * @see app/Http/Controllers/ManagementReviewController.php:107
  * @route '/management-review/{management_review}'
  */
-        destroyForm.delete = (args: { management_review: string | number | { id: string | number } } | [management_review: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        destroyForm.delete = (args: { management_review: number | { id: number } } | [management_review: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: destroy.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'DELETE',

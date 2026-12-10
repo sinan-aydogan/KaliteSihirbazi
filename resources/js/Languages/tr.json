@@ -96,7 +96,8 @@
         "registerDescription": "Yeni bir hesap oluşturmak için bilgilerinizi girin.",
         "rememberMe": "Beni Hatırla",
         "resetPassword": "Şifreni Sıfırla",
-        "confirmPassword": "Şifreyi Onayla"
+        "confirmPassword": "Şifreyi Onayla",
+        "emailOrUsername": "E-posta veya kullanıcı adı"
     },
     "department": {
         "create": {

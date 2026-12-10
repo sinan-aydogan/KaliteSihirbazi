@@ -1,5 +1,6 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../wayfinder'
 import confirmD7e05f from './confirm'
+import change8775ba from './change'
 /**
 * @see \Laravel\Fortify\Http\Controllers\PasswordResetLinkController::request
  * @see vendor/laravel/fortify/src/Http/Controllers/PasswordResetLinkController.php:22
@@ -441,6 +442,84 @@ confirmation.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
     
     confirmation.form = confirmationForm
+/**
+* @see \App\Http\Controllers\Auth\ChangeTemporaryPasswordController::change
+ * @see app/Http/Controllers/Auth/ChangeTemporaryPasswordController.php:20
+ * @route '/user/change-password'
+ */
+export const change = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: change.url(options),
+    method: 'get',
+})
+
+change.definition = {
+    methods: ["get","head"],
+    url: '/user/change-password',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\Auth\ChangeTemporaryPasswordController::change
+ * @see app/Http/Controllers/Auth/ChangeTemporaryPasswordController.php:20
+ * @route '/user/change-password'
+ */
+change.url = (options?: RouteQueryOptions) => {
+    return change.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Auth\ChangeTemporaryPasswordController::change
+ * @see app/Http/Controllers/Auth/ChangeTemporaryPasswordController.php:20
+ * @route '/user/change-password'
+ */
+change.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: change.url(options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\Auth\ChangeTemporaryPasswordController::change
+ * @see app/Http/Controllers/Auth/ChangeTemporaryPasswordController.php:20
+ * @route '/user/change-password'
+ */
+change.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: change.url(options),
+    method: 'head',
+})
+
+    /**
+* @see \App\Http\Controllers\Auth\ChangeTemporaryPasswordController::change
+ * @see app/Http/Controllers/Auth/ChangeTemporaryPasswordController.php:20
+ * @route '/user/change-password'
+ */
+    const changeForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: change.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \App\Http\Controllers\Auth\ChangeTemporaryPasswordController::change
+ * @see app/Http/Controllers/Auth/ChangeTemporaryPasswordController.php:20
+ * @route '/user/change-password'
+ */
+        changeForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: change.url(options),
+            method: 'get',
+        })
+            /**
+* @see \App\Http\Controllers\Auth\ChangeTemporaryPasswordController::change
+ * @see app/Http/Controllers/Auth/ChangeTemporaryPasswordController.php:20
+ * @route '/user/change-password'
+ */
+        changeForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: change.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    change.form = changeForm
 const password = {
     request: Object.assign(request, request),
 reset: Object.assign(reset, reset),
@@ -448,6 +527,7 @@ email: Object.assign(email, email),
 update: Object.assign(update, update),
 confirm: Object.assign(confirm, confirmD7e05f),
 confirmation: Object.assign(confirmation, confirmation),
+change: Object.assign(change, change8775ba),
 }
 
 export default password

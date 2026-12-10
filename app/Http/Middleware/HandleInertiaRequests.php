@@ -157,6 +157,8 @@ class HandleInertiaRequests extends Middleware
 
                     return $message;
                 },
+                // Sign-in details of newly opened accounts / reset passwords, shown once
+                'accountCredentials' => fn () => $request->session()->get('accountCredentials'),
             ],
         ]);
     }

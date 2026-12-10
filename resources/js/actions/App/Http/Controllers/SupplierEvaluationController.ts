@@ -137,7 +137,7 @@ storeCriterion.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => 
  * @see app/Http/Controllers/SupplierEvaluationController.php:97
  * @route '/supplier/evaluation-criteria/{criterion}'
  */
-export const updateCriterion = (args: { criterion: string | number | { id: string | number } } | [criterion: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+export const updateCriterion = (args: { criterion: number | { id: number } } | [criterion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: updateCriterion.url(args, options),
     method: 'put',
 })
@@ -152,7 +152,7 @@ updateCriterion.definition = {
  * @see app/Http/Controllers/SupplierEvaluationController.php:97
  * @route '/supplier/evaluation-criteria/{criterion}'
  */
-updateCriterion.url = (args: { criterion: string | number | { id: string | number } } | [criterion: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+updateCriterion.url = (args: { criterion: number | { id: number } } | [criterion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { criterion: args }
     }
@@ -185,7 +185,7 @@ updateCriterion.url = (args: { criterion: string | number | { id: string | numbe
  * @see app/Http/Controllers/SupplierEvaluationController.php:97
  * @route '/supplier/evaluation-criteria/{criterion}'
  */
-updateCriterion.put = (args: { criterion: string | number | { id: string | number } } | [criterion: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+updateCriterion.put = (args: { criterion: number | { id: number } } | [criterion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: updateCriterion.url(args, options),
     method: 'put',
 })
@@ -195,7 +195,7 @@ updateCriterion.put = (args: { criterion: string | number | { id: string | numbe
  * @see app/Http/Controllers/SupplierEvaluationController.php:97
  * @route '/supplier/evaluation-criteria/{criterion}'
  */
-    const updateCriterionForm = (args: { criterion: string | number | { id: string | number } } | [criterion: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const updateCriterionForm = (args: { criterion: number | { id: number } } | [criterion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: updateCriterion.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'PUT',
@@ -210,7 +210,7 @@ updateCriterion.put = (args: { criterion: string | number | { id: string | numbe
  * @see app/Http/Controllers/SupplierEvaluationController.php:97
  * @route '/supplier/evaluation-criteria/{criterion}'
  */
-        updateCriterionForm.put = (args: { criterion: string | number | { id: string | number } } | [criterion: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        updateCriterionForm.put = (args: { criterion: number | { id: number } } | [criterion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: updateCriterion.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PUT',
@@ -226,7 +226,7 @@ updateCriterion.put = (args: { criterion: string | number | { id: string | numbe
  * @see app/Http/Controllers/SupplierEvaluationController.php:104
  * @route '/supplier/evaluation-criteria/{criterion}'
  */
-export const destroyCriterion = (args: { criterion: string | number | { id: string | number } } | [criterion: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const destroyCriterion = (args: { criterion: number | { id: number } } | [criterion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroyCriterion.url(args, options),
     method: 'delete',
 })
@@ -241,7 +241,7 @@ destroyCriterion.definition = {
  * @see app/Http/Controllers/SupplierEvaluationController.php:104
  * @route '/supplier/evaluation-criteria/{criterion}'
  */
-destroyCriterion.url = (args: { criterion: string | number | { id: string | number } } | [criterion: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+destroyCriterion.url = (args: { criterion: number | { id: number } } | [criterion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { criterion: args }
     }
@@ -274,7 +274,7 @@ destroyCriterion.url = (args: { criterion: string | number | { id: string | numb
  * @see app/Http/Controllers/SupplierEvaluationController.php:104
  * @route '/supplier/evaluation-criteria/{criterion}'
  */
-destroyCriterion.delete = (args: { criterion: string | number | { id: string | number } } | [criterion: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+destroyCriterion.delete = (args: { criterion: number | { id: number } } | [criterion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroyCriterion.url(args, options),
     method: 'delete',
 })
@@ -284,7 +284,7 @@ destroyCriterion.delete = (args: { criterion: string | number | { id: string | n
  * @see app/Http/Controllers/SupplierEvaluationController.php:104
  * @route '/supplier/evaluation-criteria/{criterion}'
  */
-    const destroyCriterionForm = (args: { criterion: string | number | { id: string | number } } | [criterion: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const destroyCriterionForm = (args: { criterion: number | { id: number } } | [criterion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: destroyCriterion.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'DELETE',
@@ -299,7 +299,7 @@ destroyCriterion.delete = (args: { criterion: string | number | { id: string | n
  * @see app/Http/Controllers/SupplierEvaluationController.php:104
  * @route '/supplier/evaluation-criteria/{criterion}'
  */
-        destroyCriterionForm.delete = (args: { criterion: string | number | { id: string | number } } | [criterion: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        destroyCriterionForm.delete = (args: { criterion: number | { id: number } } | [criterion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: destroyCriterion.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'DELETE',

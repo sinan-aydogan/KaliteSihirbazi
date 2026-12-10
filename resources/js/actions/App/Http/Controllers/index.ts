@@ -1,3 +1,5 @@
+import HumanResources from './HumanResources'
+import Auth from './Auth'
 import AccountController from './AccountController'
 import ApiTokenController from './ApiTokenController'
 import Setting from './Setting'
@@ -19,7 +21,6 @@ import Warehouse from './Warehouse'
 import BusinessManagement from './BusinessManagement'
 import VehicleController from './VehicleController'
 import SupplierController from './SupplierController'
-import HumanResources from './HumanResources'
 import Document from './Document'
 import MeasurementDeviceSettingController from './MeasurementDeviceSettingController'
 import MeasurementDevice from './MeasurementDevice'
@@ -64,7 +65,9 @@ import CustomerComplaintWorkflowController from './CustomerComplaintWorkflowCont
 import EquipmentAreaController from './EquipmentAreaController'
 import EquipmentOperatorAuthorizationController from './EquipmentOperatorAuthorizationController'
 const Controllers = {
-    AccountController: Object.assign(AccountController, AccountController),
+    HumanResources: Object.assign(HumanResources, HumanResources),
+Auth: Object.assign(Auth, Auth),
+AccountController: Object.assign(AccountController, AccountController),
 ApiTokenController: Object.assign(ApiTokenController, ApiTokenController),
 Setting: Object.assign(Setting, Setting),
 Tag: Object.assign(Tag, Tag),
@@ -85,7 +88,6 @@ Warehouse: Object.assign(Warehouse, Warehouse),
 BusinessManagement: Object.assign(BusinessManagement, BusinessManagement),
 VehicleController: Object.assign(VehicleController, VehicleController),
 SupplierController: Object.assign(SupplierController, SupplierController),
-HumanResources: Object.assign(HumanResources, HumanResources),
 Document: Object.assign(Document, Document),
 MeasurementDeviceSettingController: Object.assign(MeasurementDeviceSettingController, MeasurementDeviceSettingController),
 MeasurementDevice: Object.assign(MeasurementDevice, MeasurementDevice),

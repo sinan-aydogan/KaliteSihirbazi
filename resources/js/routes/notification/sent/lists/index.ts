@@ -59,7 +59,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
  * @see app/Http/Controllers/Notification/SentNotificationController.php:168
  * @route '/notifications/sent/lists/{list}'
  */
-export const destroy = (args: { list: string | number | { id: string | number } } | [list: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const destroy = (args: { list: number | { id: number } } | [list: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -74,7 +74,7 @@ destroy.definition = {
  * @see app/Http/Controllers/Notification/SentNotificationController.php:168
  * @route '/notifications/sent/lists/{list}'
  */
-destroy.url = (args: { list: string | number | { id: string | number } } | [list: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+destroy.url = (args: { list: number | { id: number } } | [list: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { list: args }
     }
@@ -107,7 +107,7 @@ destroy.url = (args: { list: string | number | { id: string | number } } | [list
  * @see app/Http/Controllers/Notification/SentNotificationController.php:168
  * @route '/notifications/sent/lists/{list}'
  */
-destroy.delete = (args: { list: string | number | { id: string | number } } | [list: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+destroy.delete = (args: { list: number | { id: number } } | [list: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -117,7 +117,7 @@ destroy.delete = (args: { list: string | number | { id: string | number } } | [l
  * @see app/Http/Controllers/Notification/SentNotificationController.php:168
  * @route '/notifications/sent/lists/{list}'
  */
-    const destroyForm = (args: { list: string | number | { id: string | number } } | [list: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const destroyForm = (args: { list: number | { id: number } } | [list: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: destroy.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'DELETE',
@@ -132,7 +132,7 @@ destroy.delete = (args: { list: string | number | { id: string | number } } | [l
  * @see app/Http/Controllers/Notification/SentNotificationController.php:168
  * @route '/notifications/sent/lists/{list}'
  */
-        destroyForm.delete = (args: { list: string | number | { id: string | number } } | [list: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        destroyForm.delete = (args: { list: number | { id: number } } | [list: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: destroy.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'DELETE',

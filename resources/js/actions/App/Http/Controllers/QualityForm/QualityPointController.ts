@@ -137,7 +137,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
  * @see app/Http/Controllers/QualityForm/QualityPointController.php:49
  * @route '/quality-point/{qualityPoint}/edit'
  */
-export const edit = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const edit = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(args, options),
     method: 'get',
 })
@@ -152,7 +152,7 @@ edit.definition = {
  * @see app/Http/Controllers/QualityForm/QualityPointController.php:49
  * @route '/quality-point/{qualityPoint}/edit'
  */
-edit.url = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+edit.url = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { qualityPoint: args }
     }
@@ -185,7 +185,7 @@ edit.url = (args: { qualityPoint: string | number | { id: string | number } } | 
  * @see app/Http/Controllers/QualityForm/QualityPointController.php:49
  * @route '/quality-point/{qualityPoint}/edit'
  */
-edit.get = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+edit.get = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(args, options),
     method: 'get',
 })
@@ -194,7 +194,7 @@ edit.get = (args: { qualityPoint: string | number | { id: string | number } } | 
  * @see app/Http/Controllers/QualityForm/QualityPointController.php:49
  * @route '/quality-point/{qualityPoint}/edit'
  */
-edit.head = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+edit.head = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: edit.url(args, options),
     method: 'head',
 })
@@ -204,7 +204,7 @@ edit.head = (args: { qualityPoint: string | number | { id: string | number } } |
  * @see app/Http/Controllers/QualityForm/QualityPointController.php:49
  * @route '/quality-point/{qualityPoint}/edit'
  */
-    const editForm = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const editForm = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: edit.url(args, options),
         method: 'get',
     })
@@ -214,7 +214,7 @@ edit.head = (args: { qualityPoint: string | number | { id: string | number } } |
  * @see app/Http/Controllers/QualityForm/QualityPointController.php:49
  * @route '/quality-point/{qualityPoint}/edit'
  */
-        editForm.get = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        editForm.get = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: edit.url(args, options),
             method: 'get',
         })
@@ -223,7 +223,7 @@ edit.head = (args: { qualityPoint: string | number | { id: string | number } } |
  * @see app/Http/Controllers/QualityForm/QualityPointController.php:49
  * @route '/quality-point/{qualityPoint}/edit'
  */
-        editForm.head = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        editForm.head = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: edit.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -239,7 +239,7 @@ edit.head = (args: { qualityPoint: string | number | { id: string | number } } |
  * @see app/Http/Controllers/QualityForm/QualityPointController.php:61
  * @route '/quality-point/{qualityPoint}'
  */
-export const update = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+export const update = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
@@ -254,7 +254,7 @@ update.definition = {
  * @see app/Http/Controllers/QualityForm/QualityPointController.php:61
  * @route '/quality-point/{qualityPoint}'
  */
-update.url = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+update.url = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { qualityPoint: args }
     }
@@ -287,7 +287,7 @@ update.url = (args: { qualityPoint: string | number | { id: string | number } } 
  * @see app/Http/Controllers/QualityForm/QualityPointController.php:61
  * @route '/quality-point/{qualityPoint}'
  */
-update.put = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+update.put = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
@@ -297,7 +297,7 @@ update.put = (args: { qualityPoint: string | number | { id: string | number } } 
  * @see app/Http/Controllers/QualityForm/QualityPointController.php:61
  * @route '/quality-point/{qualityPoint}'
  */
-    const updateForm = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const updateForm = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: update.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'PUT',
@@ -312,7 +312,7 @@ update.put = (args: { qualityPoint: string | number | { id: string | number } } 
  * @see app/Http/Controllers/QualityForm/QualityPointController.php:61
  * @route '/quality-point/{qualityPoint}'
  */
-        updateForm.put = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        updateForm.put = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: update.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PUT',
@@ -328,7 +328,7 @@ update.put = (args: { qualityPoint: string | number | { id: string | number } } 
  * @see app/Http/Controllers/QualityForm/QualityPointController.php:75
  * @route '/quality-point/{qualityPoint}'
  */
-export const destroy = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const destroy = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -343,7 +343,7 @@ destroy.definition = {
  * @see app/Http/Controllers/QualityForm/QualityPointController.php:75
  * @route '/quality-point/{qualityPoint}'
  */
-destroy.url = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+destroy.url = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { qualityPoint: args }
     }
@@ -376,7 +376,7 @@ destroy.url = (args: { qualityPoint: string | number | { id: string | number } }
  * @see app/Http/Controllers/QualityForm/QualityPointController.php:75
  * @route '/quality-point/{qualityPoint}'
  */
-destroy.delete = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+destroy.delete = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -386,7 +386,7 @@ destroy.delete = (args: { qualityPoint: string | number | { id: string | number 
  * @see app/Http/Controllers/QualityForm/QualityPointController.php:75
  * @route '/quality-point/{qualityPoint}'
  */
-    const destroyForm = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const destroyForm = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: destroy.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'DELETE',
@@ -401,7 +401,7 @@ destroy.delete = (args: { qualityPoint: string | number | { id: string | number 
  * @see app/Http/Controllers/QualityForm/QualityPointController.php:75
  * @route '/quality-point/{qualityPoint}'
  */
-        destroyForm.delete = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        destroyForm.delete = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: destroy.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'DELETE',

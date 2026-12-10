@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Support\RoleTemplates;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
@@ -27,5 +28,8 @@ class PermissionSeeder extends Seeder
 
         $sistemYoneticisi = Role::findOrCreate('Sistem Yöneticisi');
         $sistemYoneticisi->syncPermissions(Permission::all());
+
+        // Fill the ready-made roles now that every permission exists
+        RoleTemplates::install();
     }
 }

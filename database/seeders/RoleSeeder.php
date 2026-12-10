@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Support\RoleTemplates;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Role;
 
@@ -16,8 +17,9 @@ class RoleSeeder extends Seeder
      */
     public function run()
     {
-        foreach (['Sistem Yöneticisi', 'Kalite Yöneticisi'] as $role) {
-            Role::findOrCreate($role);
-        }
+        Role::findOrCreate('Sistem Yöneticisi');
+
+        // Ready-made roles (Çalışan, Birim Yöneticisi, İSG Uzmanı, ...)
+        RoleTemplates::install();
     }
 }

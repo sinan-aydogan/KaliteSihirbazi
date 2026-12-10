@@ -217,7 +217,7 @@ readAll.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
  * @see app/Http/Controllers/Notification/NotificationController.php:52
  * @route '/notifications/{recipient}'
  */
-export const show = (args: { recipient: string | number | { id: string | number } } | [recipient: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const show = (args: { recipient: number | { id: number } } | [recipient: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -232,7 +232,7 @@ show.definition = {
  * @see app/Http/Controllers/Notification/NotificationController.php:52
  * @route '/notifications/{recipient}'
  */
-show.url = (args: { recipient: string | number | { id: string | number } } | [recipient: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+show.url = (args: { recipient: number | { id: number } } | [recipient: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { recipient: args }
     }
@@ -265,7 +265,7 @@ show.url = (args: { recipient: string | number | { id: string | number } } | [re
  * @see app/Http/Controllers/Notification/NotificationController.php:52
  * @route '/notifications/{recipient}'
  */
-show.get = (args: { recipient: string | number | { id: string | number } } | [recipient: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+show.get = (args: { recipient: number | { id: number } } | [recipient: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -274,7 +274,7 @@ show.get = (args: { recipient: string | number | { id: string | number } } | [re
  * @see app/Http/Controllers/Notification/NotificationController.php:52
  * @route '/notifications/{recipient}'
  */
-show.head = (args: { recipient: string | number | { id: string | number } } | [recipient: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+show.head = (args: { recipient: number | { id: number } } | [recipient: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: show.url(args, options),
     method: 'head',
 })
@@ -284,7 +284,7 @@ show.head = (args: { recipient: string | number | { id: string | number } } | [r
  * @see app/Http/Controllers/Notification/NotificationController.php:52
  * @route '/notifications/{recipient}'
  */
-    const showForm = (args: { recipient: string | number | { id: string | number } } | [recipient: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const showForm = (args: { recipient: number | { id: number } } | [recipient: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: show.url(args, options),
         method: 'get',
     })
@@ -294,7 +294,7 @@ show.head = (args: { recipient: string | number | { id: string | number } } | [r
  * @see app/Http/Controllers/Notification/NotificationController.php:52
  * @route '/notifications/{recipient}'
  */
-        showForm.get = (args: { recipient: string | number | { id: string | number } } | [recipient: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        showForm.get = (args: { recipient: number | { id: number } } | [recipient: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: show.url(args, options),
             method: 'get',
         })
@@ -303,7 +303,7 @@ show.head = (args: { recipient: string | number | { id: string | number } } | [r
  * @see app/Http/Controllers/Notification/NotificationController.php:52
  * @route '/notifications/{recipient}'
  */
-        showForm.head = (args: { recipient: string | number | { id: string | number } } | [recipient: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        showForm.head = (args: { recipient: number | { id: number } } | [recipient: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: show.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -319,7 +319,7 @@ show.head = (args: { recipient: string | number | { id: string | number } } | [r
  * @see app/Http/Controllers/Notification/NotificationController.php:81
  * @route '/notifications/{recipient}/read'
  */
-export const read = (args: { recipient: string | number | { id: string | number } } | [recipient: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const read = (args: { recipient: number | { id: number } } | [recipient: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: read.url(args, options),
     method: 'post',
 })
@@ -334,7 +334,7 @@ read.definition = {
  * @see app/Http/Controllers/Notification/NotificationController.php:81
  * @route '/notifications/{recipient}/read'
  */
-read.url = (args: { recipient: string | number | { id: string | number } } | [recipient: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+read.url = (args: { recipient: number | { id: number } } | [recipient: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { recipient: args }
     }
@@ -367,7 +367,7 @@ read.url = (args: { recipient: string | number | { id: string | number } } | [re
  * @see app/Http/Controllers/Notification/NotificationController.php:81
  * @route '/notifications/{recipient}/read'
  */
-read.post = (args: { recipient: string | number | { id: string | number } } | [recipient: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+read.post = (args: { recipient: number | { id: number } } | [recipient: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: read.url(args, options),
     method: 'post',
 })
@@ -377,7 +377,7 @@ read.post = (args: { recipient: string | number | { id: string | number } } | [r
  * @see app/Http/Controllers/Notification/NotificationController.php:81
  * @route '/notifications/{recipient}/read'
  */
-    const readForm = (args: { recipient: string | number | { id: string | number } } | [recipient: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const readForm = (args: { recipient: number | { id: number } } | [recipient: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: read.url(args, options),
         method: 'post',
     })
@@ -387,7 +387,7 @@ read.post = (args: { recipient: string | number | { id: string | number } } | [r
  * @see app/Http/Controllers/Notification/NotificationController.php:81
  * @route '/notifications/{recipient}/read'
  */
-        readForm.post = (args: { recipient: string | number | { id: string | number } } | [recipient: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        readForm.post = (args: { recipient: number | { id: number } } | [recipient: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: read.url(args, options),
             method: 'post',
         })
@@ -398,7 +398,7 @@ read.post = (args: { recipient: string | number | { id: string | number } } | [r
  * @see app/Http/Controllers/Notification/NotificationController.php:98
  * @route '/notifications/{recipient}/acknowledge'
  */
-export const acknowledge = (args: { recipient: string | number | { id: string | number } } | [recipient: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const acknowledge = (args: { recipient: number | { id: number } } | [recipient: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: acknowledge.url(args, options),
     method: 'post',
 })
@@ -413,7 +413,7 @@ acknowledge.definition = {
  * @see app/Http/Controllers/Notification/NotificationController.php:98
  * @route '/notifications/{recipient}/acknowledge'
  */
-acknowledge.url = (args: { recipient: string | number | { id: string | number } } | [recipient: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+acknowledge.url = (args: { recipient: number | { id: number } } | [recipient: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { recipient: args }
     }
@@ -446,7 +446,7 @@ acknowledge.url = (args: { recipient: string | number | { id: string | number } 
  * @see app/Http/Controllers/Notification/NotificationController.php:98
  * @route '/notifications/{recipient}/acknowledge'
  */
-acknowledge.post = (args: { recipient: string | number | { id: string | number } } | [recipient: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+acknowledge.post = (args: { recipient: number | { id: number } } | [recipient: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: acknowledge.url(args, options),
     method: 'post',
 })
@@ -456,7 +456,7 @@ acknowledge.post = (args: { recipient: string | number | { id: string | number }
  * @see app/Http/Controllers/Notification/NotificationController.php:98
  * @route '/notifications/{recipient}/acknowledge'
  */
-    const acknowledgeForm = (args: { recipient: string | number | { id: string | number } } | [recipient: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const acknowledgeForm = (args: { recipient: number | { id: number } } | [recipient: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: acknowledge.url(args, options),
         method: 'post',
     })
@@ -466,7 +466,7 @@ acknowledge.post = (args: { recipient: string | number | { id: string | number }
  * @see app/Http/Controllers/Notification/NotificationController.php:98
  * @route '/notifications/{recipient}/acknowledge'
  */
-        acknowledgeForm.post = (args: { recipient: string | number | { id: string | number } } | [recipient: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        acknowledgeForm.post = (args: { recipient: number | { id: number } } | [recipient: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: acknowledge.url(args, options),
             method: 'post',
         })
@@ -477,7 +477,7 @@ acknowledge.post = (args: { recipient: string | number | { id: string | number }
  * @see app/Http/Controllers/Notification/NotificationController.php:108
  * @route '/notifications/{recipient}/respond'
  */
-export const respond = (args: { recipient: string | number | { id: string | number } } | [recipient: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const respond = (args: { recipient: number | { id: number } } | [recipient: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: respond.url(args, options),
     method: 'post',
 })
@@ -492,7 +492,7 @@ respond.definition = {
  * @see app/Http/Controllers/Notification/NotificationController.php:108
  * @route '/notifications/{recipient}/respond'
  */
-respond.url = (args: { recipient: string | number | { id: string | number } } | [recipient: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+respond.url = (args: { recipient: number | { id: number } } | [recipient: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { recipient: args }
     }
@@ -525,7 +525,7 @@ respond.url = (args: { recipient: string | number | { id: string | number } } | 
  * @see app/Http/Controllers/Notification/NotificationController.php:108
  * @route '/notifications/{recipient}/respond'
  */
-respond.post = (args: { recipient: string | number | { id: string | number } } | [recipient: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+respond.post = (args: { recipient: number | { id: number } } | [recipient: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: respond.url(args, options),
     method: 'post',
 })
@@ -535,7 +535,7 @@ respond.post = (args: { recipient: string | number | { id: string | number } } |
  * @see app/Http/Controllers/Notification/NotificationController.php:108
  * @route '/notifications/{recipient}/respond'
  */
-    const respondForm = (args: { recipient: string | number | { id: string | number } } | [recipient: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const respondForm = (args: { recipient: number | { id: number } } | [recipient: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: respond.url(args, options),
         method: 'post',
     })
@@ -545,7 +545,7 @@ respond.post = (args: { recipient: string | number | { id: string | number } } |
  * @see app/Http/Controllers/Notification/NotificationController.php:108
  * @route '/notifications/{recipient}/respond'
  */
-        respondForm.post = (args: { recipient: string | number | { id: string | number } } | [recipient: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        respondForm.post = (args: { recipient: number | { id: number } } | [recipient: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: respond.url(args, options),
             method: 'post',
         })

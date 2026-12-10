@@ -50,6 +50,11 @@ const tabs = [
     id: 'education',
     label: t('term.education'),
     route: 'employee-education.index',
+  },
+  {
+    id: 'account',
+    label: 'Kullanıcı Hesabı',
+    route: 'employee-account.index',
   }
 ]
 

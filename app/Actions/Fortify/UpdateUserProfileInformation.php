@@ -20,7 +20,8 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
     {
         Validator::make($input, [
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
+            // Accounts that sign in with a username may have no e-mail
+            'email' => [$user->username ? 'nullable' : 'required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
             'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ])->validateWithBag('updateProfileInformation');
 
@@ -30,13 +31,13 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
                 ->toMediaCollection(User::AVATAR_COLLECTION);
         }
 
-        if ($input['email'] !== $user->email &&
+        if (($input['email'] ?? null) !== $user->email &&
             $user instanceof MustVerifyEmail) {
             $this->updateVerifiedUser($user, $input);
         } else {
             $user->forceFill([
                 'name' => $input['name'],
-                'email' => $input['email'],
+                'email' => $input['email'] ?? null,
             ])->save();
         }
     }

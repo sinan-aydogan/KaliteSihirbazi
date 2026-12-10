@@ -45,8 +45,12 @@ class User extends Authenticatable implements HasMedia
      */
     protected $fillable = [
         'name',
+        'username',
         'email',
         'password',
+        'is_active',
+        'must_change_password',
+        'last_login_at',
     ];
 
     /**
@@ -68,6 +72,15 @@ class User extends Authenticatable implements HasMedia
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'is_active' => 'boolean',
+        'must_change_password' => 'boolean',
+        'last_login_at' => 'datetime',
+    ];
+
+    /** Defaults for new accounts, matching the column defaults. */
+    protected $attributes = [
+        'is_active' => true,
+        'must_change_password' => false,
     ];
 
     protected $appends = [

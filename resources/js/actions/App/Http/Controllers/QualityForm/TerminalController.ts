@@ -82,7 +82,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
  * @see app/Http/Controllers/QualityForm/TerminalController.php:47
  * @route '/terminal/{qualityPoint}'
  */
-export const point = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const point = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: point.url(args, options),
     method: 'get',
 })
@@ -97,7 +97,7 @@ point.definition = {
  * @see app/Http/Controllers/QualityForm/TerminalController.php:47
  * @route '/terminal/{qualityPoint}'
  */
-point.url = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+point.url = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { qualityPoint: args }
     }
@@ -130,7 +130,7 @@ point.url = (args: { qualityPoint: string | number | { id: string | number } } |
  * @see app/Http/Controllers/QualityForm/TerminalController.php:47
  * @route '/terminal/{qualityPoint}'
  */
-point.get = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+point.get = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: point.url(args, options),
     method: 'get',
 })
@@ -139,7 +139,7 @@ point.get = (args: { qualityPoint: string | number | { id: string | number } } |
  * @see app/Http/Controllers/QualityForm/TerminalController.php:47
  * @route '/terminal/{qualityPoint}'
  */
-point.head = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+point.head = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: point.url(args, options),
     method: 'head',
 })
@@ -149,7 +149,7 @@ point.head = (args: { qualityPoint: string | number | { id: string | number } } 
  * @see app/Http/Controllers/QualityForm/TerminalController.php:47
  * @route '/terminal/{qualityPoint}'
  */
-    const pointForm = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const pointForm = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: point.url(args, options),
         method: 'get',
     })
@@ -159,7 +159,7 @@ point.head = (args: { qualityPoint: string | number | { id: string | number } } 
  * @see app/Http/Controllers/QualityForm/TerminalController.php:47
  * @route '/terminal/{qualityPoint}'
  */
-        pointForm.get = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        pointForm.get = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: point.url(args, options),
             method: 'get',
         })
@@ -168,7 +168,7 @@ point.head = (args: { qualityPoint: string | number | { id: string | number } } 
  * @see app/Http/Controllers/QualityForm/TerminalController.php:47
  * @route '/terminal/{qualityPoint}'
  */
-        pointForm.head = (args: { qualityPoint: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        pointForm.head = (args: { qualityPoint: number | { id: number } } | [qualityPoint: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: point.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -184,7 +184,7 @@ point.head = (args: { qualityPoint: string | number | { id: string | number } } 
  * @see app/Http/Controllers/QualityForm/TerminalController.php:77
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
-export const form = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const form = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: form.url(args, options),
     method: 'get',
 })
@@ -199,7 +199,7 @@ form.definition = {
  * @see app/Http/Controllers/QualityForm/TerminalController.php:77
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
-form.url = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } ], options?: RouteQueryOptions) => {
+form.url = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions) => {
     if (Array.isArray(args)) {
         args = {
                     qualityPoint: args[0],
@@ -229,7 +229,7 @@ form.url = (args: { qualityPoint: string | number | { id: string | number }, qua
  * @see app/Http/Controllers/QualityForm/TerminalController.php:77
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
-form.get = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+form.get = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: form.url(args, options),
     method: 'get',
 })
@@ -238,7 +238,7 @@ form.get = (args: { qualityPoint: string | number | { id: string | number }, qua
  * @see app/Http/Controllers/QualityForm/TerminalController.php:77
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
-form.head = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+form.head = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: form.url(args, options),
     method: 'head',
 })
@@ -248,7 +248,7 @@ form.head = (args: { qualityPoint: string | number | { id: string | number }, qu
  * @see app/Http/Controllers/QualityForm/TerminalController.php:77
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
-    const formForm = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const formForm = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: form.url(args, options),
         method: 'get',
     })
@@ -258,7 +258,7 @@ form.head = (args: { qualityPoint: string | number | { id: string | number }, qu
  * @see app/Http/Controllers/QualityForm/TerminalController.php:77
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
-        formForm.get = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        formForm.get = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: form.url(args, options),
             method: 'get',
         })
@@ -267,7 +267,7 @@ form.head = (args: { qualityPoint: string | number | { id: string | number }, qu
  * @see app/Http/Controllers/QualityForm/TerminalController.php:77
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
-        formForm.head = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        formForm.head = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: form.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -283,7 +283,7 @@ form.head = (args: { qualityPoint: string | number | { id: string | number }, qu
  * @see app/Http/Controllers/QualityForm/TerminalController.php:108
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
-export const store = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const store = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: store.url(args, options),
     method: 'post',
 })
@@ -298,7 +298,7 @@ store.definition = {
  * @see app/Http/Controllers/QualityForm/TerminalController.php:108
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
-store.url = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } ], options?: RouteQueryOptions) => {
+store.url = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions) => {
     if (Array.isArray(args)) {
         args = {
                     qualityPoint: args[0],
@@ -328,7 +328,7 @@ store.url = (args: { qualityPoint: string | number | { id: string | number }, qu
  * @see app/Http/Controllers/QualityForm/TerminalController.php:108
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
-store.post = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+store.post = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: store.url(args, options),
     method: 'post',
 })
@@ -338,7 +338,7 @@ store.post = (args: { qualityPoint: string | number | { id: string | number }, q
  * @see app/Http/Controllers/QualityForm/TerminalController.php:108
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
-    const storeForm = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const storeForm = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: store.url(args, options),
         method: 'post',
     })
@@ -348,7 +348,7 @@ store.post = (args: { qualityPoint: string | number | { id: string | number }, q
  * @see app/Http/Controllers/QualityForm/TerminalController.php:108
  * @route '/terminal/{qualityPoint}/{qualityForm}'
  */
-        storeForm.post = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        storeForm.post = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: store.url(args, options),
             method: 'post',
         })
@@ -359,7 +359,7 @@ store.post = (args: { qualityPoint: string | number | { id: string | number }, q
  * @see app/Http/Controllers/QualityForm/TerminalController.php:124
  * @route '/terminal/{qualityPoint}/{qualityForm}/history'
  */
-export const history = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const history = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: history.url(args, options),
     method: 'get',
 })
@@ -374,7 +374,7 @@ history.definition = {
  * @see app/Http/Controllers/QualityForm/TerminalController.php:124
  * @route '/terminal/{qualityPoint}/{qualityForm}/history'
  */
-history.url = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } ], options?: RouteQueryOptions) => {
+history.url = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions) => {
     if (Array.isArray(args)) {
         args = {
                     qualityPoint: args[0],
@@ -404,7 +404,7 @@ history.url = (args: { qualityPoint: string | number | { id: string | number }, 
  * @see app/Http/Controllers/QualityForm/TerminalController.php:124
  * @route '/terminal/{qualityPoint}/{qualityForm}/history'
  */
-history.get = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+history.get = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: history.url(args, options),
     method: 'get',
 })
@@ -413,7 +413,7 @@ history.get = (args: { qualityPoint: string | number | { id: string | number }, 
  * @see app/Http/Controllers/QualityForm/TerminalController.php:124
  * @route '/terminal/{qualityPoint}/{qualityForm}/history'
  */
-history.head = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+history.head = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: history.url(args, options),
     method: 'head',
 })
@@ -423,7 +423,7 @@ history.head = (args: { qualityPoint: string | number | { id: string | number },
  * @see app/Http/Controllers/QualityForm/TerminalController.php:124
  * @route '/terminal/{qualityPoint}/{qualityForm}/history'
  */
-    const historyForm = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const historyForm = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: history.url(args, options),
         method: 'get',
     })
@@ -433,7 +433,7 @@ history.head = (args: { qualityPoint: string | number | { id: string | number },
  * @see app/Http/Controllers/QualityForm/TerminalController.php:124
  * @route '/terminal/{qualityPoint}/{qualityForm}/history'
  */
-        historyForm.get = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        historyForm.get = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: history.url(args, options),
             method: 'get',
         })
@@ -442,7 +442,7 @@ history.head = (args: { qualityPoint: string | number | { id: string | number },
  * @see app/Http/Controllers/QualityForm/TerminalController.php:124
  * @route '/terminal/{qualityPoint}/{qualityForm}/history'
  */
-        historyForm.head = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        historyForm.head = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: history.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -458,7 +458,7 @@ history.head = (args: { qualityPoint: string | number | { id: string | number },
  * @see app/Http/Controllers/QualityForm/TerminalController.php:159
  * @route '/terminal/{qualityPoint}/{qualityForm}/procedure/{document}'
  */
-export const procedure = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number }, document: number | { id: number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number }, document: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const procedure = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: procedure.url(args, options),
     method: 'get',
 })
@@ -473,7 +473,7 @@ procedure.definition = {
  * @see app/Http/Controllers/QualityForm/TerminalController.php:159
  * @route '/terminal/{qualityPoint}/{qualityForm}/procedure/{document}'
  */
-procedure.url = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number }, document: number | { id: number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number }, document: number | { id: number } ], options?: RouteQueryOptions) => {
+procedure.url = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } ], options?: RouteQueryOptions) => {
     if (Array.isArray(args)) {
         args = {
                     qualityPoint: args[0],
@@ -508,7 +508,7 @@ procedure.url = (args: { qualityPoint: string | number | { id: string | number }
  * @see app/Http/Controllers/QualityForm/TerminalController.php:159
  * @route '/terminal/{qualityPoint}/{qualityForm}/procedure/{document}'
  */
-procedure.get = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number }, document: number | { id: number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number }, document: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+procedure.get = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: procedure.url(args, options),
     method: 'get',
 })
@@ -517,7 +517,7 @@ procedure.get = (args: { qualityPoint: string | number | { id: string | number }
  * @see app/Http/Controllers/QualityForm/TerminalController.php:159
  * @route '/terminal/{qualityPoint}/{qualityForm}/procedure/{document}'
  */
-procedure.head = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number }, document: number | { id: number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number }, document: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+procedure.head = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: procedure.url(args, options),
     method: 'head',
 })
@@ -527,7 +527,7 @@ procedure.head = (args: { qualityPoint: string | number | { id: string | number 
  * @see app/Http/Controllers/QualityForm/TerminalController.php:159
  * @route '/terminal/{qualityPoint}/{qualityForm}/procedure/{document}'
  */
-    const procedureForm = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number }, document: number | { id: number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number }, document: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const procedureForm = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: procedure.url(args, options),
         method: 'get',
     })
@@ -537,7 +537,7 @@ procedure.head = (args: { qualityPoint: string | number | { id: string | number 
  * @see app/Http/Controllers/QualityForm/TerminalController.php:159
  * @route '/terminal/{qualityPoint}/{qualityForm}/procedure/{document}'
  */
-        procedureForm.get = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number }, document: number | { id: number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number }, document: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        procedureForm.get = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: procedure.url(args, options),
             method: 'get',
         })
@@ -546,7 +546,7 @@ procedure.head = (args: { qualityPoint: string | number | { id: string | number 
  * @see app/Http/Controllers/QualityForm/TerminalController.php:159
  * @route '/terminal/{qualityPoint}/{qualityForm}/procedure/{document}'
  */
-        procedureForm.head = (args: { qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number }, document: number | { id: number } } | [qualityPoint: string | number | { id: string | number }, qualityForm: string | number | { id: string | number }, document: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        procedureForm.head = (args: { qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } } | [qualityPoint: number | { id: number }, qualityForm: number | { id: number }, document: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: procedure.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',

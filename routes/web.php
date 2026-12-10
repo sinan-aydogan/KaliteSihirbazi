@@ -15,6 +15,7 @@ use App\Http\Controllers\AuditScopeController;
 use App\Http\Controllers\AuditSettingController;
 use App\Http\Controllers\AuditTypeController;
 use App\Http\Controllers\AuditWorkflowController;
+use App\Http\Controllers\Auth\ChangeTemporaryPasswordController;
 use App\Http\Controllers\BusinessManagement\Vehicle\VehicleSettingController;
 use App\Http\Controllers\BusinessManagement\Vehicle\VehicleStatusController;
 use App\Http\Controllers\BusinessManagement\Vehicle\VehicleTypeController;
@@ -61,6 +62,7 @@ use App\Http\Controllers\HumanResources\Education\EducationPlanController;
 use App\Http\Controllers\HumanResources\Education\EducationSettingController;
 use App\Http\Controllers\HumanResources\Education\EducationTypeController;
 use App\Http\Controllers\HumanResources\Employee\DebtController;
+use App\Http\Controllers\HumanResources\Employee\EmployeeAccountController;
 use App\Http\Controllers\HumanResources\Employee\EmployeeController;
 use App\Http\Controllers\HumanResources\Employee\EmploymentInfo;
 use App\Http\Controllers\HumanResources\Employee\JobAssignmentController;
@@ -134,7 +136,14 @@ use Inertia\Inertia;
 Route::middleware([
     'auth',
     'verified',
+    'account.usable',
 ])->group(function () {
+    /* User account from the employee card */
+    Route::get('employee/{employee}/account', [EmployeeAccountController::class, 'index'])->name('employee-account.index')->middleware('module.permission:employee,view');
+    Route::post('employee/{employee}/account', [EmployeeAccountController::class, 'store'])->name('employee.account.store')->middleware('module.permission:user,create');
+    /* Temporary password must be replaced at first sign-in */
+    Route::get('/user/change-password', [ChangeTemporaryPasswordController::class, 'edit'])->name('password.change');
+    Route::put('/user/change-password', [ChangeTemporaryPasswordController::class, 'update'])->name('password.change.update');
     Route::get('/user/profile', [AccountController::class, 'show'])->name('profile.show');
     Route::delete('/user', [AccountController::class, 'destroy'])->name('current-user.destroy');
     Route::delete('/user/profile-photo', [AccountController::class, 'destroyPhoto'])->name('current-user-photo.destroy');
@@ -178,6 +187,9 @@ Route::middleware([
         Route::resource('role', RoleController::class)->only(['index', 'store', 'update', 'destroy'])->middleware('module.permission:role');
         Route::get('users', [UserManagementController::class, 'index'])->name('user-management.index')->middleware('module.permission:user,view');
         Route::put('users/{user}/roles', [UserManagementController::class, 'updateRoles'])->name('user-management.update-roles')->middleware('module.permission:user,update');
+        Route::put('users/{user}/active', [UserManagementController::class, 'updateActive'])->name('user-management.update-active')->middleware('module.permission:user,update');
+        Route::post('users/{user}/reset-password', [UserManagementController::class, 'resetPassword'])->name('user-management.reset-password')->middleware('module.permission:user,update');
+        Route::post('users/open-accounts', [UserManagementController::class, 'openAccounts'])->name('user-management.open-accounts')->middleware('module.permission:user,create');
         /* General audit trail: system-wide list, and one record's history (permission checked per record type) */
         Route::get('audit-trail', [AuditTrailController::class, 'index'])->name('audit-trail.index')->middleware('module.permission:audit-trail,view');
         Route::get('audit-trail/{model}/{id}', [AuditTrailController::class, 'show'])->name('audit-trail.show')->whereNumber('id');

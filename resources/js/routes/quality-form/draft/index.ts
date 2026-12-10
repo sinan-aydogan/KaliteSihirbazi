@@ -4,7 +4,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFo
  * @see app/Http/Controllers/QualityForm/QualityFormController.php:136
  * @route '/quality-form/{qualityForm}/draft'
  */
-export const open = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const open = (args: { qualityForm: number | { id: number } } | [qualityForm: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: open.url(args, options),
     method: 'post',
 })
@@ -19,7 +19,7 @@ open.definition = {
  * @see app/Http/Controllers/QualityForm/QualityFormController.php:136
  * @route '/quality-form/{qualityForm}/draft'
  */
-open.url = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+open.url = (args: { qualityForm: number | { id: number } } | [qualityForm: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { qualityForm: args }
     }
@@ -52,7 +52,7 @@ open.url = (args: { qualityForm: string | number | { id: string | number } } | [
  * @see app/Http/Controllers/QualityForm/QualityFormController.php:136
  * @route '/quality-form/{qualityForm}/draft'
  */
-open.post = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+open.post = (args: { qualityForm: number | { id: number } } | [qualityForm: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: open.url(args, options),
     method: 'post',
 })
@@ -62,7 +62,7 @@ open.post = (args: { qualityForm: string | number | { id: string | number } } | 
  * @see app/Http/Controllers/QualityForm/QualityFormController.php:136
  * @route '/quality-form/{qualityForm}/draft'
  */
-    const openForm = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const openForm = (args: { qualityForm: number | { id: number } } | [qualityForm: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: open.url(args, options),
         method: 'post',
     })
@@ -72,7 +72,7 @@ open.post = (args: { qualityForm: string | number | { id: string | number } } | 
  * @see app/Http/Controllers/QualityForm/QualityFormController.php:136
  * @route '/quality-form/{qualityForm}/draft'
  */
-        openForm.post = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        openForm.post = (args: { qualityForm: number | { id: number } } | [qualityForm: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: open.url(args, options),
             method: 'post',
         })
@@ -83,7 +83,7 @@ open.post = (args: { qualityForm: string | number | { id: string | number } } | 
  * @see app/Http/Controllers/QualityForm/QualityFormController.php:143
  * @route '/quality-form/{qualityForm}/draft'
  */
-export const save = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+export const save = (args: { qualityForm: number | { id: number } } | [qualityForm: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: save.url(args, options),
     method: 'put',
 })
@@ -98,7 +98,7 @@ save.definition = {
  * @see app/Http/Controllers/QualityForm/QualityFormController.php:143
  * @route '/quality-form/{qualityForm}/draft'
  */
-save.url = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+save.url = (args: { qualityForm: number | { id: number } } | [qualityForm: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { qualityForm: args }
     }
@@ -131,7 +131,7 @@ save.url = (args: { qualityForm: string | number | { id: string | number } } | [
  * @see app/Http/Controllers/QualityForm/QualityFormController.php:143
  * @route '/quality-form/{qualityForm}/draft'
  */
-save.put = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+save.put = (args: { qualityForm: number | { id: number } } | [qualityForm: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: save.url(args, options),
     method: 'put',
 })
@@ -141,7 +141,7 @@ save.put = (args: { qualityForm: string | number | { id: string | number } } | [
  * @see app/Http/Controllers/QualityForm/QualityFormController.php:143
  * @route '/quality-form/{qualityForm}/draft'
  */
-    const saveForm = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const saveForm = (args: { qualityForm: number | { id: number } } | [qualityForm: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: save.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'PUT',
@@ -156,7 +156,7 @@ save.put = (args: { qualityForm: string | number | { id: string | number } } | [
  * @see app/Http/Controllers/QualityForm/QualityFormController.php:143
  * @route '/quality-form/{qualityForm}/draft'
  */
-        saveForm.put = (args: { qualityForm: string | number | { id: string | number } } | [qualityForm: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        saveForm.put = (args: { qualityForm: number | { id: number } } | [qualityForm: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: save.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PUT',

@@ -11,6 +11,15 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 
+/**
+ * @property int $id
+ * @property string $code
+ * @property string|null $name
+ * @property string|null $status
+ * @property array<string, mixed>|null $contact_info
+ * @property-read User|null $account
+ * @property-read Department|null $department
+ */
 class Employee extends Model
 {
     use Auditable, HasFactory;
@@ -70,6 +79,8 @@ class Employee extends Model
 
     /**
      * Get the staff account.
+     *
+     * @return MorphOne<User, $this>
      */
     public function account(): MorphOne
     {
@@ -78,6 +89,8 @@ class Employee extends Model
 
     /**
      * Get the staff department.
+     *
+     * @return BelongsTo<Department, $this>
      */
     public function department(): BelongsTo
     {

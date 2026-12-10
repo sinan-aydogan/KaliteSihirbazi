@@ -97,7 +97,8 @@
         "registerDescription": "Fill in your details to register a new account.",
         "rememberMe": "Remember me",
         "resetPassword": "Reset Password",
-        "confirmPassword": "Confirm Password"
+        "confirmPassword": "Confirm Password",
+        "emailOrUsername": "E-mail or username"
     },
     "department": {
         "create": {

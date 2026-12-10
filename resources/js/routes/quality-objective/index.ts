@@ -4,7 +4,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFo
  * @see app/Http/Controllers/QualityObjectiveController.php:118
  * @route '/quality-objective/{qualityObjective}/measurement'
  */
-export const measure = (args: { qualityObjective: string | number | { id: string | number } } | [qualityObjective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const measure = (args: { qualityObjective: number | { id: number } } | [qualityObjective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: measure.url(args, options),
     method: 'post',
 })
@@ -19,7 +19,7 @@ measure.definition = {
  * @see app/Http/Controllers/QualityObjectiveController.php:118
  * @route '/quality-objective/{qualityObjective}/measurement'
  */
-measure.url = (args: { qualityObjective: string | number | { id: string | number } } | [qualityObjective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+measure.url = (args: { qualityObjective: number | { id: number } } | [qualityObjective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { qualityObjective: args }
     }
@@ -52,7 +52,7 @@ measure.url = (args: { qualityObjective: string | number | { id: string | number
  * @see app/Http/Controllers/QualityObjectiveController.php:118
  * @route '/quality-objective/{qualityObjective}/measurement'
  */
-measure.post = (args: { qualityObjective: string | number | { id: string | number } } | [qualityObjective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+measure.post = (args: { qualityObjective: number | { id: number } } | [qualityObjective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: measure.url(args, options),
     method: 'post',
 })
@@ -62,7 +62,7 @@ measure.post = (args: { qualityObjective: string | number | { id: string | numbe
  * @see app/Http/Controllers/QualityObjectiveController.php:118
  * @route '/quality-objective/{qualityObjective}/measurement'
  */
-    const measureForm = (args: { qualityObjective: string | number | { id: string | number } } | [qualityObjective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const measureForm = (args: { qualityObjective: number | { id: number } } | [qualityObjective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: measure.url(args, options),
         method: 'post',
     })
@@ -72,7 +72,7 @@ measure.post = (args: { qualityObjective: string | number | { id: string | numbe
  * @see app/Http/Controllers/QualityObjectiveController.php:118
  * @route '/quality-objective/{qualityObjective}/measurement'
  */
-        measureForm.post = (args: { qualityObjective: string | number | { id: string | number } } | [qualityObjective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        measureForm.post = (args: { qualityObjective: number | { id: number } } | [qualityObjective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: measure.url(args, options),
             method: 'post',
         })
@@ -83,7 +83,7 @@ measure.post = (args: { qualityObjective: string | number | { id: string | numbe
  * @see app/Http/Controllers/QualityObjectiveController.php:135
  * @route '/quality-objective/{qualityObjective}/refresh'
  */
-export const refresh = (args: { qualityObjective: string | number | { id: string | number } } | [qualityObjective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const refresh = (args: { qualityObjective: number | { id: number } } | [qualityObjective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: refresh.url(args, options),
     method: 'post',
 })
@@ -98,7 +98,7 @@ refresh.definition = {
  * @see app/Http/Controllers/QualityObjectiveController.php:135
  * @route '/quality-objective/{qualityObjective}/refresh'
  */
-refresh.url = (args: { qualityObjective: string | number | { id: string | number } } | [qualityObjective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+refresh.url = (args: { qualityObjective: number | { id: number } } | [qualityObjective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { qualityObjective: args }
     }
@@ -131,7 +131,7 @@ refresh.url = (args: { qualityObjective: string | number | { id: string | number
  * @see app/Http/Controllers/QualityObjectiveController.php:135
  * @route '/quality-objective/{qualityObjective}/refresh'
  */
-refresh.post = (args: { qualityObjective: string | number | { id: string | number } } | [qualityObjective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+refresh.post = (args: { qualityObjective: number | { id: number } } | [qualityObjective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: refresh.url(args, options),
     method: 'post',
 })
@@ -141,7 +141,7 @@ refresh.post = (args: { qualityObjective: string | number | { id: string | numbe
  * @see app/Http/Controllers/QualityObjectiveController.php:135
  * @route '/quality-objective/{qualityObjective}/refresh'
  */
-    const refreshForm = (args: { qualityObjective: string | number | { id: string | number } } | [qualityObjective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const refreshForm = (args: { qualityObjective: number | { id: number } } | [qualityObjective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: refresh.url(args, options),
         method: 'post',
     })
@@ -151,7 +151,7 @@ refresh.post = (args: { qualityObjective: string | number | { id: string | numbe
  * @see app/Http/Controllers/QualityObjectiveController.php:135
  * @route '/quality-objective/{qualityObjective}/refresh'
  */
-        refreshForm.post = (args: { qualityObjective: string | number | { id: string | number } } | [qualityObjective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        refreshForm.post = (args: { qualityObjective: number | { id: number } } | [qualityObjective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: refresh.url(args, options),
             method: 'post',
         })
@@ -162,7 +162,7 @@ refresh.post = (args: { qualityObjective: string | number | { id: string | numbe
  * @see app/Http/Controllers/QualityObjectiveController.php:142
  * @route '/quality-objective-measurement/{measurement}/capa'
  */
-export const capa = (args: { measurement: string | number | { id: string | number } } | [measurement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const capa = (args: { measurement: number | { id: number } } | [measurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: capa.url(args, options),
     method: 'post',
 })
@@ -177,7 +177,7 @@ capa.definition = {
  * @see app/Http/Controllers/QualityObjectiveController.php:142
  * @route '/quality-objective-measurement/{measurement}/capa'
  */
-capa.url = (args: { measurement: string | number | { id: string | number } } | [measurement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+capa.url = (args: { measurement: number | { id: number } } | [measurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { measurement: args }
     }
@@ -210,7 +210,7 @@ capa.url = (args: { measurement: string | number | { id: string | number } } | [
  * @see app/Http/Controllers/QualityObjectiveController.php:142
  * @route '/quality-objective-measurement/{measurement}/capa'
  */
-capa.post = (args: { measurement: string | number | { id: string | number } } | [measurement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+capa.post = (args: { measurement: number | { id: number } } | [measurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: capa.url(args, options),
     method: 'post',
 })
@@ -220,7 +220,7 @@ capa.post = (args: { measurement: string | number | { id: string | number } } | 
  * @see app/Http/Controllers/QualityObjectiveController.php:142
  * @route '/quality-objective-measurement/{measurement}/capa'
  */
-    const capaForm = (args: { measurement: string | number | { id: string | number } } | [measurement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const capaForm = (args: { measurement: number | { id: number } } | [measurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: capa.url(args, options),
         method: 'post',
     })
@@ -230,7 +230,7 @@ capa.post = (args: { measurement: string | number | { id: string | number } } | 
  * @see app/Http/Controllers/QualityObjectiveController.php:142
  * @route '/quality-objective-measurement/{measurement}/capa'
  */
-        capaForm.post = (args: { measurement: string | number | { id: string | number } } | [measurement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        capaForm.post = (args: { measurement: number | { id: number } } | [measurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: capa.url(args, options),
             method: 'post',
         })
@@ -507,7 +507,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
  * @see app/Http/Controllers/QualityObjectiveController.php:60
  * @route '/quality-objective/{quality_objective}'
  */
-export const show = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const show = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -522,7 +522,7 @@ show.definition = {
  * @see app/Http/Controllers/QualityObjectiveController.php:60
  * @route '/quality-objective/{quality_objective}'
  */
-show.url = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+show.url = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { quality_objective: args }
     }
@@ -555,7 +555,7 @@ show.url = (args: { quality_objective: string | number | { id: string | number }
  * @see app/Http/Controllers/QualityObjectiveController.php:60
  * @route '/quality-objective/{quality_objective}'
  */
-show.get = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+show.get = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -564,7 +564,7 @@ show.get = (args: { quality_objective: string | number | { id: string | number }
  * @see app/Http/Controllers/QualityObjectiveController.php:60
  * @route '/quality-objective/{quality_objective}'
  */
-show.head = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+show.head = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: show.url(args, options),
     method: 'head',
 })
@@ -574,7 +574,7 @@ show.head = (args: { quality_objective: string | number | { id: string | number 
  * @see app/Http/Controllers/QualityObjectiveController.php:60
  * @route '/quality-objective/{quality_objective}'
  */
-    const showForm = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const showForm = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: show.url(args, options),
         method: 'get',
     })
@@ -584,7 +584,7 @@ show.head = (args: { quality_objective: string | number | { id: string | number 
  * @see app/Http/Controllers/QualityObjectiveController.php:60
  * @route '/quality-objective/{quality_objective}'
  */
-        showForm.get = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        showForm.get = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: show.url(args, options),
             method: 'get',
         })
@@ -593,7 +593,7 @@ show.head = (args: { quality_objective: string | number | { id: string | number 
  * @see app/Http/Controllers/QualityObjectiveController.php:60
  * @route '/quality-objective/{quality_objective}'
  */
-        showForm.head = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        showForm.head = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: show.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -609,7 +609,7 @@ show.head = (args: { quality_objective: string | number | { id: string | number 
  * @see app/Http/Controllers/QualityObjectiveController.php:90
  * @route '/quality-objective/{quality_objective}/edit'
  */
-export const edit = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const edit = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(args, options),
     method: 'get',
 })
@@ -624,7 +624,7 @@ edit.definition = {
  * @see app/Http/Controllers/QualityObjectiveController.php:90
  * @route '/quality-objective/{quality_objective}/edit'
  */
-edit.url = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+edit.url = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { quality_objective: args }
     }
@@ -657,7 +657,7 @@ edit.url = (args: { quality_objective: string | number | { id: string | number }
  * @see app/Http/Controllers/QualityObjectiveController.php:90
  * @route '/quality-objective/{quality_objective}/edit'
  */
-edit.get = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+edit.get = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(args, options),
     method: 'get',
 })
@@ -666,7 +666,7 @@ edit.get = (args: { quality_objective: string | number | { id: string | number }
  * @see app/Http/Controllers/QualityObjectiveController.php:90
  * @route '/quality-objective/{quality_objective}/edit'
  */
-edit.head = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+edit.head = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: edit.url(args, options),
     method: 'head',
 })
@@ -676,7 +676,7 @@ edit.head = (args: { quality_objective: string | number | { id: string | number 
  * @see app/Http/Controllers/QualityObjectiveController.php:90
  * @route '/quality-objective/{quality_objective}/edit'
  */
-    const editForm = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const editForm = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: edit.url(args, options),
         method: 'get',
     })
@@ -686,7 +686,7 @@ edit.head = (args: { quality_objective: string | number | { id: string | number 
  * @see app/Http/Controllers/QualityObjectiveController.php:90
  * @route '/quality-objective/{quality_objective}/edit'
  */
-        editForm.get = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        editForm.get = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: edit.url(args, options),
             method: 'get',
         })
@@ -695,7 +695,7 @@ edit.head = (args: { quality_objective: string | number | { id: string | number 
  * @see app/Http/Controllers/QualityObjectiveController.php:90
  * @route '/quality-objective/{quality_objective}/edit'
  */
-        editForm.head = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        editForm.head = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: edit.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -711,7 +711,7 @@ edit.head = (args: { quality_objective: string | number | { id: string | number 
  * @see app/Http/Controllers/QualityObjectiveController.php:95
  * @route '/quality-objective/{quality_objective}'
  */
-export const update = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+export const update = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
@@ -726,7 +726,7 @@ update.definition = {
  * @see app/Http/Controllers/QualityObjectiveController.php:95
  * @route '/quality-objective/{quality_objective}'
  */
-update.url = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+update.url = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { quality_objective: args }
     }
@@ -759,7 +759,7 @@ update.url = (args: { quality_objective: string | number | { id: string | number
  * @see app/Http/Controllers/QualityObjectiveController.php:95
  * @route '/quality-objective/{quality_objective}'
  */
-update.put = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+update.put = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
@@ -768,7 +768,7 @@ update.put = (args: { quality_objective: string | number | { id: string | number
  * @see app/Http/Controllers/QualityObjectiveController.php:95
  * @route '/quality-objective/{quality_objective}'
  */
-update.patch = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+update.patch = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: update.url(args, options),
     method: 'patch',
 })
@@ -778,7 +778,7 @@ update.patch = (args: { quality_objective: string | number | { id: string | numb
  * @see app/Http/Controllers/QualityObjectiveController.php:95
  * @route '/quality-objective/{quality_objective}'
  */
-    const updateForm = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const updateForm = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: update.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'PUT',
@@ -793,7 +793,7 @@ update.patch = (args: { quality_objective: string | number | { id: string | numb
  * @see app/Http/Controllers/QualityObjectiveController.php:95
  * @route '/quality-objective/{quality_objective}'
  */
-        updateForm.put = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        updateForm.put = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: update.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PUT',
@@ -807,7 +807,7 @@ update.patch = (args: { quality_objective: string | number | { id: string | numb
  * @see app/Http/Controllers/QualityObjectiveController.php:95
  * @route '/quality-objective/{quality_objective}'
  */
-        updateForm.patch = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        updateForm.patch = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: update.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PATCH',
@@ -823,7 +823,7 @@ update.patch = (args: { quality_objective: string | number | { id: string | numb
  * @see app/Http/Controllers/QualityObjectiveController.php:108
  * @route '/quality-objective/{quality_objective}'
  */
-export const destroy = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const destroy = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -838,7 +838,7 @@ destroy.definition = {
  * @see app/Http/Controllers/QualityObjectiveController.php:108
  * @route '/quality-objective/{quality_objective}'
  */
-destroy.url = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+destroy.url = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { quality_objective: args }
     }
@@ -871,7 +871,7 @@ destroy.url = (args: { quality_objective: string | number | { id: string | numbe
  * @see app/Http/Controllers/QualityObjectiveController.php:108
  * @route '/quality-objective/{quality_objective}'
  */
-destroy.delete = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+destroy.delete = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -881,7 +881,7 @@ destroy.delete = (args: { quality_objective: string | number | { id: string | nu
  * @see app/Http/Controllers/QualityObjectiveController.php:108
  * @route '/quality-objective/{quality_objective}'
  */
-    const destroyForm = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const destroyForm = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: destroy.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'DELETE',
@@ -896,7 +896,7 @@ destroy.delete = (args: { quality_objective: string | number | { id: string | nu
  * @see app/Http/Controllers/QualityObjectiveController.php:108
  * @route '/quality-objective/{quality_objective}'
  */
-        destroyForm.delete = (args: { quality_objective: string | number | { id: string | number } } | [quality_objective: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        destroyForm.delete = (args: { quality_objective: number | { id: number } } | [quality_objective: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: destroy.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'DELETE',
