@@ -325,8 +325,8 @@ Route::middleware([
     // Registered before the $mRoutes resource loop below: the customer-complaint resource's
     // `GET customer-complaint/{customerComplaint}` show route would otherwise match "analytics"
     // as the id parameter first (both are 2-segment GET routes), 404ing on model binding.
-    Route::get('customer-complaint/analytics', [CustomerComplaintAnalyticsController::class, 'index'])->name('customer-complaint-analytics.index');
-    Route::post('customer-complaint/analytics/preview', [CustomerComplaintAnalyticsController::class, 'preview'])->name('customer-complaint-analytics.preview');
+    Route::get('customer-complaint/analytics', [CustomerComplaintAnalyticsController::class, 'index'])->name('customer-complaint-analytics.index')->middleware('module.permission:customer-complaint-analytics,view');
+    Route::post('customer-complaint/analytics/preview', [CustomerComplaintAnalyticsController::class, 'preview'])->name('customer-complaint-analytics.preview')->middleware('module.permission:customer-complaint-analytics,view');
 
     // Supplier evaluation (ISO 9001 8.4). Registered before the resource loop so that
     // "supplier/evaluation-criteria" is not taken as a supplier id by `supplier/{supplier}`.

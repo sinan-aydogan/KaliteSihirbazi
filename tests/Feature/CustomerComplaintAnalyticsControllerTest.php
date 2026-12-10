@@ -178,3 +178,14 @@ test('the owner can delete their own report template', function () {
 
     expect(CustomerComplaintReportTemplate::find($template->id))->toBeNull();
 });
+
+test('complaint analytics needs its own permission', function () {
+    $this->seed(\Database\Seeders\PermissionSeeder::class);
+    config(['permission_modules.enforced' => true]);
+    $user = \App\Models\User::factory()->create();
+
+    $this->actingAs($user)->get(route('customer-complaint-analytics.index'))->assertForbidden();
+
+    $user->givePermissionTo('customer-complaint-analytics.view');
+    $this->get(route('customer-complaint-analytics.index'))->assertOk();
+});
