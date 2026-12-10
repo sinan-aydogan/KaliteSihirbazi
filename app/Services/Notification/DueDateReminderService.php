@@ -23,7 +23,9 @@ use App\Models\Risk;
 use App\Models\Setting;
 use App\Models\Supplier;
 use App\Models\User;
+use App\Registers\RegisterRepository;
 use App\Services\Quality\QualityObjectiveService;
+use App\Support\ModulePermission;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
@@ -54,6 +56,7 @@ class DueDateReminderService
             'supplier_evaluation' => $this->supplierEvaluations(),
             'quality_objective' => $this->objectiveMeasurements(),
             'management_review_decision' => $this->reviewDecisions(),
+            'registers' => $this->registerWork(),
         ];
     }
 
@@ -335,6 +338,51 @@ class DueDateReminderService
                 'action_url' => route('customer-complaint.show', $complaint->id, false),
             ]);
         }
+
+        return $sent;
+    }
+
+    /**
+     * Register modules (legal requirements, OHS, environment, maintenance,
+     * FMEA, ...): every dated item on a user's start page that is due within
+     * a week or overdue is also sent to that user, once per date and stage.
+     */
+    private function registerWork(): int
+    {
+        $sent = 0;
+        $registers = app(RegisterRepository::class)->all();
+        $limit = today()->addDays(7);
+
+        User::where('is_active', true)->chunkById(200, function ($users) use ($registers, $limit, &$sent) {
+            foreach ($users as $user) {
+                foreach ($registers as $register) {
+                    if (! ModulePermission::allows($user, $register->module(), 'view')) {
+                        continue;
+                    }
+                    foreach ($register->myWork($user) as $work) {
+                        if (empty($work['due'])) {
+                            continue;
+                        }
+                        $due = Carbon::parse($work['due'])->startOfDay();
+                        if ($due->gt($limit)) {
+                            continue;
+                        }
+                        $overdue = $due->lt(today());
+                        $key = sprintf('due:register:%s:%s:%s:%s:%s', $register->key(), $work['code'] ?? md5((string) $work['url']), $due->toDateString(), $overdue ? 'overdue' : 'upcoming', $user->id);
+                        $message = $this->notifications->send([
+                            'title' => ($overdue ? 'Süresi geçti: ' : 'Yaklaşan iş: ').$work['reason'],
+                            'body' => trim(($work['code'] ? $work['code'].' ' : '').$work['title']).' — '.$due->format('d.m.Y'),
+                            'action_url' => $work['url'],
+                            'category' => NotificationCategory::DueDate,
+                            'priority' => $overdue ? NotificationPriority::High : NotificationPriority::Normal,
+                            'dedupe_key' => $key,
+                            'channels' => [NotificationChannel::Database, NotificationChannel::Mail],
+                        ], collect([$user]));
+                        $sent += $message ? 1 : 0;
+                    }
+                }
+            }
+        });
 
         return $sent;
     }

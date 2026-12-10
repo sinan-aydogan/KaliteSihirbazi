@@ -4,10 +4,13 @@ use App\Enums\Notification\NotificationCategory;
 use App\Enums\Notification\NotificationPriority;
 use App\Models\Capa;
 use App\Models\HumanResources\Employee\Employee;
+use App\Models\Machine;
+use App\Models\Maintenance\MaintenancePlan;
 use App\Models\MeasurementDevice\Calibration\MeasurementDeviceCalibrationTask;
 use App\Models\MeasurementDevice\MeasurementDevice;
 use App\Models\Notification\NotificationMessage;
 use App\Models\User;
+use Database\Seeders\PermissionSeeder;
 use Illuminate\Support\Facades\Notification;
 
 beforeEach(fn () => Notification::fake());
@@ -78,4 +81,24 @@ test('an upcoming calibration notifies the calibration supervisor through their 
     $message = NotificationMessage::sole();
     expect($message->title)->toContain('MD-010')
         ->and($message->recipients()->pluck('user_id')->all())->toBe([$user->id]);
+});
+
+test('dated work of the register modules is reminded to its owner once', function () {
+    $this->seed(PermissionSeeder::class);
+    config(['permission_modules.enforced' => true]);
+    $tech = User::factory()->create();
+    $tech->assignRole('Bakım Sorumlusu');
+    $machine = Machine::factory()->create();
+    MaintenancePlan::create(['machine_id' => $machine->id, 'title' => 'Yağlama', 'maintenance_type' => 'lubrication',
+        'interval_value' => 1, 'interval_unit' => 'month', 'responsible_id' => $tech->id, 'next_due_at' => today()->subDay()]);
+    MaintenancePlan::create(['machine_id' => $machine->id, 'title' => 'Uzak', 'maintenance_type' => 'preventive',
+        'interval_value' => 1, 'interval_unit' => 'year', 'responsible_id' => $tech->id, 'next_due_at' => today()->addMonth()]);
+
+    $this->artisan('qms:scan-due-dates')->assertSuccessful();
+    $this->artisan('qms:scan-due-dates')->assertSuccessful();
+
+    $message = NotificationMessage::sole();
+    expect($message->title)->toBe('Süresi geçti: Planlı bakım')
+        ->and($message->priority)->toBe(NotificationPriority::High)
+        ->and($message->recipients()->pluck('user_id')->all())->toBe([$tech->id]);
 });
