@@ -28,6 +28,7 @@ class AuditChecklist extends Model
 
     public function answers(): HasMany
     {
-        return $this->hasMany(AuditChecklistAnswer::class);
+        // Answers are created in question order; keep that order after edits
+        return $this->hasMany(AuditChecklistAnswer::class)->orderBy('id');
     }
 }

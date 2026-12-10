@@ -172,6 +172,11 @@ const isDirty = (answerId) => {
     return norm(draft.answer) !== norm(saved.answer) || norm(draft.value) !== norm(saved.value)
         || norm(draft.notes) !== norm(saved.notes) || (draft.evidence?.length ?? 0) > 0
 }
+const saveState = (answerId) => {
+    if (isDirty(answerId)) return {color: 'orange', title: 'Kaydedilmedi — kaydetmek için tıklayın'}
+    const saved = savedAnswers.value[answerId]
+    return saved?.answered_at ? {color: 'blue', title: 'Kaydedildi'} : {color: 'neutral', title: 'Henüz cevaplanmadı'}
+}
 const dirtyIds = computed(() => Object.keys(answerDrafts).map(Number).filter(isDirty))
 const pendingEvidenceCount = computed(() => dirtyIds.value.filter(id => (answerDrafts[id].evidence?.length ?? 0) > 0).length)
 const dirtyAnswers = () => dirtyIds.value.map(id => ({
@@ -254,6 +259,7 @@ const submitFinding = async () => {
             <help-button title="Denetim Detayı — Nasıl Çalışır?" subtitle="Bir denetimin tüm yaşam döngüsünü buradan yönetirsiniz">
                 <p><strong>Durum akışı:</strong> Planlandı → (Başlat) → Devam Ediyor → (Tamamla) → Tamamlandı. İstenen her aşamada "İptal Et" ile denetim iptal edilebilir.</p>
                 <p><strong>Soru Listeleri (Checklist):</strong> Denetim oluşturulurken bir şablon seçilmediyse, "Devam Ediyor" durumundayken "Soru Listesi Ekle" ile sonradan da eklenebilir. Her soru kendi cevap tipine göre farklı bir kontrol gösterir: Uygunluk (Uygun/Uygunsuz/Kapsam Dışı/Gözlem), Evet/Hayır, 1-5 Puanlama, Sayısal Ölçüm, Serbest Metin veya Kanıt/Fotoğraf Yükleme.</p>
+                <p><strong>Cevapları kaydetme:</strong> Her satırın sağındaki disket düğmesi cevabın durumunu gösterir: turuncu kaydedilmemiş değişiklik, mavi kaydedilmiş cevap, gri henüz cevaplanmamış soru. Satır satır kaydedebilir ya da listenin üstündeki "Cevapları Kaydet" ile hepsini birden kaydedebilirsiniz; denetimi tamamlarken kaydedilmemiş cevaplar da birlikte kaydedilir.</p>
                 <p><strong>Uygunsuzluk açma:</strong> Bir soruya "Uygunsuz" cevabı verip kaydettiğinizde, o satırda kırmızı böcek ikonu belirir — tıklandığında soru metni ve notu otomatik dolu bir uygunsuzluk (DÖF zincirinin başlangıcı) kaydı açılır. Ayrıca sağ üstteki "Uygunsuzluk Kaydet" ile checklist'e bağlı olmadan da doğrudan bulgu girilebilir.</p>
                 <p><strong>Yazdır / PDF İndir:</strong> Her checklist'in yanında bulunan bu buton, sorular ve (varsa) cevaplarla birlikte yazdırılabilir/PDF olarak kaydedilebilir bir görünüm açar — denetimi kağıt üzerinde yapıp sonra sisteme işlemek isteyenler için idealdir.</p>
             </help-button>
@@ -336,7 +342,7 @@ const submitFinding = async () => {
                     <span class="font-semibold text-sm">{{ checklist.template?.name ?? 'Checklist' }}</span>
                     <span class="flex-1"></span>
                     <simple-button v-if="audit.status === 'in_progress' && dirtyIds.length" color="orange" class="mr-2" @click="saveAllAnswers">
-                        <font-awesome-icon icon="circle-check" class="mr-2"/>
+                        <font-awesome-icon icon="floppy-disk" class="mr-2"/>
                         <span>Cevapları Kaydet ({{ dirtyIds.length }})</span>
                     </simple-button>
                     <a :href="route('audit-checklist.print', checklist.id)" target="_blank">
@@ -353,7 +359,7 @@ const submitFinding = async () => {
                         <th class="px-2 pb-2" v-text="tm('term.question')"/>
                         <th class="px-2 pb-2 w-40">Sonuç</th>
                         <th class="px-2 pb-2 w-56">Not</th>
-                        <th class="px-2 pb-2 w-32"></th>
+                        <th class="px-2 pb-2 w-44"></th>
                     </tr>
                     </thead>
                     <tbody>
@@ -385,16 +391,22 @@ const submitFinding = async () => {
                             <text-input v-if="audit.status === 'in_progress'" v-model="answerDrafts[answer.id].notes"/>
                             <span v-else>{{ answer.notes ?? '-' }}</span>
                         </td>
-                        <td class="px-2 py-2 text-right whitespace-nowrap">
-                            <template v-if="audit.status === 'in_progress'">
-                                <simple-button :color="isDirty(answer.id) ? 'orange' : 'blue'" :title="isDirty(answer.id) ? 'Kaydedilmemiş değişiklik' : 'Kaydet'" @click="saveAnswer(answer.id)">
-                                    <font-awesome-icon icon="circle-check"/>
+                        <td class="px-2 py-2">
+                            <div class="flex items-center gap-2 whitespace-nowrap">
+                                <!-- Save: orange = changed but not saved, blue = saved, grey = not answered yet -->
+                                <simple-button v-if="audit.status === 'in_progress'" class="!px-3" :color="saveState(answer.id).color"
+                                               :title="saveState(answer.id).title" @click="saveAnswer(answer.id)">
+                                    <font-awesome-icon icon="floppy-disk"/>
                                 </simple-button>
-                                <span v-if="answer.problem" class="ml-2 text-xs text-sky-600 cursor-pointer hover:underline" @click="router.visit(route('problem.show', answer.problem.id))">{{ answer.problem.code }}</span>
-                                <simple-button v-else-if="answerDrafts[answer.id].answer === 'non_compliant'" color="red" class="ml-2" @click="openFinding(answer)">
-                                    <font-awesome-icon icon="bug"/>
-                                </simple-button>
-                            </template>
+                                <!-- Fixed slot, so the save buttons stay aligned whether a finding button shows or not -->
+                                <div class="w-24 flex items-center">
+                                    <span v-if="answer.problem" class="text-xs text-sky-600 cursor-pointer hover:underline" @click="router.visit(route('problem.show', answer.problem.id))">{{ answer.problem.code }}</span>
+                                    <simple-button v-else-if="audit.status === 'in_progress' && answerDrafts[answer.id].answer === 'non_compliant'" class="!px-3" color="red"
+                                                   title="Uygunsuzluk kaydı aç" @click="openFinding(answer)">
+                                        <font-awesome-icon icon="bug"/>
+                                    </simple-button>
+                                </div>
+                            </div>
                         </td>
                     </tr>
                     </tbody>
