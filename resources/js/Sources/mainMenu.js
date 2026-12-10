@@ -265,6 +265,36 @@ export default function ({roles, permissions}) {
                     }
                 ]
             },
+            /*Environment (ISO 14001)*/
+            {
+                id: 'env',
+                label: t('mainMenu.environment'),
+                icon: 'leaf',
+                type: "dropdown",
+                links: [
+                    {
+                        id: 'env-asp',
+                        label: t('mainMenu.environmentalAspects'),
+                        icon: 'leaf',
+                        type: "route",
+                        link: 'environmental-aspect.index'
+                    },
+                    {
+                        id: 'env-wst',
+                        label: t('mainMenu.wasteRecords'),
+                        icon: 'recycle',
+                        type: "route",
+                        link: 'waste.index'
+                    },
+                    {
+                        id: 'env-con',
+                        label: t('mainMenu.consumptions'),
+                        icon: 'bolt',
+                        type: "route",
+                        link: 'consumption.index'
+                    }
+                ]
+            },
             /*Risk Management*/
             {
                 id: 'risk',

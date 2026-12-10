@@ -251,6 +251,10 @@
     "ppeAssignments": "KKD Zimmetleri",
     "healthExaminations": "Sağlık Muayeneleri",
     "emergencyDrills": "Acil Durum Tatbikatları",
+    "environment": "Çevre Yönetimi",
+    "environmentalAspects": "Çevre Boyutları",
+    "wasteRecords": "Atık Kayıtları",
+    "consumptions": "Kaynak Tüketimleri",
     "qualityObjectives": "Kalite Hedefleri",
         "managementReviews": "Yönetimin Gözden Geçirmesi"
     },

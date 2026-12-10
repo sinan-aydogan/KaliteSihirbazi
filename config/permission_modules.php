@@ -90,6 +90,11 @@ return [
     'health-examination' => 'Sağlık Muayeneleri',
     'emergency-drill' => 'Acil Durum Tatbikatları',
 
+    // Environment (ISO 14001)
+    'environmental-aspect' => 'Çevre Boyutları',
+    'waste' => 'Atık Kayıtları',
+    'consumption' => 'Kaynak Tüketimleri',
+
     // Production Management
     'product' => 'Ürünler',
     'product-tree' => 'Ürün Ağaçları',

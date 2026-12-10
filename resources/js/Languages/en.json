@@ -274,6 +274,10 @@
     "ppeAssignments": "PPE Issues",
     "healthExaminations": "Health Examinations",
     "emergencyDrills": "Emergency Drills",
+    "environment": "Environment",
+    "environmentalAspects": "Environmental Aspects",
+    "wasteRecords": "Waste Records",
+    "consumptions": "Resource Consumption",
     "qualityObjectives": "Quality Objectives",
         "managementReviews": "Management Reviews"
     },

@@ -1,6 +1,9 @@
 <?php
 
 use App\Registers\Compliance\LegalRequirementRegister;
+use App\Registers\Environment\EnvironmentalAspectRegister;
+use App\Registers\Environment\ResourceConsumptionRegister;
+use App\Registers\Environment\WasteRecordRegister;
 use App\Registers\Ohs\EmergencyDrillRegister;
 use App\Registers\Ohs\HealthExaminationRegister;
 use App\Registers\Ohs\OhsIncidentRegister;
@@ -23,4 +26,9 @@ return [
     PpeAssignmentRegister::class,
     HealthExaminationRegister::class,
     EmergencyDrillRegister::class,
+
+    // Environment (ISO 14001)
+    EnvironmentalAspectRegister::class,
+    WasteRecordRegister::class,
+    ResourceConsumptionRegister::class,
 ];
