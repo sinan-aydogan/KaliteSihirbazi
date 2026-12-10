@@ -110,6 +110,9 @@ return [
     'maintenance-plan' => 'Bakım Planları',
     'maintenance-record' => 'Bakım ve Arıza Kayıtları',
 
+    // FMEA studies and their rows (one module)
+    'fmea' => 'FMEA',
+
     // Production Management
     'product' => 'Ürünler',
     'product-tree' => 'Ürün Ağaçları',

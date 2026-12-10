@@ -357,6 +357,14 @@ export default function ({roles, permissions}) {
                         type: "route",
                         link: 'risk.index'
                     },
+                    /*FMEA*/
+                    {
+                        id: 'rk-fmea',
+                        label: t('mainMenu.fmea'),
+                        icon: 'table-list',
+                        type: "route",
+                        link: 'fmea.index'
+                    },
                     /*Risk Categories*/
                     {
                         id: 'risk-cat',

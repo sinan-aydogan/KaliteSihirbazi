@@ -7,6 +7,8 @@ use App\Registers\Context\InterestedPartyRegister;
 use App\Registers\Environment\EnvironmentalAspectRegister;
 use App\Registers\Environment\ResourceConsumptionRegister;
 use App\Registers\Environment\WasteRecordRegister;
+use App\Registers\Fmea\FmeaItemRegister;
+use App\Registers\Fmea\FmeaRegister;
 use App\Registers\Knowledge\KnowledgeArticleRegister;
 use App\Registers\Maintenance\MaintenancePlanRegister;
 use App\Registers\Maintenance\MaintenanceRecordRegister;
@@ -55,4 +57,8 @@ return [
     // Machine maintenance (7.1.3)
     MaintenancePlanRegister::class,
     MaintenanceRecordRegister::class,
+
+    // FMEA (6.1, IATF 16949)
+    FmeaRegister::class,
+    FmeaItemRegister::class,
 ];
