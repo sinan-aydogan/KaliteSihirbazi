@@ -13,6 +13,7 @@ use App\Registers\Fmea\FmeaRegister;
 use App\Registers\Knowledge\KnowledgeArticleRegister;
 use App\Registers\Maintenance\MaintenancePlanRegister;
 use App\Registers\Maintenance\MaintenanceRecordRegister;
+use App\Registers\Msa\MsaStudyRegister;
 use App\Registers\Ohs\EmergencyDrillRegister;
 use App\Registers\Ohs\HealthExaminationRegister;
 use App\Registers\Ohs\OhsIncidentRegister;
@@ -65,4 +66,7 @@ return [
 
     // Customer satisfaction (9.1.2)
     CustomerSurveyRegister::class,
+
+    // Measurement system analysis (IATF 16949 7.1.5.1.1)
+    MsaStudyRegister::class,
 ];

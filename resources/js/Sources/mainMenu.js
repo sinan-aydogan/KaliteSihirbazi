@@ -562,6 +562,14 @@ export default function ({roles, permissions}) {
                         type: "route",
                         link: 'measurement-device-calibration.index'
                     },
+                    /*Measurement system analysis*/
+                    {
+                        id: 'md-msa',
+                        label: t('mainMenu.msa'),
+                        icon: 'ruler-combined',
+                        type: "route",
+                        link: 'msa-study.index'
+                    },
                     /*Calibration Firms*/
                     {
                         id: 'md-cf',

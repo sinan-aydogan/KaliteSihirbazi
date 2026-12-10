@@ -116,6 +116,9 @@ return [
     // Customer satisfaction surveys (ISO 9001 9.1.2)
     'customer-survey' => 'Müşteri Memnuniyeti',
 
+    // Gauge R&R studies of measuring devices
+    'msa-study' => 'Ölçüm Sistemi Analizi (MSA)',
+
     // Production Management
     'product' => 'Ürünler',
     'product-tree' => 'Ürün Ağaçları',
