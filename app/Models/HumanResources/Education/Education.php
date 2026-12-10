@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Spatie\MediaLibrary\HasMedia;
@@ -20,6 +21,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
  * @property int $id
  * @property string $name
  * @property Carbon|null $planned_date
+ * @property Carbon|null $performed_date
  * @property bool $is_completed
  * @property bool $is_cancelled
  */
@@ -127,6 +129,20 @@ class Education extends Model implements HasMedia
     public function shortestValidityMonths(): ?int
     {
         return $this->educationTypes->pluck('validity_months')->filter()->min();
+    }
+
+    /** Date until which a successful participation is valid, by the training types */
+    public function participationExpiry(): ?string
+    {
+        $months = $this->shortestValidityMonths();
+
+        return $months ? ($this->performed_date ?? now())->copy()->addMonths($months)->toDateString() : null;
+    }
+
+    /** @return HasOne<EducationQuiz, $this> */
+    public function quiz(): HasOne
+    {
+        return $this->hasOne(EducationQuiz::class);
     }
 
     /**

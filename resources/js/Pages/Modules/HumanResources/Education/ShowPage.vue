@@ -13,6 +13,7 @@ import Modal from "@/Components/Modal/Modal.vue"
 import InputGroup from "@/Components/Form/InputGroup.vue"
 import SelectInput from "@/Components/Form/SelectInput.vue"
 import TextAreaInput from "@/Components/Form/TextAreaInput.vue"
+import QuizPanel from "./QuizPanel.vue"
 
 // Props
 const props = defineProps({
@@ -27,6 +28,10 @@ const props = defineProps({
     evaluableUserIds: {
         type: Array,
         default: () => []
+    },
+    quiz: {
+        type: Object,
+        default: () => ({canManage: false, canOpen: false, definition: null, attempts: []})
     }
 })
 
@@ -168,6 +173,7 @@ const formatDuration = (minutes) => {
             <help-button title="Eğitim Detayı — Nasıl Çalışır?" subtitle="Durum, katılımcı ve eğitmen yönetimi">
                 <p><strong>Durum Rozeti:</strong> Bir eğitim varsayılan olarak "Planlandı" durumundadır. Düzenleme formundaki "Tamamlandı" ve "İptal Edildi" işaretleri birbirinden bağımsızdır — sistem ikisinin aynı anda işaretlenmesini engellemez, rozet önceliği önce iptali, sonra tamamlanmayı gösterir.</p>
                 <p><strong>Katılımcılar:</strong> Her katılımcı için üç ayrı bilgi tutulur: <strong>Katıldı mı</strong> (fiilen eğitime katıldı mı), <strong>Başarılı mı</strong> (eğitimi başarıyla tamamladı mı) ve 0-100 arası <strong>puan</strong>. Bu üçü birbirinden bağımsızdır; birini işaretlemek diğerini otomatik değiştirmez.</p>
+                <p><strong>Sınav:</strong> Sınav açıksa, "Katıldı" işaretli ve henüz başarılı olmamış kişiler sınava kendi hesaplarından girer. En yüksek puan ve başarı durumu katılımcı kaydına kendiliğinden yazılır.</p>
                 <p><strong>Eğitmenler:</strong> Eğitmen listesi, kişi bazlı hesap gerektirmeyen ayrı bir "Eğitmen" tanım tablosundan (Modül Ayarları) gelir — katılımcı listesindeki kullanıcı hesaplarından farklıdır.</p>
             </help-button>
 
@@ -408,6 +414,9 @@ const formatDuration = (minutes) => {
                     </Alert>
                 </div>
             </div>
+
+            <!--Exam-->
+            <quiz-panel :education-id="data.id" :quiz="quiz"/>
 
             <!--Documents-->
             <div class="col-span-12">

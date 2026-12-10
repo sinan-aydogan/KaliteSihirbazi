@@ -71,6 +71,7 @@ return [
         Models\HumanResources\Employee\Employee::class => ['alias' => 'employee', 'label' => 'Çalışan', 'module' => 'employee'],
         Models\HumanResources\JobDescription\JobDescription::class => ['alias' => 'job-description', 'label' => 'Görev Tanımı', 'module' => 'job-description'],
         Models\HumanResources\Education\Education::class => ['alias' => 'education', 'label' => 'Eğitim', 'module' => 'education'],
+        Models\HumanResources\Education\EducationQuiz::class => ['alias' => 'education-quiz', 'label' => 'Eğitim Sınavı', 'module' => 'education', 'parent' => 'education'],
         Models\HumanResources\Education\EducationPlan::class => ['alias' => 'education-plan', 'label' => 'Eğitim Planı', 'module' => 'education-plan'],
         Models\EquipmentOperatorAuthorization::class => ['alias' => 'operator-authorization', 'label' => 'Ekipman Operatör Yetkisi', 'module' => 'employee'],
         Models\User::class => ['alias' => 'user', 'label' => 'Kullanıcı', 'module' => 'user'],

@@ -369,7 +369,7 @@ show.head = (args: { education: number | { id: number } } | [education: number |
     show.form = showForm
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::edit
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:150
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:171
  * @route '/education/{education}/edit'
  */
 export const edit = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -384,7 +384,7 @@ edit.definition = {
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::edit
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:150
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:171
  * @route '/education/{education}/edit'
  */
 edit.url = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -417,7 +417,7 @@ edit.url = (args: { education: number | { id: number } } | [education: number | 
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::edit
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:150
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:171
  * @route '/education/{education}/edit'
  */
 edit.get = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -426,7 +426,7 @@ edit.get = (args: { education: number | { id: number } } | [education: number | 
 })
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::edit
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:150
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:171
  * @route '/education/{education}/edit'
  */
 edit.head = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -436,7 +436,7 @@ edit.head = (args: { education: number | { id: number } } | [education: number |
 
     /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::edit
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:150
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:171
  * @route '/education/{education}/edit'
  */
     const editForm = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -446,7 +446,7 @@ edit.head = (args: { education: number | { id: number } } | [education: number |
 
             /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::edit
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:150
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:171
  * @route '/education/{education}/edit'
  */
         editForm.get = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -455,7 +455,7 @@ edit.head = (args: { education: number | { id: number } } | [education: number |
         })
             /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::edit
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:150
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:171
  * @route '/education/{education}/edit'
  */
         editForm.head = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -471,7 +471,7 @@ edit.head = (args: { education: number | { id: number } } | [education: number |
     edit.form = editForm
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::update
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:165
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:186
  * @route '/education/{education}'
  */
 export const update = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -486,7 +486,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::update
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:165
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:186
  * @route '/education/{education}'
  */
 update.url = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -519,7 +519,7 @@ update.url = (args: { education: number | { id: number } } | [education: number 
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::update
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:165
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:186
  * @route '/education/{education}'
  */
 update.put = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -528,7 +528,7 @@ update.put = (args: { education: number | { id: number } } | [education: number 
 })
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::update
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:165
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:186
  * @route '/education/{education}'
  */
 update.patch = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -538,7 +538,7 @@ update.patch = (args: { education: number | { id: number } } | [education: numbe
 
     /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::update
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:165
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:186
  * @route '/education/{education}'
  */
     const updateForm = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -553,7 +553,7 @@ update.patch = (args: { education: number | { id: number } } | [education: numbe
 
             /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::update
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:165
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:186
  * @route '/education/{education}'
  */
         updateForm.put = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -567,7 +567,7 @@ update.patch = (args: { education: number | { id: number } } | [education: numbe
         })
             /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::update
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:165
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:186
  * @route '/education/{education}'
  */
         updateForm.patch = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -583,7 +583,7 @@ update.patch = (args: { education: number | { id: number } } | [education: numbe
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::destroy
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:201
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:222
  * @route '/education/{education}'
  */
 export const destroy = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -598,7 +598,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::destroy
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:201
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:222
  * @route '/education/{education}'
  */
 destroy.url = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -631,7 +631,7 @@ destroy.url = (args: { education: number | { id: number } } | [education: number
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::destroy
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:201
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:222
  * @route '/education/{education}'
  */
 destroy.delete = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -641,7 +641,7 @@ destroy.delete = (args: { education: number | { id: number } } | [education: num
 
     /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::destroy
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:201
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:222
  * @route '/education/{education}'
  */
     const destroyForm = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -656,7 +656,7 @@ destroy.delete = (args: { education: number | { id: number } } | [education: num
 
             /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::destroy
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:201
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:222
  * @route '/education/{education}'
  */
         destroyForm.delete = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -750,7 +750,7 @@ deleted.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     deleted.form = deletedForm
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::permanentDelete
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:215
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:236
  * @route '/education-permanent-delete/{education}'
  */
 export const permanentDelete = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -765,7 +765,7 @@ permanentDelete.definition = {
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::permanentDelete
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:215
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:236
  * @route '/education-permanent-delete/{education}'
  */
 permanentDelete.url = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -798,7 +798,7 @@ permanentDelete.url = (args: { education: number | { id: number } } | [education
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::permanentDelete
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:215
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:236
  * @route '/education-permanent-delete/{education}'
  */
 permanentDelete.delete = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -808,7 +808,7 @@ permanentDelete.delete = (args: { education: number | { id: number } } | [educat
 
     /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::permanentDelete
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:215
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:236
  * @route '/education-permanent-delete/{education}'
  */
     const permanentDeleteForm = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -823,7 +823,7 @@ permanentDelete.delete = (args: { education: number | { id: number } } | [educat
 
             /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::permanentDelete
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:215
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:236
  * @route '/education-permanent-delete/{education}'
  */
         permanentDeleteForm.delete = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -839,7 +839,7 @@ permanentDelete.delete = (args: { education: number | { id: number } } | [educat
     permanentDelete.form = permanentDeleteForm
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::restore
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:232
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:253
  * @route '/education-restore/{education}'
  */
 export const restore = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -854,7 +854,7 @@ restore.definition = {
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::restore
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:232
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:253
  * @route '/education-restore/{education}'
  */
 restore.url = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -887,7 +887,7 @@ restore.url = (args: { education: number | { id: number } } | [education: number
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::restore
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:232
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:253
  * @route '/education-restore/{education}'
  */
 restore.get = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -896,7 +896,7 @@ restore.get = (args: { education: number | { id: number } } | [education: number
 })
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::restore
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:232
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:253
  * @route '/education-restore/{education}'
  */
 restore.head = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -906,7 +906,7 @@ restore.head = (args: { education: number | { id: number } } | [education: numbe
 
     /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::restore
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:232
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:253
  * @route '/education-restore/{education}'
  */
     const restoreForm = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -916,7 +916,7 @@ restore.head = (args: { education: number | { id: number } } | [education: numbe
 
             /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::restore
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:232
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:253
  * @route '/education-restore/{education}'
  */
         restoreForm.get = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -925,7 +925,7 @@ restore.head = (args: { education: number | { id: number } } | [education: numbe
         })
             /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::restore
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:232
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:253
  * @route '/education-restore/{education}'
  */
         restoreForm.head = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -941,7 +941,7 @@ restore.head = (args: { education: number | { id: number } } | [education: numbe
     restore.form = restoreForm
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::addParticipant
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:246
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:267
  * @route '/education/{education}/participants'
  */
 export const addParticipant = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -956,7 +956,7 @@ addParticipant.definition = {
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::addParticipant
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:246
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:267
  * @route '/education/{education}/participants'
  */
 addParticipant.url = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -989,7 +989,7 @@ addParticipant.url = (args: { education: number | { id: number } } | [education:
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::addParticipant
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:246
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:267
  * @route '/education/{education}/participants'
  */
 addParticipant.post = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -999,7 +999,7 @@ addParticipant.post = (args: { education: number | { id: number } } | [education
 
     /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::addParticipant
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:246
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:267
  * @route '/education/{education}/participants'
  */
     const addParticipantForm = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -1009,7 +1009,7 @@ addParticipant.post = (args: { education: number | { id: number } } | [education
 
             /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::addParticipant
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:246
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:267
  * @route '/education/{education}/participants'
  */
         addParticipantForm.post = (args: { education: number | { id: number } } | [education: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -1020,7 +1020,7 @@ addParticipant.post = (args: { education: number | { id: number } } | [education
     addParticipant.form = addParticipantForm
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::updateParticipant
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:270
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:291
  * @route '/education/{education}/participants/{user}'
  */
 export const updateParticipant = (args: { education: number | { id: number }, user: number | { id: number } } | [education: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -1035,7 +1035,7 @@ updateParticipant.definition = {
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::updateParticipant
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:270
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:291
  * @route '/education/{education}/participants/{user}'
  */
 updateParticipant.url = (args: { education: number | { id: number }, user: number | { id: number } } | [education: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -1065,7 +1065,7 @@ updateParticipant.url = (args: { education: number | { id: number }, user: numbe
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::updateParticipant
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:270
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:291
  * @route '/education/{education}/participants/{user}'
  */
 updateParticipant.put = (args: { education: number | { id: number }, user: number | { id: number } } | [education: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -1075,7 +1075,7 @@ updateParticipant.put = (args: { education: number | { id: number }, user: numbe
 
     /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::updateParticipant
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:270
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:291
  * @route '/education/{education}/participants/{user}'
  */
     const updateParticipantForm = (args: { education: number | { id: number }, user: number | { id: number } } | [education: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -1090,7 +1090,7 @@ updateParticipant.put = (args: { education: number | { id: number }, user: numbe
 
             /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::updateParticipant
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:270
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:291
  * @route '/education/{education}/participants/{user}'
  */
         updateParticipantForm.put = (args: { education: number | { id: number }, user: number | { id: number } } | [education: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -1106,7 +1106,7 @@ updateParticipant.put = (args: { education: number | { id: number }, user: numbe
     updateParticipant.form = updateParticipantForm
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::evaluateEffectiveness
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:316
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:336
  * @route '/education/{education}/participants/{user}/effectiveness'
  */
 export const evaluateEffectiveness = (args: { education: number | { id: number }, user: number | { id: number } } | [education: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -1121,7 +1121,7 @@ evaluateEffectiveness.definition = {
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::evaluateEffectiveness
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:316
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:336
  * @route '/education/{education}/participants/{user}/effectiveness'
  */
 evaluateEffectiveness.url = (args: { education: number | { id: number }, user: number | { id: number } } | [education: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -1151,7 +1151,7 @@ evaluateEffectiveness.url = (args: { education: number | { id: number }, user: n
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::evaluateEffectiveness
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:316
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:336
  * @route '/education/{education}/participants/{user}/effectiveness'
  */
 evaluateEffectiveness.put = (args: { education: number | { id: number }, user: number | { id: number } } | [education: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -1161,7 +1161,7 @@ evaluateEffectiveness.put = (args: { education: number | { id: number }, user: n
 
     /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::evaluateEffectiveness
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:316
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:336
  * @route '/education/{education}/participants/{user}/effectiveness'
  */
     const evaluateEffectivenessForm = (args: { education: number | { id: number }, user: number | { id: number } } | [education: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -1176,7 +1176,7 @@ evaluateEffectiveness.put = (args: { education: number | { id: number }, user: n
 
             /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::evaluateEffectiveness
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:316
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:336
  * @route '/education/{education}/participants/{user}/effectiveness'
  */
         evaluateEffectivenessForm.put = (args: { education: number | { id: number }, user: number | { id: number } } | [education: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -1192,7 +1192,7 @@ evaluateEffectiveness.put = (args: { education: number | { id: number }, user: n
     evaluateEffectiveness.form = evaluateEffectivenessForm
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::removeParticipant
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:396
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:416
  * @route '/education/{education}/participants/{user}'
  */
 export const removeParticipant = (args: { education: number | { id: number }, user: number | { id: number } } | [education: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -1207,7 +1207,7 @@ removeParticipant.definition = {
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::removeParticipant
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:396
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:416
  * @route '/education/{education}/participants/{user}'
  */
 removeParticipant.url = (args: { education: number | { id: number }, user: number | { id: number } } | [education: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -1237,7 +1237,7 @@ removeParticipant.url = (args: { education: number | { id: number }, user: numbe
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::removeParticipant
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:396
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:416
  * @route '/education/{education}/participants/{user}'
  */
 removeParticipant.delete = (args: { education: number | { id: number }, user: number | { id: number } } | [education: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -1247,7 +1247,7 @@ removeParticipant.delete = (args: { education: number | { id: number }, user: nu
 
     /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::removeParticipant
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:396
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:416
  * @route '/education/{education}/participants/{user}'
  */
     const removeParticipantForm = (args: { education: number | { id: number }, user: number | { id: number } } | [education: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -1262,7 +1262,7 @@ removeParticipant.delete = (args: { education: number | { id: number }, user: nu
 
             /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::removeParticipant
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:396
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:416
  * @route '/education/{education}/participants/{user}'
  */
         removeParticipantForm.delete = (args: { education: number | { id: number }, user: number | { id: number } } | [education: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -1278,7 +1278,7 @@ removeParticipant.delete = (args: { education: number | { id: number }, user: nu
     removeParticipant.form = removeParticipantForm
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::uploadParticipantDocument
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:358
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:378
  * @route '/education/{education}/participants/{user}/documents'
  */
 export const uploadParticipantDocument = (args: { education: number | { id: number }, user: number | { id: number } } | [education: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -1293,7 +1293,7 @@ uploadParticipantDocument.definition = {
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::uploadParticipantDocument
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:358
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:378
  * @route '/education/{education}/participants/{user}/documents'
  */
 uploadParticipantDocument.url = (args: { education: number | { id: number }, user: number | { id: number } } | [education: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -1323,7 +1323,7 @@ uploadParticipantDocument.url = (args: { education: number | { id: number }, use
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::uploadParticipantDocument
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:358
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:378
  * @route '/education/{education}/participants/{user}/documents'
  */
 uploadParticipantDocument.post = (args: { education: number | { id: number }, user: number | { id: number } } | [education: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -1333,7 +1333,7 @@ uploadParticipantDocument.post = (args: { education: number | { id: number }, us
 
     /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::uploadParticipantDocument
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:358
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:378
  * @route '/education/{education}/participants/{user}/documents'
  */
     const uploadParticipantDocumentForm = (args: { education: number | { id: number }, user: number | { id: number } } | [education: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -1343,7 +1343,7 @@ uploadParticipantDocument.post = (args: { education: number | { id: number }, us
 
             /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::uploadParticipantDocument
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:358
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:378
  * @route '/education/{education}/participants/{user}/documents'
  */
         uploadParticipantDocumentForm.post = (args: { education: number | { id: number }, user: number | { id: number } } | [education: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -1354,7 +1354,7 @@ uploadParticipantDocument.post = (args: { education: number | { id: number }, us
     uploadParticipantDocument.form = uploadParticipantDocumentForm
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::deleteParticipantDocument
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:378
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:398
  * @route '/education/{education}/participants/{user}/documents/{mediaId}'
  */
 export const deleteParticipantDocument = (args: { education: number | { id: number }, user: number | { id: number }, mediaId: string | number } | [education: number | { id: number }, user: number | { id: number }, mediaId: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -1369,7 +1369,7 @@ deleteParticipantDocument.definition = {
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::deleteParticipantDocument
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:378
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:398
  * @route '/education/{education}/participants/{user}/documents/{mediaId}'
  */
 deleteParticipantDocument.url = (args: { education: number | { id: number }, user: number | { id: number }, mediaId: string | number } | [education: number | { id: number }, user: number | { id: number }, mediaId: string | number ], options?: RouteQueryOptions) => {
@@ -1402,7 +1402,7 @@ deleteParticipantDocument.url = (args: { education: number | { id: number }, use
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::deleteParticipantDocument
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:378
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:398
  * @route '/education/{education}/participants/{user}/documents/{mediaId}'
  */
 deleteParticipantDocument.delete = (args: { education: number | { id: number }, user: number | { id: number }, mediaId: string | number } | [education: number | { id: number }, user: number | { id: number }, mediaId: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -1412,7 +1412,7 @@ deleteParticipantDocument.delete = (args: { education: number | { id: number }, 
 
     /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::deleteParticipantDocument
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:378
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:398
  * @route '/education/{education}/participants/{user}/documents/{mediaId}'
  */
     const deleteParticipantDocumentForm = (args: { education: number | { id: number }, user: number | { id: number }, mediaId: string | number } | [education: number | { id: number }, user: number | { id: number }, mediaId: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -1427,7 +1427,7 @@ deleteParticipantDocument.delete = (args: { education: number | { id: number }, 
 
             /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::deleteParticipantDocument
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:378
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:398
  * @route '/education/{education}/participants/{user}/documents/{mediaId}'
  */
         deleteParticipantDocumentForm.delete = (args: { education: number | { id: number }, user: number | { id: number }, mediaId: string | number } | [education: number | { id: number }, user: number | { id: number }, mediaId: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -1443,7 +1443,7 @@ deleteParticipantDocument.delete = (args: { education: number | { id: number }, 
     deleteParticipantDocument.form = deleteParticipantDocumentForm
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::deleteMedia
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:412
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:432
  * @route '/education/{education}/media/{mediaId}'
  */
 export const deleteMedia = (args: { education: number | { id: number }, mediaId: string | number } | [education: number | { id: number }, mediaId: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -1458,7 +1458,7 @@ deleteMedia.definition = {
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::deleteMedia
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:412
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:432
  * @route '/education/{education}/media/{mediaId}'
  */
 deleteMedia.url = (args: { education: number | { id: number }, mediaId: string | number } | [education: number | { id: number }, mediaId: string | number ], options?: RouteQueryOptions) => {
@@ -1486,7 +1486,7 @@ deleteMedia.url = (args: { education: number | { id: number }, mediaId: string |
 
 /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::deleteMedia
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:412
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:432
  * @route '/education/{education}/media/{mediaId}'
  */
 deleteMedia.delete = (args: { education: number | { id: number }, mediaId: string | number } | [education: number | { id: number }, mediaId: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -1496,7 +1496,7 @@ deleteMedia.delete = (args: { education: number | { id: number }, mediaId: strin
 
     /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::deleteMedia
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:412
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:432
  * @route '/education/{education}/media/{mediaId}'
  */
     const deleteMediaForm = (args: { education: number | { id: number }, mediaId: string | number } | [education: number | { id: number }, mediaId: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -1511,7 +1511,7 @@ deleteMedia.delete = (args: { education: number | { id: number }, mediaId: strin
 
             /**
 * @see \App\Http\Controllers\HumanResources\Education\EducationController::deleteMedia
- * @see app/Http/Controllers/HumanResources/Education/EducationController.php:412
+ * @see app/Http/Controllers/HumanResources/Education/EducationController.php:432
  * @route '/education/{education}/media/{mediaId}'
  */
         deleteMediaForm.delete = (args: { education: number | { id: number }, mediaId: string | number } | [education: number | { id: number }, mediaId: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

@@ -12,10 +12,11 @@ use App\Models\Audit;
 use App\Models\Capa;
 use App\Models\CapaAction;
 use App\Models\ContinuousImprovement\KaizenSuggestion;
+use App\Models\Department;
 use App\Models\Document\DocumentReadAcknowledgment;
 use App\Models\Document\DocumentVersion;
-use App\Models\Department;
 use App\Models\HumanResources\Education\EducationParticipation;
+use App\Models\HumanResources\Education\EducationQuiz;
 use App\Models\HumanResources\Employee\Employee;
 use App\Models\ManagementReviewDecision;
 use App\Models\Notification\NotificationRecipient;
@@ -173,7 +174,18 @@ class MyWorkService
             ->get()
             ->map(fn (EducationParticipation $p) => $this->item('training', null, $p->education->name, 'Eğitim geçerliliği bitiyor; tazeleme gerekli', $p->expires_at, route('education.show', $p->education_id, false)));
 
-        return [...$upcoming->all(), ...$expiring->all()];
+        // Attended, not yet successful, with an open exam and attempts left
+        $quizzes = EducationQuiz::query()
+            ->where('is_open', true)
+            ->whereHas('education', fn ($q) => $q->where('is_cancelled', false)
+                ->whereHas('participations', fn ($p) => $p->where('user_id', $user->id)->where('is_attend', true)->where('status', false)))
+            ->withCount(['attempts' => fn ($q) => $q->where('user_id', $user->id)])
+            ->with('education:id,name')
+            ->get()
+            ->filter(fn (EducationQuiz $quiz) => $quiz->max_attempts === null || $quiz->getAttribute('attempts_count') < $quiz->max_attempts)
+            ->map(fn (EducationQuiz $quiz) => $this->item('training', null, $quiz->education->name, 'Eğitim sınavına girin', null, route('education-quiz.show', $quiz->education_id, false)));
+
+        return [...$quizzes->values()->all(), ...$upcoming->all(), ...$expiring->all()];
     }
 
     /**

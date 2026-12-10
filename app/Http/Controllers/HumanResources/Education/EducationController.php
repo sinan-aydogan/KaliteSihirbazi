@@ -9,17 +9,16 @@ use App\Http\Requests\HumanResources\Education\UpdateEducationRequest;
 use App\Models\Department;
 use App\Models\HumanResources\Education\Education;
 use App\Models\HumanResources\Education\EducationInstructor;
-use App\Models\HumanResources\Education\EducationParticipation;
 use App\Models\HumanResources\Education\EducationPlan;
 use App\Models\HumanResources\Education\EducationType;
 use App\Models\HumanResources\Employee\Employee;
 use App\Models\User;
 use App\Services\FileUploadSettingService;
 use App\Support\ModulePermission;
-use Illuminate\Validation\Rule;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -57,8 +56,7 @@ class EducationController extends Controller
     {
         return Inertia::render('Modules/HumanResources/Education/DeletedPage', [
             'tableData' => $this->tableFilter(Education::onlyTrashed()
-                ->with(['educationPlan', 'educationTypes'])
-            , ['education_plan.name' => ['relation' => 'educationPlan', 'column' => 'name']])
+                ->with(['educationPlan', 'educationTypes']), ['education_plan.name' => ['relation' => 'educationPlan', 'column' => 'name']])
                 ->latest('deleted_at')
                 ->paginate(10)->withQueryString(),
         ]);
@@ -139,7 +137,28 @@ class EducationController extends Controller
                 ])
                 ->values(),
             'evaluableUserIds' => $this->evaluableUserIds(request()->user(), $education),
+            'quiz' => $this->quizFor(request()->user(), $education),
         ]);
+    }
+
+    /**
+     * The exam with its answer key and results for the education managers;
+     * others only learn whether there is one they can open.
+     *
+     * @return array<string, mixed>
+     */
+    private function quizFor(User $viewer, Education $education): array
+    {
+        $quiz = $education->quiz()->first();
+        $manages = ModulePermission::allows($viewer, 'education', 'update');
+
+        return [
+            'canManage' => $manages,
+            'canOpen' => $quiz !== null && $quiz->is_open && $education->participations()->where('user_id', $viewer->id)->exists(),
+            'definition' => $manages ? $quiz?->only('pass_score', 'max_attempts', 'is_open', 'questions') : null,
+            'attempts' => $manages && $quiz ? $quiz->attempts()->with('user:id,name')->latest('id')
+                ->get(['id', 'user_id', 'score', 'pass_score', 'passed', 'created_at']) : [],
+        ];
     }
 
     /**
@@ -293,9 +312,8 @@ class EducationController extends Controller
         }
 
         if ($request->is_attend && $request->status) {
-            $validityMonths = $education->shortestValidityMonths();
-            if ($validityMonths) {
-                $pivotData['expires_at'] = ($education->performed_date ?? now())->copy()->addMonths($validityMonths)->toDateString();
+            if ($expiry = $education->participationExpiry()) {
+                $pivotData['expires_at'] = $expiry;
             }
         } else {
             $pivotData['expires_at'] = null;

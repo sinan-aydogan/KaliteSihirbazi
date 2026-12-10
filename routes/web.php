@@ -63,6 +63,7 @@ use App\Http\Controllers\EquipmentOperatorAuthorizationController;
 use App\Http\Controllers\HumanResources\Education\EducationController;
 use App\Http\Controllers\HumanResources\Education\EducationInstructorController;
 use App\Http\Controllers\HumanResources\Education\EducationPlanController;
+use App\Http\Controllers\HumanResources\Education\EducationQuizController;
 use App\Http\Controllers\HumanResources\Education\EducationSettingController;
 use App\Http\Controllers\HumanResources\Education\EducationTypeController;
 use App\Http\Controllers\HumanResources\Employee\DebtController;
@@ -410,6 +411,10 @@ Route::middleware([
     Route::post('education/{education}/participants', [EducationController::class, 'addParticipant'])->name('education.add-participant')->middleware('module.permission:education,update');
     Route::put('education/{education}/participants/{user}', [EducationController::class, 'updateParticipant'])->name('education.update-participant')->middleware('module.permission:education,update');
     Route::put('education/{education}/participants/{user}/effectiveness', [EducationController::class, 'evaluateEffectiveness'])->name('education.evaluate-effectiveness')->middleware('module.permission:education,view');
+    Route::put('education/{education}/quiz', [EducationQuizController::class, 'update'])->name('education-quiz.update')->middleware('module.permission:education,update');
+    // Taken by the participants themselves; the controller checks participation
+    Route::get('education/{education}/quiz', [EducationQuizController::class, 'show'])->name('education-quiz.show');
+    Route::post('education/{education}/quiz', [EducationQuizController::class, 'submit'])->name('education-quiz.submit');
     Route::delete('education/{education}/participants/{user}', [EducationController::class, 'removeParticipant'])->name('education.remove-participant')->middleware('module.permission:education,delete');
     Route::post('education/{education}/participants/{user}/documents', [EducationController::class, 'uploadParticipantDocument'])->name('education.upload-participant-document')->middleware('module.permission:education,update');
     Route::delete('education/{education}/participants/{user}/documents/{mediaId}', [EducationController::class, 'deleteParticipantDocument'])->name('education.delete-participant-document')->middleware('module.permission:education,delete');
