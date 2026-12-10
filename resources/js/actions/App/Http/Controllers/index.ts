@@ -49,6 +49,7 @@ import ComplaintSourceTypeController from './ComplaintSourceTypeController'
 import ComplaintSubjectController from './ComplaintSubjectController'
 import DistributorController from './DistributorController'
 import ContinuousImprovement from './ContinuousImprovement'
+import Register from './Register'
 import CompanyAccreditationController from './CompanyAccreditationController'
 import CapaActionController from './CapaActionController'
 import CapaWorkflowController from './CapaWorkflowController'
@@ -117,6 +118,7 @@ ComplaintSourceTypeController: Object.assign(ComplaintSourceTypeController, Comp
 ComplaintSubjectController: Object.assign(ComplaintSubjectController, ComplaintSubjectController),
 DistributorController: Object.assign(DistributorController, DistributorController),
 ContinuousImprovement: Object.assign(ContinuousImprovement, ContinuousImprovement),
+Register: Object.assign(Register, Register),
 CompanyAccreditationController: Object.assign(CompanyAccreditationController, CompanyAccreditationController),
 CapaActionController: Object.assign(CapaActionController, CapaActionController),
 CapaWorkflowController: Object.assign(CapaWorkflowController, CapaWorkflowController),

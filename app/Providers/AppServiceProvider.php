@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\User;
+use App\Registers\RegisterRepository;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -28,6 +29,15 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('api', function (Request $request): Limit {
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });
+
+        // Registers are audited like every other module
+        foreach (app(RegisterRepository::class)->all() as $register) {
+            config(['audit.models.'.$register->model() => [
+                'alias' => $register->key(),
+                'label' => $register->singular(),
+                'module' => $register->module(),
+            ]]);
+        }
 
         // Last sign-in time, shown in user management
         Event::listen(Login::class, function (Login $event): void {

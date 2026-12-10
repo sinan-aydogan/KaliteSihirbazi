@@ -266,7 +266,9 @@
         "qualityMeasurements": "Measurement Records",
         "qualityTerminal": "Quality Point Screen",
         "qualityPlanning": "Quality Planning",
-        "qualityObjectives": "Quality Objectives",
+        "compliance": "Compliance",
+    "legalRequirements": "Legal Requirements",
+    "qualityObjectives": "Quality Objectives",
         "managementReviews": "Management Reviews"
     },
     "message": {

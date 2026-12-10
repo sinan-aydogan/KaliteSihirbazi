@@ -30,10 +30,11 @@ const TYPES = {
     kaizen: {label: 'Kaizen', icon: 'lightbulb', color: 'text-amber-500'},
     notification: {label: 'Bildirim yanıtı', icon: 'bell', color: 'text-slate-500'},
 }
-const typeOf = (type) => TYPES[type] ?? {label: type, icon: 'circle', color: 'text-slate-500'}
+// Register items (İSG, çevre, ...) bring their own label and icon
+const typeOf = (item) => TYPES[item.type] ?? {label: item.label ?? item.type, icon: item.icon ?? 'circle', color: 'text-teal-600'}
 
 const filter = ref('all')
-const filters = computed(() => Object.keys(TYPES).filter(k => props.myWork.counts[k]).map(k => ({id: k, label: TYPES[k].label, count: props.myWork.counts[k]})))
+const filters = computed(() => Object.keys(props.myWork.counts).map(k => ({id: k, label: typeOf(props.myWork.items.find(i => i.type === k) ?? {type: k}).label, count: props.myWork.counts[k]})))
 const items = computed(() => filter.value === 'all' ? props.myWork.items : props.myWork.items.filter(i => i.type === filter.value))
 const overdueCount = computed(() => props.myWork.items.filter(i => i.overdue).length)
 const dueSoonCount = computed(() => props.myWork.items.filter(i => {
@@ -78,12 +79,12 @@ const formatDate = (v) => v ? new Date(v).toLocaleDateString('tr-TR') : ''
                     <ul v-if="items.length" class="divide-y divide-slate-100 dark:divide-slate-700">
                         <li v-for="(item, i) in items" :key="i">
                             <component :is="item.url ? Link : 'div'" :href="item.url" class="flex items-start gap-3 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-700/40">
-                                <font-awesome-icon :icon="typeOf(item.type).icon" class="mt-1 w-4" :class="typeOf(item.type).color"/>
+                                <font-awesome-icon :icon="typeOf(item).icon" class="mt-1 w-4" :class="typeOf(item).color"/>
                                 <div class="flex-1 min-w-0">
                                     <div class="text-sm font-medium text-slate-800 dark:text-slate-100 truncate">
                                         <span v-if="item.code" class="text-slate-500 mr-1">{{ item.code }}</span>{{ item.title }}
                                     </div>
-                                    <div class="text-xs text-slate-500">{{ typeOf(item.type).label }} · {{ item.reason }}</div>
+                                    <div class="text-xs text-slate-500">{{ typeOf(item).label }} · {{ item.reason }}</div>
                                 </div>
                                 <span v-if="item.due_date" class="text-xs whitespace-nowrap px-2 py-0.5 rounded"
                                       :class="item.overdue ? 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300'">

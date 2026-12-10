@@ -78,6 +78,9 @@ return [
     'capa' => 'DÖF Kayıtları',
     'capa-source-type' => 'DÖF Kaynak Türleri',
 
+    // Integrated management system: legal and other requirements (Kalite, İSG, Çevre)
+    'legal-requirement' => 'Yasal Şartlar',
+
     // Production Management
     'product' => 'Ürünler',
     'product-tree' => 'Ürün Ağaçları',

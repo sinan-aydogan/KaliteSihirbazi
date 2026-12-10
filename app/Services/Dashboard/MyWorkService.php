@@ -19,6 +19,8 @@ use App\Models\ManagementReviewDecision;
 use App\Models\Notification\NotificationRecipient;
 use App\Models\Risk;
 use App\Models\User;
+use App\Registers\RegisterRepository;
+use App\Support\ModulePermission;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
 
@@ -45,6 +47,7 @@ class MyWorkService
             ...$this->riskReviews($user),
             ...$this->kaizens($user),
             ...$this->notificationResponses($user),
+            ...$this->registers($user),
         ];
 
         usort($items, function (array $a, array $b) {
@@ -220,6 +223,22 @@ class MyWorkService
             ->get()
             ->map(fn (NotificationRecipient $r) => $this->item('notification', null, $r->message->title, 'Yanıtınız bekleniyor', $r->message->response_deadline, route('notification.index', [], false)))
             ->all();
+    }
+
+    /** @return array<int, array<string, mixed>> */
+    private function registers(User $user): array
+    {
+        $items = [];
+        foreach (app(RegisterRepository::class)->all() as $register) {
+            if (! ModulePermission::allows($user, $register->module(), 'view')) {
+                continue;
+            }
+            foreach ($register->myWork($user) as $work) {
+                $items[] = [...$this->item($register->key(), $work['code'], $work['title'], $work['reason'], $work['due'], $work['url']), 'label' => $register->singular(), 'icon' => $register->icon()];
+            }
+        }
+
+        return $items;
     }
 
     /** @return array<string, mixed> */

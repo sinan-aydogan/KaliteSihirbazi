@@ -205,6 +205,22 @@ export default function ({roles, permissions}) {
                     }
                 ]
             },
+            /*Compliance: legal and other requirements of quality, OHS and environment*/
+            {
+                id: 'cm',
+                label: t('mainMenu.compliance'),
+                icon: 'gavel',
+                type: "dropdown",
+                links: [
+                    {
+                        id: 'cm-lr',
+                        label: t('mainMenu.legalRequirements'),
+                        icon: 'scale-balanced',
+                        type: "route",
+                        link: 'legal-requirement.index'
+                    }
+                ]
+            },
             /*Risk Management*/
             {
                 id: 'risk',

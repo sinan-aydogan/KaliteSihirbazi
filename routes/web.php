@@ -97,6 +97,7 @@ use App\Http\Controllers\QualityForm\QualityMeasurementController;
 use App\Http\Controllers\QualityForm\QualityPointController;
 use App\Http\Controllers\QualityForm\TerminalController;
 use App\Http\Controllers\QualityObjectiveController;
+use App\Http\Controllers\Register\RegisterController;
 use App\Http\Controllers\RiskCategoryController;
 use App\Http\Controllers\RiskControlController;
 use App\Http\Controllers\RiskController;
@@ -119,6 +120,7 @@ use App\Http\Controllers\VehicleController;
 use App\Http\Controllers\Warehouse\WarehouseController;
 use App\Http\Controllers\Warehouse\WarehouseSettingController;
 use App\Http\Controllers\Warehouse\WarehouseTypeController;
+use App\Registers\RegisterRepository;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -373,6 +375,21 @@ Route::middleware([
                 Route::get($mRoute['uri'].'-restore/{'.$mRoute['model'].'}', [$mRoute['controller'], 'restore'])->withTrashed()->name($mRoute['uri'].'.restore');
             }
         });
+    }
+
+    /* Registers (App\Registers): list, form and detail page of single-record modules */
+    foreach (app(RegisterRepository::class)->all() as $key => $register) {
+        Route::middleware('module.permission:'.$register->module())
+            ->controller(RegisterController::class)
+            ->group(function () use ($key) {
+                Route::get($key, 'index')->name($key.'.index')->defaults('register', $key);
+                Route::post($key, 'store')->name($key.'.store')->defaults('register', $key);
+                Route::get($key.'/{id}', 'show')->name($key.'.show')->whereNumber('id')->defaults('register', $key);
+                Route::get($key.'/{id}/edit', 'edit')->name($key.'.edit')->whereNumber('id')->defaults('register', $key);
+                Route::put($key.'/{id}', 'update')->name($key.'.update')->whereNumber('id')->defaults('register', $key);
+                Route::delete($key.'/{id}', 'destroy')->name($key.'.destroy')->whereNumber('id')->defaults('register', $key);
+                Route::post($key.'/{id}/capa', 'raiseCapa')->name($key.'.capa')->whereNumber('id')->defaults('register', $key);
+            });
     }
 
     /* Employee Management Pages */

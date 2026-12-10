@@ -243,7 +243,9 @@
         "qualityMeasurements": "Ölçüm Kayıtları",
         "qualityTerminal": "Kalite Noktası Ekranı",
         "qualityPlanning": "Kalite Planlama",
-        "qualityObjectives": "Kalite Hedefleri",
+        "compliance": "Uyum Yönetimi",
+    "legalRequirements": "Yasal Şartlar",
+    "qualityObjectives": "Kalite Hedefleri",
         "managementReviews": "Yönetimin Gözden Geçirmesi"
     },
     "message": {
