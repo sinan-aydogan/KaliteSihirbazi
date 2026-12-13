@@ -6,6 +6,7 @@ use App\Models\RegisterRecord;
 use App\Models\Supplier;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -15,6 +16,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property float $stock_quantity
  * @property ?float $critical_stock_level
  * @property ?float $unit_cost
+ * @property bool $track_cost
  * @property ?int $supplier_id
  * @property bool $is_active
  */
@@ -28,6 +30,7 @@ class SparePart extends RegisterRecord
         'stock_quantity' => 'decimal:3',
         'critical_stock_level' => 'decimal:3',
         'unit_cost' => 'decimal:2',
+        'track_cost' => 'boolean',
         'is_active' => 'boolean',
     ];
 
@@ -35,6 +38,12 @@ class SparePart extends RegisterRecord
     public function supplier(): BelongsTo
     {
         return $this->belongsTo(Supplier::class);
+    }
+
+    /** @return HasMany<SparePartStockMovement, $this> */
+    public function stockMovements(): HasMany
+    {
+        return $this->hasMany(SparePartStockMovement::class)->latest('moved_at')->latest('id');
     }
 
     public function scopeActive(Builder $query): Builder

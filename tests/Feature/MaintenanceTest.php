@@ -150,7 +150,76 @@ test('spare parts are a managed master data with permission checks', function ()
         'name' => 'Rulman 6204', 'unit' => 'Adet', 'stock_quantity' => 5, 'critical_stock_level' => 2, 'is_active' => true,
     ])->assertRedirect();
     $part = SparePart::firstOrFail();
-    expect($part->code)->toStartWith('YP-');
+    expect($part->code)->toStartWith('YP-')
+        // stock_quantity is readonly on the form: posting one on create is ignored, a part always starts at 0
+        ->and((float) $part->stock_quantity)->toBe(0.0);
 
     $this->actingAs($this->operator)->get(route('spare-part.index'))->assertForbidden();
+});
+
+test('a stock-in movement raises stock and the cost basis as a weighted average', function () {
+    $part = SparePart::create(['name' => 'Kayış', 'unit' => 'Adet', 'stock_quantity' => 10, 'unit_cost' => 100, 'track_cost' => true]);
+
+    $this->actingAs($this->tech)->post(route('spare-part.action', ['id' => $part->id, 'action' => 'stockin']), [
+        'quantity' => 10, 'unit_cost' => 120, 'note' => 'Satın alma #1',
+    ])->assertSessionHasNoErrors();
+
+    $part->refresh();
+    // (10*100 + 10*120) / 20 = 110
+    expect((float) $part->stock_quantity)->toBe(20.0)->and((float) $part->unit_cost)->toBe(110.0);
+
+    $movement = $part->stockMovements()->firstOrFail();
+    expect($movement->type)->toBe('in')->and((float) $movement->quantity)->toBe(10.0)
+        ->and((float) $movement->unit_cost)->toBe(120.0)->and((float) $movement->total_cost)->toBe(1200.0)
+        ->and((float) $movement->balance_after)->toBe(20.0)->and($movement->note)->toBe('Satın alma #1');
+
+    $this->actingAs($this->operator)->post(route('spare-part.action', ['id' => $part->id, 'action' => 'stockin']), ['quantity' => 1])
+        ->assertForbidden();
+});
+
+test('a part with cost tracking off keeps its manually set unit cost after a stock-in', function () {
+    $part = SparePart::create(['name' => 'Sarf Malzeme', 'unit' => 'Adet', 'stock_quantity' => 5, 'unit_cost' => 50, 'track_cost' => false]);
+
+    $this->actingAs($this->tech)->post(route('spare-part.action', ['id' => $part->id, 'action' => 'stockin']), [
+        'quantity' => 5, 'unit_cost' => 999,
+    ])->assertSessionHasNoErrors();
+
+    $part->refresh();
+    expect((float) $part->stock_quantity)->toBe(10.0)->and((float) $part->unit_cost)->toBe(50.0);
+});
+
+test('maintenance usage writes an out movement at the cost in effect when it was used', function () {
+    $part = SparePart::create(['name' => 'Conta', 'unit' => 'Adet', 'stock_quantity' => 10, 'unit_cost' => 100, 'track_cost' => true]);
+
+    $this->actingAs($this->tech)->post(route('maintenance-record.store'), [
+        'machine_id' => $this->machine->id, 'record_type' => 'repair', 'description' => 'Conta değişimi', 'started_at' => '2026-12-10T08:00',
+    ])->assertRedirect();
+    $record = MaintenanceRecord::firstOrFail();
+
+    $this->post(route('maintenance-record.action', ['id' => $record->id, 'action' => 'addpart']), [
+        'spare_part_id' => $part->id, 'quantity' => 3,
+    ])->assertSessionHasNoErrors();
+
+    // A later stock-in changes the cost basis; the already-used part must keep its own, older price
+    $this->post(route('spare-part.action', ['id' => $part->id, 'action' => 'stockin']), ['quantity' => 10, 'unit_cost' => 200])
+        ->assertSessionHasNoErrors();
+
+    $this->put(route('maintenance-record.update', $record->id), [
+        'machine_id' => $this->machine->id, 'record_type' => 'repair', 'description' => 'Conta değişimi',
+        'started_at' => '2026-12-10T08:00', 'finished_at' => '2026-12-10T09:00',
+    ])->assertRedirect();
+
+    $part->refresh();
+    // 10 - 3 (usage) + 10 (stock-in) = 17; cost basis only moves on the stock-in
+    expect((float) $part->stock_quantity)->toBe(17.0);
+
+    $out = $part->stockMovements()->where('type', 'out')->firstOrFail();
+    expect((float) $out->quantity)->toBe(3.0)->and((float) $out->unit_cost)->toBe(100.0)->and((float) $out->total_cost)->toBe(300.0);
+
+    $recordPart = $record->parts()->firstOrFail();
+    $this->post(route('maintenance-record.action', ['id' => $record->id, 'action' => 'removepart']), ['id' => $recordPart->id])
+        ->assertSessionHasNoErrors();
+
+    expect((float) $part->fresh()->stock_quantity)->toBe(20.0)
+        ->and($part->stockMovements()->where('type', 'out')->count())->toBe(0);
 });

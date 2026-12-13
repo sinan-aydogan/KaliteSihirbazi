@@ -11,6 +11,7 @@ use App\Models\Maintenance\SparePart;
 use App\Models\User;
 use App\Registers\Field;
 use App\Registers\Register;
+use App\Services\Maintenance\SparePartStockService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
@@ -136,8 +137,11 @@ class MaintenanceRecordRegister extends Register
         }
 
         if (! $record->stock_deducted_at) {
+            $stock = app(SparePartStockService::class);
             foreach ($record->parts as $part) {
-                $part->sparePart?->decrement('stock_quantity', (float) $part->quantity);
+                if ($part->sparePart) {
+                    $stock->recordUsage($part, $user);
+                }
             }
             $record->update(['stock_deducted_at' => now()]);
         }
@@ -221,7 +225,7 @@ class MaintenanceRecordRegister extends Register
     {
         /** @var MaintenanceRecord $record */
         return match ($action) {
-            'addpart' => $this->addPart($record, $data),
+            'addpart' => $this->addPart($record, $data, $user),
             'removepart' => $this->removePart($record, $data),
             'addtechnician' => $this->addTechnician($record, $data),
             'removetechnician' => $this->removeTechnician($record, $data),
@@ -230,13 +234,13 @@ class MaintenanceRecordRegister extends Register
         };
     }
 
-    private function addPart(MaintenanceRecord $record, array $data): string
+    private function addPart(MaintenanceRecord $record, array $data, User $user): string
     {
         $part = SparePart::findOrFail($data['spare_part_id']);
-        $record->parts()->create(['spare_part_id' => $part->id, 'quantity' => $data['quantity'], 'unit_cost' => $part->unit_cost]);
+        $recordPart = $record->parts()->create(['spare_part_id' => $part->id, 'quantity' => $data['quantity'], 'unit_cost' => $part->unit_cost]);
         // A part added to an already-closed record adjusts stock right away (the bulk deduction already ran)
         if ($record->status === 'done' && $record->stock_deducted_at) {
-            $part->decrement('stock_quantity', (float) $data['quantity']);
+            app(SparePartStockService::class)->recordUsage($recordPart, $user);
         }
 
         return 'Parça eklendi.';
@@ -246,7 +250,7 @@ class MaintenanceRecordRegister extends Register
     {
         $row = $record->parts()->findOrFail($data['id']);
         if ($record->status === 'done' && $record->stock_deducted_at) {
-            $row->sparePart?->increment('stock_quantity', (float) $row->quantity);
+            app(SparePartStockService::class)->reverseUsage($row);
         }
         $row->delete();
 
