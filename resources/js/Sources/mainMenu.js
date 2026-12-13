@@ -89,28 +89,6 @@ export default function ({roles, permissions}) {
                         type: "route",
                         link: 'machine.index'
                     },
-                    /*Maintenance plans and breakdown records (7.1.3)*/
-                    {
-                        id: 'bm-mp',
-                        label: t('mainMenu.maintenancePlans'),
-                        icon: 'calendar-check',
-                        type: "route",
-                        link: 'maintenance-plan.index'
-                    },
-                    {
-                        id: 'bm-mr',
-                        label: t('mainMenu.maintenanceRecords'),
-                        icon: 'screwdriver-wrench',
-                        type: "route",
-                        link: 'maintenance-record.index'
-                    },
-                    {
-                        id: 'bm-sp',
-                        label: t('mainMenu.spareParts'),
-                        icon: 'boxes-stacked',
-                        type: "route",
-                        link: 'spare-part.index'
-                    },
                     /*Customers*/
                     {
                         id: 'bm-cus',
@@ -150,6 +128,36 @@ export default function ({roles, permissions}) {
                         icon: 'map-location-dot',
                         type: "route",
                         link: 'area.index'
+                    }
+                ]
+            },
+            /*Maintenance (ISO 9001 7.1.3)*/
+            {
+                id: 'mt',
+                label: t('mainMenu.maintenanceManagement'),
+                icon: 'screwdriver-wrench',
+                type: "dropdown",
+                links: [
+                    {
+                        id: 'mt-mp',
+                        label: t('mainMenu.maintenancePlans'),
+                        icon: 'calendar-check',
+                        type: "route",
+                        link: 'maintenance-plan.index'
+                    },
+                    {
+                        id: 'mt-mr',
+                        label: t('mainMenu.maintenanceRecords'),
+                        icon: 'screwdriver-wrench',
+                        type: "route",
+                        link: 'maintenance-record.index'
+                    },
+                    {
+                        id: 'mt-sp',
+                        label: t('mainMenu.spareParts'),
+                        icon: 'boxes-stacked',
+                        type: "route",
+                        link: 'spare-part.index'
                     }
                 ]
             },
