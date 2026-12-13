@@ -38,6 +38,10 @@ const colors = {
     green: 'bg-green-600 hover:bg-green-500 text-green-50 focus:ring-green-600',
     orange: 'bg-amber-600 hover:bg-amber-500 hover:bg-amber-500 text-amber-50 focus:ring-amber-600',
     neutral: 'bg-slate-600 hover:bg-slate-500 dark:bg-slate-600/75 dark:hover:bg-slate-500/75 text-slate-50 focus:ring-slate-600',
+    // Aliases kept for existing call sites that reached for an intuitive name this map didn't have
+    gray: 'bg-slate-600 hover:bg-slate-500 dark:bg-slate-600/75 dark:hover:bg-slate-500/75 text-slate-50 focus:ring-slate-600',
+    amber: 'bg-amber-600 hover:bg-amber-500 text-amber-50 focus:ring-amber-600',
+    purple: 'bg-purple-600 hover:bg-purple-500 text-purple-50 focus:ring-purple-600',
 }
 
 const componentType = computed(() => {
