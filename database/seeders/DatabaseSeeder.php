@@ -78,6 +78,8 @@ class DatabaseSeeder extends Seeder
             // Customer Complaints Module
             CustomerSeeder::class,
             CustomerComplaintDemoSeeder::class,
+            // AI Agent Management
+            AiAgentSeeder::class,
         ]);
     }
 }

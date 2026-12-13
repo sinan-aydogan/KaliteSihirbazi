@@ -1,6 +1,10 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\AiAgentContextController;
+use App\Http\Controllers\AiAgentController;
+use App\Http\Controllers\AiAgentSuggestionController;
+use App\Http\Controllers\AiProviderController;
 use App\Http\Controllers\ApiTokenController;
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\AuditChecklistAnswerController;
@@ -306,7 +310,21 @@ Route::middleware([
         ['uri' => 'gemba-walk', 'model' => 'gembaWalk', 'controller' => GembaWalkController::class],
         ['uri' => 'quality-objective', 'model' => 'qualityObjective', 'controller' => QualityObjectiveController::class],
         ['uri' => 'management-review', 'model' => 'managementReview', 'controller' => ManagementReviewController::class],
+        ['uri' => 'ai-provider', 'model' => 'aiProvider', 'controller' => AiProviderController::class],
+        ['uri' => 'ai-agent', 'model' => 'aiAgent', 'controller' => AiAgentController::class],
     ];
+
+    /* AI agent memory / knowledge base tabs (shown on the agent's own page) */
+    Route::middleware('module.permission:ai-agent,update')->group(function () {
+        Route::post('ai-agent/{aiAgent}/context', [AiAgentContextController::class, 'store'])->name('ai-agent-context.store');
+        Route::put('ai-agent-context/{aiAgentContext}', [AiAgentContextController::class, 'update'])->name('ai-agent-context.update');
+        Route::delete('ai-agent-context/{aiAgentContext}', [AiAgentContextController::class, 'destroy'])->name('ai-agent-context.destroy');
+    });
+
+    /* "AI'dan öneri al" button: one route per module it is wired into */
+    Route::post('capa/{capa}/ai-suggestion', [AiAgentSuggestionController::class, 'forCapa'])->name('capa.ai-suggestion')->middleware('module.permission:capa,update');
+    Route::post('problem/{problem}/ai-suggestion', [AiAgentSuggestionController::class, 'forProblem'])->name('problem.ai-suggestion')->middleware('module.permission:problem,update');
+    Route::patch('ai-agent-suggestion/{aiAgentSuggestion}/feedback', [AiAgentSuggestionController::class, 'feedback'])->name('ai-agent-suggestion.feedback');
 
     // Quality objective measurements (ISO 9001 6.2, 9.1.3)
     Route::post('quality-objective/{qualityObjective}/measurement', [QualityObjectiveController::class, 'measure'])->name('quality-objective.measure')->middleware('module.permission:quality-objective,update');

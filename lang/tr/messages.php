@@ -439,6 +439,18 @@ return [
         'deletedError' => 'Bu kaynak türü silinemez çünkü üzerinde kayıtlı DÖF kayıtları var.',
         'deletedErrorProtected' => 'Sistem varsayılanı olan bu kaynak türü silinemez.',
     ],
+    'aiProvider' => [
+        'created' => 'AI servisi oluşturuldu.',
+        'updated' => 'AI servisi güncellendi.',
+        'deleted' => 'AI servisi silindi.',
+        'deletedError' => 'Bu AI servisi silinemez çünkü üzerine tanımlı ajanlar var.',
+    ],
+    'aiAgent' => [
+        'created' => 'Ajan oluşturuldu.',
+        'updated' => 'Ajan güncellendi.',
+        'deleted' => 'Ajan silindi.',
+        'deletedErrorProtected' => 'Sistem varsayılanı olan bu ajan silinemez.',
+    ],
     'complaintSourceType' => [
         'created' => 'Şikayet kaynağı oluşturuldu.',
         'updated' => 'Şikayet kaynağı güncellendi.',

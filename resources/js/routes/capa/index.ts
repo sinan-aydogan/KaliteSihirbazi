@@ -1,5 +1,84 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../wayfinder'
 /**
+* @see \App\Http\Controllers\AiAgentSuggestionController::aiSuggestion
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:18
+ * @route '/capa/{capa}/ai-suggestion'
+ */
+export const aiSuggestion = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: aiSuggestion.url(args, options),
+    method: 'post',
+})
+
+aiSuggestion.definition = {
+    methods: ["post"],
+    url: '/capa/{capa}/ai-suggestion',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\AiAgentSuggestionController::aiSuggestion
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:18
+ * @route '/capa/{capa}/ai-suggestion'
+ */
+aiSuggestion.url = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { capa: args }
+    }
+
+            if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+            args = { capa: args.id }
+        }
+    
+    if (Array.isArray(args)) {
+        args = {
+                    capa: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        capa: typeof args.capa === 'object'
+                ? args.capa.id
+                : args.capa,
+                }
+
+    return aiSuggestion.definition.url
+            .replace('{capa}', parsedArgs.capa.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\AiAgentSuggestionController::aiSuggestion
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:18
+ * @route '/capa/{capa}/ai-suggestion'
+ */
+aiSuggestion.post = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: aiSuggestion.url(args, options),
+    method: 'post',
+})
+
+    /**
+* @see \App\Http\Controllers\AiAgentSuggestionController::aiSuggestion
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:18
+ * @route '/capa/{capa}/ai-suggestion'
+ */
+    const aiSuggestionForm = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: aiSuggestion.url(args, options),
+        method: 'post',
+    })
+
+            /**
+* @see \App\Http\Controllers\AiAgentSuggestionController::aiSuggestion
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:18
+ * @route '/capa/{capa}/ai-suggestion'
+ */
+        aiSuggestionForm.post = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: aiSuggestion.url(args, options),
+            method: 'post',
+        })
+    
+    aiSuggestion.form = aiSuggestionForm
+/**
 * @see \App\Http\Controllers\CapaController::search
  * @see app/Http/Controllers/CapaController.php:22
  * @route '/capa/search'
@@ -997,7 +1076,8 @@ rootCauseAnalysis.put = (args: { capa: number | { id: number } } | [capa: number
     
     rootCauseAnalysis.form = rootCauseAnalysisForm
 const capa = {
-    search: Object.assign(search, search),
+    aiSuggestion: Object.assign(aiSuggestion, aiSuggestion),
+search: Object.assign(search, search),
 index: Object.assign(index, index),
 create: Object.assign(create, create),
 store: Object.assign(store, store),

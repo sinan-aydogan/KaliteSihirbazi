@@ -149,6 +149,11 @@ return [
     'quality-point' => 'Kalite Noktaları',
     'quality-measurement' => 'Ölçüm Kayıtları',
 
+    // AI Agent Management (Sistem Yöneticisi only; never assigned in role_templates.php,
+    // only via PermissionSeeder's Sistem Yöneticisi sync + the Gate::before bypass)
+    'ai-provider' => 'AI Servisleri',
+    'ai-agent' => 'AI Ajanları',
+
     // System / Settings
     'tag-type' => 'Etiket Yönetimi',
     'role' => 'Roller',

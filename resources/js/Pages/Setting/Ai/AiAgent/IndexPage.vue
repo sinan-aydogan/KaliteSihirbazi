@@ -1,0 +1,182 @@
+<script setup>
+import {ref} from "vue"
+import {useForm, router} from "@inertiajs/vue3"
+import {useI18n} from "vue-i18n"
+import SettingLayout from "@/Layouts/SettingLayout.vue"
+import useSettingMenu from "@/Sources/settingMenu.js"
+
+/*Components*/
+import SimpleButton from "@/Components/Button/SimpleButton.vue"
+import Table from "@/Components/Table/Table.vue"
+import Modal from "@/Components/Modal/Modal.vue"
+import Form from "@/Components/Form/Form.vue"
+import FormSection from "@/Components/Form/FormSection.vue"
+import InputGroup from "@/Components/Form/InputGroup.vue"
+import TextInput from "@/Components/Form/TextInput.vue"
+import TextAreaInput from "@/Components/Form/TextAreaInput.vue"
+import SelectInput from "@/Components/Form/SelectInput.vue"
+import SwitchInput from "@/Components/Form/SwitchInput.vue"
+
+const {t} = useI18n()
+const {links} = useSettingMenu()
+
+defineProps({
+    tableData: {
+        type: Object,
+        default: () => ({})
+    },
+    aiProviders: {
+        type: Array,
+        default: () => []
+    }
+})
+
+const headers = [
+    {id: 'name', label: t('aiAgent.name')},
+    {id: 'code', label: t('aiAgent.code')},
+    {id: 'module_key', label: t('aiAgent.moduleKey'), value: (row) => row.module_key ?? '-'},
+    {id: 'provider', label: t('aiAgent.provider'), value: (row) => row.provider?.name ?? '-'},
+    {id: 'is_active', label: t('aiAgent.isActive'), value: (row) => row.is_active ? '✔' : '-'},
+    {id: 'is_protected', label: t('aiAgent.protected'), value: (row) => row.is_protected ? '✔' : '-'},
+]
+
+const showModal = ref(false)
+const formType = ref('create')
+const form = useForm({
+    id: null,
+    code: '',
+    name: '',
+    description: '',
+    ai_provider_id: null,
+    model: '',
+    system_instructions: '',
+    temperature: null,
+    max_tokens: null,
+    module_key: '',
+    is_active: true,
+    is_default: false,
+})
+
+const openCreate = () => {
+    form.reset()
+    formType.value = 'create'
+    showModal.value = true
+}
+
+const getRowInfo = (row) => {
+    form.id = row.id
+    form.code = row.code
+    form.name = row.name
+    form.description = row.description
+    form.ai_provider_id = row.ai_provider_id
+    form.model = row.model
+    form.system_instructions = row.system_instructions
+    form.temperature = row.temperature
+    form.max_tokens = row.max_tokens
+    form.module_key = row.module_key
+    form.is_active = row.is_active
+    form.is_default = row.is_default
+    formType.value = 'update'
+    showModal.value = true
+}
+
+const handleSubmit = () => {
+    const options = {
+        onSuccess: () => {
+            form.reset()
+            showModal.value = false
+        }
+    }
+
+    if (formType.value === 'create') {
+        form.post(route('ai-agent.store'), options)
+    } else {
+        form.put(route('ai-agent.update', form.id), options)
+    }
+}
+
+const handleDelete = (id) => {
+    router.delete(route('ai-agent.destroy', id), {preserveState: true})
+}
+</script>
+
+<template>
+    <setting-layout :title="t('settingMenu.aiAgents')" :links="links">
+        <Table
+            :data="tableData"
+            :headers="headers"
+            edit-action
+            delete-action
+            :delete-action-visible="(row) => !row.is_protected"
+            @edit="getRowInfo"
+            @delete="handleDelete($event.id)"
+            :custom-actions="[{
+                action: (row) => router.visit(route('ai-agent.show', row.id)),
+                color: 'blue',
+                icon: 'eye',
+                label: t('action.view'),
+            }]"
+        >
+            <template #actionArea>
+                <simple-button color="green" @click="openCreate">
+                    <font-awesome-icon icon="plus" class="mr-2"/>
+                    <span v-text="t('action.addNew')"/>
+                </simple-button>
+            </template>
+        </Table>
+
+        <teleport to="body">
+            <Modal
+                v-model="showModal"
+                :header="formType === 'create' ? t('aiAgent.createTitle') : t('aiAgent.editTitle')"
+                closeable
+                close-button
+                size="lg"
+            >
+                <Form full-size>
+                    <FormSection bg-less>
+                        <input-group class="col-span-6" labelFor="code" :label="t('aiAgent.code')">
+                            <text-input v-model="form.code"/>
+                        </input-group>
+                        <input-group class="col-span-6" labelFor="name" :label="t('aiAgent.name')">
+                            <text-input v-model="form.name"/>
+                        </input-group>
+                        <input-group class="col-span-12" labelFor="description" :label="t('aiAgent.description')">
+                            <text-input v-model="form.description"/>
+                        </input-group>
+                        <input-group class="col-span-6" labelFor="ai_provider_id" :label="t('aiAgent.provider')">
+                            <select-input
+                                v-model="form.ai_provider_id"
+                                :options="aiProviders.map(p => ({id: p.id, label: p.name}))"
+                            />
+                        </input-group>
+                        <input-group class="col-span-6" labelFor="model" :label="t('aiAgent.model')">
+                            <text-input v-model="form.model"/>
+                        </input-group>
+                        <input-group class="col-span-12" labelFor="system_instructions" :label="t('aiAgent.systemInstructions')">
+                            <text-area-input v-model="form.system_instructions" rows="6"/>
+                        </input-group>
+                        <input-group class="col-span-4" labelFor="module_key" :label="t('aiAgent.moduleKey')">
+                            <text-input v-model="form.module_key"/>
+                        </input-group>
+                        <input-group class="col-span-4" labelFor="temperature" :label="t('aiAgent.temperature')">
+                            <text-input input-type="number" step="0.1" min="0" max="2" v-model="form.temperature"/>
+                        </input-group>
+                        <input-group class="col-span-4" labelFor="max_tokens" :label="t('aiAgent.maxTokens')">
+                            <text-input input-type="number" v-model="form.max_tokens"/>
+                        </input-group>
+                        <input-group class="col-span-6" labelFor="is_active" :label="t('aiAgent.isActive')">
+                            <switch-input v-model="form.is_active"/>
+                        </input-group>
+                        <input-group class="col-span-6" labelFor="is_default" :label="t('aiAgent.isDefault')">
+                            <switch-input v-model="form.is_default"/>
+                        </input-group>
+                    </FormSection>
+                </Form>
+                <template #footer>
+                    <SimpleButton :label="t(`action.${formType === 'create' ? 'create' : 'update'}`)" color="green" @click="handleSubmit" :loading="form.processing"/>
+                </template>
+            </Modal>
+        </teleport>
+    </setting-layout>
+</template>

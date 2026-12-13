@@ -1,0 +1,68 @@
+<?php
+
+namespace App\Services\Ai;
+
+use App\Models\AiAgent;
+use App\Models\AiAgentSuggestion;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Model;
+use Laravel\Ai\Ai;
+use RuntimeException;
+
+class AiSuggestionService
+{
+    /**
+     * Run the agent against the given record's context and log the result as an AiAgentSuggestion.
+     *
+     * @param  array<int, string>  $targetFields  Form field keys the user asked the suggestion to target
+     */
+    public function suggest(
+        AiAgent $agent,
+        Model $suggestable,
+        User $user,
+        string $contextText,
+        ?string $instructionNote,
+        array $targetFields,
+    ): AiAgentSuggestion {
+        $provider = $agent->provider;
+
+        if (! $provider) {
+            throw new RuntimeException('Bu ajana bir AI servisi atanmamış.');
+        }
+
+        $providerName = "ai-provider-{$provider->id}";
+
+        Ai::build([
+            'name' => $providerName,
+            'driver' => $provider->driver,
+            'key' => $provider->api_key,
+            'url' => $provider->base_url,
+            ...($provider->extra_config ?? []),
+        ]);
+
+        $prompt = $contextText;
+        if (filled($instructionNote)) {
+            $prompt .= "\n\nKullanıcının ek talimatı: {$instructionNote}";
+        }
+
+        try {
+            $response = (new DynamicAgent($agent->system_instructions, [], [], $agent->temperature, $agent->max_tokens))
+                ->prompt($prompt, [], $providerName, $agent->model ?: $provider->default_model);
+        } finally {
+            Ai::flushState();
+        }
+
+        return AiAgentSuggestion::create([
+            'ai_agent_id' => $agent->id,
+            'suggestable_type' => $suggestable->getMorphClass(),
+            'suggestable_id' => $suggestable->getKey(),
+            'requested_by_id' => $user->id,
+            'instruction_note' => $instructionNote,
+            'target_fields' => $targetFields,
+            'response_text' => $response->text,
+            'conversation_id' => $response->conversationId,
+            'prompt_tokens' => $response->usage->inputTokens,
+            'completion_tokens' => $response->usage->outputTokens,
+        ]);
+    }
+}

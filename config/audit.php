@@ -88,5 +88,9 @@ return [
 
         // Access control (recorded by the role screens, not by the trait)
         Role::class => ['alias' => 'role', 'label' => 'Rol', 'module' => 'role'],
+
+        // AI agent management (Sistem Yöneticisi only, see Gate::before)
+        Models\AiProvider::class => ['alias' => 'ai-provider', 'label' => 'AI Servisi', 'module' => 'ai-provider'],
+        Models\AiAgent::class => ['alias' => 'ai-agent', 'label' => 'AI Ajanı', 'module' => 'ai-agent'],
     ],
 ];

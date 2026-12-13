@@ -1,5 +1,84 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../wayfinder'
 /**
+* @see \App\Http\Controllers\AiAgentSuggestionController::aiSuggestion
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:23
+ * @route '/problem/{problem}/ai-suggestion'
+ */
+export const aiSuggestion = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: aiSuggestion.url(args, options),
+    method: 'post',
+})
+
+aiSuggestion.definition = {
+    methods: ["post"],
+    url: '/problem/{problem}/ai-suggestion',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\AiAgentSuggestionController::aiSuggestion
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:23
+ * @route '/problem/{problem}/ai-suggestion'
+ */
+aiSuggestion.url = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { problem: args }
+    }
+
+            if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+            args = { problem: args.id }
+        }
+    
+    if (Array.isArray(args)) {
+        args = {
+                    problem: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        problem: typeof args.problem === 'object'
+                ? args.problem.id
+                : args.problem,
+                }
+
+    return aiSuggestion.definition.url
+            .replace('{problem}', parsedArgs.problem.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\AiAgentSuggestionController::aiSuggestion
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:23
+ * @route '/problem/{problem}/ai-suggestion'
+ */
+aiSuggestion.post = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: aiSuggestion.url(args, options),
+    method: 'post',
+})
+
+    /**
+* @see \App\Http\Controllers\AiAgentSuggestionController::aiSuggestion
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:23
+ * @route '/problem/{problem}/ai-suggestion'
+ */
+    const aiSuggestionForm = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: aiSuggestion.url(args, options),
+        method: 'post',
+    })
+
+            /**
+* @see \App\Http\Controllers\AiAgentSuggestionController::aiSuggestion
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:23
+ * @route '/problem/{problem}/ai-suggestion'
+ */
+        aiSuggestionForm.post = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: aiSuggestion.url(args, options),
+            method: 'post',
+        })
+    
+    aiSuggestion.form = aiSuggestionForm
+/**
 * @see \App\Http\Controllers\ProblemController::search
  * @see app/Http/Controllers/ProblemController.php:29
  * @route '/problem/search'
@@ -1066,7 +1145,8 @@ disposition.post = (args: { problem: number | { id: number } } | [problem: numbe
     
     disposition.form = dispositionForm
 const problem = {
-    search: Object.assign(search, search),
+    aiSuggestion: Object.assign(aiSuggestion, aiSuggestion),
+search: Object.assign(search, search),
 index: Object.assign(index, index),
 create: Object.assign(create, create),
 store: Object.assign(store, store),

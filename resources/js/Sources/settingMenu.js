@@ -40,6 +40,25 @@ export default function () {
                 ],
             },
             {
+                id: "ai",
+                items: [
+                    {
+                        id: "ai-pr",
+                        label: t("settingMenu.aiServices"),
+                        icon: "server",
+                        type: "link",
+                        link: "ai-provider.index",
+                    },
+                    {
+                        id: "ai-ag",
+                        label: t("settingMenu.aiAgents"),
+                        icon: "robot",
+                        type: "link",
+                        link: "ai-agent.index",
+                    },
+                ],
+            },
+            {
                 id: "au",
                 items: [
                     {

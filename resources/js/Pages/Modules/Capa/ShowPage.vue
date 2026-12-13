@@ -16,6 +16,7 @@ import SelectInput from "@/Components/Form/SelectInput.vue"
 import SwitchInput from "@/Components/Form/SwitchInput.vue"
 import HelpButton from "@/Components/Help/HelpButton.vue"
 import RootCauseAnalysis from "./Components/RootCauseAnalysis.vue"
+import AiSuggestButton from "@/Components/Ai/AiSuggestButton.vue"
 
 // Multi-lang
 import Translates from "./translates"
@@ -476,6 +477,13 @@ const submitRaiseTraining = async () => {
 
                         <input-group class="col-span-6" labelFor="root_cause" :label="tm('term.rootCause')">
                             <text-area-input v-model="editForm.root_cause"/>
+                            <ai-suggest-button
+                                class="mt-2"
+                                route-name="capa.ai-suggestion"
+                                :route-params="capa.id"
+                                :fields="[{key: 'root_cause', label: tm('term.rootCause')}]"
+                                @apply="editForm.root_cause = $event.text"
+                            />
                         </input-group>
 
                         <input-group class="col-span-3" labelFor="responsible_id" :label="tm('term.responsible')" :errors="editV$.responsible_id.$errors">

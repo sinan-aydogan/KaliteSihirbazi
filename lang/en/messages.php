@@ -438,6 +438,18 @@ return [
         'deletedError' => 'This source type cannot be deleted because it has CAPA records assigned to it.',
         'deletedErrorProtected' => 'This system-default source type cannot be deleted.',
     ],
+    'aiProvider' => [
+        'created' => 'AI service created.',
+        'updated' => 'AI service updated.',
+        'deleted' => 'AI service deleted.',
+        'deletedError' => 'This AI service cannot be deleted because it has agents assigned to it.',
+    ],
+    'aiAgent' => [
+        'created' => 'Agent created.',
+        'updated' => 'Agent updated.',
+        'deleted' => 'Agent deleted.',
+        'deletedErrorProtected' => 'This system-default agent cannot be deleted.',
+    ],
     'complaintSourceType' => [
         'created' => 'Complaint source created.',
         'updated' => 'Complaint source updated.',

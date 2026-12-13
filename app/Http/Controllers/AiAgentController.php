@@ -1,0 +1,96 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\StoreAiAgentRequest;
+use App\Http\Requests\UpdateAiAgentRequest;
+use App\Models\AiAgent;
+use App\Models\AiProvider;
+use Inertia\Inertia;
+
+class AiAgentController extends Controller
+{
+    public function index()
+    {
+        $aiAgents = $this->tableFilter(AiAgent::with('provider:id,name'))
+            ->orderBy('name')
+            ->paginate(10)
+            ->withQueryString();
+
+        return Inertia::render('Setting/Ai/AiAgent/IndexPage', [
+            'tableData' => $aiAgents,
+            'aiProviders' => AiProvider::where('is_active', true)->get(['id', 'name', 'default_model']),
+        ]);
+    }
+
+    public function create()
+    {
+        //
+    }
+
+    public function store(StoreAiAgentRequest $request)
+    {
+        $agent = AiAgent::create([
+            ...$request->validated(),
+            'created_by_id' => auth()->id(),
+            'is_protected' => false,
+        ]);
+
+        if ($agent->is_default) {
+            AiAgent::where('id', '!=', $agent->id)->update(['is_default' => false]);
+        }
+
+        session()->flash('message', ['type' => 'success', 'content' => __('messages.aiAgent.created')]);
+
+        return redirect()->back();
+    }
+
+    public function show(AiAgent $aiAgent)
+    {
+        $aiAgent->load([
+            'provider:id,name',
+            'createdBy:id,name',
+            'memories' => fn ($q) => $q->orderBy('sort_order'),
+            'knowledgeBase' => fn ($q) => $q->orderBy('sort_order'),
+            'suggestions' => fn ($q) => $q->latest()->with('requestedBy:id,name')->limit(20),
+        ]);
+
+        return Inertia::render('Setting/Ai/AiAgent/ShowPage', [
+            'aiAgent' => $aiAgent,
+            'aiProviders' => AiProvider::where('is_active', true)->get(['id', 'name', 'default_model']),
+        ]);
+    }
+
+    public function edit(AiAgent $aiAgent)
+    {
+        return response()->json($aiAgent);
+    }
+
+    public function update(UpdateAiAgentRequest $request, AiAgent $aiAgent)
+    {
+        $aiAgent->update($request->validated());
+
+        if ($aiAgent->is_default) {
+            AiAgent::where('id', '!=', $aiAgent->id)->update(['is_default' => false]);
+        }
+
+        session()->flash('message', ['type' => 'success', 'content' => __('messages.aiAgent.updated')]);
+
+        return redirect()->back();
+    }
+
+    public function destroy(AiAgent $aiAgent)
+    {
+        if ($aiAgent->is_protected) {
+            session()->flash('message', ['type' => 'danger', 'content' => __('messages.aiAgent.deletedErrorProtected')]);
+
+            return redirect()->back();
+        }
+
+        $aiAgent->delete();
+
+        session()->flash('message', ['type' => 'success', 'content' => __('messages.aiAgent.deleted')]);
+
+        return redirect()->route('ai-agent.index');
+    }
+}

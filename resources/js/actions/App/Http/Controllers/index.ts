@@ -8,6 +8,8 @@ import Tag from './Tag'
 import QualityForm from './QualityForm'
 import Notification from './Notification'
 import User from './User'
+import AiAgentContextController from './AiAgentContextController'
+import AiAgentSuggestionController from './AiAgentSuggestionController'
 import QualityObjectiveController from './QualityObjectiveController'
 import ManagementReviewController from './ManagementReviewController'
 import CustomerComplaintAnalyticsController from './CustomerComplaintAnalyticsController'
@@ -49,6 +51,8 @@ import ComplaintSourceTypeController from './ComplaintSourceTypeController'
 import ComplaintSubjectController from './ComplaintSubjectController'
 import DistributorController from './DistributorController'
 import ContinuousImprovement from './ContinuousImprovement'
+import AiProviderController from './AiProviderController'
+import AiAgentController from './AiAgentController'
 import Register from './Register'
 import MediaFileController from './MediaFileController'
 import CompanyAccreditationController from './CompanyAccreditationController'
@@ -80,6 +84,8 @@ Tag: Object.assign(Tag, Tag),
 QualityForm: Object.assign(QualityForm, QualityForm),
 Notification: Object.assign(Notification, Notification),
 User: Object.assign(User, User),
+AiAgentContextController: Object.assign(AiAgentContextController, AiAgentContextController),
+AiAgentSuggestionController: Object.assign(AiAgentSuggestionController, AiAgentSuggestionController),
 QualityObjectiveController: Object.assign(QualityObjectiveController, QualityObjectiveController),
 ManagementReviewController: Object.assign(ManagementReviewController, ManagementReviewController),
 CustomerComplaintAnalyticsController: Object.assign(CustomerComplaintAnalyticsController, CustomerComplaintAnalyticsController),
@@ -121,6 +127,8 @@ ComplaintSourceTypeController: Object.assign(ComplaintSourceTypeController, Comp
 ComplaintSubjectController: Object.assign(ComplaintSubjectController, ComplaintSubjectController),
 DistributorController: Object.assign(DistributorController, DistributorController),
 ContinuousImprovement: Object.assign(ContinuousImprovement, ContinuousImprovement),
+AiProviderController: Object.assign(AiProviderController, AiProviderController),
+AiAgentController: Object.assign(AiAgentController, AiAgentController),
 Register: Object.assign(Register, Register),
 MediaFileController: Object.assign(MediaFileController, MediaFileController),
 CompanyAccreditationController: Object.assign(CompanyAccreditationController, CompanyAccreditationController),
