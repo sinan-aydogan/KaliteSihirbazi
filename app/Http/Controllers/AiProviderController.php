@@ -5,7 +5,12 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreAiProviderRequest;
 use App\Http\Requests\UpdateAiProviderRequest;
 use App\Models\AiProvider;
+use App\Services\Ai\LocalAiModelQueryService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
+use RuntimeException;
 
 class AiProviderController extends Controller
 {
@@ -71,6 +76,24 @@ class AiProviderController extends Controller
         session()->flash('message', ['type' => 'success', 'content' => __('messages.aiProvider.updated')]);
 
         return redirect()->back();
+    }
+
+    /** Lists the models a local AI server (Ollama, LM Studio, ...) currently has loaded. */
+    public function queryModels(Request $request, LocalAiModelQueryService $service): JsonResponse
+    {
+        $data = $request->validate([
+            'driver' => ['required', 'string', Rule::in(['ollama', 'openai-compatible'])],
+            'base_url' => ['required', 'string', 'max:255'],
+            'api_key' => ['nullable', 'string'],
+        ]);
+
+        try {
+            $models = $service->models($data['driver'], $data['base_url'], $data['api_key'] ?? null);
+        } catch (RuntimeException $e) {
+            return response()->json(['message' => $e->getMessage()], 422);
+        }
+
+        return response()->json(['models' => $models]);
     }
 
     public function destroy(AiProvider $aiProvider)

@@ -1,7 +1,8 @@
 <script setup>
-import {ref} from "vue"
+import {computed, ref, watch} from "vue"
 import {useForm, router} from "@inertiajs/vue3"
 import {useI18n} from "vue-i18n"
+import axios from "axios"
 import SettingLayout from "@/Layouts/SettingLayout.vue"
 import useSettingMenu from "@/Sources/settingMenu.js"
 
@@ -51,8 +52,28 @@ const form = useForm({
     is_default: false,
 })
 
+// Ollama and LM Studio (the two most common local servers) share the same host/model-query form
+const localDrivers = ['ollama', 'openai-compatible']
+const isLocalDriver = computed(() => localDrivers.includes(form.driver))
+
+const modelOptions = ref([])
+const queryingModels = ref(false)
+const queryError = ref('')
+watch(() => form.driver, () => { modelOptions.value = []; queryError.value = '' })
+
+const queryModels = () => {
+    queryError.value = ''
+    queryingModels.value = true
+    axios.post(route('ai-provider.query-models'), {driver: form.driver, base_url: form.base_url, api_key: form.api_key || undefined})
+        .then(res => { modelOptions.value = res.data.models.map(m => ({id: m, label: m})) })
+        .catch(err => { queryError.value = err.response?.data?.message || t('aiProvider.queryModelsError') })
+        .finally(() => { queryingModels.value = false })
+}
+
 const openCreate = () => {
     form.reset()
+    modelOptions.value = []
+    queryError.value = ''
     formType.value = 'create'
     showModal.value = true
 }
@@ -66,6 +87,8 @@ const getRowInfo = (row) => {
     form.default_model = row.default_model
     form.is_active = row.is_active
     form.is_default = row.is_default
+    modelOptions.value = []
+    queryError.value = ''
     formType.value = 'update'
     showModal.value = true
 }
@@ -129,11 +152,23 @@ const handleDelete = (id) => {
                         <input-group class="col-span-6" labelFor="api_key" :label="t('aiProvider.apiKey')">
                             <text-input v-model="form.api_key" :placeholder="t('aiProvider.apiKeyPlaceholder')" type="password"/>
                         </input-group>
+                        <input-group class="col-span-12" labelFor="base_url" :label="t('aiProvider.baseUrl')">
+                            <text-input v-model="form.base_url"/>
+                            <p v-if="isLocalDriver" class="text-xs text-slate-500 mt-1">{{ t('aiProvider.baseUrlLocalHint') }}</p>
+                        </input-group>
+                        <input-group v-if="isLocalDriver" class="col-span-12" labelFor="query_models">
+                            <simple-button type="button" color="gray" size="sm" :loading="queryingModels" :disabled="!form.base_url" @click="queryModels">
+                                <font-awesome-icon icon="magnifying-glass" class="mr-2"/>
+                                <span v-text="t('aiProvider.queryModels')"/>
+                            </simple-button>
+                            <p class="text-xs text-slate-500 mt-1">{{ t('aiProvider.queryModelsHelp') }}</p>
+                            <p v-if="queryError" class="text-xs text-rose-600 mt-1">{{ queryError }}</p>
+                        </input-group>
                         <input-group class="col-span-6" labelFor="default_model" :label="t('aiProvider.defaultModel')">
                             <text-input v-model="form.default_model"/>
                         </input-group>
-                        <input-group class="col-span-12" labelFor="base_url" :label="t('aiProvider.baseUrl')">
-                            <text-input v-model="form.base_url"/>
+                        <input-group v-if="modelOptions.length" class="col-span-6" labelFor="queried_model" :label="t('aiProvider.queryModelsSelect')">
+                            <select-input v-model="form.default_model" :options="modelOptions"/>
                         </input-group>
                         <input-group class="col-span-6" labelFor="is_active" :label="t('aiProvider.isActive')">
                             <switch-input v-model="form.is_active"/>

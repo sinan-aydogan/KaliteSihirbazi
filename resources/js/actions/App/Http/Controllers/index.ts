@@ -8,6 +8,7 @@ import Tag from './Tag'
 import QualityForm from './QualityForm'
 import Notification from './Notification'
 import User from './User'
+import AiProviderController from './AiProviderController'
 import AiAgentContextController from './AiAgentContextController'
 import AiAgentSuggestionController from './AiAgentSuggestionController'
 import QualityObjectiveController from './QualityObjectiveController'
@@ -51,7 +52,6 @@ import ComplaintSourceTypeController from './ComplaintSourceTypeController'
 import ComplaintSubjectController from './ComplaintSubjectController'
 import DistributorController from './DistributorController'
 import ContinuousImprovement from './ContinuousImprovement'
-import AiProviderController from './AiProviderController'
 import AiAgentController from './AiAgentController'
 import Register from './Register'
 import MediaFileController from './MediaFileController'
@@ -84,6 +84,7 @@ Tag: Object.assign(Tag, Tag),
 QualityForm: Object.assign(QualityForm, QualityForm),
 Notification: Object.assign(Notification, Notification),
 User: Object.assign(User, User),
+AiProviderController: Object.assign(AiProviderController, AiProviderController),
 AiAgentContextController: Object.assign(AiAgentContextController, AiAgentContextController),
 AiAgentSuggestionController: Object.assign(AiAgentSuggestionController, AiAgentSuggestionController),
 QualityObjectiveController: Object.assign(QualityObjectiveController, QualityObjectiveController),
@@ -127,7 +128,6 @@ ComplaintSourceTypeController: Object.assign(ComplaintSourceTypeController, Comp
 ComplaintSubjectController: Object.assign(ComplaintSubjectController, ComplaintSubjectController),
 DistributorController: Object.assign(DistributorController, DistributorController),
 ContinuousImprovement: Object.assign(ContinuousImprovement, ContinuousImprovement),
-AiProviderController: Object.assign(AiProviderController, AiProviderController),
 AiAgentController: Object.assign(AiAgentController, AiAgentController),
 Register: Object.assign(Register, Register),
 MediaFileController: Object.assign(MediaFileController, MediaFileController),

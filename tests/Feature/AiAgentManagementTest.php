@@ -10,6 +10,7 @@ use App\Services\Ai\AiSuggestionService;
 use App\Services\Ai\DynamicAgent;
 use App\Support\RoleTemplates;
 use Database\Seeders\PermissionSeeder;
+use Illuminate\Support\Facades\Http;
 
 beforeEach(function () {
     $this->seed(PermissionSeeder::class);
@@ -176,4 +177,41 @@ test('AiSuggestionService builds a suggestion directly from a problem record', f
     );
 
     expect($suggestion->response_text)->toBe('Test önerisi.');
+});
+
+test('a local driver requires a host address', function () {
+    $this->actingAs($this->admin)->post(route('ai-provider.store'), [
+        'name' => 'Ev Sunucusu', 'driver' => 'ollama',
+    ])->assertSessionHasErrors('base_url');
+
+    $this->actingAs($this->admin)->post(route('ai-provider.store'), [
+        'name' => 'Ev Sunucusu', 'driver' => 'ollama', 'base_url' => 'http://localhost:11434',
+    ])->assertSessionHasNoErrors();
+});
+
+test('querying models lists what a local server has loaded, for Ollama and an OpenAI-compatible server alike', function () {
+    Http::fake([
+        'localhost:11434/api/tags' => Http::response(['models' => [['name' => 'llama3:8b'], ['name' => 'mistral:7b']]]),
+        'localhost:1234/v1/models' => Http::response(['data' => [['id' => 'local-model-a'], ['id' => 'local-model-b']]]),
+    ]);
+
+    $this->actingAs($this->admin)->postJson(route('ai-provider.query-models'), [
+        'driver' => 'ollama', 'base_url' => 'http://localhost:11434',
+    ])->assertOk()->assertJson(['models' => ['llama3:8b', 'mistral:7b']]);
+
+    $this->actingAs($this->admin)->postJson(route('ai-provider.query-models'), [
+        'driver' => 'openai-compatible', 'base_url' => 'http://localhost:1234/v1',
+    ])->assertOk()->assertJson(['models' => ['local-model-a', 'local-model-b']]);
+
+    $this->actingAs($this->employee)->postJson(route('ai-provider.query-models'), [
+        'driver' => 'ollama', 'base_url' => 'http://localhost:11434',
+    ])->assertForbidden();
+});
+
+test('querying models reports a clear error when the local server is unreachable', function () {
+    Http::fake(['localhost:11434/api/tags' => Http::response(null, 500)]);
+
+    $this->actingAs($this->admin)->postJson(route('ai-provider.query-models'), [
+        'driver' => 'ollama', 'base_url' => 'http://localhost:11434',
+    ])->assertStatus(422)->assertJsonStructure(['message']);
 });
