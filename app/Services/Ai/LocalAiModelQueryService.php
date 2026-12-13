@@ -12,6 +12,11 @@ use Throwable;
  * "query models" button can offer a pick list instead of a free-text model
  * name. Ollama and LM Studio (the two most common local servers) are both
  * supported here, behind the same "local driver" form fields.
+ *
+ * The selected driver only picks which shape to try first: a host can be
+ * entered with or without a trailing "/v1", and a user who knows the address
+ * but not which of the two servers it is can still get a model list, since
+ * both shapes are tried either way.
  */
 class LocalAiModelQueryService
 {
@@ -19,12 +24,22 @@ class LocalAiModelQueryService
     public function models(string $driver, string $baseUrl, ?string $apiKey): array
     {
         $baseUrl = rtrim($baseUrl, '/');
+        $withoutV1 = preg_replace('#/v1$#', '', $baseUrl) ?? $baseUrl;
+        $withV1 = str_ends_with($baseUrl, '/v1') ? $baseUrl : "{$baseUrl}/v1";
 
-        return match ($driver) {
-            'ollama' => $this->ollamaModels($baseUrl),
-            'openai-compatible' => $this->openAiCompatibleModels($baseUrl, $apiKey),
-            default => throw new RuntimeException('Bu sağlayıcı için model sorgulama desteklenmiyor.'),
-        };
+        $attempts = $driver === 'openai-compatible'
+            ? [fn () => $this->openAiCompatibleModels($withV1, $apiKey), fn () => $this->ollamaModels($withoutV1)]
+            : [fn () => $this->ollamaModels($withoutV1), fn () => $this->openAiCompatibleModels($withV1, $apiKey)];
+
+        foreach ($attempts as $attempt) {
+            try {
+                return $attempt();
+            } catch (RuntimeException) {
+                // try the other shape: the server might be the other kind, or the address might need (or not need) "/v1"
+            }
+        }
+
+        throw new RuntimeException('Sunucudan model listesi alınamadı. Adresi, sunucunun (Ollama veya LM Studio) çalıştığını ve en az bir model yüklü olduğunu kontrol edin.');
     }
 
     /** @return list<string> */

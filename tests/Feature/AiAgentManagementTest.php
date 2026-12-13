@@ -208,6 +208,19 @@ test('querying models lists what a local server has loaded, for Ollama and an Op
     ])->assertForbidden();
 });
 
+test('querying models falls back to the other shape when the wrong local driver was picked', function () {
+    // The user picked "ollama" but the address is actually an LM Studio (OpenAI-compatible) server,
+    // and did not type the "/v1" suffix — both must still resolve to a model list.
+    Http::fake([
+        'localhost:1234/api/tags' => Http::response(['error' => 'Unexpected endpoint or method. Returning 200 anyway'], 200),
+        'localhost:1234/v1/models' => Http::response(['data' => [['id' => 'qwen-local']]]),
+    ]);
+
+    $this->actingAs($this->admin)->postJson(route('ai-provider.query-models'), [
+        'driver' => 'ollama', 'base_url' => 'http://localhost:1234',
+    ])->assertOk()->assertJson(['models' => ['qwen-local']]);
+});
+
 test('querying models reports a clear error when the local server is unreachable', function () {
     Http::fake(['localhost:11434/api/tags' => Http::response(null, 500)]);
 
