@@ -6,6 +6,7 @@ use App\Models\Machine;
 use App\Models\RegisterRecord;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 
 /**
@@ -36,6 +37,12 @@ class MaintenancePlan extends RegisterRecord
     public function responsible(): BelongsTo
     {
         return $this->belongsTo(User::class, 'responsible_id');
+    }
+
+    /** @return HasMany<MaintenanceChecklistItem, $this> */
+    public function checklistItems(): HasMany
+    {
+        return $this->hasMany(MaintenanceChecklistItem::class)->orderBy('sort_order');
     }
 
     /** The date the maintenance is due again after being done on $from */

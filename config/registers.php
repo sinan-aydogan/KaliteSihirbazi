@@ -13,6 +13,7 @@ use App\Registers\Fmea\FmeaRegister;
 use App\Registers\Knowledge\KnowledgeArticleRegister;
 use App\Registers\Maintenance\MaintenancePlanRegister;
 use App\Registers\Maintenance\MaintenanceRecordRegister;
+use App\Registers\Maintenance\SparePartRegister;
 use App\Registers\Msa\MsaStudyRegister;
 use App\Registers\Ohs\EmergencyDrillRegister;
 use App\Registers\Ohs\HealthExaminationRegister;
@@ -60,6 +61,7 @@ return [
     // Machine maintenance (7.1.3)
     MaintenancePlanRegister::class,
     MaintenanceRecordRegister::class,
+    SparePartRegister::class,
 
     // FMEA (6.1, IATF 16949)
     FmeaRegister::class,

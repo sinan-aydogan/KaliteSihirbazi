@@ -109,6 +109,7 @@ return [
     // Machine maintenance (ISO 9001 7.1.3); maintenance-record.view+create lets operators report breakdowns
     'maintenance-plan' => 'Bakım Planları',
     'maintenance-record' => 'Bakım ve Arıza Kayıtları',
+    'spare-part' => 'Yedek Parçalar',
 
     // FMEA studies and their rows (one module)
     'fmea' => 'FMEA',

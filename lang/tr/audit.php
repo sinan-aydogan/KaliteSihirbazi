@@ -57,5 +57,9 @@ return [
         'recorded_by_id' => 'Kaydeden', 'review_date' => 'Toplantı tarihi', 'chair_id' => 'Başkan',
         'inputs' => 'Toplanan girdiler', 'inputs_collected_at' => 'Girdilerin toplandığı an', 'input_notes' => 'Girdi yorumları',
         'conclusion' => 'Sonuç', 'completed_by_id' => 'Tamamlayan', 'category' => 'Kategori', 'result' => 'Sonuç', 'metrics' => 'Performans verileri', 'weight' => 'Ağırlık',
+        'maintenance_plan_id' => 'Bakım planı', 'machine_id' => 'Makine', 'labor_cost' => 'İşçilik / diğer maliyet',
+        'is_outsourced' => 'Dışarıdan hizmet', 'external_firm_name' => 'Dış firma', 'spent_minutes' => 'Harcanan süre (dk)',
+        'stock_quantity' => 'Stok miktarı', 'critical_stock_level' => 'Kritik stok seviyesi', 'unit_cost' => 'Birim maliyet',
+        'result_type' => 'Sonuç tipi', 'expected_min' => 'Beklenen min', 'expected_max' => 'Beklenen maks', 'is_required' => 'Zorunlu',
     ],
 ];

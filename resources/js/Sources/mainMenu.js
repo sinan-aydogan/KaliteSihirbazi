@@ -104,6 +104,13 @@ export default function ({roles, permissions}) {
                         type: "route",
                         link: 'maintenance-record.index'
                     },
+                    {
+                        id: 'bm-sp',
+                        label: t('mainMenu.spareParts'),
+                        icon: 'boxes-stacked',
+                        type: "route",
+                        link: 'spare-part.index'
+                    },
                     /*Customers*/
                     {
                         id: 'bm-cus',

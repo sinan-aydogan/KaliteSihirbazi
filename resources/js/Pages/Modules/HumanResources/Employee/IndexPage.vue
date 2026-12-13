@@ -263,7 +263,8 @@ const handleSubmit = async () => {
           </input-group>
 
           <!-- Birthday -->
-          <input-group class="col-span-6 sm:col-span-4" labelFor="birthday" :label="tm('term.birthday')">
+          <input-group class="col-span-6 sm:col-span-4" labelFor="birthday" :label="tm('term.birthday')"
+                       :errors="v$.birthday.$errors">
             <text-input v-model="form.birthday" inputType="date"/>
           </input-group>
 

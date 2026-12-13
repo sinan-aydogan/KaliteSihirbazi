@@ -107,4 +107,64 @@ class MaintenancePlanRegister extends Register
 
         return $items;
     }
+
+    public function extensions(): array
+    {
+        return ['MaintenanceChecklistTemplate'];
+    }
+
+    public function showData(Model $record, User $user): array
+    {
+        /** @var MaintenancePlan $record */
+        return [
+            'canEdit' => $this->canManage($user),
+            'checklistItems' => $record->checklistItems->map(fn ($i) => [
+                'id' => $i->id, 'sort_order' => $i->sort_order, 'description' => $i->description, 'result_type' => $i->result_type,
+                'expected_min' => $i->expected_min, 'expected_max' => $i->expected_max, 'unit' => $i->unit, 'is_required' => $i->is_required,
+            ])->values(),
+        ];
+    }
+
+    public function actions(): array
+    {
+        return [
+            'additem' => [
+                'description' => ['required', 'string', 'max:255'],
+                'result_type' => ['required', 'in:ok_nok,measurement'],
+                'expected_min' => ['nullable', 'numeric'],
+                'expected_max' => ['nullable', 'numeric'],
+                'unit' => ['nullable', 'string', 'max:30'],
+                'is_required' => ['boolean'],
+            ],
+            'removeitem' => ['id' => ['required', 'integer']],
+        ];
+    }
+
+    public function runAction(string $action, Model $record, array $data, User $user): string
+    {
+        /** @var MaintenancePlan $record */
+        return match ($action) {
+            'additem' => $this->addItem($record, $data),
+            'removeitem' => $this->removeItem($record, $data),
+            default => '',
+        };
+    }
+
+    private function addItem(MaintenancePlan $record, array $data): string
+    {
+        $record->checklistItems()->create([
+            ...$data,
+            'sort_order' => ((int) $record->checklistItems()->max('sort_order')) + 1,
+            'is_required' => $data['is_required'] ?? true,
+        ]);
+
+        return 'Kontrol maddesi eklendi.';
+    }
+
+    private function removeItem(MaintenancePlan $record, array $data): string
+    {
+        $record->checklistItems()->whereKey($data['id'])->delete();
+
+        return 'Kontrol maddesi kaldırıldı.';
+    }
 }
