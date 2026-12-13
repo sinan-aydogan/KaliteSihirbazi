@@ -15,6 +15,7 @@ const show = () => { form.reset(); open.value = true }
 const submit = () => form.post(url, {preserveScroll: true, onSuccess: () => { open.value = false }})
 
 const money = (v) => v === null || v === undefined ? '-' : Number(v).toLocaleString('tr-TR', {style: 'currency', currency: 'TRY', maximumFractionDigits: 2})
+const qty = (v) => v === null || v === undefined ? '-' : Number(v).toLocaleString('tr-TR', {maximumFractionDigits: 3})
 const date = (v) => v ? new Date(v).toLocaleString('tr-TR') : '-'
 const input = 'w-full h-9 rounded-lg border-slate-300 dark:bg-slate-900/30 dark:border-slate-600 text-sm'
 </script>
@@ -26,6 +27,31 @@ const input = 'w-full h-9 rounded-lg border-slate-300 dark:bg-slate-900/30 dark:
             <simple-button v-if="extra.canEdit" color="green" size="sm" @click="show">
                 <font-awesome-icon icon="plus" class="mr-1"/>Stok Girişi Ekle
             </simple-button>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+            <div class="rounded-lg bg-slate-50 dark:bg-slate-900/40 p-3">
+                <p class="text-xs text-slate-500">Ortalama birim maliyet</p>
+                <p class="font-semibold text-slate-700 dark:text-slate-200">{{ money(extra.usageSummary.average_unit_cost) }}</p>
+            </div>
+            <div class="rounded-lg bg-slate-50 dark:bg-slate-900/40 p-3">
+                <p class="text-xs text-slate-500">Toplam stok maliyeti</p>
+                <p class="font-semibold text-slate-700 dark:text-slate-200">{{ money(extra.usageSummary.total_stock_value) }}</p>
+            </div>
+            <div class="rounded-lg bg-slate-50 dark:bg-slate-900/40 p-3">
+                <p class="text-xs text-slate-500">Son 30 gün kullanım</p>
+                <p class="font-semibold text-slate-700 dark:text-slate-200">{{ qty(extra.usageSummary.usage_last_30_days) }} {{ record.unit }}</p>
+            </div>
+            <div class="rounded-lg bg-slate-50 dark:bg-slate-900/40 p-3">
+                <p class="text-xs text-slate-500">Son 12 ay kullanım</p>
+                <p class="font-semibold text-slate-700 dark:text-slate-200">{{ qty(extra.usageSummary.usage_last_12_months) }} {{ record.unit }}</p>
+            </div>
+        </div>
+
+        <div v-if="extra.usageSummary.reorder_suggested" class="rounded-lg bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 p-3 mb-4 text-sm text-amber-800 dark:text-amber-300">
+            <font-awesome-icon icon="triangle-exclamation" class="mr-1"/>
+            Ortalama aylık kullanım ({{ qty(extra.usageSummary.avg_monthly_usage) }} {{ record.unit }}/ay) ile mevcut stok yaklaşık
+            <b>{{ qty(extra.usageSummary.months_of_stock_left) }} ay</b> yetecek gibi görünüyor — alım yapmayı değerlendirin.
         </div>
 
         <p v-if="!extra.movements.length" class="text-slate-500 text-sm">Henüz stok hareketi yok.</p>

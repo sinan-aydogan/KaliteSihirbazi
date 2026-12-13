@@ -76,4 +76,32 @@ class SparePartStockService
         $recordPart->sparePart?->increment('stock_quantity', (float) $movement->quantity);
         $movement->delete();
     }
+
+    /**
+     * Cost and consumption at a glance, meant as a purchasing aid: the stock's
+     * money value today, how much has been used lately, and (from a 12-month
+     * average) roughly how many months the stock on hand will last.
+     *
+     * @return array{average_unit_cost: ?float, total_stock_value: ?float, usage_last_30_days: float, usage_last_12_months: float, avg_monthly_usage: float, months_of_stock_left: ?float, reorder_suggested: bool}
+     */
+    public function usageSummary(SparePart $part): array
+    {
+        $usage30Days = (float) $part->stockMovements()->where('type', 'out')->where('moved_at', '>=', now()->subDays(30))->sum('quantity');
+        $usage12Months = (float) $part->stockMovements()->where('type', 'out')->where('moved_at', '>=', now()->subDays(365))->sum('quantity');
+        $avgMonthlyUsage = round($usage12Months / 12, 3);
+
+        $stock = (float) $part->stock_quantity;
+        $unitCost = $part->unit_cost !== null ? (float) $part->unit_cost : null;
+        $monthsOfStockLeft = $avgMonthlyUsage > 0 ? round($stock / $avgMonthlyUsage, 1) : null;
+
+        return [
+            'average_unit_cost' => $unitCost,
+            'total_stock_value' => $unitCost !== null ? round($stock * $unitCost, 2) : null,
+            'usage_last_30_days' => $usage30Days,
+            'usage_last_12_months' => $usage12Months,
+            'avg_monthly_usage' => $avgMonthlyUsage,
+            'months_of_stock_left' => $monthsOfStockLeft,
+            'reorder_suggested' => $monthsOfStockLeft !== null && $monthsOfStockLeft <= 2,
+        ];
+    }
 }

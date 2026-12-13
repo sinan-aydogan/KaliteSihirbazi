@@ -115,6 +115,7 @@ class SparePartRegister extends Register
                 'moved_by' => $m->movedBy?->name, 'moved_at' => $m->moved_at,
                 'source' => $m->maintenanceRecordPart?->maintenanceRecord?->code,
             ])->values(),
+            'usageSummary' => app(SparePartStockService::class)->usageSummary($record),
         ];
     }
 }

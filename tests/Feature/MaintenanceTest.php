@@ -223,3 +223,21 @@ test('maintenance usage writes an out movement at the cost in effect when it was
     expect((float) $part->fresh()->stock_quantity)->toBe(20.0)
         ->and($part->stockMovements()->where('type', 'out')->count())->toBe(0);
 });
+
+test('the show page summarizes stock value and usage, and flags a reorder when stock is thin', function () {
+    $part = SparePart::create(['name' => 'Filtre', 'unit' => 'Adet', 'stock_quantity' => 2, 'unit_cost' => 50, 'track_cost' => true]);
+
+    // 12 used over the last year averages to 1/month; with only 2 left, that is 2 months of cover
+    \App\Models\Maintenance\SparePartStockMovement::create([
+        'spare_part_id' => $part->id, 'type' => 'out', 'quantity' => 12, 'unit_cost' => 50, 'total_cost' => 600,
+        'balance_after' => 2, 'moved_at' => now()->subMonths(2),
+    ]);
+
+    $this->actingAs($this->tech)->get(route('spare-part.show', $part->id))->assertInertia(fn (\Inertia\Testing\AssertableInertia $p) => $p
+        ->where('extra.usageSummary.average_unit_cost', 50)
+        ->where('extra.usageSummary.total_stock_value', 100)
+        ->where('extra.usageSummary.usage_last_12_months', 12)
+        ->where('extra.usageSummary.avg_monthly_usage', 1)
+        ->where('extra.usageSummary.reorder_suggested', true)
+    );
+});
