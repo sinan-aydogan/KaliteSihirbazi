@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Models\AiAgent;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreAiAgentRequest extends FormRequest
 {
@@ -22,9 +24,24 @@ class StoreAiAgentRequest extends FormRequest
             'system_instructions' => 'required|string',
             'temperature' => 'nullable|numeric|min:0|max:2',
             'max_tokens' => 'nullable|integer|min:1',
-            'module_key' => 'nullable|string|max:255',
+            'module_key' => ['nullable', Rule::in(array_keys(AiAgent::MODULES))],
             'is_default' => 'boolean',
             'is_active' => 'boolean',
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'code' => 'kod',
+            'name' => 'ajan adı',
+            'description' => 'açıklama',
+            'ai_provider_id' => 'AI servisi',
+            'model' => 'model',
+            'system_instructions' => 'sistem talimatı',
+            'temperature' => 'sıcaklık',
+            'max_tokens' => 'maks. token',
+            'module_key' => 'bağlı modül',
         ];
     }
 }

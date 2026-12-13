@@ -20,6 +20,7 @@ class AiAgentController extends Controller
         return Inertia::render('Setting/Ai/AiAgent/IndexPage', [
             'tableData' => $aiAgents,
             'aiProviders' => AiProvider::where('is_active', true)->get(['id', 'name', 'default_model']),
+            'moduleKeys' => AiAgent::MODULES,
         ]);
     }
 

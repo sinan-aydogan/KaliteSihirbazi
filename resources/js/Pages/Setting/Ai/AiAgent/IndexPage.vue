@@ -20,7 +20,7 @@ import SwitchInput from "@/Components/Form/SwitchInput.vue"
 const {t} = useI18n()
 const {links} = useSettingMenu()
 
-defineProps({
+const props = defineProps({
     tableData: {
         type: Object,
         default: () => ({})
@@ -28,13 +28,22 @@ defineProps({
     aiProviders: {
         type: Array,
         default: () => []
+    },
+    moduleKeys: {
+        type: Object,
+        default: () => ({})
     }
 })
+
+const moduleKeyOptions = [
+    {id: '', label: t('aiAgent.moduleKeyGeneral')},
+    ...Object.entries(props.moduleKeys).map(([id, label]) => ({id, label})),
+]
 
 const headers = [
     {id: 'name', label: t('aiAgent.name')},
     {id: 'code', label: t('aiAgent.code')},
-    {id: 'module_key', label: t('aiAgent.moduleKey'), value: (row) => row.module_key ?? '-'},
+    {id: 'module_key', label: t('aiAgent.moduleKey'), value: (row) => props.moduleKeys[row.module_key] ?? row.module_key ?? '-'},
     {id: 'provider', label: t('aiAgent.provider'), value: (row) => row.provider?.name ?? '-'},
     {id: 'is_active', label: t('aiAgent.isActive'), value: (row) => row.is_active ? '✔' : '-'},
     {id: 'is_protected', label: t('aiAgent.protected'), value: (row) => row.is_protected ? '✔' : '-'},
@@ -73,7 +82,7 @@ const getRowInfo = (row) => {
     form.system_instructions = row.system_instructions
     form.temperature = row.temperature
     form.max_tokens = row.max_tokens
-    form.module_key = row.module_key
+    form.module_key = row.module_key ?? ''
     form.is_active = row.is_active
     form.is_default = row.is_default
     formType.value = 'update'
@@ -157,7 +166,7 @@ const handleDelete = (id) => {
                             <text-area-input v-model="form.system_instructions" rows="6"/>
                         </input-group>
                         <input-group class="col-span-4" labelFor="module_key" :label="t('aiAgent.moduleKey')">
-                            <text-input v-model="form.module_key"/>
+                            <select-input v-model="form.module_key" :options="moduleKeyOptions"/>
                         </input-group>
                         <input-group class="col-span-4" labelFor="temperature" :label="t('aiAgent.temperature')">
                             <text-input input-type="number" step="0.1" min="0" max="2" v-model="form.temperature"/>

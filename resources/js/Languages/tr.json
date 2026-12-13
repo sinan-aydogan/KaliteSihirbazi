@@ -409,6 +409,7 @@
         "temperature": "Sıcaklık (temperature)",
         "maxTokens": "Maks. Token",
         "moduleKey": "Bağlı Modül",
+        "moduleKeyGeneral": "Genel (bağlı modül yok)",
         "isActive": "Aktif",
         "isDefault": "Varsayılan Ajan",
         "protected": "Korumalı",

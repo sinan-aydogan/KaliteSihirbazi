@@ -13,6 +13,16 @@ class AiAgent extends Model
 {
     use Auditable, HasFactory, SoftDeletes;
 
+    /**
+     * The only module_key values an "AI suggest" button actually looks up
+     * (App\Http\Controllers\AiAgentSuggestionController): the single place
+     * to add one when a new module gets AI suggestions wired in.
+     */
+    public const MODULES = [
+        'capa' => 'DÖF (Düzeltici/Önleyici Faaliyet)',
+        'problem' => 'Uygunsuzluk',
+    ];
+
     /** Long free text: still audited on create/update/delete, just not field-by-field diffed. */
     protected array $auditExclude = ['system_instructions'];
 

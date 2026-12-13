@@ -73,6 +73,27 @@ test('an admin can create, default-exclusivity and delete an AI agent', function
     expect(AiAgent::find($one->id))->toBeNull();
 });
 
+test('module_key only accepts the modules an AI-suggest button actually looks up', function () {
+    $this->actingAs($this->admin)->post(route('ai-agent.store'), [
+        'code' => 'agent-bad-module', 'name' => 'Ajan', 'system_instructions' => 'x', 'module_key' => 'bu-boyle-bir-modul-yok',
+    ])->assertSessionHasErrors('module_key');
+
+    $this->actingAs($this->admin)->post(route('ai-agent.store'), [
+        'code' => 'agent-good-module', 'name' => 'Ajan', 'system_instructions' => 'x', 'module_key' => 'capa',
+    ])->assertSessionHasNoErrors();
+
+    expect(AiAgent::where('code', 'agent-good-module')->firstOrFail()->module_key)->toBe('capa');
+});
+
+test('a required-field error names the field in Turkish, not its raw column name', function () {
+    $response = $this->actingAs($this->admin)->post(route('ai-agent.store'), [
+        'code' => 'agent-no-instructions', 'name' => 'Ajan',
+    ]);
+
+    $response->assertSessionHasErrors('system_instructions');
+    expect(session('errors')->first('system_instructions'))->toBe('sistem talimatı alanı gereklidir.');
+});
+
 test('a protected agent cannot be deleted', function () {
     $agent = AiAgent::create(['code' => 'protected-one', 'name' => 'Korumalı', 'system_instructions' => 'x', 'is_protected' => true]);
 

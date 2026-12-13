@@ -432,6 +432,7 @@
         "temperature": "Temperature",
         "maxTokens": "Max Tokens",
         "moduleKey": "Linked Module",
+        "moduleKeyGeneral": "General (no linked module)",
         "isActive": "Active",
         "isDefault": "Default Agent",
         "protected": "Protected",
