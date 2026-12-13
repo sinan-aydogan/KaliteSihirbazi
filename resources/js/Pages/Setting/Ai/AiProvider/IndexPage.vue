@@ -157,7 +157,7 @@ const handleDelete = (id) => {
                             <p v-if="isLocalDriver" class="text-xs text-slate-500 mt-1">{{ t('aiProvider.baseUrlLocalHint') }}</p>
                         </input-group>
                         <input-group v-if="isLocalDriver" class="col-span-12" labelFor="query_models">
-                            <simple-button type="button" color="gray" size="sm" :loading="queryingModels" :disabled="!form.base_url" @click="queryModels">
+                            <simple-button type="button" color="neutral" size="sm" :loading="queryingModels" :disabled="!form.base_url" @click="queryModels">
                                 <font-awesome-icon icon="magnifying-glass" class="mr-2"/>
                                 <span v-text="t('aiProvider.queryModels')"/>
                             </simple-button>

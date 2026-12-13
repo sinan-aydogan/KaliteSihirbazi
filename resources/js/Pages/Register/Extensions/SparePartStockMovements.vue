@@ -102,7 +102,7 @@ const input = 'w-full h-9 rounded-lg border-slate-300 dark:bg-slate-900/30 dark:
                 </div>
                 <span v-if="form.hasErrors" class="block text-rose-600 text-xs">{{ Object.values(form.errors)[0] }}</span>
                 <div class="flex justify-end gap-2 pt-2">
-                    <simple-button type="button" color="gray" size="sm" @click="open = false">Vazgeç</simple-button>
+                    <simple-button type="button" color="neutral" size="sm" @click="open = false">Vazgeç</simple-button>
                     <simple-button type="submit" color="green" size="sm" :loading="form.processing">Kaydet</simple-button>
                 </div>
             </form>
