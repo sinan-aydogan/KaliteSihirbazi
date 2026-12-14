@@ -72,7 +72,7 @@ const componentType = computed(() => {
                         'bg-opacity-25 pointer-events-none': loading
                     }
                     ]"
-            :disabled="disabled"
+            :disabled="disabled || loading"
             @click="$emit('handleClick')"
             :download="download"
             :target="download ? '_blank' : ''"

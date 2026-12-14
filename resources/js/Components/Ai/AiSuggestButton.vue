@@ -107,9 +107,9 @@ const sendFeedback = async (feedback) => {
                 <div v-if="responseText" class="border-t border-slate-100 dark:border-slate-700 pt-4">
                     <p class="whitespace-pre-line text-sm" v-text="responseText"/>
 
-                    <div v-if="fields.some(f => selectedFields[f.key])" class="flex flex-wrap gap-2 mt-3">
+                    <div v-if="fields.length" class="flex flex-wrap gap-2 mt-3">
                         <simple-button
-                            v-for="field in fields.filter(f => selectedFields[f.key])"
+                            v-for="field in fields"
                             :key="field.key"
                             color="blue"
                             @click="applyTo(field.key)"
