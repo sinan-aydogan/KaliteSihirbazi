@@ -56,6 +56,24 @@ const mrLines = computed(() => [
 ].filter(l => l.v !== null && l.v !== undefined))
 const mrChart = computed(() => chart(ranges.value, mrLines.value))
 
+/* Pushes labels that would otherwise land on top of each other apart, top to bottom, within [min, max] */
+const declutter = (items, gap, min, max) => {
+    const arr = items.map(it => ({...it})).sort((a, b) => a.y - b.y)
+    for (let i = 1; i < arr.length; i++) {
+        if (arr[i].y - arr[i - 1].y < gap) arr[i].y = arr[i - 1].y + gap
+    }
+    const overflow = arr.length ? arr[arr.length - 1].y - max : 0
+    if (overflow > 0) arr.forEach(it => { it.y -= overflow })
+    if (arr.length && arr[0].y < min) arr[0].y = min
+    return arr
+}
+const iLineLabels = computed(() => iChart.value
+    ? declutter(iLines.value.map(l => ({...l, y: iChart.value.y(l.v) + 4})), 13, PAD.t + 8, H - PAD.b)
+    : [])
+const mrLineLabels = computed(() => mrChart.value
+    ? declutter(mrLines.value.map(l => ({...l, y: mrChart.value.y(l.v) * 0.7 + 4})), 13, PAD.t + 8, H * 0.7 - PAD.b * 0.7)
+    : [])
+
 const capTone = (v) => v === null || v === undefined ? '' : v >= 1.33 ? 'text-emerald-600' : v >= 1 ? 'text-amber-500' : 'text-rose-600'
 const tiles = computed(() => [
     {label: 'n', value: s.value.n, d: 0},
@@ -110,10 +128,8 @@ const when = (iso) => new Date(iso).toLocaleString('tr-TR', {dateStyle: 'short',
                 <section class="rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-4 mb-4">
                     <h3 class="text-sm font-semibold mb-2">Bireysel değerler (I) {{ s.unit ? '— ' + s.unit : '' }}</h3>
                     <svg v-if="iChart" :viewBox="`0 0 ${W} ${H}`" class="w-full h-auto text-slate-400">
-                        <g v-for="l in iLines" :key="l.label">
-                            <line :x1="PAD.l" :x2="W - PAD.r" :y1="iChart.y(l.v)" :y2="iChart.y(l.v)" :class="l.cls" :stroke-dasharray="l.dash" stroke-width="1.2"/>
-                            <text :x="W - PAD.r + 4" :y="iChart.y(l.v) + 4" class="fill-current text-[11px]">{{ l.label }} {{ fmt(l.v) }}</text>
-                        </g>
+                        <line v-for="l in iLines" :key="l.label" :x1="PAD.l" :x2="W - PAD.r" :y1="iChart.y(l.v)" :y2="iChart.y(l.v)" :class="l.cls" :stroke-dasharray="l.dash" stroke-width="1.2"/>
+                        <text v-for="l in iLineLabels" :key="'t' + l.label" :x="W - PAD.r + 4" :y="l.y" class="fill-current text-[11px]">{{ l.label }} {{ fmt(l.v) }}</text>
                         <path :d="iChart.path" class="stroke-sky-600 fill-none" stroke-width="1.5"/>
                         <circle v-for="(p, i) in pts" :key="p.id" :cx="iChart.x(i)" :cy="iChart.y(p.value)" r="3.5"
                                 :class="signalIdx.has(i) ? 'fill-rose-600' : 'fill-sky-600'">
@@ -131,7 +147,7 @@ const when = (iso) => new Date(iso).toLocaleString('tr-TR', {dateStyle: 'short',
                             </g>
                             <path :d="mrChart.path" class="stroke-slate-500 fill-none" stroke-width="1.5"/>
                         </g>
-                        <text v-for="l in mrLines" :key="'t' + l.label" :x="W - PAD.r + 4" :y="mrChart.y(l.v) * 0.7 + 4" class="fill-current text-[11px]">{{ l.label }} {{ fmt(l.v) }}</text>
+                        <text v-for="l in mrLineLabels" :key="'t' + l.label" :x="W - PAD.r + 4" :y="l.y" class="fill-current text-[11px]">{{ l.label }} {{ fmt(l.v) }}</text>
                     </svg>
                 </section>
 
