@@ -9,6 +9,7 @@ import { Link } from "@inertiajs/vue3";
 
 /* Components */
 import MainMenuLinks from "@/Sources/mainMenu";
+import useSettingMenu from "@/Sources/settingMenu.js";
 import UserMenu from '@/Layouts/UserMenu.vue';
 
 /*Emits*/
@@ -75,6 +76,29 @@ const findLink = (score) => {
     return best.score >= 0 ? best : null
 }
 /*
+ * Settings pages (ai-provider, ai-agent, tag-type, global-setting, role ...)
+ * live under the gear icon, not under any module in `links`, so they must
+ * never highlight whichever module the user visited before: derived from
+ * settingMenu.js itself (one source of truth) rather than a route-name list
+ * kept in step with it by hand.
+ */
+const { links: settingLinks } = useSettingMenu()
+const settingsResourcePrefixes = (() => {
+    const prefixes = new Set()
+    const collect = (link) => { if (link) prefixes.add(link.split('.')[0]) }
+    settingLinks.value.forEach(group => (group.items ?? []).forEach(item => {
+        collect(item.link)
+        ;(item.links ?? []).forEach(sub => collect(sub.link))
+    }))
+    return [...prefixes]
+})()
+const isSettingsRoute = (() => {
+    if (!currentRoute) return false
+    const base = currentRoute.split('.')[0]
+    return settingsResourcePrefixes.some(p => base === p || base.startsWith(p + '-'))
+})()
+
+/*
  * Pages that no link describes (a settings page reached from a module header,
  * a deleted-records page ...) keep the menu the user came from.
  */
@@ -83,6 +107,9 @@ const remembered = () => {
     try { return JSON.parse(sessionStorage.getItem(MENU_KEY) ?? 'null') } catch { return null }
 }
 const activeLink = (() => {
+    if (isSettingsRoute) {
+        return {main: undefined, sub: null}
+    }
     const found = findLink(routeScore) ?? findLink(familyScore)
     if (found) {
         sessionStorage.setItem(MENU_KEY, JSON.stringify({main: found.main, sub: found.sub}))
@@ -165,7 +192,8 @@ const logoImage = computed(() => {
         </div>
         <!-- Settings -->
         <Link :href="route('global-setting.index')"
-            class="flex flex-shrink-0 justify-center items-center h-12 w-12 mx-auto bg-slate-100/75 border border-slate-600 text-slate-600 mb-4 rounded-full">
+            class="flex flex-shrink-0 justify-center items-center h-12 w-12 mx-auto border mb-4 rounded-full transition duration-300"
+            :class="isSettingsRoute ? 'bg-rose-500 border-rose-500 text-gray-50' : 'bg-slate-100/75 border-slate-600 text-slate-600'">
         <font-awesome-icon icon="cog" class="w-6 h-6" />
 
         </Link>
