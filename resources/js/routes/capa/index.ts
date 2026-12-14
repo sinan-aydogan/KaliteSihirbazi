@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../wayfinder'
 /**
 * @see \App\Http\Controllers\AiAgentSuggestionController::aiSuggestion
- * @see app/Http/Controllers/AiAgentSuggestionController.php:18
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:19
  * @route '/capa/{capa}/ai-suggestion'
  */
 export const aiSuggestion = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ aiSuggestion.definition = {
 
 /**
 * @see \App\Http\Controllers\AiAgentSuggestionController::aiSuggestion
- * @see app/Http/Controllers/AiAgentSuggestionController.php:18
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:19
  * @route '/capa/{capa}/ai-suggestion'
  */
 aiSuggestion.url = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ aiSuggestion.url = (args: { capa: number | { id: number } } | [capa: number | { 
 
 /**
 * @see \App\Http\Controllers\AiAgentSuggestionController::aiSuggestion
- * @see app/Http/Controllers/AiAgentSuggestionController.php:18
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:19
  * @route '/capa/{capa}/ai-suggestion'
  */
 aiSuggestion.post = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -59,7 +59,7 @@ aiSuggestion.post = (args: { capa: number | { id: number } } | [capa: number | {
 
     /**
 * @see \App\Http\Controllers\AiAgentSuggestionController::aiSuggestion
- * @see app/Http/Controllers/AiAgentSuggestionController.php:18
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:19
  * @route '/capa/{capa}/ai-suggestion'
  */
     const aiSuggestionForm = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -69,7 +69,7 @@ aiSuggestion.post = (args: { capa: number | { id: number } } | [capa: number | {
 
             /**
 * @see \App\Http\Controllers\AiAgentSuggestionController::aiSuggestion
- * @see app/Http/Controllers/AiAgentSuggestionController.php:18
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:19
  * @route '/capa/{capa}/ai-suggestion'
  */
         aiSuggestionForm.post = (args: { capa: number | { id: number } } | [capa: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

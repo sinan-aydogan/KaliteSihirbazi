@@ -32,14 +32,19 @@ class AiSuggestionService
 
         $providerName = "ai-provider-{$provider->id}";
         $baseUrl = $provider->base_url;
+        $effectiveDriver = $provider->driver;
 
         if (filled($baseUrl) && in_array($provider->driver, ['ollama', 'openai-compatible'], true)) {
-            $baseUrl = LocalAiModelQueryService::forDriver($provider->driver, $baseUrl);
+            $baseUrl = LocalAiModelQueryService::forDriver($provider->driver, $baseUrl, $provider->api_schema);
+            // api_schema overrides which API the request is actually built for (native Ollama
+            // vs. OpenAI-compatible chat completions), not just the URL's "/v1" shape — a manual
+            // escape hatch for when the server running there doesn't match the driver's own guess.
+            $effectiveDriver = $provider->api_schema ?? $provider->driver;
         }
 
         Ai::build([
             'name' => $providerName,
-            'driver' => $provider->driver,
+            'driver' => $effectiveDriver,
             'key' => $provider->api_key,
             'url' => $baseUrl,
             ...($provider->extra_config ?? []),

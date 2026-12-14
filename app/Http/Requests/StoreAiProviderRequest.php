@@ -17,6 +17,9 @@ class StoreAiProviderRequest extends FormRequest
         return [
             'name' => 'required|string|max:255',
             'driver' => ['required', 'string', Rule::in(array_keys(config('ai.providers')))],
+            // Overrides which API shape the local-server request is built for, when the
+            // driver's own default guess doesn't match the server actually running there.
+            'api_schema' => ['nullable', 'string', Rule::in(['ollama', 'openai-compatible'])],
             'api_key' => 'nullable|string',
             // Local drivers (Ollama, LM Studio and other OpenAI-compatible servers) have no fixed address
             'base_url' => ['nullable', 'string', 'max:255', 'required_if:driver,ollama,openai-compatible'],

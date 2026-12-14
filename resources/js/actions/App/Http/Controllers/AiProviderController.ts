@@ -649,7 +649,7 @@ update.patch = (args: { ai_provider: number | { id: number } } | [ai_provider: n
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\AiProviderController::destroy
- * @see app/Http/Controllers/AiProviderController.php:99
+ * @see app/Http/Controllers/AiProviderController.php:100
  * @route '/ai-provider/{ai_provider}'
  */
 export const destroy = (args: { ai_provider: number | { id: number } } | [ai_provider: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -664,7 +664,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\AiProviderController::destroy
- * @see app/Http/Controllers/AiProviderController.php:99
+ * @see app/Http/Controllers/AiProviderController.php:100
  * @route '/ai-provider/{ai_provider}'
  */
 destroy.url = (args: { ai_provider: number | { id: number } } | [ai_provider: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -697,7 +697,7 @@ destroy.url = (args: { ai_provider: number | { id: number } } | [ai_provider: nu
 
 /**
 * @see \App\Http\Controllers\AiProviderController::destroy
- * @see app/Http/Controllers/AiProviderController.php:99
+ * @see app/Http/Controllers/AiProviderController.php:100
  * @route '/ai-provider/{ai_provider}'
  */
 destroy.delete = (args: { ai_provider: number | { id: number } } | [ai_provider: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -707,7 +707,7 @@ destroy.delete = (args: { ai_provider: number | { id: number } } | [ai_provider:
 
     /**
 * @see \App\Http\Controllers\AiProviderController::destroy
- * @see app/Http/Controllers/AiProviderController.php:99
+ * @see app/Http/Controllers/AiProviderController.php:100
  * @route '/ai-provider/{ai_provider}'
  */
     const destroyForm = (args: { ai_provider: number | { id: number } } | [ai_provider: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -722,7 +722,7 @@ destroy.delete = (args: { ai_provider: number | { id: number } } | [ai_provider:
 
             /**
 * @see \App\Http\Controllers\AiProviderController::destroy
- * @see app/Http/Controllers/AiProviderController.php:99
+ * @see app/Http/Controllers/AiProviderController.php:100
  * @route '/ai-provider/{ai_provider}'
  */
         destroyForm.delete = (args: { ai_provider: number | { id: number } } | [ai_provider: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

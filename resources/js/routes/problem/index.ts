@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../wayfinder'
 /**
 * @see \App\Http\Controllers\AiAgentSuggestionController::aiSuggestion
- * @see app/Http/Controllers/AiAgentSuggestionController.php:23
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:24
  * @route '/problem/{problem}/ai-suggestion'
  */
 export const aiSuggestion = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ aiSuggestion.definition = {
 
 /**
 * @see \App\Http\Controllers\AiAgentSuggestionController::aiSuggestion
- * @see app/Http/Controllers/AiAgentSuggestionController.php:23
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:24
  * @route '/problem/{problem}/ai-suggestion'
  */
 aiSuggestion.url = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ aiSuggestion.url = (args: { problem: number | { id: number } } | [problem: numbe
 
 /**
 * @see \App\Http\Controllers\AiAgentSuggestionController::aiSuggestion
- * @see app/Http/Controllers/AiAgentSuggestionController.php:23
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:24
  * @route '/problem/{problem}/ai-suggestion'
  */
 aiSuggestion.post = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -59,7 +59,7 @@ aiSuggestion.post = (args: { problem: number | { id: number } } | [problem: numb
 
     /**
 * @see \App\Http\Controllers\AiAgentSuggestionController::aiSuggestion
- * @see app/Http/Controllers/AiAgentSuggestionController.php:23
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:24
  * @route '/problem/{problem}/ai-suggestion'
  */
     const aiSuggestionForm = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -69,7 +69,7 @@ aiSuggestion.post = (args: { problem: number | { id: number } } | [problem: numb
 
             /**
 * @see \App\Http\Controllers\AiAgentSuggestionController::aiSuggestion
- * @see app/Http/Controllers/AiAgentSuggestionController.php:23
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:24
  * @route '/problem/{problem}/ai-suggestion'
  */
         aiSuggestionForm.post = (args: { problem: number | { id: number } } | [problem: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

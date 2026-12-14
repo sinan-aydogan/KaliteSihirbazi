@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../wayfinder'
 /**
 * @see \App\Http\Controllers\AiAgentSuggestionController::feedback
- * @see app/Http/Controllers/AiAgentSuggestionController.php:28
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:29
  * @route '/ai-agent-suggestion/{aiAgentSuggestion}/feedback'
  */
 export const feedback = (args: { aiAgentSuggestion: number | { id: number } } | [aiAgentSuggestion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -16,7 +16,7 @@ feedback.definition = {
 
 /**
 * @see \App\Http\Controllers\AiAgentSuggestionController::feedback
- * @see app/Http/Controllers/AiAgentSuggestionController.php:28
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:29
  * @route '/ai-agent-suggestion/{aiAgentSuggestion}/feedback'
  */
 feedback.url = (args: { aiAgentSuggestion: number | { id: number } } | [aiAgentSuggestion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ feedback.url = (args: { aiAgentSuggestion: number | { id: number } } | [aiAgentS
 
 /**
 * @see \App\Http\Controllers\AiAgentSuggestionController::feedback
- * @see app/Http/Controllers/AiAgentSuggestionController.php:28
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:29
  * @route '/ai-agent-suggestion/{aiAgentSuggestion}/feedback'
  */
 feedback.patch = (args: { aiAgentSuggestion: number | { id: number } } | [aiAgentSuggestion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -59,7 +59,7 @@ feedback.patch = (args: { aiAgentSuggestion: number | { id: number } } | [aiAgen
 
     /**
 * @see \App\Http\Controllers\AiAgentSuggestionController::feedback
- * @see app/Http/Controllers/AiAgentSuggestionController.php:28
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:29
  * @route '/ai-agent-suggestion/{aiAgentSuggestion}/feedback'
  */
     const feedbackForm = (args: { aiAgentSuggestion: number | { id: number } } | [aiAgentSuggestion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -74,7 +74,7 @@ feedback.patch = (args: { aiAgentSuggestion: number | { id: number } } | [aiAgen
 
             /**
 * @see \App\Http\Controllers\AiAgentSuggestionController::feedback
- * @see app/Http/Controllers/AiAgentSuggestionController.php:28
+ * @see app/Http/Controllers/AiAgentSuggestionController.php:29
  * @route '/ai-agent-suggestion/{aiAgentSuggestion}/feedback'
  */
         feedbackForm.patch = (args: { aiAgentSuggestion: number | { id: number } } | [aiAgentSuggestion: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

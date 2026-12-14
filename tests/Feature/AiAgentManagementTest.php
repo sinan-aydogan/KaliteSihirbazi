@@ -297,6 +297,26 @@ test('a suggestion still reaches the right endpoint when the provider was saved 
     $response->assertJsonPath('response_text', 'Olası kök neden: operatör hatası.');
 });
 
+test('a manual api_schema override makes an ollama-driver provider actually speak the OpenAI-compatible protocol', function () {
+    // The provider is still labeled "ollama", but the real server at this address only
+    // understands the OpenAI-compatible chat/completions shape (e.g. LM Studio); the admin
+    // overrides api_schema by hand because auto-detection picked the wrong one.
+    Http::fake([
+        'localhost:1234/v1/chat/completions' => Http::response([
+            'choices' => [['message' => ['content' => 'Olası kök neden: operatör hatası.'], 'finish_reason' => 'stop']],
+            'model' => 'llama3',
+        ], 200),
+    ]);
+
+    $provider = AiProvider::create(['name' => 'Ev Sunucusu', 'driver' => 'ollama', 'api_schema' => 'openai-compatible', 'base_url' => 'http://localhost:1234', 'default_model' => 'llama3']);
+    AiAgent::create(['code' => 'capa-solution-assistant', 'name' => 'DÖF Asistanı', 'module_key' => 'capa', 'system_instructions' => 'talimat', 'ai_provider_id' => $provider->id, 'is_active' => true]);
+    $capa = createCapa($this->admin);
+
+    $response = $this->actingAs($this->admin)->postJson(route('capa.ai-suggestion', $capa), [])->assertOk();
+
+    $response->assertJsonPath('response_text', 'Olası kök neden: operatör hatası.');
+});
+
 test('the suggestion endpoint reports a clean error instead of a server error when the AI service itself rejects the call', function () {
     Http::fake([
         'localhost:1234/api/chat' => Http::response(['error' => 'Unexpected endpoint or method. Returning 200 anyway'], 200),

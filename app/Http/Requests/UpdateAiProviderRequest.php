@@ -17,6 +17,7 @@ class UpdateAiProviderRequest extends FormRequest
         return [
             'name' => 'required|string|max:255',
             'driver' => ['required', 'string', Rule::in(array_keys(config('ai.providers')))],
+            'api_schema' => ['nullable', 'string', Rule::in(['ollama', 'openai-compatible'])],
             // Left blank on update = keep the current key (never shown back to the browser)
             'api_key' => 'nullable|string',
             'base_url' => ['nullable', 'string', 'max:255', 'required_if:driver,ollama,openai-compatible'],

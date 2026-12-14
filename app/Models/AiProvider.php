@@ -21,6 +21,7 @@ class AiProvider extends Model
     protected $fillable = [
         'name',
         'driver',
+        'api_schema',
         'api_key',
         'base_url',
         'default_model',

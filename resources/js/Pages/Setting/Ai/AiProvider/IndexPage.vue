@@ -45,6 +45,7 @@ const form = useForm({
     id: null,
     name: '',
     driver: '',
+    api_schema: '',
     api_key: '',
     base_url: '',
     default_model: '',
@@ -55,16 +56,23 @@ const form = useForm({
 // Ollama and LM Studio (the two most common local servers) share the same host/model-query form
 const localDrivers = ['ollama', 'openai-compatible']
 const isLocalDriver = computed(() => localDrivers.includes(form.driver))
+// Only "ollama" gets the manual override: "openai-compatible" is already an explicit schema choice
+const showApiSchema = computed(() => form.driver === 'ollama')
+const apiSchemaOptions = computed(() => [
+    {id: '', label: t('aiProvider.apiSchemaAuto')},
+    {id: 'ollama', label: t('aiProvider.apiSchemaOllama')},
+    {id: 'openai-compatible', label: t('aiProvider.apiSchemaOpenAiCompatible')},
+])
 
 const modelOptions = ref([])
 const queryingModels = ref(false)
 const queryError = ref('')
-watch(() => form.driver, () => { modelOptions.value = []; queryError.value = '' })
+watch(() => form.driver, () => { modelOptions.value = []; queryError.value = ''; if (!showApiSchema.value) form.api_schema = '' })
 
 const queryModels = () => {
     queryError.value = ''
     queryingModels.value = true
-    axios.post(route('ai-provider.query-models'), {driver: form.driver, base_url: form.base_url, api_key: form.api_key || undefined})
+    axios.post(route('ai-provider.query-models'), {driver: form.driver, base_url: form.base_url, api_key: form.api_key || undefined, api_schema: form.api_schema || undefined})
         .then(res => { modelOptions.value = res.data.models.map(m => ({id: m, label: m})) })
         .catch(err => { queryError.value = err.response?.data?.message || t('aiProvider.queryModelsError') })
         .finally(() => { queryingModels.value = false })
@@ -82,6 +90,7 @@ const getRowInfo = (row) => {
     form.id = row.id
     form.name = row.name
     form.driver = row.driver
+    form.api_schema = row.api_schema || ''
     form.api_key = ''
     form.base_url = row.base_url
     form.default_model = row.default_model
@@ -155,6 +164,10 @@ const handleDelete = (id) => {
                         <input-group class="col-span-12" labelFor="base_url" :label="t('aiProvider.baseUrl')">
                             <text-input v-model="form.base_url"/>
                             <p v-if="isLocalDriver" class="text-xs text-slate-500 mt-1">{{ t('aiProvider.baseUrlLocalHint') }}</p>
+                        </input-group>
+                        <input-group v-if="showApiSchema" class="col-span-12" labelFor="api_schema" :label="t('aiProvider.apiSchema')">
+                            <select-input v-model="form.api_schema" :options="apiSchemaOptions"/>
+                            <p class="text-xs text-slate-500 mt-1">{{ t('aiProvider.apiSchemaHelp') }}</p>
                         </input-group>
                         <input-group v-if="isLocalDriver" class="col-span-12" labelFor="query_models">
                             <simple-button type="button" color="neutral" size="sm" :loading="queryingModels" :disabled="!form.base_url" @click="queryModels">

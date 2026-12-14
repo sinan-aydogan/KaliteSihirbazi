@@ -27,17 +27,31 @@ class LocalAiModelQueryService
      * "/v1/..."), regardless of which kind of server the address was typed
      * for — so a saved provider still works when the real suggestion/chat
      * call is made, not just when querying its model list (see models() below).
+     *
+     * $apiSchema overrides the shape to use regardless of $driver, for a provider
+     * whose real server doesn't match what its driver would normally assume
+     * (e.g. driver=ollama but the server only understands the OpenAI-compatible
+     * shape, or vice versa).
      */
-    public static function forDriver(string $driver, string $baseUrl): string
+    public static function forDriver(string $driver, string $baseUrl, ?string $apiSchema = null): string
     {
-        return $driver === 'openai-compatible' ? self::withV1($baseUrl) : self::withoutV1($baseUrl);
+        $schema = $apiSchema ?? $driver;
+
+        return $schema === 'openai-compatible' ? self::withV1($baseUrl) : self::withoutV1($baseUrl);
     }
 
     /** @return list<string> */
-    public function models(string $driver, string $baseUrl, ?string $apiKey): array
+    public function models(string $driver, string $baseUrl, ?string $apiKey, ?string $apiSchema = null): array
     {
         $withoutV1 = self::withoutV1($baseUrl);
         $withV1 = self::withV1($baseUrl);
+
+        // An explicit schema means "stop guessing": try only the shape the user picked.
+        if ($apiSchema !== null) {
+            return $apiSchema === 'openai-compatible'
+                ? $this->openAiCompatibleModels($withV1, $apiKey)
+                : $this->ollamaModels($withoutV1);
+        }
 
         $attempts = $driver === 'openai-compatible'
             ? [fn () => $this->openAiCompatibleModels($withV1, $apiKey), fn () => $this->ollamaModels($withoutV1)]

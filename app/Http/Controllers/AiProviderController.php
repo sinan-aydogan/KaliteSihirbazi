@@ -85,10 +85,11 @@ class AiProviderController extends Controller
             'driver' => ['required', 'string', Rule::in(['ollama', 'openai-compatible'])],
             'base_url' => ['required', 'string', 'max:255'],
             'api_key' => ['nullable', 'string'],
+            'api_schema' => ['nullable', 'string', Rule::in(['ollama', 'openai-compatible'])],
         ]);
 
         try {
-            $models = $service->models($data['driver'], $data['base_url'], $data['api_key'] ?? null);
+            $models = $service->models($data['driver'], $data['base_url'], $data['api_key'] ?? null, $data['api_schema'] ?? null);
         } catch (RuntimeException $e) {
             return response()->json(['message' => $e->getMessage()], 422);
         }
