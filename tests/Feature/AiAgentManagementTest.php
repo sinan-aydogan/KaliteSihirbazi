@@ -280,6 +280,39 @@ test('a suggestion is generated, logged and can receive feedback', function () {
     expect($suggestion->fresh()->feedback)->toBe('useful');
 });
 
+test('a suggestion still reaches the right endpoint when the provider was saved with a mismatched driver/base_url shape', function () {
+    // The provider was set up for an ollama driver but with an LM-Studio-style
+    // "/v1" address; the real chat call must still hit plain "api/chat", not
+    // "/v1/api/chat" (see LocalAiModelQueryService::forDriver()).
+    Http::fake([
+        'localhost:1234/api/chat' => Http::response(['message' => ['content' => 'Olası kök neden: operatör hatası.'], 'model' => 'llama3'], 200),
+    ]);
+
+    $provider = AiProvider::create(['name' => 'Ev Sunucusu', 'driver' => 'ollama', 'base_url' => 'http://localhost:1234/v1', 'default_model' => 'llama3']);
+    AiAgent::create(['code' => 'capa-solution-assistant', 'name' => 'DÖF Asistanı', 'module_key' => 'capa', 'system_instructions' => 'talimat', 'ai_provider_id' => $provider->id, 'is_active' => true]);
+    $capa = createCapa($this->admin);
+
+    $response = $this->actingAs($this->admin)->postJson(route('capa.ai-suggestion', $capa), [])->assertOk();
+
+    $response->assertJsonPath('response_text', 'Olası kök neden: operatör hatası.');
+});
+
+test('the suggestion endpoint reports a clean error instead of a server error when the AI service itself rejects the call', function () {
+    Http::fake([
+        'localhost:1234/api/chat' => Http::response(['error' => 'Unexpected endpoint or method. Returning 200 anyway'], 200),
+    ]);
+
+    $provider = AiProvider::create(['name' => 'Ev Sunucusu', 'driver' => 'ollama', 'base_url' => 'http://localhost:1234/v1', 'default_model' => 'llama3']);
+    AiAgent::create(['code' => 'capa-solution-assistant', 'name' => 'DÖF Asistanı', 'module_key' => 'capa', 'system_instructions' => 'talimat', 'ai_provider_id' => $provider->id, 'is_active' => true]);
+    $capa = createCapa($this->admin);
+
+    // The /v1 normalization fix already prevents this specific bad-url case, so force
+    // the underlying AI error directly by having the real request still fail.
+    $this->actingAs($this->admin)->postJson(route('capa.ai-suggestion', $capa), [])
+        ->assertStatus(422)
+        ->assertJsonPath('message', 'AI servisinden yanıt alınamadı: Ollama Error: Unexpected endpoint or method. Returning 200 anyway');
+});
+
 test('AiSuggestionService builds a suggestion directly from a problem record', function () {
     DynamicAgent::fake(['Test önerisi.']);
 

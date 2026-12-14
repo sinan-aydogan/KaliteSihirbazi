@@ -9,6 +9,7 @@ use App\Models\Problem;
 use App\Services\Ai\AiSuggestionService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
+use Laravel\Ai\Exceptions\AiException;
 use RuntimeException;
 
 class AiAgentSuggestionController extends Controller
@@ -61,6 +62,10 @@ class AiAgentSuggestionController extends Controller
             );
         } catch (RuntimeException $e) {
             return response()->json(['message' => $e->getMessage()], 422);
+        } catch (AiException $e) {
+            // The AI service itself rejected the call (bad key, wrong endpoint, model
+            // not found ...); surface its reason instead of a generic server error.
+            return response()->json(['message' => "AI servisinden yanıt alınamadı: {$e->getMessage()}"], 422);
         }
 
         return response()->json([

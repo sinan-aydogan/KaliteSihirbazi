@@ -31,12 +31,17 @@ class AiSuggestionService
         }
 
         $providerName = "ai-provider-{$provider->id}";
+        $baseUrl = $provider->base_url;
+
+        if (filled($baseUrl) && in_array($provider->driver, ['ollama', 'openai-compatible'], true)) {
+            $baseUrl = LocalAiModelQueryService::forDriver($provider->driver, $baseUrl);
+        }
 
         Ai::build([
             'name' => $providerName,
             'driver' => $provider->driver,
             'key' => $provider->api_key,
-            'url' => $provider->base_url,
+            'url' => $baseUrl,
             ...($provider->extra_config ?? []),
         ]);
 

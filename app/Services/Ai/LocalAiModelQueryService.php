@@ -20,12 +20,24 @@ use Throwable;
  */
 class LocalAiModelQueryService
 {
+    /**
+     * Normalizes a locally-hosted server's base URL to the shape its own
+     * driver's gateway actually sends requests to (laravel/ai's OllamaGateway
+     * posts to "api/..." with no "/v1"; its OpenAiCompatibleGateway posts to
+     * "/v1/..."), regardless of which kind of server the address was typed
+     * for — so a saved provider still works when the real suggestion/chat
+     * call is made, not just when querying its model list (see models() below).
+     */
+    public static function forDriver(string $driver, string $baseUrl): string
+    {
+        return $driver === 'openai-compatible' ? self::withV1($baseUrl) : self::withoutV1($baseUrl);
+    }
+
     /** @return list<string> */
     public function models(string $driver, string $baseUrl, ?string $apiKey): array
     {
-        $baseUrl = rtrim($baseUrl, '/');
-        $withoutV1 = preg_replace('#/v1$#', '', $baseUrl) ?? $baseUrl;
-        $withV1 = str_ends_with($baseUrl, '/v1') ? $baseUrl : "{$baseUrl}/v1";
+        $withoutV1 = self::withoutV1($baseUrl);
+        $withV1 = self::withV1($baseUrl);
 
         $attempts = $driver === 'openai-compatible'
             ? [fn () => $this->openAiCompatibleModels($withV1, $apiKey), fn () => $this->ollamaModels($withoutV1)]
@@ -40,6 +52,20 @@ class LocalAiModelQueryService
         }
 
         throw new RuntimeException('Sunucudan model listesi alınamadı. Adresi, sunucunun (Ollama veya LM Studio) çalıştığını ve en az bir model yüklü olduğunu kontrol edin.');
+    }
+
+    private static function withoutV1(string $baseUrl): string
+    {
+        $baseUrl = rtrim($baseUrl, '/');
+
+        return preg_replace('#/v1$#', '', $baseUrl) ?? $baseUrl;
+    }
+
+    private static function withV1(string $baseUrl): string
+    {
+        $baseUrl = rtrim($baseUrl, '/');
+
+        return str_ends_with($baseUrl, '/v1') ? $baseUrl : "{$baseUrl}/v1";
     }
 
     /** @return list<string> */
