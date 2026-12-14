@@ -6,6 +6,10 @@ use App\Http\Requests\StoreAiAgentRequest;
 use App\Http\Requests\UpdateAiAgentRequest;
 use App\Models\AiAgent;
 use App\Models\AiProvider;
+use App\Services\Ai\DefaultAgentCatalog;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 
 class AiAgentController extends Controller
@@ -21,6 +25,15 @@ class AiAgentController extends Controller
             'tableData' => $aiAgents,
             'aiProviders' => AiProvider::where('is_active', true)->get(['id', 'name', 'default_model']),
             'moduleKeys' => AiAgent::MODULES,
+            'defaultAgents' => array_map(
+                fn (array $agent): array => [
+                    'code' => $agent['code'],
+                    'name' => $agent['name'],
+                    'description' => $agent['description'],
+                    'module_key' => $agent['module_key'],
+                ],
+                DefaultAgentCatalog::DEFINITIONS,
+            ),
         ]);
     }
 
@@ -93,5 +106,48 @@ class AiAgentController extends Controller
         session()->flash('message', ['type' => 'success', 'content' => __('messages.aiAgent.deleted')]);
 
         return redirect()->route('ai-agent.index');
+    }
+
+    /**
+     * Recreate one of the built-in agents from App\Services\Ai\DefaultAgentCatalog,
+     * whether it was edited, soft-deleted, or never seeded (e.g. a module added
+     * after the install ran) — used by the "Varsayılanları Geri Yükle" modal.
+     */
+    public function restoreDefaults(Request $request): RedirectResponse
+    {
+        $codes = array_column(DefaultAgentCatalog::DEFINITIONS, 'code');
+
+        $validated = $request->validate([
+            'code' => ['required', Rule::in($codes)],
+        ]);
+
+        $definition = null;
+        foreach (DefaultAgentCatalog::DEFINITIONS as $candidate) {
+            if ($candidate['code'] === $validated['code']) {
+                $definition = $candidate;
+                break;
+            }
+        }
+
+        if ($definition === null) {
+            abort(404);
+        }
+
+        $agent = AiAgent::withTrashed()->updateOrCreate(
+            ['code' => $definition['code']],
+            [...$definition, 'is_active' => true],
+        );
+
+        if ($agent->trashed()) {
+            $agent->restore();
+        }
+
+        if ($agent->is_default) {
+            AiAgent::where('id', '!=', $agent->id)->update(['is_default' => false]);
+        }
+
+        session()->flash('message', ['type' => 'success', 'content' => __('messages.aiAgent.restored')]);
+
+        return redirect()->back();
     }
 }

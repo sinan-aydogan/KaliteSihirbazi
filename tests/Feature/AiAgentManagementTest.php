@@ -121,6 +121,70 @@ test('an admin manages an agent\'s memory and knowledge base entries', function 
     expect($agent->contexts()->count())->toBe(0);
 });
 
+test('a regular agent cannot claim a code reserved for a built-in default', function () {
+    $this->actingAs($this->admin)->post(route('ai-agent.store'), [
+        'code' => 'general-assistant', 'name' => 'Ajan', 'system_instructions' => 'x',
+    ])->assertSessionHasErrors('code');
+
+    $agent = AiAgent::create(['code' => 'agent-own-code', 'name' => 'Ajan', 'system_instructions' => 'x']);
+    $this->actingAs($this->admin)->put(route('ai-agent.update', $agent), [
+        'code' => 'capa-solution-assistant', 'name' => 'Ajan', 'system_instructions' => 'x',
+    ])->assertSessionHasErrors('code');
+});
+
+test('updating a protected agent while keeping its own reserved code still works', function () {
+    $agent = AiAgent::create(['code' => 'capa-solution-assistant', 'name' => 'DÖF Asistanı', 'system_instructions' => 'x', 'is_protected' => true]);
+
+    $this->actingAs($this->admin)->put(route('ai-agent.update', $agent), [
+        'code' => 'capa-solution-assistant', 'name' => 'DÖF Asistanı (güncel)', 'system_instructions' => 'x',
+    ])->assertSessionHasNoErrors();
+
+    expect($agent->fresh()->name)->toBe('DÖF Asistanı (güncel)');
+});
+
+test('restoring a default agent recreates it from the built-in catalog, even if it was edited or deleted', function () {
+    $agent = AiAgent::create([
+        'code' => 'capa-solution-assistant', 'name' => 'Bozulmuş İsim', 'module_key' => null,
+        'system_instructions' => 'kullanıcı değiştirdi', 'is_protected' => true,
+    ]);
+    $agent->delete();
+
+    $this->actingAs($this->employee)->post(route('ai-agent.restore-defaults'), [
+        'code' => 'capa-solution-assistant',
+    ])->assertForbidden();
+
+    $this->actingAs($this->admin)->post(route('ai-agent.restore-defaults'), [
+        'code' => 'capa-solution-assistant',
+    ])->assertSessionHasNoErrors();
+
+    $restored = AiAgent::where('code', 'capa-solution-assistant')->firstOrFail();
+    expect($restored->trashed())->toBeFalse()
+        ->and($restored->name)->toBe('DÖF Çözüm Önerisi Asistanı')
+        ->and($restored->module_key)->toBe('capa')
+        ->and($restored->is_protected)->toBeTrue()
+        ->and($restored->is_active)->toBeTrue();
+});
+
+test('top_p is validated and stored alongside temperature', function () {
+    $this->actingAs($this->admin)->post(route('ai-agent.store'), [
+        'code' => 'agent-bad-top-p', 'name' => 'Ajan', 'system_instructions' => 'x', 'top_p' => 1.5,
+    ])->assertSessionHasErrors('top_p');
+
+    $this->actingAs($this->admin)->post(route('ai-agent.store'), [
+        'code' => 'agent-good-top-p', 'name' => 'Ajan', 'system_instructions' => 'x', 'temperature' => 0.4, 'top_p' => 0.9,
+    ])->assertSessionHasNoErrors();
+
+    expect(AiAgent::where('code', 'agent-good-top-p')->firstOrFail())
+        ->temperature->toBe(0.4)
+        ->top_p->toBe(0.9);
+});
+
+test('restoring an unknown code is rejected', function () {
+    $this->actingAs($this->admin)->post(route('ai-agent.restore-defaults'), [
+        'code' => 'bu-boyle-bir-ajan-yok',
+    ])->assertSessionHasErrors('code');
+});
+
 function createCapa(User $user): Capa
 {
     return Capa::create([
@@ -138,12 +202,42 @@ function createProblem(User $user): Problem
     ]);
 }
 
-test('the suggestion endpoint refuses when the module has no active agent', function () {
+test('the suggestion endpoint refuses when no agent at all is defined', function () {
     $capa = createCapa($this->admin);
 
     $this->actingAs($this->admin)->postJson(route('capa.ai-suggestion', $capa), [])
         ->assertStatus(422)
-        ->assertJsonPath('message', 'Bu modül için aktif bir AI ajanı tanımlı değil.');
+        ->assertJsonPath('message', 'Tanımlı bir AI ajanı yok.');
+});
+
+test('the suggestion endpoint falls back to the general agent when the module has none of its own', function () {
+    DynamicAgent::fake(['Genel ajan önerisi.']);
+
+    $provider = AiProvider::create(['name' => 'OpenAI', 'driver' => 'openai', 'api_key' => 'sk-test']);
+    $general = AiAgent::create([
+        'code' => 'general-assistant', 'name' => 'Genel', 'module_key' => null,
+        'system_instructions' => 'x', 'ai_provider_id' => $provider->id, 'is_active' => true,
+    ]);
+    $capa = createCapa($this->admin);
+
+    $response = $this->actingAs($this->admin)->postJson(route('capa.ai-suggestion', $capa), [])->assertOk();
+
+    $response->assertJsonPath('response_text', 'Genel ajan önerisi.');
+    expect(AiAgentSuggestion::firstOrFail()->ai_agent_id)->toBe($general->id);
+});
+
+test('a module-specific agent is preferred over the general one when both exist', function () {
+    DynamicAgent::fake(['DÖF ajanı önerisi.']);
+
+    $provider = AiProvider::create(['name' => 'OpenAI', 'driver' => 'openai', 'api_key' => 'sk-test']);
+    AiAgent::create(['code' => 'general-assistant', 'name' => 'Genel', 'module_key' => null, 'system_instructions' => 'x', 'ai_provider_id' => $provider->id, 'is_active' => true]);
+    $capaAgent = AiAgent::create(['code' => 'capa-solution-assistant', 'name' => 'DÖF', 'module_key' => 'capa', 'system_instructions' => 'x', 'ai_provider_id' => $provider->id, 'is_active' => true]);
+    $capa = createCapa($this->admin);
+
+    $response = $this->actingAs($this->admin)->postJson(route('capa.ai-suggestion', $capa), [])->assertOk();
+
+    $response->assertJsonPath('response_text', 'DÖF ajanı önerisi.');
+    expect(AiAgentSuggestion::firstOrFail()->ai_agent_id)->toBe($capaAgent->id);
 });
 
 test('the suggestion endpoint refuses when the agent has no provider assigned', function () {

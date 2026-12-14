@@ -123,6 +123,14 @@ const feedbackLabel = {
                         <div class="text-slate-400" v-text="t('aiAgent.temperature')"/>
                         <div v-text="aiAgent.temperature ?? '-'"/>
                     </div>
+                    <div>
+                        <div class="text-slate-400" v-text="t('aiAgent.topP')"/>
+                        <div v-text="aiAgent.top_p ?? '-'"/>
+                    </div>
+                    <div>
+                        <div class="text-slate-400" v-text="t('aiAgent.maxTokens')"/>
+                        <div v-text="aiAgent.max_tokens ?? '-'"/>
+                    </div>
                 </div>
             </div>
 

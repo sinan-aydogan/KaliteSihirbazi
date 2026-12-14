@@ -450,6 +450,7 @@ return [
         'updated' => 'Ajan güncellendi.',
         'deleted' => 'Ajan silindi.',
         'deletedErrorProtected' => 'Sistem varsayılanı olan bu ajan silinemez.',
+        'restored' => 'Varsayılan ajan geri yüklendi.',
     ],
     'complaintSourceType' => [
         'created' => 'Şikayet kaynağı oluşturuldu.',

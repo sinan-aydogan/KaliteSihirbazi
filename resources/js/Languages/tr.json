@@ -407,7 +407,11 @@
         "model": "Model (boşsa servisin varsayılanı kullanılır)",
         "systemInstructions": "Sistem Talimatı",
         "temperature": "Sıcaklık (temperature)",
+        "temperatureHelp": "Yanıttaki rastgeleliği/yaratıcılığı ayarlar. 0'a yakın: tutarlı, öngörülebilir, tekrarlanabilir yanıtlar (ör. veri çıkarma, sınıflandırma). 2'ye yakın: daha yaratıcı ama tutarsız yanıtlar. Çoğu görev için ideal aralık: 0.2–0.7.",
+        "topP": "Top P (nucleus sampling)",
+        "topPHelp": "Modelin kelime seçerken bakacağı olasılık kütlesini sınırlar; sıcaklığa benzer şekilde çeşitliliği etkiler. 1'e yakın: tüm olası kelimeler değerlendirilir (varsayılana yakın). Düşük değerler (ör. 0.1): sadece en olası kelimeler, daha tutarlı ama tekdüze yanıt. Genelde sıcaklık VEYA top p'den sadece biri değiştirilir; ikisi birden düşürülürse yanıt aşırı tekdüze olabilir. İdeal aralık: 0.8–1 (boş bırakılırsa modelin varsayılanı kullanılır).",
         "maxTokens": "Maks. Token",
+        "maxTokensHelp": "Yanıtın en fazla kaç token (kabaca kelime parçası) uzunluğunda olabileceğini sınırlar; maliyeti ve yanıt süresini de sınırlar. Kısa öneriler için 300–800, daha ayrıntılı analiz/rapor için 1000–2000 yeterlidir. Boş bırakılırsa modelin/servisin varsayılanı kullanılır.",
         "moduleKey": "Bağlı Modül",
         "moduleKeyGeneral": "Genel (bağlı modül yok)",
         "isActive": "Aktif",
@@ -424,7 +428,12 @@
         "contextContent": "İçerik",
         "noContext": "Henüz kayıt yok",
         "suggestions": "Öneri Geçmişi",
-        "goBack": "Ajanlara Dön"
+        "goBack": "Ajanlara Dön",
+        "generateCode": "Üret",
+        "restoreDefaults": "Varsayılanları Geri Yükle",
+        "restoreDefaultsTitle": "Varsayılan Ajanı Geri Yükle",
+        "restoreDefaultsHelp": "Seçtiğiniz ajan, sistemin öntanımlı adı, talimatı ve bağlı modülüyle yeniden oluşturulur; üzerinde yaptığınız değişiklikler varsa kaybolur.",
+        "restoreAction": "Geri Yükle"
     },
     "tagManagement": {
         "typeName": "Tip Adı",

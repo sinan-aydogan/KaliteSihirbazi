@@ -25,6 +25,7 @@ class DynamicAgent extends AnonymousAgent
         iterable $tools,
         private readonly ?float $agentTemperature = null,
         private readonly ?int $agentMaxTokens = null,
+        private readonly ?float $agentTopP = null,
     ) {
         parent::__construct($instructions, $messages, $tools);
     }
@@ -37,5 +38,10 @@ class DynamicAgent extends AnonymousAgent
     public function maxTokens(): ?int
     {
         return $this->agentMaxTokens;
+    }
+
+    public function topP(): ?float
+    {
+        return $this->agentTopP;
     }
 }

@@ -317,6 +317,9 @@ Route::middleware([
     /* Local AI server model pick list (Ollama, LM Studio, ...), queried live from the host the user enters */
     Route::post('ai-provider/query-models', [AiProviderController::class, 'queryModels'])->name('ai-provider.query-models')->middleware('module.permission:ai-provider,create');
 
+    /* "Varsayılanları Geri Yükle" modal: recreates a built-in agent from App\Services\Ai\DefaultAgentCatalog */
+    Route::post('ai-agent/restore-defaults', [AiAgentController::class, 'restoreDefaults'])->name('ai-agent.restore-defaults')->middleware('module.permission:ai-agent,create');
+
     /* AI agent memory / knowledge base tabs (shown on the agent's own page) */
     Route::middleware('module.permission:ai-agent,update')->group(function () {
         Route::post('ai-agent/{aiAgent}/context', [AiAgentContextController::class, 'store'])->name('ai-agent-context.store');

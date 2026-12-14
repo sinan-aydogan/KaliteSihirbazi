@@ -192,7 +192,14 @@ import {
     faSignature,
     faFileExcel,
     faBarcode,
-    faFlagCheckered
+    faFlagCheckered,
+    faServer,
+    faRobot,
+    faAddressBook,
+    faCalendarDays,
+    faThumbsUp,
+    faThumbsDown,
+    faUserGear
 } from "@fortawesome/free-solid-svg-icons";
 
 library.add(
@@ -402,5 +409,12 @@ library.add(
     faSignature,
     faFileExcel,
     faBarcode,
-    faFlagCheckered
+    faFlagCheckered,
+    faServer,
+    faRobot,
+    faAddressBook,
+    faCalendarDays,
+    faThumbsUp,
+    faThumbsDown,
+    faUserGear
 );

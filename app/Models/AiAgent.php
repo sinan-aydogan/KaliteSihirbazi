@@ -34,6 +34,7 @@ class AiAgent extends Model
         'model',
         'system_instructions',
         'temperature',
+        'top_p',
         'max_tokens',
         'module_key',
         'is_default',
@@ -44,6 +45,7 @@ class AiAgent extends Model
 
     protected $casts = [
         'temperature' => 'float',
+        'top_p' => 'float',
         'max_tokens' => 'integer',
         'is_default' => 'boolean',
         'is_active' => 'boolean',

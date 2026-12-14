@@ -449,6 +449,7 @@ return [
         'updated' => 'Agent updated.',
         'deleted' => 'Agent deleted.',
         'deletedErrorProtected' => 'This system-default agent cannot be deleted.',
+        'restored' => 'Default agent restored.',
     ],
     'complaintSourceType' => [
         'created' => 'Complaint source created.',

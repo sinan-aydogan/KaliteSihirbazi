@@ -1,7 +1,62 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
+* @see \App\Http\Controllers\AiAgentController::restoreDefaults
+ * @see app/Http/Controllers/AiAgentController.php:116
+ * @route '/ai-agent/restore-defaults'
+ */
+export const restoreDefaults = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: restoreDefaults.url(options),
+    method: 'post',
+})
+
+restoreDefaults.definition = {
+    methods: ["post"],
+    url: '/ai-agent/restore-defaults',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\AiAgentController::restoreDefaults
+ * @see app/Http/Controllers/AiAgentController.php:116
+ * @route '/ai-agent/restore-defaults'
+ */
+restoreDefaults.url = (options?: RouteQueryOptions) => {
+    return restoreDefaults.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\AiAgentController::restoreDefaults
+ * @see app/Http/Controllers/AiAgentController.php:116
+ * @route '/ai-agent/restore-defaults'
+ */
+restoreDefaults.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: restoreDefaults.url(options),
+    method: 'post',
+})
+
+    /**
+* @see \App\Http\Controllers\AiAgentController::restoreDefaults
+ * @see app/Http/Controllers/AiAgentController.php:116
+ * @route '/ai-agent/restore-defaults'
+ */
+    const restoreDefaultsForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: restoreDefaults.url(options),
+        method: 'post',
+    })
+
+            /**
+* @see \App\Http\Controllers\AiAgentController::restoreDefaults
+ * @see app/Http/Controllers/AiAgentController.php:116
+ * @route '/ai-agent/restore-defaults'
+ */
+        restoreDefaultsForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: restoreDefaults.url(options),
+            method: 'post',
+        })
+    
+    restoreDefaults.form = restoreDefaultsForm
+/**
 * @see \App\Http\Controllers\AiAgentController::index
- * @see app/Http/Controllers/AiAgentController.php:13
+ * @see app/Http/Controllers/AiAgentController.php:17
  * @route '/ai-agent/search'
  */
 const indexc9902b31e18aeda77970e0871e429d2d = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +71,7 @@ indexc9902b31e18aeda77970e0871e429d2d.definition = {
 
 /**
 * @see \App\Http\Controllers\AiAgentController::index
- * @see app/Http/Controllers/AiAgentController.php:13
+ * @see app/Http/Controllers/AiAgentController.php:17
  * @route '/ai-agent/search'
  */
 indexc9902b31e18aeda77970e0871e429d2d.url = (options?: RouteQueryOptions) => {
@@ -25,7 +80,7 @@ indexc9902b31e18aeda77970e0871e429d2d.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AiAgentController::index
- * @see app/Http/Controllers/AiAgentController.php:13
+ * @see app/Http/Controllers/AiAgentController.php:17
  * @route '/ai-agent/search'
  */
 indexc9902b31e18aeda77970e0871e429d2d.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +90,7 @@ indexc9902b31e18aeda77970e0871e429d2d.post = (options?: RouteQueryOptions): Rout
 
     /**
 * @see \App\Http\Controllers\AiAgentController::index
- * @see app/Http/Controllers/AiAgentController.php:13
+ * @see app/Http/Controllers/AiAgentController.php:17
  * @route '/ai-agent/search'
  */
     const indexc9902b31e18aeda77970e0871e429d2dForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -45,7 +100,7 @@ indexc9902b31e18aeda77970e0871e429d2d.post = (options?: RouteQueryOptions): Rout
 
             /**
 * @see \App\Http\Controllers\AiAgentController::index
- * @see app/Http/Controllers/AiAgentController.php:13
+ * @see app/Http/Controllers/AiAgentController.php:17
  * @route '/ai-agent/search'
  */
         indexc9902b31e18aeda77970e0871e429d2dForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -56,7 +111,7 @@ indexc9902b31e18aeda77970e0871e429d2d.post = (options?: RouteQueryOptions): Rout
     indexc9902b31e18aeda77970e0871e429d2d.form = indexc9902b31e18aeda77970e0871e429d2dForm
     /**
 * @see \App\Http\Controllers\AiAgentController::index
- * @see app/Http/Controllers/AiAgentController.php:13
+ * @see app/Http/Controllers/AiAgentController.php:17
  * @route '/ai-agent'
  */
 const indexc76b45f5beefa3b16b30237e5f0522c2 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -71,7 +126,7 @@ indexc76b45f5beefa3b16b30237e5f0522c2.definition = {
 
 /**
 * @see \App\Http\Controllers\AiAgentController::index
- * @see app/Http/Controllers/AiAgentController.php:13
+ * @see app/Http/Controllers/AiAgentController.php:17
  * @route '/ai-agent'
  */
 indexc76b45f5beefa3b16b30237e5f0522c2.url = (options?: RouteQueryOptions) => {
@@ -80,7 +135,7 @@ indexc76b45f5beefa3b16b30237e5f0522c2.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AiAgentController::index
- * @see app/Http/Controllers/AiAgentController.php:13
+ * @see app/Http/Controllers/AiAgentController.php:17
  * @route '/ai-agent'
  */
 indexc76b45f5beefa3b16b30237e5f0522c2.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -89,7 +144,7 @@ indexc76b45f5beefa3b16b30237e5f0522c2.get = (options?: RouteQueryOptions): Route
 })
 /**
 * @see \App\Http\Controllers\AiAgentController::index
- * @see app/Http/Controllers/AiAgentController.php:13
+ * @see app/Http/Controllers/AiAgentController.php:17
  * @route '/ai-agent'
  */
 indexc76b45f5beefa3b16b30237e5f0522c2.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -99,7 +154,7 @@ indexc76b45f5beefa3b16b30237e5f0522c2.head = (options?: RouteQueryOptions): Rout
 
     /**
 * @see \App\Http\Controllers\AiAgentController::index
- * @see app/Http/Controllers/AiAgentController.php:13
+ * @see app/Http/Controllers/AiAgentController.php:17
  * @route '/ai-agent'
  */
     const indexc76b45f5beefa3b16b30237e5f0522c2Form = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -109,7 +164,7 @@ indexc76b45f5beefa3b16b30237e5f0522c2.head = (options?: RouteQueryOptions): Rout
 
             /**
 * @see \App\Http\Controllers\AiAgentController::index
- * @see app/Http/Controllers/AiAgentController.php:13
+ * @see app/Http/Controllers/AiAgentController.php:17
  * @route '/ai-agent'
  */
         indexc76b45f5beefa3b16b30237e5f0522c2Form.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -118,7 +173,7 @@ indexc76b45f5beefa3b16b30237e5f0522c2.head = (options?: RouteQueryOptions): Rout
         })
             /**
 * @see \App\Http\Controllers\AiAgentController::index
- * @see app/Http/Controllers/AiAgentController.php:13
+ * @see app/Http/Controllers/AiAgentController.php:17
  * @route '/ai-agent'
  */
         indexc76b45f5beefa3b16b30237e5f0522c2Form.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -145,7 +200,7 @@ export const index = {
 
 /**
 * @see \App\Http\Controllers\AiAgentController::create
- * @see app/Http/Controllers/AiAgentController.php:27
+ * @see app/Http/Controllers/AiAgentController.php:40
  * @route '/ai-agent/create'
  */
 export const create = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -160,7 +215,7 @@ create.definition = {
 
 /**
 * @see \App\Http\Controllers\AiAgentController::create
- * @see app/Http/Controllers/AiAgentController.php:27
+ * @see app/Http/Controllers/AiAgentController.php:40
  * @route '/ai-agent/create'
  */
 create.url = (options?: RouteQueryOptions) => {
@@ -169,7 +224,7 @@ create.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AiAgentController::create
- * @see app/Http/Controllers/AiAgentController.php:27
+ * @see app/Http/Controllers/AiAgentController.php:40
  * @route '/ai-agent/create'
  */
 create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -178,7 +233,7 @@ create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\AiAgentController::create
- * @see app/Http/Controllers/AiAgentController.php:27
+ * @see app/Http/Controllers/AiAgentController.php:40
  * @route '/ai-agent/create'
  */
 create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -188,7 +243,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\AiAgentController::create
- * @see app/Http/Controllers/AiAgentController.php:27
+ * @see app/Http/Controllers/AiAgentController.php:40
  * @route '/ai-agent/create'
  */
     const createForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -198,7 +253,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\AiAgentController::create
- * @see app/Http/Controllers/AiAgentController.php:27
+ * @see app/Http/Controllers/AiAgentController.php:40
  * @route '/ai-agent/create'
  */
         createForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -207,7 +262,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\AiAgentController::create
- * @see app/Http/Controllers/AiAgentController.php:27
+ * @see app/Http/Controllers/AiAgentController.php:40
  * @route '/ai-agent/create'
  */
         createForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -223,7 +278,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     create.form = createForm
 /**
 * @see \App\Http\Controllers\AiAgentController::store
- * @see app/Http/Controllers/AiAgentController.php:32
+ * @see app/Http/Controllers/AiAgentController.php:45
  * @route '/ai-agent'
  */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -238,7 +293,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\AiAgentController::store
- * @see app/Http/Controllers/AiAgentController.php:32
+ * @see app/Http/Controllers/AiAgentController.php:45
  * @route '/ai-agent'
  */
 store.url = (options?: RouteQueryOptions) => {
@@ -247,7 +302,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AiAgentController::store
- * @see app/Http/Controllers/AiAgentController.php:32
+ * @see app/Http/Controllers/AiAgentController.php:45
  * @route '/ai-agent'
  */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -257,7 +312,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\AiAgentController::store
- * @see app/Http/Controllers/AiAgentController.php:32
+ * @see app/Http/Controllers/AiAgentController.php:45
  * @route '/ai-agent'
  */
     const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -267,7 +322,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\AiAgentController::store
- * @see app/Http/Controllers/AiAgentController.php:32
+ * @see app/Http/Controllers/AiAgentController.php:45
  * @route '/ai-agent'
  */
         storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -278,7 +333,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\AiAgentController::show
- * @see app/Http/Controllers/AiAgentController.php:49
+ * @see app/Http/Controllers/AiAgentController.php:62
  * @route '/ai-agent/{ai_agent}'
  */
 export const show = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -293,7 +348,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\AiAgentController::show
- * @see app/Http/Controllers/AiAgentController.php:49
+ * @see app/Http/Controllers/AiAgentController.php:62
  * @route '/ai-agent/{ai_agent}'
  */
 show.url = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -326,7 +381,7 @@ show.url = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { 
 
 /**
 * @see \App\Http\Controllers\AiAgentController::show
- * @see app/Http/Controllers/AiAgentController.php:49
+ * @see app/Http/Controllers/AiAgentController.php:62
  * @route '/ai-agent/{ai_agent}'
  */
 show.get = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -335,7 +390,7 @@ show.get = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { 
 })
 /**
 * @see \App\Http\Controllers\AiAgentController::show
- * @see app/Http/Controllers/AiAgentController.php:49
+ * @see app/Http/Controllers/AiAgentController.php:62
  * @route '/ai-agent/{ai_agent}'
  */
 show.head = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -345,7 +400,7 @@ show.head = (args: { ai_agent: number | { id: number } } | [ai_agent: number | {
 
     /**
 * @see \App\Http\Controllers\AiAgentController::show
- * @see app/Http/Controllers/AiAgentController.php:49
+ * @see app/Http/Controllers/AiAgentController.php:62
  * @route '/ai-agent/{ai_agent}'
  */
     const showForm = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -355,7 +410,7 @@ show.head = (args: { ai_agent: number | { id: number } } | [ai_agent: number | {
 
             /**
 * @see \App\Http\Controllers\AiAgentController::show
- * @see app/Http/Controllers/AiAgentController.php:49
+ * @see app/Http/Controllers/AiAgentController.php:62
  * @route '/ai-agent/{ai_agent}'
  */
         showForm.get = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -364,7 +419,7 @@ show.head = (args: { ai_agent: number | { id: number } } | [ai_agent: number | {
         })
             /**
 * @see \App\Http\Controllers\AiAgentController::show
- * @see app/Http/Controllers/AiAgentController.php:49
+ * @see app/Http/Controllers/AiAgentController.php:62
  * @route '/ai-agent/{ai_agent}'
  */
         showForm.head = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -380,7 +435,7 @@ show.head = (args: { ai_agent: number | { id: number } } | [ai_agent: number | {
     show.form = showForm
 /**
 * @see \App\Http\Controllers\AiAgentController::edit
- * @see app/Http/Controllers/AiAgentController.php:65
+ * @see app/Http/Controllers/AiAgentController.php:78
  * @route '/ai-agent/{ai_agent}/edit'
  */
 export const edit = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -395,7 +450,7 @@ edit.definition = {
 
 /**
 * @see \App\Http\Controllers\AiAgentController::edit
- * @see app/Http/Controllers/AiAgentController.php:65
+ * @see app/Http/Controllers/AiAgentController.php:78
  * @route '/ai-agent/{ai_agent}/edit'
  */
 edit.url = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -428,7 +483,7 @@ edit.url = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { 
 
 /**
 * @see \App\Http\Controllers\AiAgentController::edit
- * @see app/Http/Controllers/AiAgentController.php:65
+ * @see app/Http/Controllers/AiAgentController.php:78
  * @route '/ai-agent/{ai_agent}/edit'
  */
 edit.get = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -437,7 +492,7 @@ edit.get = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { 
 })
 /**
 * @see \App\Http\Controllers\AiAgentController::edit
- * @see app/Http/Controllers/AiAgentController.php:65
+ * @see app/Http/Controllers/AiAgentController.php:78
  * @route '/ai-agent/{ai_agent}/edit'
  */
 edit.head = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -447,7 +502,7 @@ edit.head = (args: { ai_agent: number | { id: number } } | [ai_agent: number | {
 
     /**
 * @see \App\Http\Controllers\AiAgentController::edit
- * @see app/Http/Controllers/AiAgentController.php:65
+ * @see app/Http/Controllers/AiAgentController.php:78
  * @route '/ai-agent/{ai_agent}/edit'
  */
     const editForm = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -457,7 +512,7 @@ edit.head = (args: { ai_agent: number | { id: number } } | [ai_agent: number | {
 
             /**
 * @see \App\Http\Controllers\AiAgentController::edit
- * @see app/Http/Controllers/AiAgentController.php:65
+ * @see app/Http/Controllers/AiAgentController.php:78
  * @route '/ai-agent/{ai_agent}/edit'
  */
         editForm.get = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -466,7 +521,7 @@ edit.head = (args: { ai_agent: number | { id: number } } | [ai_agent: number | {
         })
             /**
 * @see \App\Http\Controllers\AiAgentController::edit
- * @see app/Http/Controllers/AiAgentController.php:65
+ * @see app/Http/Controllers/AiAgentController.php:78
  * @route '/ai-agent/{ai_agent}/edit'
  */
         editForm.head = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -482,7 +537,7 @@ edit.head = (args: { ai_agent: number | { id: number } } | [ai_agent: number | {
     edit.form = editForm
 /**
 * @see \App\Http\Controllers\AiAgentController::update
- * @see app/Http/Controllers/AiAgentController.php:70
+ * @see app/Http/Controllers/AiAgentController.php:83
  * @route '/ai-agent/{ai_agent}'
  */
 export const update = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -497,7 +552,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\AiAgentController::update
- * @see app/Http/Controllers/AiAgentController.php:70
+ * @see app/Http/Controllers/AiAgentController.php:83
  * @route '/ai-agent/{ai_agent}'
  */
 update.url = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -530,7 +585,7 @@ update.url = (args: { ai_agent: number | { id: number } } | [ai_agent: number | 
 
 /**
 * @see \App\Http\Controllers\AiAgentController::update
- * @see app/Http/Controllers/AiAgentController.php:70
+ * @see app/Http/Controllers/AiAgentController.php:83
  * @route '/ai-agent/{ai_agent}'
  */
 update.put = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -539,7 +594,7 @@ update.put = (args: { ai_agent: number | { id: number } } | [ai_agent: number | 
 })
 /**
 * @see \App\Http\Controllers\AiAgentController::update
- * @see app/Http/Controllers/AiAgentController.php:70
+ * @see app/Http/Controllers/AiAgentController.php:83
  * @route '/ai-agent/{ai_agent}'
  */
 update.patch = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -549,7 +604,7 @@ update.patch = (args: { ai_agent: number | { id: number } } | [ai_agent: number 
 
     /**
 * @see \App\Http\Controllers\AiAgentController::update
- * @see app/Http/Controllers/AiAgentController.php:70
+ * @see app/Http/Controllers/AiAgentController.php:83
  * @route '/ai-agent/{ai_agent}'
  */
     const updateForm = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -564,7 +619,7 @@ update.patch = (args: { ai_agent: number | { id: number } } | [ai_agent: number 
 
             /**
 * @see \App\Http\Controllers\AiAgentController::update
- * @see app/Http/Controllers/AiAgentController.php:70
+ * @see app/Http/Controllers/AiAgentController.php:83
  * @route '/ai-agent/{ai_agent}'
  */
         updateForm.put = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -578,7 +633,7 @@ update.patch = (args: { ai_agent: number | { id: number } } | [ai_agent: number 
         })
             /**
 * @see \App\Http\Controllers\AiAgentController::update
- * @see app/Http/Controllers/AiAgentController.php:70
+ * @see app/Http/Controllers/AiAgentController.php:83
  * @route '/ai-agent/{ai_agent}'
  */
         updateForm.patch = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -594,7 +649,7 @@ update.patch = (args: { ai_agent: number | { id: number } } | [ai_agent: number 
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\AiAgentController::destroy
- * @see app/Http/Controllers/AiAgentController.php:83
+ * @see app/Http/Controllers/AiAgentController.php:96
  * @route '/ai-agent/{ai_agent}'
  */
 export const destroy = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -609,7 +664,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\AiAgentController::destroy
- * @see app/Http/Controllers/AiAgentController.php:83
+ * @see app/Http/Controllers/AiAgentController.php:96
  * @route '/ai-agent/{ai_agent}'
  */
 destroy.url = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -642,7 +697,7 @@ destroy.url = (args: { ai_agent: number | { id: number } } | [ai_agent: number |
 
 /**
 * @see \App\Http\Controllers\AiAgentController::destroy
- * @see app/Http/Controllers/AiAgentController.php:83
+ * @see app/Http/Controllers/AiAgentController.php:96
  * @route '/ai-agent/{ai_agent}'
  */
 destroy.delete = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -652,7 +707,7 @@ destroy.delete = (args: { ai_agent: number | { id: number } } | [ai_agent: numbe
 
     /**
 * @see \App\Http\Controllers\AiAgentController::destroy
- * @see app/Http/Controllers/AiAgentController.php:83
+ * @see app/Http/Controllers/AiAgentController.php:96
  * @route '/ai-agent/{ai_agent}'
  */
     const destroyForm = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -667,7 +722,7 @@ destroy.delete = (args: { ai_agent: number | { id: number } } | [ai_agent: numbe
 
             /**
 * @see \App\Http\Controllers\AiAgentController::destroy
- * @see app/Http/Controllers/AiAgentController.php:83
+ * @see app/Http/Controllers/AiAgentController.php:96
  * @route '/ai-agent/{ai_agent}'
  */
         destroyForm.delete = (args: { ai_agent: number | { id: number } } | [ai_agent: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -681,6 +736,6 @@ destroy.delete = (args: { ai_agent: number | { id: number } } | [ai_agent: numbe
         })
     
     destroy.form = destroyForm
-const AiAgentController = { index, create, store, show, edit, update, destroy }
+const AiAgentController = { restoreDefaults, index, create, store, show, edit, update, destroy }
 
 export default AiAgentController

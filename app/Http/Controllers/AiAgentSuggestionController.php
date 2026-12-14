@@ -44,13 +44,10 @@ class AiAgentSuggestionController extends Controller
             'target_fields.*' => 'string',
         ]);
 
-        $agent = AiAgent::where('module_key', $moduleKey)
-            ->where('is_active', true)
-            ->orderByDesc('is_default')
-            ->first();
+        $agent = $this->resolveAgent($moduleKey);
 
         if (! $agent) {
-            return response()->json(['message' => 'Bu modül için aktif bir AI ajanı tanımlı değil.'], 422);
+            return response()->json(['message' => 'Tanımlı bir AI ajanı yok.'], 422);
         }
 
         try {
@@ -70,6 +67,17 @@ class AiAgentSuggestionController extends Controller
             'id' => $suggestion->id,
             'response_text' => $suggestion->response_text,
         ]);
+    }
+
+    /**
+     * The module's own agent if it has one active; otherwise the general
+     * (module_key-less) agent, so a module nobody has configured an agent for
+     * yet still gets a suggestion instead of just failing.
+     */
+    private function resolveAgent(string $moduleKey): ?AiAgent
+    {
+        return AiAgent::where('module_key', $moduleKey)->where('is_active', true)->orderByDesc('is_default')->first()
+            ?? AiAgent::whereNull('module_key')->where('is_active', true)->orderByDesc('is_default')->first();
     }
 
     private function contextFor(Model $suggestable): string

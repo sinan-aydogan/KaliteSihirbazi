@@ -32,6 +32,10 @@ const props = defineProps({
     moduleKeys: {
         type: Object,
         default: () => ({})
+    },
+    defaultAgents: {
+        type: Array,
+        default: () => []
     }
 })
 
@@ -60,6 +64,7 @@ const form = useForm({
     model: '',
     system_instructions: '',
     temperature: null,
+    top_p: null,
     max_tokens: null,
     module_key: '',
     is_active: true,
@@ -81,6 +86,7 @@ const getRowInfo = (row) => {
     form.model = row.model
     form.system_instructions = row.system_instructions
     form.temperature = row.temperature
+    form.top_p = row.top_p
     form.max_tokens = row.max_tokens
     form.module_key = row.module_key ?? ''
     form.is_active = row.is_active
@@ -107,6 +113,24 @@ const handleSubmit = () => {
 const handleDelete = (id) => {
     router.delete(route('ai-agent.destroy', id), {preserveState: true})
 }
+
+const generateCode = () => {
+    form.code = crypto.randomUUID()
+}
+
+const showRestoreModal = ref(false)
+const restoringCode = ref(null)
+
+const restoreDefault = (code) => {
+    restoringCode.value = code
+    router.post(route('ai-agent.restore-defaults'), {code}, {
+        preserveState: true,
+        onFinish: () => {
+            restoringCode.value = null
+            showRestoreModal.value = false
+        }
+    })
+}
 </script>
 
 <template>
@@ -127,6 +151,10 @@ const handleDelete = (id) => {
             }]"
         >
             <template #actionArea>
+                <simple-button color="neutral" @click="showRestoreModal = true">
+                    <font-awesome-icon icon="rotate-left" class="mr-2"/>
+                    <span v-text="t('aiAgent.restoreDefaults')"/>
+                </simple-button>
                 <simple-button color="green" @click="openCreate">
                     <font-awesome-icon icon="plus" class="mr-2"/>
                     <span v-text="t('action.addNew')"/>
@@ -140,12 +168,17 @@ const handleDelete = (id) => {
                 :header="formType === 'create' ? t('aiAgent.createTitle') : t('aiAgent.editTitle')"
                 closeable
                 close-button
-                size="lg"
+                size="2xl"
             >
                 <Form full-size>
-                    <FormSection bg-less>
+                    <FormSection bg-less grid>
                         <input-group class="col-span-6" labelFor="code" :label="t('aiAgent.code')">
-                            <text-input v-model="form.code"/>
+                            <div class="flex gap-2">
+                                <text-input v-model="form.code" class="flex-1"/>
+                                <simple-button type="button" color="neutral" @click="generateCode">
+                                    <span v-text="t('aiAgent.generateCode')"/>
+                                </simple-button>
+                            </div>
                         </input-group>
                         <input-group class="col-span-6" labelFor="name" :label="t('aiAgent.name')">
                             <text-input v-model="form.name"/>
@@ -165,14 +198,20 @@ const handleDelete = (id) => {
                         <input-group class="col-span-12" labelFor="system_instructions" :label="t('aiAgent.systemInstructions')">
                             <text-area-input v-model="form.system_instructions" rows="6"/>
                         </input-group>
-                        <input-group class="col-span-4" labelFor="module_key" :label="t('aiAgent.moduleKey')">
+                        <input-group class="col-span-12" labelFor="module_key" :label="t('aiAgent.moduleKey')">
                             <select-input v-model="form.module_key" :options="moduleKeyOptions"/>
                         </input-group>
                         <input-group class="col-span-4" labelFor="temperature" :label="t('aiAgent.temperature')">
                             <text-input input-type="number" step="0.1" min="0" max="2" v-model="form.temperature"/>
+                            <p class="text-xs text-slate-500 mt-1">{{ t('aiAgent.temperatureHelp') }}</p>
+                        </input-group>
+                        <input-group class="col-span-4" labelFor="top_p" :label="t('aiAgent.topP')">
+                            <text-input input-type="number" step="0.05" min="0" max="1" v-model="form.top_p"/>
+                            <p class="text-xs text-slate-500 mt-1">{{ t('aiAgent.topPHelp') }}</p>
                         </input-group>
                         <input-group class="col-span-4" labelFor="max_tokens" :label="t('aiAgent.maxTokens')">
                             <text-input input-type="number" v-model="form.max_tokens"/>
+                            <p class="text-xs text-slate-500 mt-1">{{ t('aiAgent.maxTokensHelp') }}</p>
                         </input-group>
                         <input-group class="col-span-6" labelFor="is_active" :label="t('aiAgent.isActive')">
                             <switch-input v-model="form.is_active"/>
@@ -185,6 +224,37 @@ const handleDelete = (id) => {
                 <template #footer>
                     <SimpleButton :label="t(`action.${formType === 'create' ? 'create' : 'update'}`)" color="green" @click="handleSubmit" :loading="form.processing"/>
                 </template>
+            </Modal>
+        </teleport>
+
+        <teleport to="body">
+            <Modal
+                v-model="showRestoreModal"
+                :header="t('aiAgent.restoreDefaultsTitle')"
+                closeable
+                close-button
+            >
+                <p class="mb-4 text-sm text-slate-500 dark:text-slate-400" v-text="t('aiAgent.restoreDefaultsHelp')"/>
+                <ul class="space-y-2">
+                    <li
+                        v-for="agent in defaultAgents"
+                        :key="agent.code"
+                        class="flex items-center justify-between gap-4 rounded-md border border-slate-200 p-3 dark:border-slate-700"
+                    >
+                        <div>
+                            <p class="font-medium text-slate-700 dark:text-slate-200" v-text="agent.name"/>
+                            <p class="text-xs text-slate-500 dark:text-slate-400" v-text="moduleKeys[agent.module_key] ?? t('aiAgent.moduleKeyGeneral')"/>
+                        </div>
+                        <simple-button
+                            color="neutral"
+                            size="slim"
+                            :loading="restoringCode === agent.code"
+                            @click="restoreDefault(agent.code)"
+                        >
+                            <span v-text="t('aiAgent.restoreAction')"/>
+                        </simple-button>
+                    </li>
+                </ul>
             </Modal>
         </teleport>
     </setting-layout>

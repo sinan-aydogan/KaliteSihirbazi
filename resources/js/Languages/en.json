@@ -430,7 +430,11 @@
         "model": "Model (blank uses the service's default)",
         "systemInstructions": "System Instructions",
         "temperature": "Temperature",
+        "temperatureHelp": "Controls how random/creative the response is. Near 0: consistent, predictable, repeatable output (e.g. data extraction, classification). Near 2: more creative but less consistent. Ideal range for most tasks: 0.2–0.7.",
+        "topP": "Top P (nucleus sampling)",
+        "topPHelp": "Limits the probability mass the model samples words from; affects variety similarly to temperature. Near 1: all likely words are considered (close to default). Low values (e.g. 0.1): only the most likely words, more consistent but monotone output. Usually only temperature OR top p is changed, not both; lowering both can make output overly repetitive. Ideal range: 0.8–1 (leave blank to use the model's default).",
         "maxTokens": "Max Tokens",
+        "maxTokensHelp": "Caps the response length in tokens (roughly word fragments); also caps cost and response time. 300–800 is enough for short suggestions, 1000–2000 for a more detailed analysis/report. Leave blank to use the model/service default.",
         "moduleKey": "Linked Module",
         "moduleKeyGeneral": "General (no linked module)",
         "isActive": "Active",
@@ -447,7 +451,12 @@
         "contextContent": "Content",
         "noContext": "No entries yet",
         "suggestions": "Suggestion History",
-        "goBack": "Back to Agents"
+        "goBack": "Back to Agents",
+        "generateCode": "Generate",
+        "restoreDefaults": "Restore Default Agents",
+        "restoreDefaultsTitle": "Restore a Default Agent",
+        "restoreDefaultsHelp": "The agent you pick is recreated with its built-in name, instructions and linked module; any changes you made to it are lost.",
+        "restoreAction": "Restore"
     },
     "tagManagement": {
         "typeName": "Type Name",
