@@ -315,6 +315,8 @@
         "appMailSendingEmailDesc": "Sistemin mail gönderirken kullanacağı Adres",
         "appName": "Uygulama İsmi",
         "appNameDesc": "Site genelinde kullanıcaktır",
+        "appNameShowInTitle": "Sayfalarda tarayıcı başlığında uygulama ismini göster",
+        "appNameShowInTitleDesc": "Aktif ise sayfa başlığının sonuna uygulama ismi eklenir",
         "authBackgroundImage": "Yetkilendirme Ekranı Arka Plan Görseli",
         "authBackgroundImageDesc": "Giriş, kayıt gibi yetkilendirme ekranlarında kullanılacaktır, örneğin giriş ve kayıt ekranları",
         "authorizationManagement": "Yetkilendirme Yönetimi",

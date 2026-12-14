@@ -174,6 +174,8 @@ Route::middleware([
     /* Settings */
     Route::prefix('settings')->group(function () {
         Route::get('/', [GlobalSettingController::class, 'index'])->name('global-setting.index');
+        /* General Settings (app name etc.) */
+        Route::post('general', [GlobalSettingController::class, 'updateGeneral'])->name('global-setting.general.update')->middleware('module.permission:role,update');
         /* Logo Upload */
         Route::post('media-upload/{type}', [GlobalSettingController::class, 'mediaUpload'])->name('global-setting.media-upload')->middleware('module.permission:role,update');
         /* Get Setting */

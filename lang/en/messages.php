@@ -168,6 +168,9 @@ return [
     'timeSettings' => [
         'updated' => 'The time settings have been updated successfully.',
     ],
+    'generalSettings' => [
+        'updated' => 'The general settings have been updated successfully.',
+    ],
     'educationSettings' => [
         'updated' => 'The education module settings have been updated successfully.',
     ],

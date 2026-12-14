@@ -169,6 +169,9 @@ return [
     'timeSettings' => [
         'updated' => 'Zaman ayarları güncellendi.',
     ],
+    'generalSettings' => [
+        'updated' => 'Genel ayarlar güncellendi.',
+    ],
     'educationSettings' => [
         'updated' => 'Eğitim modülü ayarları güncellendi.',
     ],

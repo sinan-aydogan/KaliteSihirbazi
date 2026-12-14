@@ -40,10 +40,23 @@ pinia.use(piniaPluginPersistedstate)
 import dayjs from "dayjs";
 import "dayjs/locale/tr"
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+// Uygulama ismi genel ayarlardan (settings tablosu) gelir, HandleInertiaRequests
+// tarafından her sayfada paylaşılır. Inertia'nın title callback'i ikinci argüman
+// olarak güncel page nesnesini verir (bkz. @inertiajs/vue3 App bileşeni:
+// titleCallback(title, page.value)), bu yüzden her navigasyonda günceldir.
+const DEFAULT_APP_NAME = 'Kalite Sihirbazı';
 
 createInertiaApp({
-    title: (title) => `${title} - ${appName}`,
+    title: (title, page) => {
+        const app = page?.props?.app;
+        const appName = app?.name || DEFAULT_APP_NAME;
+
+        if (!title) {
+            return appName;
+        }
+
+        return app?.showNameInTitle === false ? title : `${title} - ${appName}`;
+    },
     resolve: (name) => resolvePageComponent(`./Pages/${name}.vue`, import.meta.glob('./Pages/**/*.vue')),
     setup({ el, App, props, plugin }) {
         const app = createApp({ render: () => h(App, props) });

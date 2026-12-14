@@ -22,7 +22,11 @@ class GlobalSettingController extends Controller
      */
     public function index(): Response
     {
-        return Inertia::render('Setting/Index');
+        return Inertia::render('Setting/Index', [
+            'settings' => Setting::where('module', 'global')
+                ->whereIn('code', ['app_name', 'app_name_show_in_title'])
+                ->get(),
+        ]);
     }
 
     /**
@@ -52,6 +56,21 @@ class GlobalSettingController extends Controller
         $settingBulkUpdater->update($request->all());
 
         return back()->with('message', ['type' => 'success', 'content' => __('messages.timeSettings.updated')]);
+    }
+
+    /**
+     * Genel ayarları (uygulama ismi vb.) kaydet
+     */
+    public function updateGeneral(Request $request, SettingBulkUpdater $settingBulkUpdater): RedirectResponse
+    {
+        $request->validate([
+            'app_name.value' => ['sometimes', 'string', 'max:255'],
+            'app_name_show_in_title.value' => ['sometimes', 'boolean'],
+        ]);
+
+        $settingBulkUpdater->update($request->all());
+
+        return back()->with('message', ['type' => 'success', 'content' => __('messages.generalSettings.updated')]);
     }
 
     /**

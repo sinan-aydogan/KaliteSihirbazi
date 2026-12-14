@@ -1,4 +1,5 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../wayfinder'
+import general from './general'
 import timeAf6168 from './time'
 /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::index
@@ -80,7 +81,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::mediaUpload
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:92
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:111
  * @route '/settings/media-upload/{type}'
  */
 export const mediaUpload = (args: { type: string | number } | [type: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -95,7 +96,7 @@ mediaUpload.definition = {
 
 /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::mediaUpload
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:92
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:111
  * @route '/settings/media-upload/{type}'
  */
 mediaUpload.url = (args: { type: string | number } | [type: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -123,7 +124,7 @@ mediaUpload.url = (args: { type: string | number } | [type: string | number ] | 
 
 /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::mediaUpload
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:92
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:111
  * @route '/settings/media-upload/{type}'
  */
 mediaUpload.post = (args: { type: string | number } | [type: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -133,7 +134,7 @@ mediaUpload.post = (args: { type: string | number } | [type: string | number ] |
 
     /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::mediaUpload
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:92
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:111
  * @route '/settings/media-upload/{type}'
  */
     const mediaUploadForm = (args: { type: string | number } | [type: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -143,7 +144,7 @@ mediaUpload.post = (args: { type: string | number } | [type: string | number ] |
 
             /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::mediaUpload
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:92
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:111
  * @route '/settings/media-upload/{type}'
  */
         mediaUploadForm.post = (args: { type: string | number } | [type: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -154,7 +155,7 @@ mediaUpload.post = (args: { type: string | number } | [type: string | number ] |
     mediaUpload.form = mediaUploadForm
 /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::getSetting
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:60
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:79
  * @route '/settings/get-setting'
  */
 export const getSetting = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -169,7 +170,7 @@ getSetting.definition = {
 
 /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::getSetting
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:60
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:79
  * @route '/settings/get-setting'
  */
 getSetting.url = (options?: RouteQueryOptions) => {
@@ -178,7 +179,7 @@ getSetting.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::getSetting
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:60
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:79
  * @route '/settings/get-setting'
  */
 getSetting.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -187,7 +188,7 @@ getSetting.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::getSetting
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:60
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:79
  * @route '/settings/get-setting'
  */
 getSetting.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -197,7 +198,7 @@ getSetting.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::getSetting
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:60
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:79
  * @route '/settings/get-setting'
  */
     const getSettingForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -207,7 +208,7 @@ getSetting.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::getSetting
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:60
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:79
  * @route '/settings/get-setting'
  */
         getSettingForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -216,7 +217,7 @@ getSetting.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::getSetting
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:60
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:79
  * @route '/settings/get-setting'
  */
         getSettingForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -232,7 +233,7 @@ getSetting.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     getSetting.form = getSettingForm
 /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::time
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:31
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:35
  * @route '/settings/time'
  */
 export const time = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -247,7 +248,7 @@ time.definition = {
 
 /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::time
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:31
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:35
  * @route '/settings/time'
  */
 time.url = (options?: RouteQueryOptions) => {
@@ -256,7 +257,7 @@ time.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::time
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:31
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:35
  * @route '/settings/time'
  */
 time.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -265,7 +266,7 @@ time.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::time
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:31
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:35
  * @route '/settings/time'
  */
 time.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -275,7 +276,7 @@ time.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::time
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:31
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:35
  * @route '/settings/time'
  */
     const timeForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -285,7 +286,7 @@ time.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::time
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:31
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:35
  * @route '/settings/time'
  */
         timeForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -294,7 +295,7 @@ time.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::time
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:31
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:35
  * @route '/settings/time'
  */
         timeForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -310,6 +311,7 @@ time.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     time.form = timeForm
 const globalSetting = {
     index: Object.assign(index, index),
+general: Object.assign(general, general),
 mediaUpload: Object.assign(mediaUpload, mediaUpload),
 getSetting: Object.assign(getSetting, getSetting),
 time: Object.assign(time, timeAf6168),
