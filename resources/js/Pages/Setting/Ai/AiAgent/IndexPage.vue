@@ -16,6 +16,7 @@ import TextInput from "@/Components/Form/TextInput.vue"
 import TextAreaInput from "@/Components/Form/TextAreaInput.vue"
 import SelectInput from "@/Components/Form/SelectInput.vue"
 import SwitchInput from "@/Components/Form/SwitchInput.vue"
+import FieldInfoButton from "@/Components/Form/FieldInfoButton.vue"
 
 const {t} = useI18n()
 const {links} = useSettingMenu()
@@ -201,17 +202,32 @@ const restoreDefault = (code) => {
                         <input-group class="col-span-12" labelFor="module_key" :label="t('aiAgent.moduleKey')">
                             <select-input v-model="form.module_key" :options="moduleKeyOptions"/>
                         </input-group>
-                        <input-group class="col-span-4" labelFor="temperature" :label="t('aiAgent.temperature')">
+                        <input-group class="col-span-4" labelFor="temperature">
+                            <template #label>
+                                <span class="inline-flex items-center gap-1">
+                                    {{ t('aiAgent.temperature') }}
+                                    <field-info-button :title="t('aiAgent.temperature')" :text="t('aiAgent.temperatureHelp')"/>
+                                </span>
+                            </template>
                             <text-input input-type="number" step="0.1" min="0" max="2" v-model="form.temperature"/>
-                            <p class="text-xs text-slate-500 mt-1">{{ t('aiAgent.temperatureHelp') }}</p>
                         </input-group>
-                        <input-group class="col-span-4" labelFor="top_p" :label="t('aiAgent.topP')">
+                        <input-group class="col-span-4" labelFor="top_p">
+                            <template #label>
+                                <span class="inline-flex items-center gap-1">
+                                    {{ t('aiAgent.topP') }}
+                                    <field-info-button :title="t('aiAgent.topP')" :text="t('aiAgent.topPHelp')"/>
+                                </span>
+                            </template>
                             <text-input input-type="number" step="0.05" min="0" max="1" v-model="form.top_p"/>
-                            <p class="text-xs text-slate-500 mt-1">{{ t('aiAgent.topPHelp') }}</p>
                         </input-group>
-                        <input-group class="col-span-4" labelFor="max_tokens" :label="t('aiAgent.maxTokens')">
+                        <input-group class="col-span-4" labelFor="max_tokens">
+                            <template #label>
+                                <span class="inline-flex items-center gap-1">
+                                    {{ t('aiAgent.maxTokens') }}
+                                    <field-info-button :title="t('aiAgent.maxTokens')" :text="t('aiAgent.maxTokensHelp')"/>
+                                </span>
+                            </template>
                             <text-input input-type="number" v-model="form.max_tokens"/>
-                            <p class="text-xs text-slate-500 mt-1">{{ t('aiAgent.maxTokensHelp') }}</p>
                         </input-group>
                         <input-group class="col-span-6" labelFor="is_active" :label="t('aiAgent.isActive')">
                             <switch-input v-model="form.is_active"/>
