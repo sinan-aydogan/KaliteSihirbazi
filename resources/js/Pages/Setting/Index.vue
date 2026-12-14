@@ -9,10 +9,39 @@ import SettingLayout from "@/Layouts/SettingLayout.vue";
 import ContentCard from "@/Layouts/ContentCard.vue";
 import InputGroup from "@/Components/Form/InputGroup.vue";
 import TextInput from "@/Components/Form/TextInput.vue";
+import SwitchInput from "@/Components/Form/SwitchInput.vue";
+import SimpleButton from "@/Components/Button/SimpleButton.vue";
+import FormActionMessage from "@/Components/Form/FormActionMessage.vue";
 import Menu from "@/Sources/settingMenu"
 import FileInput from "@/Components/Form/FileInput.vue";
 
 const {links} = Menu()
+
+const props = defineProps({
+    settings: {
+        type: Array,
+        required: true,
+    },
+});
+
+const settingObject = () => {
+    let obj = {};
+    props.settings.forEach(setting => {
+        obj[setting.code] = {
+            value: setting.type === 'json' ? JSON.parse(setting.value) : setting.value,
+            type: setting.type,
+        };
+    });
+    return obj;
+};
+
+const generalForm = useForm(settingObject());
+
+const updateGeneralSettings = () => {
+    generalForm.post(route('global-setting.general.update'), {
+        preserveScroll: true,
+    });
+};
 
 // Logo & Background upload state
 const lightLogoFile = ref(null);
@@ -206,10 +235,36 @@ onMounted(() => {
                 :label="$t('settingMenu.appName')"
                 label-for="app-name"
                 :sub-label="$t('settingMenu.appNameDesc')"
-                class="mb-6"
+                class="mb-2"
             >
-                <text-input placeholder="Kalite Sihirbazı"/>
+                <text-input input-id="app-name" v-model="generalForm.app_name.value" placeholder="Kalite Sihirbazı"/>
             </input-group>
+
+            <!--Show App Name In Title-->
+            <input-group class="mb-2">
+                <div class="flex items-center gap-3">
+                    <switch-input v-model="generalForm.app_name_show_in_title.value"/>
+                    <div>
+                        <span class="block text-sm" v-text="$t('settingMenu.appNameShowInTitle')"/>
+                        <span class="block text-xs text-slate-500 dark:text-slate-400" v-text="$t('settingMenu.appNameShowInTitleDesc')"/>
+                    </div>
+                </div>
+            </input-group>
+
+            <div class="flex justify-end items-center space-x-2 mb-6">
+                <transition mode="out-in" name="fade">
+                    <SimpleButton
+                        v-if="JSON.stringify(generalForm.data()) !== JSON.stringify(settingObject())"
+                        :label="$t('action.saveChanges')"
+                        :loading="generalForm.processing"
+                        :disabled="generalForm.processing"
+                        @click="updateGeneralSettings"
+                    />
+                    <FormActionMessage v-else :on="generalForm.recentlySuccessful">
+                        {{ $t('message.feedback.saved') }}
+                    </FormActionMessage>
+                </transition>
+            </div>
 
             <!--App Email-->
             <input-group

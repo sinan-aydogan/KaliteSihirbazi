@@ -100,10 +100,14 @@ class HandleInertiaRequests extends Middleware
             'mode' => $activeTheme,
         ];
 
-        // Uygulama bilgileri
+        // Uygulama bilgileri (genel ayarlardaki uygulama ismi .env'deki APP_NAME'i override eder)
+        $appNameSetting = Setting::where('code', 'app_name')->value('value');
+        $showNameInTitleSetting = Setting::where('code', 'app_name_show_in_title')->value('value');
+
         $appData = [
-            'name' => config('app.name', 'Laravel'),
+            'name' => $appNameSetting ?: config('app.name', 'Laravel'),
             'version' => config('app.version', '1.0.0'),
+            'showNameInTitle' => $showNameInTitleSetting !== null ? json_decode($showNameInTitleSetting) : true,
         ];
 
         return array_merge(parent::share($request), [

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::update
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:45
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:49
  * @route '/settings/time'
  */
 export const update = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::update
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:45
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:49
  * @route '/settings/time'
  */
 update.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ update.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::update
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:45
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:49
  * @route '/settings/time'
  */
 update.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ update.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::update
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:45
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:49
  * @route '/settings/time'
  */
     const updateForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -45,7 +45,7 @@ update.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Setting\GlobalSettingController::update
- * @see app/Http/Controllers/Setting/GlobalSettingController.php:45
+ * @see app/Http/Controllers/Setting/GlobalSettingController.php:49
  * @route '/settings/time'
  */
         updateForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

@@ -338,6 +338,8 @@
         "appMailSendingEmailDesc": "It'll be sender address for system mails",
         "appName": "App Name",
         "appNameDesc": "It'll be used throughout the application",
+        "appNameShowInTitle": "Show app name in the browser title on pages",
+        "appNameShowInTitleDesc": "When enabled, the app name is appended to the end of the page title",
         "authBackgroundImage": "Auth Background Image",
         "authBackgroundImageDesc": "It'll be used in the auth pages, like login, register",
         "authorizationManagement": "Authorization Management",
