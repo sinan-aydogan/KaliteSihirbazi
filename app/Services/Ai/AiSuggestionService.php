@@ -57,7 +57,7 @@ class AiSuggestionService
 
         try {
             $response = (new DynamicAgent($agent->system_instructions, [], [], $agent->temperature, $agent->max_tokens, $agent->top_p))
-                ->prompt($prompt, [], $providerName, $agent->model ?: $provider->default_model);
+                ->prompt($prompt, [], $providerName, $agent->model ?: $provider->default_model, 180);
         } finally {
             Ai::flushState();
         }

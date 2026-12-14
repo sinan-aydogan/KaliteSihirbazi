@@ -65,6 +65,7 @@ const requestSuggestion = async () => {
 
 const applyTo = (fieldKey) => {
     emit('apply', {field: fieldKey, text: responseText.value})
+    show.value = false
 }
 
 const sendFeedback = async (feedback) => {
