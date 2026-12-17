@@ -199,7 +199,12 @@ import {
     faCalendarDays,
     faThumbsUp,
     faThumbsDown,
-    faUserGear
+    faUserGear,
+    faBriefcase,
+    faCommentSms,
+    faCalendarPlus,
+    faAddressCard,
+    faComment
 } from "@fortawesome/free-solid-svg-icons";
 
 library.add(
@@ -417,5 +422,10 @@ library.add(
     faCalendarDays,
     faThumbsUp,
     faThumbsDown,
-    faUserGear
+    faUserGear,
+    faBriefcase,
+    faCommentSms,
+    faCalendarPlus,
+    faAddressCard,
+    faComment
 );

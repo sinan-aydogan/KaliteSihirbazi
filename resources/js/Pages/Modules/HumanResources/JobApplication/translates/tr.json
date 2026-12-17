@@ -1,0 +1,190 @@
+{
+  "title": {
+    "indexPage": {
+      "title": "İş Başvuruları",
+      "subTitle": "Başvuran adayları, özgeçmişlerini ve görüşme süreçlerini yönetin"
+    },
+    "showPage": {
+      "title": "Başvuru Detayı",
+      "subTitle": "Adayın bilgileri ve görüşmeleri"
+    },
+    "settingsPage": {
+      "title": "İş Başvuruları Ayarları",
+      "subTitle": "Görüşme türleri, çağırma yöntemleri, kaynaklar ve aday formu alanları"
+    },
+    "generalSettings": {
+      "title": "Dosya Ayarları",
+      "subTitle": "CV ve ek dosyalar için izin verilen türler ve boyut"
+    },
+    "customFields": {
+      "title": "Aday Formu Özel Alanları",
+      "subTitle": "Başvuru formuna kendi alanlarınızı ekleyin"
+    }
+  },
+  "term": {
+    "code": "Kod",
+    "candidate": "Aday",
+    "position": "Başvurulan Pozisyon",
+    "status": "Durum",
+    "source": "Başvuru Kaynağı",
+    "applicationDate": "Başvuru Tarihi",
+    "firstName": "Ad",
+    "lastName": "Soyad",
+    "phone": "Telefon",
+    "email": "E-posta",
+    "nationalId": "T.C. Kimlik No",
+    "address": "Adres",
+    "birthDate": "Doğum Tarihi",
+    "educationLevel": "Eğitim Durumu",
+    "experienceYears": "Deneyim (yıl)",
+    "expectedSalary": "Maaş Beklentisi",
+    "notes": "Notlar",
+    "department": "Departman",
+    "referrer": "Referans Çalışan",
+    "employeeReferral": "Çalışan Referansı",
+    "referrerHint": "Adayı öneren mevcut bir çalışan varsa seçin.",
+    "interviews": "Görüşmeler",
+    "noInterviews": "Bu aday için henüz görüşme yok.",
+    "interviewType": "Görüşme Türü",
+    "scheduledAt": "Tarih / Saat",
+    "location": "Yer / Bağlantı",
+    "interviewers": "Görüşmeyi Yapanlar",
+    "rating": "Değerlendirme Puanı",
+    "invitationMethod": "Çağırma Yöntemi",
+    "outcome": "Sonuç",
+    "outcomeReason": "Neden",
+    "outcomeNote": "Sonuç Notu",
+    "invitedBy": "Çağıran",
+    "concludedBy": "Sonuçlandıran",
+    "delivery": "Davet",
+    "deliveries": {
+      "sent": "Gönderildi",
+      "failed": "Gönderilemedi",
+      "skipped": "Gönderilmedi"
+    },
+    "cv": "CV",
+    "attachments": "Ek Dosyalar",
+    "files": "Dosyalar",
+    "noFiles": "Yüklenmiş dosya yok.",
+    "customFields": "Ek Bilgiler",
+    "contact": "İletişim ve Kimlik",
+    "contactHint": "Kişisel veriler (KVKK) şifreli saklanır; liste ve kartlarda maskeli görünür.",
+    "show": "Göster",
+    "hide": "Gizle",
+    "revealNote": "Kişisel verilerin görüntülenmesi denetim kaydına yazılır.",
+    "identitySearch": "T.C. no, telefon veya e-posta ile ara (tam eşleşme)",
+    "hiredEmployee": "Çalışan Kaydı",
+    "name": "Ad",
+    "channel": "Gönderim Kanalı",
+    "channels": {
+      "none": "Sadece kayıt (gönderilmez)",
+      "mail": "E-posta gönderilir",
+      "sms": "SMS gönderilir"
+    },
+    "protected": "Sistem",
+    "sortOrder": "Sıra",
+    "label": "Etiket",
+    "type": "Tür",
+    "required": "Zorunlu",
+    "options": "Seçenekler",
+    "help": "Yardım Metni",
+    "min": "En küçük",
+    "max": "En büyük",
+    "noFields": "Henüz özel alan yok. Aday formuna eklemek istediğiniz alanları ekleyin.",
+    "preview": "Önizleme",
+    "yes": "Evet",
+    "no": "Hayır",
+    "interviewStatus": "Görüşme Durumu",
+    "positionOther": "Diğer",
+    "positionOtherText": "Pozisyon Adı",
+    "suggestions": "Hızlı ekle"
+  },
+  "action": {
+    "newApplication": "Yeni Başvuru",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "inviteCandidate": "Adayı Görüşmeye Çağır",
+    "concludeInterview": "Görüşmeyi Sonuçlandır",
+    "saveRecord": "Kaydı Kaydet",
+    "next": "İleri",
+    "back": "Geri",
+    "confirmHire": "İşe Alımı Onayla",
+    "send": "Çağır",
+    "conclude": "Sonuçlandır",
+    "addField": "Alan Ekle",
+    "save": "Kaydet",
+    "upload": "Dosya Yükle",
+    "search": "Ara",
+    "clear": "Temizle",
+    "deleteConfirm": "Bu başvuru silinsin mi?"
+  },
+  "invite": {
+    "title": "Adayı Görüşmeye Çağır",
+    "step1": "Çağırma yöntemini seçin",
+    "step2": "Görüşme bilgileri",
+    "sendNote": "Bu yöntemle davet adaya otomatik gönderilir.",
+    "recordNote": "Bu yöntem yalnızca kaydedilir; adayla kendiniz iletişime geçersiniz."
+  },
+  "conclude": {
+    "title": "Görüşmeyi Sonuçlandır",
+    "step1": "Görüşmenin sonucu nedir?",
+    "negative": "Olumsuz",
+    "negativeHint": "Aday süreçten çıkar, başvuru olumsuz kapanır.",
+    "next_round": "Yeni Görüşme Planla",
+    "next_roundHint": "Aday bir sonraki görüşmeye çağrılır.",
+    "hired": "İşe Alım Yapıldı",
+    "hiredHint": "Adayın bilgileriyle çalışan kaydı oluşturulur.",
+    "hireSummary": "Onayladığınızda {name} için çalışan kaydı oluşturulur; başvuru \"İşe Alındı\" olarak kapanır.",
+    "employeeCode": "Çalışan Kodu / Sicil No",
+    "employmentDate": "İşe Başlama Tarihi",
+    "employmentType": "Kadro Türü",
+    "useNationalId": "T.C. No Kullan",
+    "useNationalIdHint": "Adayın T.C. kimlik numarasını çalışan kodu olarak kullanır.",
+    "notCompleted": "İşlem tamamlanamadı; görüşme sonuçlandırılmadı. Lütfen tekrar deneyin."
+  },
+  "employmentTypes": {
+    "fullTime": "Tam Zamanlı",
+    "partTime": "Yarı Zamanlı",
+    "seasonal": "Sezonluk",
+    "intern": "Stajyer",
+    "contracted": "Sözleşmeli",
+    "dailyWage": "Yevmiyeli",
+    "handicappedStaff": "Engelli Personel",
+    "convictStaff": "Hükümlü Personel"
+  },
+  "settings": {
+    "interviewTypes": {
+      "title": "Görüşme Türleri",
+      "description": "Yüz yüze, telefon, online gibi görüşme türlerini yönetin"
+    },
+    "invitationMethods": {
+      "title": "Çağırma Yöntemleri",
+      "description": "Adayı görüşmeye çağırma yöntemlerini ve gönderim kanallarını yönetin"
+    },
+    "sources": {
+      "title": "Başvuru Kaynakları",
+      "description": "Adayların nereden geldiğini belirten kaynak listesi"
+    },
+    "outcomeReasons": {
+      "title": "Olumsuz Sonuç Nedenleri",
+      "description": "Olumsuz sonuçlanan görüşmelerde seçilebilecek nedenler"
+    },
+    "customFields": {
+      "title": "Aday Formu Özel Alanları",
+      "description": "Başvuru formuna kendi alanlarınızı ekleyin"
+    },
+    "general": {
+      "title": "Dosya Ayarları",
+      "description": "CV ve ekler için izin verilen dosya türleri ve en büyük boyut"
+    },
+    "allowedFileTypes": {
+      "title": "İzin verilen dosya türleri",
+      "description": "CV ve ek dosyalar için"
+    },
+    "maxFileSize": {
+      "title": "En büyük dosya boyutu",
+      "description": "Tek bir dosya için"
+    },
+    "manage": "Yönet"
+  }
+}

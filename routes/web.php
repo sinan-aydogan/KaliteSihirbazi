@@ -77,6 +77,13 @@ use App\Http\Controllers\HumanResources\Employee\EmploymentInfo;
 use App\Http\Controllers\HumanResources\Employee\JobAssignmentController;
 use App\Http\Controllers\HumanResources\Employee\PersonalInfo;
 use App\Http\Controllers\HumanResources\Employee\TimeOffController;
+use App\Http\Controllers\HumanResources\JobApplication\InterviewInvitationMethodController;
+use App\Http\Controllers\HumanResources\JobApplication\InterviewOutcomeReasonController;
+use App\Http\Controllers\HumanResources\JobApplication\InterviewTypeController;
+use App\Http\Controllers\HumanResources\JobApplication\JobApplicationController;
+use App\Http\Controllers\HumanResources\JobApplication\JobApplicationInterviewController;
+use App\Http\Controllers\HumanResources\JobApplication\JobApplicationSettingController;
+use App\Http\Controllers\HumanResources\JobApplication\JobApplicationSourceController;
 use App\Http\Controllers\HumanResources\JobDescription\JobDescriptionAssignmentController;
 use App\Http\Controllers\HumanResources\JobDescription\JobDescriptionController;
 use App\Http\Controllers\InternalAuditorController;
@@ -277,6 +284,11 @@ Route::middleware([
         ['uri' => 'education-plan', 'model' => 'educationPlan', 'controller' => EducationPlanController::class],
         ['uri' => 'education-type', 'model' => 'educationType', 'controller' => EducationTypeController::class],
         ['uri' => 'education-instructor', 'model' => 'educationInstructor', 'controller' => EducationInstructorController::class],
+        ['uri' => 'job-application', 'model' => 'jobApplication', 'controller' => JobApplicationController::class, 'settingController' => JobApplicationSettingController::class],
+        ['uri' => 'interview-type', 'model' => 'interviewType', 'controller' => InterviewTypeController::class],
+        ['uri' => 'interview-invitation-method', 'model' => 'interviewInvitationMethod', 'controller' => InterviewInvitationMethodController::class],
+        ['uri' => 'job-application-source', 'model' => 'jobApplicationSource', 'controller' => JobApplicationSourceController::class],
+        ['uri' => 'interview-outcome-reason', 'model' => 'interviewOutcomeReason', 'controller' => InterviewOutcomeReasonController::class],
         ['uri' => 'document', 'model' => 'document', 'controller' => DocumentController::class, 'settingController' => DocumentSettingController::class],
         ['uri' => 'document-type', 'model' => 'documentType', 'controller' => DocumentTypeController::class],
         ['uri' => 'distribution-point', 'model' => 'distributionPoint', 'controller' => DistributionPointController::class],
@@ -455,6 +467,18 @@ Route::middleware([
 
     // Education Setting Pages
     Route::get('education/setting/general', [EducationSettingController::class, 'general'])->name('education-setting.general')->middleware('module.permission:education,view');
+
+    // Job applications (İş Başvuruları)
+    Route::get('job-application/{jobApplication}/reveal', [JobApplicationController::class, 'reveal'])->name('job-application.reveal')->middleware('module.permission:job-application,view');
+    Route::post('job-application/{jobApplication}/media', [JobApplicationController::class, 'storeMedia'])->name('job-application.media.store')->middleware('module.permission:job-application,update');
+    Route::delete('job-application/{jobApplication}/media/{mediaId}', [JobApplicationController::class, 'destroyMedia'])->name('job-application.media.destroy')->middleware('module.permission:job-application,update');
+    Route::get('job-application/{jobApplication}/hire-check', [JobApplicationInterviewController::class, 'hireCheck'])->name('job-application.hire-check')->middleware('module.permission:job-application,update');
+    Route::post('job-application/{jobApplication}/invite', [JobApplicationInterviewController::class, 'invite'])->name('job-application.invite')->middleware('module.permission:job-application,update');
+    Route::put('job-application-interview/{interview}', [JobApplicationInterviewController::class, 'update'])->name('job-application-interview.update')->middleware('module.permission:job-application,update');
+    Route::post('job-application-interview/{interview}/conclude', [JobApplicationInterviewController::class, 'conclude'])->name('job-application-interview.conclude')->middleware('module.permission:job-application,update');
+    Route::get('job-application/setting/general', [JobApplicationSettingController::class, 'general'])->name('job-application-setting.general')->middleware('module.permission:job-application,view');
+    Route::get('job-application/setting/custom-fields', [JobApplicationSettingController::class, 'customFields'])->name('job-application-setting.custom-fields')->middleware('module.permission:job-application,view');
+    Route::put('job-application/setting/custom-fields', [JobApplicationSettingController::class, 'updateCustomFields'])->name('job-application-setting.custom-fields.update')->middleware('module.permission:job-application,update');
 
     // Document Type Authorities (author/reviewer/approver/viewer grants)
     Route::get('document-type/{documentType}/authorities', [DocumentTypeAuthorityController::class, 'index'])->name('document-type-authority.index')->middleware('module.permission:document-type,view');

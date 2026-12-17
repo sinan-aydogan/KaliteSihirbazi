@@ -35,6 +35,11 @@ return [
     'education-plan' => 'Eğitim Planları',
     'education-type' => 'Eğitim Türleri',
     'education-instructor' => 'Eğitim Eğitmenleri',
+    'job-application' => 'İş Başvuruları',
+    'interview-type' => 'Görüşme Türleri',
+    'interview-invitation-method' => 'Görüşmeye Çağırma Yöntemleri',
+    'job-application-source' => 'Başvuru Kaynakları',
+    'interview-outcome-reason' => 'Olumsuz Sonuç Nedenleri',
 
     // Documentation
     'document' => 'Dokümanlar',

@@ -200,6 +200,14 @@ export default function ({roles, permissions}) {
                         type: "route",
                         link: 'education.index'
                     },
+                    /*Job Applications*/
+                    {
+                        id: 'hr-job-application',
+                        label: t('mainMenu.jobApplications'),
+                        icon: 'briefcase',
+                        type: "route",
+                        link: 'job-application.index'
+                    },
                     /*Leave Management*/
                     {
                         id: 'hr-tto',

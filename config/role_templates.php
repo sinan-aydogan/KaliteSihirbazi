@@ -160,5 +160,23 @@ return [
                 'notification' => ['view', 'create'],
             ],
         ],
+        'İnsan Kaynakları Uzmanı' => [
+            'description' => 'İK: çalışanlar, eğitimler, iş başvuruları ve görüşme süreçleri (aday kişisel verileri dahil).',
+            'modules' => [
+                'document' => $read,
+                'employee' => $all,
+                'job-description' => $all,
+                'job-description-assignment' => $all,
+                'education' => $all,
+                'education-plan' => $all,
+                'take-time-off' => $all,
+                'job-application' => $all,
+                'interview-type' => $all,
+                'interview-invitation-method' => $all,
+                'job-application-source' => $all,
+                'interview-outcome-reason' => $all,
+                'notification' => ['view', 'create'],
+            ],
+        ],
     ],
 ];

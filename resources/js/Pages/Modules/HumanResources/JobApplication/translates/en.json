@@ -1,0 +1,190 @@
+{
+  "title": {
+    "indexPage": {
+      "title": "Job Applications",
+      "subTitle": "Manage applicants, their CVs and the interview process"
+    },
+    "showPage": {
+      "title": "Application Details",
+      "subTitle": "Candidate details and interviews"
+    },
+    "settingsPage": {
+      "title": "Job Application Settings",
+      "subTitle": "Interview types, invitation methods, sources and candidate form fields"
+    },
+    "generalSettings": {
+      "title": "File Settings",
+      "subTitle": "Allowed types and size for CVs and attachments"
+    },
+    "customFields": {
+      "title": "Candidate Form Custom Fields",
+      "subTitle": "Add your own fields to the application form"
+    }
+  },
+  "term": {
+    "code": "Code",
+    "candidate": "Candidate",
+    "position": "Position Applied For",
+    "status": "Status",
+    "source": "Application Source",
+    "applicationDate": "Application Date",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "phone": "Phone",
+    "email": "E-mail",
+    "nationalId": "National ID",
+    "address": "Address",
+    "birthDate": "Date of Birth",
+    "educationLevel": "Education Level",
+    "experienceYears": "Experience (years)",
+    "expectedSalary": "Expected Salary",
+    "notes": "Notes",
+    "department": "Department",
+    "referrer": "Referring Employee",
+    "employeeReferral": "Employee Referral",
+    "referrerHint": "Select the current employee who recommended the candidate, if any.",
+    "interviews": "Interviews",
+    "noInterviews": "No interviews for this candidate yet.",
+    "interviewType": "Interview Type",
+    "scheduledAt": "Date / Time",
+    "location": "Place / Link",
+    "interviewers": "Interviewers",
+    "rating": "Rating",
+    "invitationMethod": "Invitation Method",
+    "outcome": "Outcome",
+    "outcomeReason": "Reason",
+    "outcomeNote": "Outcome Note",
+    "invitedBy": "Invited By",
+    "concludedBy": "Concluded By",
+    "delivery": "Invitation",
+    "deliveries": {
+      "sent": "Sent",
+      "failed": "Failed",
+      "skipped": "Not sent"
+    },
+    "cv": "CV",
+    "attachments": "Attachments",
+    "files": "Files",
+    "noFiles": "No uploaded files.",
+    "customFields": "Additional Information",
+    "contact": "Contact and Identity",
+    "contactHint": "Personal data (KVKK) is stored encrypted and shown masked in lists and cards.",
+    "show": "Show",
+    "hide": "Hide",
+    "revealNote": "Viewing personal data is written to the audit trail.",
+    "identitySearch": "Search by national ID, phone or e-mail (exact match)",
+    "hiredEmployee": "Employee Record",
+    "name": "Name",
+    "channel": "Delivery Channel",
+    "channels": {
+      "none": "Record only (nothing is sent)",
+      "mail": "E-mail is sent",
+      "sms": "SMS is sent"
+    },
+    "protected": "System",
+    "sortOrder": "Order",
+    "label": "Label",
+    "type": "Type",
+    "required": "Required",
+    "options": "Options",
+    "help": "Help Text",
+    "min": "Minimum",
+    "max": "Maximum",
+    "noFields": "No custom fields yet. Add the fields you want on the candidate form.",
+    "preview": "Preview",
+    "yes": "Yes",
+    "no": "No",
+    "interviewStatus": "Interview Status",
+    "positionOther": "Other",
+    "positionOtherText": "Position Name",
+    "suggestions": "Quick add"
+  },
+  "action": {
+    "newApplication": "New Application",
+    "edit": "Edit",
+    "delete": "Delete",
+    "inviteCandidate": "Invite Candidate to Interview",
+    "concludeInterview": "Conclude Interview",
+    "saveRecord": "Save Record",
+    "next": "Next",
+    "back": "Back",
+    "confirmHire": "Confirm Hire",
+    "send": "Invite",
+    "conclude": "Conclude",
+    "addField": "Add Field",
+    "save": "Save",
+    "upload": "Upload File",
+    "search": "Search",
+    "clear": "Clear",
+    "deleteConfirm": "Delete this application?"
+  },
+  "invite": {
+    "title": "Invite Candidate to Interview",
+    "step1": "Choose the invitation method",
+    "step2": "Interview details",
+    "sendNote": "The invitation is sent to the candidate automatically with this method.",
+    "recordNote": "This method is only recorded; you contact the candidate yourself."
+  },
+  "conclude": {
+    "title": "Conclude Interview",
+    "step1": "What is the outcome of the interview?",
+    "negative": "Negative",
+    "negativeHint": "The candidate leaves the process and the application is closed as negative.",
+    "next_round": "Schedule New Interview",
+    "next_roundHint": "The candidate is invited to the next interview.",
+    "hired": "Hired",
+    "hiredHint": "An employee record is created from the candidate's data.",
+    "hireSummary": "When you confirm, an employee record is created for {name} and the application is closed as \"Hired\".",
+    "employeeCode": "Employee Code / ID",
+    "employmentDate": "Start Date",
+    "employmentType": "Employment Type",
+    "useNationalId": "Use National ID",
+    "useNationalIdHint": "Uses the candidate's national ID as the employee code.",
+    "notCompleted": "The operation was not completed; the interview was not concluded. Please try again."
+  },
+  "employmentTypes": {
+    "fullTime": "Full time",
+    "partTime": "Part time",
+    "seasonal": "Seasonal",
+    "intern": "Intern",
+    "contracted": "Contracted",
+    "dailyWage": "Daily wage",
+    "handicappedStaff": "Handicapped staff",
+    "convictStaff": "Convict staff"
+  },
+  "settings": {
+    "interviewTypes": {
+      "title": "Interview Types",
+      "description": "Manage interview types such as face to face, phone, online"
+    },
+    "invitationMethods": {
+      "title": "Invitation Methods",
+      "description": "Manage how candidates are invited and which channels send automatically"
+    },
+    "sources": {
+      "title": "Application Sources",
+      "description": "List of where candidates come from"
+    },
+    "outcomeReasons": {
+      "title": "Negative Outcome Reasons",
+      "description": "Reasons selectable when an interview ends negatively"
+    },
+    "customFields": {
+      "title": "Candidate Form Custom Fields",
+      "description": "Add your own fields to the application form"
+    },
+    "general": {
+      "title": "File Settings",
+      "description": "Allowed file types and maximum size for CVs and attachments"
+    },
+    "allowedFileTypes": {
+      "title": "Allowed file types",
+      "description": "For CVs and attachments"
+    },
+    "maxFileSize": {
+      "title": "Maximum file size",
+      "description": "For a single file"
+    },
+    "manage": "Manage"
+  }
+}
