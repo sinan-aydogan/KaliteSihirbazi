@@ -85,6 +85,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libfreetype6 \
     libwebp7 \
     libzip4 \
+    libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
 # Compiled PHP extensions (pdo_pgsql, gd, bcmath, zip, exif) + their enabling ini

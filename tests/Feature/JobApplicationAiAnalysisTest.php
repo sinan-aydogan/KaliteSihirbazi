@@ -474,3 +474,26 @@ test('an analysis that is not archived cannot be purged', function () {
 
     expect(AiAgentSuggestion::find($analysis->id))->not->toBeNull();
 });
+
+test('each analysis records which service and model answered and the tokens used, shown to system administrators only', function () {
+    fakeOllama();
+    analysisAgent();
+    $application = JobApplication::factory()->create();
+    $this->actingAs($this->user)->postJson(route('job-application.ai-analysis', $application))->assertOk();
+
+    $suggestion = AiAgentSuggestion::firstOrFail();
+    expect($suggestion->meta)->toMatchArray(['provider' => 'Servis', 'driver' => 'ollama', 'model' => 'llama3.1:8b'])
+        ->and($suggestion->meta['duration_ms'])->toBeInt();
+    $suggestion->update(['prompt_tokens' => 1200, 'completion_tokens' => 345]);
+
+    // an ordinary user sees the analysis but not the technical details
+    $this->actingAs($this->user)->get(route('job-application.show', $application))
+        ->assertInertia(fn (Assert $page) => $page->has('aiAnalyses', 1)->where('aiAnalyses.0.usage', null));
+
+    $this->actingAs(analysisAdministrator())->get(route('job-application.show', $application))
+        ->assertInertia(fn (Assert $page) => $page->where('aiAnalyses.0.usage.provider', 'Servis')
+            ->where('aiAnalyses.0.usage.model', 'llama3.1:8b')
+            ->where('aiAnalyses.0.usage.prompt_tokens', 1200)
+            ->where('aiAnalyses.0.usage.completion_tokens', 345)
+            ->where('aiAnalyses.0.usage.total_tokens', 1545));
+});

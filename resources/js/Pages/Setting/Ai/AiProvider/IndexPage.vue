@@ -16,12 +16,12 @@ import InputGroup from "@/Components/Form/InputGroup.vue"
 import TextInput from "@/Components/Form/TextInput.vue"
 import SelectInput from "@/Components/Form/SelectInput.vue"
 import SwitchInput from "@/Components/Form/SwitchInput.vue"
-import OllamaModelManager from "./Components/OllamaModelManager.vue"
+import LocalModelManager from "./Components/LocalModelManager.vue"
 
 const {t} = useI18n()
 const {links} = useSettingMenu()
 
-defineProps({
+const props = defineProps({
     tableData: {
         type: Object,
         default: () => ({})
@@ -41,15 +41,15 @@ const headers = [
     {id: 'is_default', label: t('aiProvider.isDefault'), value: (row) => row.is_default ? '✔' : '-'},
 ]
 
-/* Ollama services get a "manage local models" dialog (list / install 3B-7B-8B / remove) */
+/* The built-in local service gets a "manage local models" dialog (list / install 3B-7B-8B / remove) */
 const showModels = ref(false)
 const modelsProvider = ref(null)
 const customActions = [{
     action: (row) => { modelsProvider.value = row; showModels.value = true },
-    visible: (row) => row.driver === 'ollama' && row.api_schema !== 'openai-compatible',
+    visible: (row) => row.driver === 'local',
     color: 'blue',
     icon: 'microchip',
-    label: t('ollama.title'),
+    label: t('localModel.title'),
 }]
 
 const showModal = ref(false)
@@ -67,8 +67,12 @@ const form = useForm({
 })
 
 // Ollama and LM Studio (the two most common local servers) share the same host/model-query form
-const localDrivers = ['ollama', 'openai-compatible']
+const localDrivers = ['local', 'ollama', 'openai-compatible']
 const isLocalDriver = computed(() => localDrivers.includes(form.driver))
+// The built-in "Yerel" service runs the models on this server: no address, key or API shape to enter
+const isBuiltIn = computed(() => form.driver === 'local')
+const driverOptions = computed(() => [...props.drivers].sort((a, b) => (a === 'local' ? -1 : b === 'local' ? 1 : 0))
+    .map(d => ({id: d, label: d === 'local' ? t('aiProvider.driverLocal') : d})))
 // Only "ollama" gets the manual override: "openai-compatible" is already an explicit schema choice
 const showApiSchema = computed(() => form.driver === 'ollama')
 const apiSchemaOptions = computed(() => [
@@ -80,12 +84,12 @@ const apiSchemaOptions = computed(() => [
 const modelOptions = ref([])
 const queryingModels = ref(false)
 const queryError = ref('')
-watch(() => form.driver, () => { modelOptions.value = []; queryError.value = ''; if (!showApiSchema.value) form.api_schema = '' })
+watch(() => form.driver, () => { modelOptions.value = []; queryError.value = ''; if (!showApiSchema.value) form.api_schema = ''; if (isBuiltIn.value) { form.base_url = ''; form.api_key = '' } })
 
 const queryModels = () => {
     queryError.value = ''
     queryingModels.value = true
-    axios.post(route('ai-provider.query-models'), {driver: form.driver, base_url: form.base_url, api_key: form.api_key || undefined, api_schema: form.api_schema || undefined})
+    axios.post(route('ai-provider.query-models'), {driver: form.driver, base_url: isBuiltIn.value ? undefined : form.base_url, api_key: form.api_key || undefined, api_schema: form.api_schema || undefined})
         .then(res => {
             modelOptions.value = res.data.models.map(m => ({id: m, label: m}))
             // The host answered on another API than the chosen driver (LM Studio entered as "Ollama"):
@@ -159,7 +163,7 @@ const handleDelete = (id) => {
             </template>
         </Table>
 
-        <ollama-model-manager v-model="showModels" :provider="modelsProvider"/>
+        <local-model-manager v-model="showModels" :provider="modelsProvider"/>
 
         <teleport to="body">
             <Modal
@@ -176,13 +180,14 @@ const handleDelete = (id) => {
                         <input-group class="col-span-6" labelFor="driver" :label="t('aiProvider.driver')">
                             <select-input
                                 v-model="form.driver"
-                                :options="drivers.map(d => ({id: d, label: d}))"
+                                :options="driverOptions"
                             />
                         </input-group>
-                        <input-group class="col-span-6" labelFor="api_key" :label="t('aiProvider.apiKey')">
+                        <p v-if="isBuiltIn" class="col-span-12 rounded-lg bg-sky-50 p-3 text-sm text-sky-800 dark:bg-sky-900/20 dark:text-sky-200" v-text="t('aiProvider.driverLocalHelp')"/>
+                        <input-group v-if="!isBuiltIn" class="col-span-6" labelFor="api_key" :label="t('aiProvider.apiKey')">
                             <text-input v-model="form.api_key" :placeholder="t('aiProvider.apiKeyPlaceholder')" type="password"/>
                         </input-group>
-                        <input-group class="col-span-12" labelFor="base_url" :label="t('aiProvider.baseUrl')">
+                        <input-group v-if="!isBuiltIn" class="col-span-12" labelFor="base_url" :label="t('aiProvider.baseUrl')">
                             <text-input v-model="form.base_url"/>
                             <p v-if="isLocalDriver" class="text-xs text-slate-500 mt-1">{{ t('aiProvider.baseUrlLocalHint') }}</p>
                         </input-group>
@@ -191,7 +196,7 @@ const handleDelete = (id) => {
                             <p class="text-xs text-slate-500 mt-1">{{ t('aiProvider.apiSchemaHelp') }}</p>
                         </input-group>
                         <input-group v-if="isLocalDriver" class="col-span-12" labelFor="query_models">
-                            <simple-button type="button" color="neutral" size="sm" :loading="queryingModels" :disabled="!form.base_url" @click="queryModels">
+                            <simple-button type="button" color="neutral" size="sm" :loading="queryingModels" :disabled="!isBuiltIn && !form.base_url" @click="queryModels">
                                 <font-awesome-icon icon="magnifying-glass" class="mr-2"/>
                                 <span v-text="t('aiProvider.queryModels')"/>
                             </simple-button>

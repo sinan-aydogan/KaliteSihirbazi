@@ -30,6 +30,9 @@ class AiProvider extends Model
         'is_default',
     ];
 
+    /** Built-in local models: the app's own llama.cpp engine, no address to enter (see config ai.local). */
+    public const DRIVER_LOCAL = 'local';
+
     protected $appends = ['is_local'];
 
     protected $casts = [
@@ -48,11 +51,11 @@ class AiProvider extends Model
      */
     public function runsLocally(): bool
     {
-        if (! in_array($this->driver, ['ollama', 'openai-compatible'], true) || blank($this->base_url)) {
+        if (! in_array($this->driver, [self::DRIVER_LOCAL, 'ollama', 'openai-compatible'], true) || blank($this->endpoint())) {
             return false;
         }
 
-        $host = parse_url((string) $this->base_url, PHP_URL_HOST);
+        $host = parse_url((string) $this->endpoint(), PHP_URL_HOST);
         if (! is_string($host) || $host === '') {
             return false;
         }
@@ -66,6 +69,17 @@ class AiProvider extends Model
             || str_ends_with($host, '.local')
             || str_ends_with($host, '.localhost')
             || str_ends_with($host, '.internal');
+    }
+
+    public function usesLocalEngine(): bool
+    {
+        return $this->driver === self::DRIVER_LOCAL;
+    }
+
+    /** The address requests go to: for the built-in "local" driver the app's own engine on this machine, otherwise what was entered. */
+    public function endpoint(): ?string
+    {
+        return $this->usesLocalEngine() ? 'http://127.0.0.1:'.(int) config('ai.local.port').'/v1' : $this->base_url;
     }
 
     public function getIsLocalAttribute(): bool

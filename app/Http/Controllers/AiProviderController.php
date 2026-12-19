@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreAiProviderRequest;
 use App\Http\Requests\UpdateAiProviderRequest;
 use App\Models\AiProvider;
+use App\Services\Ai\Local\LocalModelStore;
 use App\Services\Ai\LocalAiModelQueryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -82,14 +83,16 @@ class AiProviderController extends Controller
     public function queryModels(Request $request, LocalAiModelQueryService $service): JsonResponse
     {
         $data = $request->validate([
-            'driver' => ['required', 'string', Rule::in(['ollama', 'openai-compatible'])],
-            'base_url' => ['required', 'string', 'max:255'],
+            'driver' => ['required', 'string', Rule::in(['local', 'ollama', 'openai-compatible'])],
+            'base_url' => ['required_unless:driver,local', 'nullable', 'string', 'max:255'],
             'api_key' => ['nullable', 'string'],
             'api_schema' => ['nullable', 'string', Rule::in(['ollama', 'openai-compatible'])],
         ]);
 
         try {
-            $found = $service->detect($data['driver'], $data['base_url'], $data['api_key'] ?? null, $data['api_schema'] ?? null);
+            $found = $data['driver'] === 'local'
+                ? ['schema' => 'openai-compatible', 'models' => app(LocalModelStore::class)->ids()]
+                : $service->detect($data['driver'], $data['base_url'], $data['api_key'] ?? null, $data['api_schema'] ?? null);
         } catch (RuntimeException $e) {
             return response()->json(['message' => $e->getMessage()], 422);
         }

@@ -89,6 +89,7 @@ use App\Http\Controllers\HumanResources\JobDescription\JobDescriptionAssignmentC
 use App\Http\Controllers\HumanResources\JobDescription\JobDescriptionController;
 use App\Http\Controllers\HumanResources\JobPosting\JobPostingController;
 use App\Http\Controllers\InternalAuditorController;
+use App\Http\Controllers\LocalModelController;
 use App\Http\Controllers\MachineController;
 use App\Http\Controllers\MachineTypeController;
 use App\Http\Controllers\ManagementReviewController;
@@ -107,7 +108,6 @@ use App\Http\Controllers\MediaFileController;
 use App\Http\Controllers\Notification\NotificationCenterController;
 use App\Http\Controllers\Notification\NotificationController;
 use App\Http\Controllers\Notification\SentNotificationController;
-use App\Http\Controllers\OllamaModelController;
 use App\Http\Controllers\ProblemController;
 use App\Http\Controllers\ProblemSourceTypeController;
 use App\Http\Controllers\ProblemWorkflowController;
@@ -335,13 +335,16 @@ Route::middleware([
     /* Local AI server model pick list (Ollama, LM Studio, ...), queried live from the host the user enters */
     Route::post('ai-provider/query-models', [AiProviderController::class, 'queryModels'])->name('ai-provider.query-models')->middleware('module.permission:ai-provider,create');
 
-    /* Ollama service: installed models, one-click install of local 3B/7B/8B models (App\Services\Ai\OllamaModelManager) */
-    Route::middleware('module.permission:ai-provider,update')->prefix('ai-provider/{aiProvider}/ollama')->name('ai-provider.ollama.')->group(function () {
-        Route::get('models', [OllamaModelController::class, 'index'])->name('index');
-        Route::get('pulls', [OllamaModelController::class, 'states'])->name('states');
-        Route::post('pull', [OllamaModelController::class, 'pull'])->name('pull');
-        Route::delete('models', [OllamaModelController::class, 'destroy'])->name('destroy');
-        Route::post('default-model', [OllamaModelController::class, 'useAsDefault'])->name('default-model');
+    /* Built-in local models: engine (llama.cpp), models downloaded from Hugging Face (App\Services\Ai\Local) */
+    Route::middleware('module.permission:ai-provider,update')->prefix('ai-provider/{aiProvider}/local-models')->name('ai-provider.local-models.')->group(function () {
+        Route::get('/', [LocalModelController::class, 'index'])->name('index');
+        Route::get('states', [LocalModelController::class, 'states'])->name('states');
+        Route::post('inspect', [LocalModelController::class, 'inspect'])->name('inspect');
+        Route::post('pull', [LocalModelController::class, 'pull'])->name('pull');
+        Route::delete('/', [LocalModelController::class, 'destroy'])->name('destroy');
+        Route::post('default-model', [LocalModelController::class, 'useAsDefault'])->name('default-model');
+        Route::post('engine', [LocalModelController::class, 'installEngine'])->name('engine.install');
+        Route::delete('engine', [LocalModelController::class, 'stopEngine'])->name('engine.stop');
     });
 
     /* "Varsayılanları Geri Yükle" modal: recreates a built-in agent from App\Services\Ai\DefaultAgentCatalog */

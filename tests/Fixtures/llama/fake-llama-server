@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# A stand-in for llama.cpp's llama-server, used by the tests: it takes the same
+# arguments the app passes and answers /health and /v1/chat/completions.
+port=8188
+model=""
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --port) port="$2"; shift ;;
+        --alias) model="$2"; shift ;;
+    esac
+    shift
+done
+export FAKE_LLAMA_MODEL="$model"
+exec php -S "127.0.0.1:${port}" "$(dirname "$0")/fake-llama-router.php"

@@ -105,6 +105,8 @@ const purgeAnalysis = (analysis) => {
     if (confirm(t('ai.analysisPurgeConfirm'))) router.delete(route('job-application.ai-analysis.purge', [props.application.id, analysis.id]), {preserveScroll: true})
 }
 const dateTime = (value) => new Date(value).toLocaleString('tr-TR')
+const number = (value) => Number(value).toLocaleString('tr-TR')
+const seconds = (ms) => (ms / 1000).toLocaleString('tr-TR', {maximumFractionDigits: 1})
 
 const showEdit = ref(false)
 const showInvite = ref(false)
@@ -342,7 +344,17 @@ const size = (bytes) => bytes > 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` :
                                 <font-awesome-icon icon="trash-can"/>
                             </button>
                             </div>
-                            <p v-if="openAnalysis === analysis.id" class="whitespace-pre-line border-t border-slate-100 p-3 text-sm dark:border-slate-700" v-text="analysis.response_text"/>
+                            <template v-if="openAnalysis === analysis.id">
+                                <p class="whitespace-pre-line border-t border-slate-100 p-3 text-sm dark:border-slate-700" v-text="analysis.response_text"/>
+                                <dl v-if="analysis.usage" class="grid grid-cols-2 gap-x-4 gap-y-1 border-t border-slate-100 p-3 text-xs text-slate-500 sm:grid-cols-3 dark:border-slate-700 dark:text-slate-300">
+                                    <div><dt class="inline font-medium">{{ t('ai.usageAgent') }}:</dt> <dd class="inline" v-text="analysis.agent ?? '-'"/></div>
+                                    <div><dt class="inline font-medium">{{ t('ai.usageProvider') }}:</dt> <dd class="inline" v-text="analysis.usage.provider ?? '-'"/></div>
+                                    <div><dt class="inline font-medium">{{ t('ai.usageModel') }}:</dt> <dd class="inline" v-text="analysis.usage.model ?? '-'"/></div>
+                                    <div><dt class="inline font-medium">{{ t('ai.usagePrompt') }}:</dt> <dd class="inline" v-text="analysis.usage.prompt_tokens != null ? number(analysis.usage.prompt_tokens) : '-'"/></div>
+                                    <div><dt class="inline font-medium">{{ t('ai.usageCompletion') }}:</dt> <dd class="inline" v-text="analysis.usage.completion_tokens != null ? number(analysis.usage.completion_tokens) : '-'"/></div>
+                                    <div><dt class="inline font-medium">{{ t('ai.usageDuration') }}:</dt> <dd class="inline" v-text="analysis.usage.duration_ms != null ? `${seconds(analysis.usage.duration_ms)} ${t('ai.seconds')}` : '-'"/></div>
+                                </dl>
+                            </template>
                         </li>
                     </ul>
 

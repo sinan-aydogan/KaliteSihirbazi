@@ -1,5 +1,5 @@
 <script setup>
-import {computed, ref} from "vue"
+import {computed, ref, watch} from "vue"
 import {useForm, router} from "@inertiajs/vue3"
 import {useI18n} from "vue-i18n"
 import SettingLayout from "@/Layouts/SettingLayout.vue"
@@ -70,6 +70,17 @@ const form = useForm({
     module_key: '',
     is_active: true,
     is_default: false,
+})
+
+/* The built-in local service lists the models downloaded on this server: pick one instead of typing a name */
+const selectedProvider = computed(() => props.aiProviders.find(p => p.id === form.ai_provider_id))
+const localModels = computed(() => selectedProvider.value?.local_models ?? null)
+const localModelOptions = computed(() => [
+    {id: '', label: t('aiAgent.modelServiceDefault', {model: selectedProvider.value?.default_model || '-'})},
+    ...(localModels.value ?? []).map(m => ({id: m, label: m})),
+])
+watch(localModels, (models) => {
+    if (models && form.model && !models.includes(form.model)) form.model = ''
 })
 
 /* KVKK: a module that hands candidate data to the agent should run on a local (in-house) model */
@@ -203,7 +214,12 @@ const restoreDefault = (code) => {
                             />
                         </input-group>
                         <input-group class="col-span-6" labelFor="model" :label="t('aiAgent.model')">
-                            <text-input v-model="form.model"/>
+                            <template v-if="localModels !== null">
+                                <select-input :model-value="form.model ?? ''" :options="localModelOptions" @update:model-value="form.model = $event"/>
+                                <p v-if="!localModels.length" class="mt-1 text-xs text-amber-600" v-text="t('aiAgent.noLocalModels')"/>
+                                <p v-else class="mt-1 text-xs text-slate-500" v-text="t('aiAgent.localModelsHelp')"/>
+                            </template>
+                            <text-input v-else v-model="form.model"/>
                         </input-group>
                         <input-group class="col-span-12" labelFor="system_instructions" :label="t('aiAgent.systemInstructions')">
                             <text-area-input v-model="form.system_instructions" rows="6"/>

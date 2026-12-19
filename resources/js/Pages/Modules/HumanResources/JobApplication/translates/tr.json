@@ -190,6 +190,13 @@
     "manage": "Yönet"
   },
   "ai": {
+    "usageAgent": "Ajan",
+    "usageProvider": "Servis",
+    "usageModel": "Model",
+    "usagePrompt": "Girdi token",
+    "usageCompletion": "Çıktı token",
+    "usageDuration": "Süre",
+    "seconds": "sn",
     "analysisDelete": "Sil",
     "analysisDeleteConfirm": "Bu analiz silinsin mi? Kaydı korunur; yalnızca sistem yöneticisi geri getirebilir veya kalıcı silebilir.",
     "analysisDeleted": "Silinen analizler",
@@ -201,7 +208,7 @@
     "submit": "Analiz Et",
     "kvkkTitle": "KVKK uyarısı: kişisel veri işlenir",
     "kvkkLocal": "Bu analiz, adayın başvuru kaydını ve CV'sini yerel (kurum içi) modele gönderir; veri kurum ağınızın dışına çıkmaz. Ad-soyad, T.C. kimlik no, telefon, e-posta, adres ve doğum tarihi gönderilmez; CV içindeki bu tür bilgiler de maskelenir (CV serbest metin olduğundan maskeleme %100 garanti değildir). Çıktı yalnızca bir ön değerlendirmedir; aday hakkındaki karar insan tarafından verilmelidir.",
-    "kvkkRemote": "Bu ajan yerel olmayan (bulut) bir AI servisi kullanıyor. Adayın özgeçmişi ve başvuru bilgileri kurum dışına, üçüncü taraf bir servise aktarılır; bu, KVKK kapsamında açık rıza ve/veya yurt dışı aktarım şartlarını gerektirebilir. Aday verisi analizinde yerel model (Ollama / LM Studio) kullanılması önerilir. Ad-soyad, T.C. kimlik no, telefon, e-posta, adres ve doğum tarihi yine de gönderilmez.",
+    "kvkkRemote": "Bu ajan yerel olmayan (bulut) bir AI servisi kullanıyor. Adayın özgeçmişi ve başvuru bilgileri kurum dışına, üçüncü taraf bir servise aktarılır; bu, KVKK kapsamında açık rıza ve/veya yurt dışı aktarım şartlarını gerektirebilir. Aday verisi analizinde yerel model (dahili Yerel servis, Ollama veya LM Studio) kullanılması önerilir. Ad-soyad, T.C. kimlik no, telefon, e-posta, adres ve doğum tarihi yine de gönderilmez.",
     "kvkkNoProvider": "Bu ajana henüz bir AI servisi atanmamış. Ayarlar > AI Ajanları bölümünden, tercihen yerel bir servis seçin.",
     "acknowledge": "Aday verisinin kurum dışındaki bir AI servisine gönderileceğini, KVKK yükümlülüklerinin tarafımca karşılandığını onaylıyorum.",
     "cvUsed": "CV metni analize dahil edildi.",

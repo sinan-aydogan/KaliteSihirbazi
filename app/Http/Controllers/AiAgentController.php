@@ -7,6 +7,7 @@ use App\Http\Requests\UpdateAiAgentRequest;
 use App\Models\AiAgent;
 use App\Models\AiProvider;
 use App\Services\Ai\DefaultAgentCatalog;
+use App\Services\Ai\Local\LocalModelStore;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -23,7 +24,7 @@ class AiAgentController extends Controller
 
         return Inertia::render('Setting/Ai/AiAgent/IndexPage', [
             'tableData' => $aiAgents,
-            'aiProviders' => AiProvider::where('is_active', true)->get(['id', 'name', 'default_model', 'driver', 'base_url']),
+            'aiProviders' => $this->providers(),
             'moduleKeys' => AiAgent::MODULES,
             'defaultAgents' => array_map(
                 fn (array $agent): array => [
@@ -77,7 +78,7 @@ class AiAgentController extends Controller
 
         return Inertia::render('Setting/Ai/AiAgent/ShowPage', [
             'aiAgent' => $aiAgent,
-            'aiProviders' => AiProvider::where('is_active', true)->get(['id', 'name', 'default_model', 'driver', 'base_url']),
+            'aiProviders' => $this->providers(),
         ]);
     }
 
@@ -155,5 +156,17 @@ class AiAgentController extends Controller
         session()->flash('message', ['type' => 'success', 'content' => __('messages.aiAgent.restored')]);
 
         return redirect()->back();
+    }
+
+    /**
+     * The active AI services. The built-in local one carries the models downloaded so far,
+     * so the agent form can offer them in a list instead of asking for a name to be typed.
+     */
+    private function providers()
+    {
+        $localModels = app(LocalModelStore::class)->ids();
+
+        return AiProvider::where('is_active', true)->get(['id', 'name', 'default_model', 'driver', 'base_url'])
+            ->each(fn (AiProvider $provider) => $provider->setAttribute('local_models', $provider->usesLocalEngine() ? $localModels : null));
     }
 }

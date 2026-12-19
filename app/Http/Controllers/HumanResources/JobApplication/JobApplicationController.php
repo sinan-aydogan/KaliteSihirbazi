@@ -208,6 +208,9 @@ class JobApplicationController extends Controller
      */
     private function aiAnalyses(JobApplication $application, bool $trashed = false): array
     {
+        // service, model and token use are for system administrators only
+        $showUsage = (bool) request()->user()?->isSystemAdministrator();
+
         return AiAgentSuggestion::query()
             ->when($trashed, fn ($q) => $q->onlyTrashed())
             ->where('suggestable_type', $application->getMorphClass())
@@ -223,6 +226,14 @@ class JobApplicationController extends Controller
                 'job_posting_title' => $s->meta['job_posting_title'] ?? null,
                 'response_text' => $s->response_text,
                 'deleted_at' => $s->deleted_at?->toIso8601String(),
+                'usage' => $showUsage ? [
+                    'provider' => $s->meta['provider'] ?? null,
+                    'model' => $s->meta['model'] ?? null,
+                    'prompt_tokens' => $s->prompt_tokens,
+                    'completion_tokens' => $s->completion_tokens,
+                    'total_tokens' => ($s->prompt_tokens !== null || $s->completion_tokens !== null) ? (int) $s->prompt_tokens + (int) $s->completion_tokens : null,
+                    'duration_ms' => $s->meta['duration_ms'] ?? null,
+                ] : null,
             ])->all();
     }
 

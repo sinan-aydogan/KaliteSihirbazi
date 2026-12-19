@@ -12,6 +12,14 @@ class UpdateAiProviderRequest extends FormRequest
         return auth()->check();
     }
 
+    /** The built-in local driver has no address, key or API shape of its own. */
+    protected function prepareForValidation(): void
+    {
+        if ($this->input('driver') === 'local') {
+            $this->merge(['base_url' => null, 'api_schema' => null, 'api_key' => null]);
+        }
+    }
+
     public function rules(): array
     {
         return [

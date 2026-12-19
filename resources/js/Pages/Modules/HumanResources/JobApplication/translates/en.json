@@ -190,6 +190,13 @@
     "manage": "Manage"
   },
   "ai": {
+    "usageAgent": "Agent",
+    "usageProvider": "Service",
+    "usageModel": "Model",
+    "usagePrompt": "Input tokens",
+    "usageCompletion": "Output tokens",
+    "usageDuration": "Duration",
+    "seconds": "s",
     "analysisDelete": "Delete",
     "analysisDeleteConfirm": "Delete this analysis? The record is kept; only a system administrator can restore or permanently delete it.",
     "analysisDeleted": "Deleted analyses",
@@ -201,7 +208,7 @@
     "submit": "Analyse",
     "kvkkTitle": "Data protection notice: personal data is processed",
     "kvkkLocal": "This analysis sends the candidate's application record and CV to a local (in-house) model; the data does not leave your network. Name, national ID, phone, e-mail, address and birth date are not sent, and such details inside the CV are masked (a CV is free text, so masking is not a 100% guarantee). The output is only a preliminary assessment; the decision about the candidate must be made by a person.",
-    "kvkkRemote": "This agent uses a non-local (cloud) AI service. The candidate's CV and application details are transferred outside your organisation to a third-party service, which may require explicit consent and/or cross-border transfer conditions under data protection law (KVKK). A local model (Ollama / LM Studio) is recommended for candidate data. Name, national ID, phone, e-mail, address and birth date are still not sent.",
+    "kvkkRemote": "This agent uses a non-local (cloud) AI service. The candidate's CV and application details are transferred outside your organisation to a third-party service, which may require explicit consent and/or cross-border transfer conditions under data protection law (KVKK). A local model (the built-in Local service, Ollama or LM Studio) is recommended for candidate data. Name, national ID, phone, e-mail, address and birth date are still not sent.",
     "kvkkNoProvider": "No AI service has been assigned to this agent yet. Pick one, preferably a local service, under Settings > AI Agents.",
     "acknowledge": "I confirm that the candidate's data will be sent to an AI service outside the organisation and that the data protection obligations have been met on my side.",
     "cvUsed": "The CV text was included in the analysis.",

@@ -127,6 +127,13 @@ return [
             'key' => env('MISTRAL_API_KEY'),
         ],
 
+        // "Yerel" (dahili modeller): uygulamanın kendi yönettiği llama.cpp motoru (llama-server), OpenAI uyumlu API'si.
+        // Adres kullanıcıdan istenmez; ayarlar aşağıdaki 'local' bölümündedir.
+        'local' => [
+            'driver' => 'openai-compatible',
+            'key' => '',
+        ],
+
         'ollama' => [
             'driver' => 'ollama',
             'key' => env('OLLAMA_API_KEY', ''),
@@ -171,6 +178,30 @@ return [
             'driver' => 'xai',
             'key' => env('XAI_API_KEY'),
         ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Yerel (dahili) modeller
+    |--------------------------------------------------------------------------
+    |
+    | Modeller Hugging Face'ten GGUF olarak indirilir ve uygulamanın kendi başlattığı
+    | llama.cpp motoruyla (llama-server) çalıştırılır; Ollama gerekmez. Motoru
+    | Ayarlar > AI Servisleri'nden uygulama kendisi indirir; hazır bir llama-server
+    | kullanmak için LOCAL_AI_BINARY verin.
+    |
+    */
+
+    'local' => [
+        'models_path' => env('LOCAL_AI_MODELS_PATH', storage_path('app/ai/models')),
+        'engine_path' => env('LOCAL_AI_ENGINE_PATH', storage_path('app/ai/engine')),
+        'binary' => env('LOCAL_AI_BINARY'),
+        // Giriş/lisans onayı isteyen (gated) Hugging Face depoları için isteğe bağlı erişim anahtarı
+        'hf_token' => env('HF_TOKEN'),
+        'port' => (int) env('LOCAL_AI_PORT', 8188),
+        // Bağlam penceresi (token). CV + ilan bilgisi + talimat için 8192 yeterli; büyütmek RAM'i artırır.
+        'context' => (int) env('LOCAL_AI_CONTEXT', 8192),
+        'startup_timeout' => (int) env('LOCAL_AI_STARTUP_TIMEOUT', 180),
     ],
 
 ];
