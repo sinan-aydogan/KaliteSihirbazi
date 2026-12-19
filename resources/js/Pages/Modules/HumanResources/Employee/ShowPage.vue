@@ -59,6 +59,7 @@ const tabs = [
 ]
 
 const handleDelete = () => {
+  if (!confirm(`${props.employee.name ?? ''}: ${tm('action.deleteConfirm')}`)) return
   router.delete(route('employee.destroy', props.employee.id))
 }
 </script>

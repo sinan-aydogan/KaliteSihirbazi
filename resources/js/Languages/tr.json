@@ -201,6 +201,7 @@
         "documents": "Dökümanlar",
         "documentTypes": "Döküman Tipleri",
         "education": "Eğitimler",
+        "jobPostings": "İş İlanları",
         "jobApplications": "İş Başvuruları",
         "educationPlaning": "Eğitim Planlama",
         "employees": "Personeller",
@@ -386,6 +387,7 @@
     },
     "aiProvider": {
         "name": "Servis Adı",
+        "isLocal": "Yerel (kurum içi)",
         "driver": "Sağlayıcı",
         "apiKey": "API Anahtarı",
         "apiKeyPlaceholder": "Değiştirmek için yeni anahtar girin",
@@ -406,6 +408,27 @@
         "agentsCount": "Ajan Sayısı",
         "createTitle": "AI Servisi Ekle",
         "editTitle": "AI Servisini Güncelle"
+    },
+    "ollama": {
+        "title": "Yerel Modelleri Yönet",
+        "localNote": "Bu servis kurum içinde çalışıyor: indirilen modeller kendi sunucunuzda çalışır, veriler dışarı çıkmaz. Kişisel veri (ör. iş başvuruları) analizi için doğru seçim.",
+        "remoteNote": "Bu servisin adresi yerel bir ağ adresi gibi görünmüyor. Model burada çalışsa bile veriler bu sunucuya gider; kişisel veri için yalnızca kendi kontrolünüzdeki sunucuyu kullanın.",
+        "installHelp": "Ollama kurulu ve çalışıyor mu? Kurmak için:",
+        "loadError": "Model listesi alınamadı.",
+        "actionError": "İşlem yapılamadı.",
+        "installed": "Kurulu modeller",
+        "noneInstalled": "Bu sunucuda henüz model yok. Aşağıdan bir model kurun.",
+        "default": "varsayılan",
+        "useAsDefault": "Varsayılan yap",
+        "removeConfirm": "{name} modeli sunucudan silinsin mi?",
+        "recommended": "Önerilen modeller (3B / 7B / 8B)",
+        "recommendedHelp": "Boyutlar yaklaşıktır. RAM, modelin rahat çalışması için boş olması gereken bellektir; ekran kartı yoksa yanıtlar daha yavaş gelir. Büyük modeller Türkçede genelde daha iyidir.",
+        "requirements": "~{size} GB indirme · ~{ram} GB RAM",
+        "alreadyInstalled": "Kurulu",
+        "install": "Kur",
+        "downloading": "İndiriliyor",
+        "custom": "Başka bir model",
+        "customPlaceholder": "Ollama model adı, ör. gemma2:9b"
     },
     "aiAgent": {
         "code": "Kod",
@@ -441,7 +464,13 @@
         "restoreDefaults": "Varsayılanları Geri Yükle",
         "restoreDefaultsTitle": "Varsayılan Ajanı Geri Yükle",
         "restoreDefaultsHelp": "Seçtiğiniz ajan, sistemin öntanımlı adı, talimatı ve bağlı modülüyle yeniden oluşturulur; üzerinde yaptığınız değişiklikler varsa kaybolur.",
-        "restoreAction": "Geri Yükle"
+        "restoreAction": "Geri Yükle",
+        "kvkkTitle": "KVKK: bu ajan kişisel veri işler",
+        "kvkkLocal": "Seçili AI servisi yerel (kurum içi) çalışıyor; aday verisi kurum ağınızın dışına çıkmaz. Doğru tercih bu.",
+        "kvkkRemote": "Seçili AI servisi yerel değil. Bu ajan aday başvurularını ve CV'leri analiz eder; bu veriler üçüncü taraf bir bulut servisine aktarılırsa KVKK kapsamında açık rıza ve yurt dışı aktarım yükümlülükleri doğabilir. Yerel bir model (Ollama / LM Studio) seçmeniz şiddetle önerilir. Yine de kullanılırsa her analizde kullanıcıdan onay istenir.",
+        "kvkkNoProvider": "Henüz bir AI servisi seçilmedi. Aday verisi için yerel bir servis (Ollama / LM Studio) seçmeniz önerilir.",
+        "localSuffix": "yerel",
+        "hiddenPersonalData": "Aday verisi içerdiği için (KVKK) bu çıktı burada gösterilmez; şifreli saklanır."
     },
     "tagManagement": {
         "typeName": "Tip Adı",

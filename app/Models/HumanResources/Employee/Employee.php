@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property int $id
@@ -22,7 +23,7 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
  */
 class Employee extends Model
 {
-    use Auditable, HasFactory;
+    use Auditable, HasFactory, SoftDeletes;
 
     /**
      * The attributes that are mass assignable.
@@ -59,6 +60,7 @@ class Employee extends Model
         'contact_info' => 'array',
         'is_married' => 'boolean',
         'has_account' => 'boolean',
+        'deleted_at' => 'datetime',
     ];
 
     public function getEmployeeNameAttribute(): ?string

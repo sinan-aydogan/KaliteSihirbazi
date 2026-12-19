@@ -200,6 +200,14 @@ export default function ({roles, permissions}) {
                         type: "route",
                         link: 'education.index'
                     },
+                    /*Job Postings*/
+                    {
+                        id: 'hr-job-posting',
+                        label: t('mainMenu.jobPostings'),
+                        icon: 'bullhorn',
+                        type: "route",
+                        link: 'job-posting.index'
+                    },
                     /*Job Applications*/
                     {
                         id: 'hr-job-application',

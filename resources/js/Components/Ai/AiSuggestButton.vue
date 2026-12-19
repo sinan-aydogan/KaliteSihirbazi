@@ -5,8 +5,17 @@
  * instruction and pick which of the page's own form fields the suggestion targets.
  * Usage: <ai-suggest-button route-name="capa.ai-suggestion" :route-params="capa.id"
  *          :fields="[{key: 'root_cause', label: t('term.rootCause')}]" @apply="..."/>
+ *
+ * Optional, for modules that hand personal data to the agent (KVKK):
+ *   notice            {type: 'info'|'warning', title, text}  banner shown at the top of the modal
+ *   acknowledge-label when set, the request is blocked until the box is ticked and is sent
+ *                     as acknowledge_remote (the server enforces it for non-local providers)
+ *   button-label / modal-title / submit-label   override the generic wording
+ *   extra-payload    extra keys sent with the request (e.g. which job posting to assess against)
+ * The "fields" slot adds inputs above the submit button; the "result-meta" slot receives the
+ * server's response (e.g. whether the CV could be read). Emits "open" and "done".
  */
-import {ref} from "vue"
+import {computed, ref} from "vue"
 import axios from "axios"
 import {useI18n} from "vue-i18n"
 import Modal from "@/Components/Modal/Modal.vue"
@@ -21,9 +30,17 @@ const props = defineProps({
     routeParams: {type: [Object, Array, Number, String], default: () => ({})},
     // Form fields on the host page the suggestion can be applied to: [{key, label}]
     fields: {type: Array, default: () => []},
+    buttonLabel: {type: String, default: null},
+    modalTitle: {type: String, default: null},
+    submitLabel: {type: String, default: null},
+    notice: {type: Object, default: null},
+    acknowledgeLabel: {type: String, default: null},
+    extraPayload: {type: Object, default: () => ({})},
+    // When set, the button is disabled and this is shown as its tooltip (e.g. no agent/service assigned)
+    disabledReason: {type: String, default: null},
 })
 
-const emit = defineEmits(['apply'])
+const emit = defineEmits(['apply', 'open', 'done'])
 
 const show = ref(false)
 const loading = ref(false)
@@ -33,6 +50,13 @@ const selectedFields = ref({})
 const responseText = ref(null)
 const suggestionId = ref(null)
 const feedbackSent = ref(null)
+const result = ref(null)
+const acknowledged = ref(false)
+const canSubmit = computed(() => !props.disabledReason && (!props.acknowledgeLabel || acknowledged.value))
+const noticeClasses = {
+    warning: 'border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-700 dark:bg-amber-900/20 dark:text-amber-200',
+    info: 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-200',
+}
 
 const open = () => {
     show.value = true
@@ -42,6 +66,9 @@ const open = () => {
     error.value = null
     instructionNote.value = ''
     selectedFields.value = {}
+    result.value = null
+    acknowledged.value = false
+    emit('open')
 }
 
 const requestSuggestion = async () => {
@@ -53,9 +80,13 @@ const requestSuggestion = async () => {
         const {data} = await axios.post(route(props.routeName, props.routeParams), {
             instruction_note: instructionNote.value || null,
             target_fields: targetFields,
+            ...props.extraPayload,
+            ...(props.acknowledgeLabel ? {acknowledge_remote: acknowledged.value} : {}),
         })
+        result.value = data
         responseText.value = data.response_text
         suggestionId.value = data.id
+        emit('done', data)
     } catch (e) {
         error.value = e.response?.data?.message ?? t('ai.suggestionError')
     } finally {
@@ -76,14 +107,22 @@ const sendFeedback = async (feedback) => {
 </script>
 
 <template>
-    <simple-button color="purple" @click="open">
+    <simple-button color="purple" :disabled="!!disabledReason" :title="disabledReason ?? undefined" @click="open">
         <font-awesome-icon icon="wand-magic-sparkles" class="mr-2"/>
-        <span v-text="t('ai.suggestButton')"/>
+        <span v-text="buttonLabel ?? t('ai.suggestButton')"/>
     </simple-button>
 
     <teleport to="body">
-        <Modal v-model="show" :header="t('ai.suggestModalTitle')" closeable close-button>
+        <Modal v-model="show" :header="modalTitle ?? t('ai.suggestModalTitle')" closeable close-button>
             <div class="space-y-4">
+                <div v-if="notice" class="flex gap-3 rounded-lg border p-3 text-sm" :class="noticeClasses[notice.type] ?? noticeClasses.info">
+                    <font-awesome-icon :icon="notice.type === 'warning' ? 'triangle-exclamation' : 'shield'" class="mt-0.5 shrink-0"/>
+                    <div>
+                        <p v-if="notice.title" class="font-semibold" v-text="notice.title"/>
+                        <p class="whitespace-pre-line" v-text="notice.text"/>
+                    </div>
+                </div>
+
                 <div>
                     <label class="text-sm text-slate-500 block mb-1" v-text="t('ai.instructionNote')"/>
                     <text-area-input v-model="instructionNote" rows="3" :placeholder="t('ai.instructionNotePlaceholder')"/>
@@ -99,13 +138,21 @@ const sendFeedback = async (feedback) => {
                     </div>
                 </div>
 
-                <simple-button color="green" @click="requestSuggestion" :loading="loading">
-                    <span v-text="t('ai.getSuggestion')"/>
+                <slot name="fields"/>
+
+                <label v-if="acknowledgeLabel" class="flex items-start gap-2 text-sm">
+                    <switch-input v-model="acknowledged"/>
+                    <span v-text="acknowledgeLabel"/>
+                </label>
+
+                <simple-button color="green" @click="requestSuggestion" :loading="loading" :disabled="!canSubmit">
+                    <span v-text="submitLabel ?? t('ai.getSuggestion')"/>
                 </simple-button>
 
                 <p v-if="error" class="text-sm text-rose-600" v-text="error"/>
 
                 <div v-if="responseText" class="border-t border-slate-100 dark:border-slate-700 pt-4">
+                    <slot name="result-meta" :result="result"/>
                     <p class="whitespace-pre-line text-sm" v-text="responseText"/>
 
                     <div v-if="fields.length" class="flex flex-wrap gap-2 mt-3">

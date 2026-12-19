@@ -1,5 +1,5 @@
 <script setup>
-import {ref} from "vue"
+import {computed, ref} from "vue"
 import {useForm, router} from "@inertiajs/vue3"
 import {useI18n} from "vue-i18n"
 import SettingLayout from "@/Layouts/SettingLayout.vue"
@@ -70,6 +70,15 @@ const form = useForm({
     module_key: '',
     is_active: true,
     is_default: false,
+})
+
+/* KVKK: a module that hands candidate data to the agent should run on a local (in-house) model */
+const providerOptions = computed(() => props.aiProviders.map(p => ({id: p.id, label: p.is_local ? `${p.name} (${t('aiAgent.localSuffix')})` : p.name})))
+const kvkkNotice = computed(() => {
+    if (form.module_key !== 'job_application') return null
+    const provider = props.aiProviders.find(p => p.id === form.ai_provider_id)
+    if (!provider) return {type: 'warning', text: t('aiAgent.kvkkNoProvider')}
+    return provider.is_local ? {type: 'info', text: t('aiAgent.kvkkLocal')} : {type: 'warning', text: t('aiAgent.kvkkRemote')}
 })
 
 const openCreate = () => {
@@ -190,7 +199,7 @@ const restoreDefault = (code) => {
                         <input-group class="col-span-6" labelFor="ai_provider_id" :label="t('aiAgent.provider')">
                             <select-input
                                 v-model="form.ai_provider_id"
-                                :options="aiProviders.map(p => ({id: p.id, label: p.name}))"
+                                :options="providerOptions"
                             />
                         </input-group>
                         <input-group class="col-span-6" labelFor="model" :label="t('aiAgent.model')">
@@ -202,6 +211,19 @@ const restoreDefault = (code) => {
                         <input-group class="col-span-12" labelFor="module_key" :label="t('aiAgent.moduleKey')">
                             <select-input v-model="form.module_key" :options="moduleKeyOptions"/>
                         </input-group>
+                        <div
+                            v-if="kvkkNotice"
+                            class="col-span-12 flex gap-3 rounded-lg border p-3 text-sm"
+                            :class="kvkkNotice.type === 'warning'
+                                ? 'border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-700 dark:bg-amber-900/20 dark:text-amber-200'
+                                : 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-200'"
+                        >
+                            <font-awesome-icon :icon="kvkkNotice.type === 'warning' ? 'triangle-exclamation' : 'shield'" class="mt-0.5 shrink-0"/>
+                            <div>
+                                <p class="font-semibold" v-text="t('aiAgent.kvkkTitle')"/>
+                                <p v-text="kvkkNotice.text"/>
+                            </div>
+                        </div>
                         <input-group class="col-span-4" labelFor="temperature">
                             <template #label>
                                 <span class="inline-flex items-center gap-1">

@@ -16,6 +16,7 @@ import InputGroup from "@/Components/Form/InputGroup.vue"
 import TextInput from "@/Components/Form/TextInput.vue"
 import SelectInput from "@/Components/Form/SelectInput.vue"
 import SwitchInput from "@/Components/Form/SwitchInput.vue"
+import OllamaModelManager from "./Components/OllamaModelManager.vue"
 
 const {t} = useI18n()
 const {links} = useSettingMenu()
@@ -34,10 +35,22 @@ defineProps({
 const headers = [
     {id: 'name', label: t('aiProvider.name')},
     {id: 'driver', label: t('aiProvider.driver')},
+    {id: 'is_local', label: t('aiProvider.isLocal'), value: (row) => row.is_local ? '✔' : '-'},
     {id: 'agents_count', label: t('aiProvider.agentsCount')},
     {id: 'is_active', label: t('aiProvider.isActive'), value: (row) => row.is_active ? '✔' : '-'},
     {id: 'is_default', label: t('aiProvider.isDefault'), value: (row) => row.is_default ? '✔' : '-'},
 ]
+
+/* Ollama services get a "manage local models" dialog (list / install 3B-7B-8B / remove) */
+const showModels = ref(false)
+const modelsProvider = ref(null)
+const customActions = [{
+    action: (row) => { modelsProvider.value = row; showModels.value = true },
+    visible: (row) => row.driver === 'ollama' && row.api_schema !== 'openai-compatible',
+    color: 'blue',
+    icon: 'microchip',
+    label: t('ollama.title'),
+}]
 
 const showModal = ref(false)
 const formType = ref('create')
@@ -73,7 +86,12 @@ const queryModels = () => {
     queryError.value = ''
     queryingModels.value = true
     axios.post(route('ai-provider.query-models'), {driver: form.driver, base_url: form.base_url, api_key: form.api_key || undefined, api_schema: form.api_schema || undefined})
-        .then(res => { modelOptions.value = res.data.models.map(m => ({id: m, label: m})) })
+        .then(res => {
+            modelOptions.value = res.data.models.map(m => ({id: m, label: m}))
+            // The host answered on another API than the chosen driver (LM Studio entered as "Ollama"):
+            // remember it, otherwise chat requests go to /api/chat and the server rejects them.
+            if (showApiSchema.value && res.data.schema === 'openai-compatible') form.api_schema = 'openai-compatible'
+        })
         .catch(err => { queryError.value = err.response?.data?.message || t('aiProvider.queryModelsError') })
         .finally(() => { queryingModels.value = false })
 }
@@ -129,6 +147,7 @@ const handleDelete = (id) => {
             :headers="headers"
             edit-action
             delete-action
+            :custom-actions="customActions"
             @edit="getRowInfo"
             @delete="handleDelete($event.id)"
         >
@@ -139,6 +158,8 @@ const handleDelete = (id) => {
                 </simple-button>
             </template>
         </Table>
+
+        <ollama-model-manager v-model="showModels" :provider="modelsProvider"/>
 
         <teleport to="body">
             <Modal

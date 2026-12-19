@@ -19,6 +19,7 @@ const props = defineProps({
     identity: {type: String, default: ''},
     sources: {type: Array, default: () => []},
     jobDescriptions: {type: Array, default: () => []},
+    jobPostings: {type: Array, default: () => []},
     departments: {type: Array, default: () => []},
     employees: {type: Array, default: () => []},
     customFields: {type: Array, default: () => []},
@@ -29,6 +30,7 @@ const headers = [
     {id: 'code', label: t('term.code')},
     {id: 'full_name', label: t('term.candidate')},
     {id: 'position_applied', label: t('term.position')},
+    {id: 'job_posting', label: t('term.jobPosting'), value: (row) => row.job_posting?.code ?? '-'},
     {id: 'status', label: t('term.status'), filterValue: (row) => props.statusLabels[row.status] ?? row.status},
     {id: 'source.name', label: t('term.source'), value: (row) => row.source?.name ?? ''},
     {id: 'contact', label: t('term.contact'), filterValue: () => ''},
@@ -88,6 +90,6 @@ const handleDelete = (id) => {
             </template>
         </Table>
 
-        <application-form-modal v-model="showForm" :sources="sources" :job-descriptions="jobDescriptions" :departments="departments" :employees="employees" :custom-fields="customFields"/>
+        <application-form-modal v-model="showForm" :sources="sources" :job-descriptions="jobDescriptions" :job-postings="jobPostings" :departments="departments" :employees="employees" :custom-fields="customFields"/>
     </app-layout>
 </template>

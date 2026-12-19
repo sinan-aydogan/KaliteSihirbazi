@@ -80,12 +80,14 @@ use App\Http\Controllers\HumanResources\Employee\TimeOffController;
 use App\Http\Controllers\HumanResources\JobApplication\InterviewInvitationMethodController;
 use App\Http\Controllers\HumanResources\JobApplication\InterviewOutcomeReasonController;
 use App\Http\Controllers\HumanResources\JobApplication\InterviewTypeController;
+use App\Http\Controllers\HumanResources\JobApplication\JobApplicationAiAnalysisController;
 use App\Http\Controllers\HumanResources\JobApplication\JobApplicationController;
 use App\Http\Controllers\HumanResources\JobApplication\JobApplicationInterviewController;
 use App\Http\Controllers\HumanResources\JobApplication\JobApplicationSettingController;
 use App\Http\Controllers\HumanResources\JobApplication\JobApplicationSourceController;
 use App\Http\Controllers\HumanResources\JobDescription\JobDescriptionAssignmentController;
 use App\Http\Controllers\HumanResources\JobDescription\JobDescriptionController;
+use App\Http\Controllers\HumanResources\JobPosting\JobPostingController;
 use App\Http\Controllers\InternalAuditorController;
 use App\Http\Controllers\MachineController;
 use App\Http\Controllers\MachineTypeController;
@@ -105,6 +107,7 @@ use App\Http\Controllers\MediaFileController;
 use App\Http\Controllers\Notification\NotificationCenterController;
 use App\Http\Controllers\Notification\NotificationController;
 use App\Http\Controllers\Notification\SentNotificationController;
+use App\Http\Controllers\OllamaModelController;
 use App\Http\Controllers\ProblemController;
 use App\Http\Controllers\ProblemSourceTypeController;
 use App\Http\Controllers\ProblemWorkflowController;
@@ -284,6 +287,7 @@ Route::middleware([
         ['uri' => 'education-plan', 'model' => 'educationPlan', 'controller' => EducationPlanController::class],
         ['uri' => 'education-type', 'model' => 'educationType', 'controller' => EducationTypeController::class],
         ['uri' => 'education-instructor', 'model' => 'educationInstructor', 'controller' => EducationInstructorController::class],
+        ['uri' => 'job-posting', 'model' => 'jobPosting', 'controller' => JobPostingController::class],
         ['uri' => 'job-application', 'model' => 'jobApplication', 'controller' => JobApplicationController::class, 'settingController' => JobApplicationSettingController::class],
         ['uri' => 'interview-type', 'model' => 'interviewType', 'controller' => InterviewTypeController::class],
         ['uri' => 'interview-invitation-method', 'model' => 'interviewInvitationMethod', 'controller' => InterviewInvitationMethodController::class],
@@ -330,6 +334,15 @@ Route::middleware([
 
     /* Local AI server model pick list (Ollama, LM Studio, ...), queried live from the host the user enters */
     Route::post('ai-provider/query-models', [AiProviderController::class, 'queryModels'])->name('ai-provider.query-models')->middleware('module.permission:ai-provider,create');
+
+    /* Ollama service: installed models, one-click install of local 3B/7B/8B models (App\Services\Ai\OllamaModelManager) */
+    Route::middleware('module.permission:ai-provider,update')->prefix('ai-provider/{aiProvider}/ollama')->name('ai-provider.ollama.')->group(function () {
+        Route::get('models', [OllamaModelController::class, 'index'])->name('index');
+        Route::get('pulls', [OllamaModelController::class, 'states'])->name('states');
+        Route::post('pull', [OllamaModelController::class, 'pull'])->name('pull');
+        Route::delete('models', [OllamaModelController::class, 'destroy'])->name('destroy');
+        Route::post('default-model', [OllamaModelController::class, 'useAsDefault'])->name('default-model');
+    });
 
     /* "Varsayılanları Geri Yükle" modal: recreates a built-in agent from App\Services\Ai\DefaultAgentCatalog */
     Route::post('ai-agent/restore-defaults', [AiAgentController::class, 'restoreDefaults'])->name('ai-agent.restore-defaults')->middleware('module.permission:ai-agent,create');
@@ -469,7 +482,12 @@ Route::middleware([
     Route::get('education/setting/general', [EducationSettingController::class, 'general'])->name('education-setting.general')->middleware('module.permission:education,view');
 
     // Job applications (İş Başvuruları)
+    Route::patch('job-posting/{jobPosting}/status', [JobPostingController::class, 'status'])->name('job-posting.status')->middleware('module.permission:job-posting,update');
     Route::get('job-application/{jobApplication}/reveal', [JobApplicationController::class, 'reveal'])->name('job-application.reveal')->middleware('module.permission:job-application,view');
+    Route::post('job-application/{jobApplication}/ai-analysis', [JobApplicationAiAnalysisController::class, 'store'])->name('job-application.ai-analysis')->middleware('module.permission:job-application,view');
+    Route::delete('job-application/{jobApplication}/ai-analysis/{analysis}', [JobApplicationAiAnalysisController::class, 'destroy'])->whereNumber('analysis')->name('job-application.ai-analysis.destroy')->middleware('module.permission:job-application,update');
+    Route::post('job-application/{jobApplication}/ai-analysis/{analysis}/restore', [JobApplicationAiAnalysisController::class, 'restore'])->whereNumber('analysis')->name('job-application.ai-analysis.restore')->middleware('module.permission:job-application,update');
+    Route::delete('job-application/{jobApplication}/ai-analysis/{analysis}/permanent', [JobApplicationAiAnalysisController::class, 'purge'])->whereNumber('analysis')->name('job-application.ai-analysis.purge')->middleware('module.permission:job-application,delete');
     Route::post('job-application/{jobApplication}/media', [JobApplicationController::class, 'storeMedia'])->name('job-application.media.store')->middleware('module.permission:job-application,update');
     Route::delete('job-application/{jobApplication}/media/{mediaId}', [JobApplicationController::class, 'destroyMedia'])->name('job-application.media.destroy')->middleware('module.permission:job-application,update');
     Route::get('job-application/{jobApplication}/hire-check', [JobApplicationInterviewController::class, 'hireCheck'])->name('job-application.hire-check')->middleware('module.permission:job-application,update');

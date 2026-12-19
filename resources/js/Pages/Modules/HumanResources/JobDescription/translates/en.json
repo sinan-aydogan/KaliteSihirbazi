@@ -55,6 +55,14 @@
     "assignedEmployees": "Assigned Employees",
     "customizeTable": "Customize Table",
     "showAssignedEmployees": "Show Assigned Employees",
-    "noAssignedEmployees": "No one has been assigned to this job description yet"
+    "noAssignedEmployees": "No one has been assigned to this job description yet",
+    "salaryMin": "Salary (min)",
+    "salaryMax": "Salary (max)",
+    "isShiftWork": "Shift work",
+    "shiftDetails": "Shift pattern",
+    "shiftDetailsPlaceholder": "E.g. 3 shifts (08-16, 16-24, 24-08), rotating weekly",
+    "payAndShift": "Pay and Shift",
+    "salaryRange": "Salary range",
+    "yes": "Yes"
   }
 }

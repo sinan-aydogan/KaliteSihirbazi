@@ -365,7 +365,7 @@ test('querying models lists what a local server has loaded, for Ollama and an Op
 
     $this->actingAs($this->admin)->postJson(route('ai-provider.query-models'), [
         'driver' => 'ollama', 'base_url' => 'http://localhost:11434',
-    ])->assertOk()->assertJson(['models' => ['llama3:8b', 'mistral:7b']]);
+    ])->assertOk()->assertJson(['models' => ['llama3:8b', 'mistral:7b'], 'schema' => 'ollama']);
 
     $this->actingAs($this->admin)->postJson(route('ai-provider.query-models'), [
         'driver' => 'openai-compatible', 'base_url' => 'http://localhost:1234/v1',
@@ -386,7 +386,7 @@ test('querying models falls back to the other shape when the wrong local driver 
 
     $this->actingAs($this->admin)->postJson(route('ai-provider.query-models'), [
         'driver' => 'ollama', 'base_url' => 'http://localhost:1234',
-    ])->assertOk()->assertJson(['models' => ['qwen-local']]);
+    ])->assertOk()->assertJson(['models' => ['qwen-local'], 'schema' => 'openai-compatible']);
 });
 
 test('querying models reports a clear error when the local server is unreachable', function () {

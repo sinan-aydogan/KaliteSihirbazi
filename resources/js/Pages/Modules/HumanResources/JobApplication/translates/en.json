@@ -97,7 +97,9 @@
     "interviewStatus": "Interview Status",
     "positionOther": "Other",
     "positionOtherText": "Position Name",
-    "suggestions": "Quick add"
+    "suggestions": "Quick add",
+    "jobPosting": "Job Posting",
+    "noPosting": "No posting (talent pool)"
   },
   "action": {
     "newApplication": "New Application",
@@ -186,5 +188,44 @@
       "description": "For a single file"
     },
     "manage": "Manage"
+  },
+  "ai": {
+    "analysisDelete": "Delete",
+    "analysisDeleteConfirm": "Delete this analysis? The record is kept; only a system administrator can restore or permanently delete it.",
+    "analysisDeleted": "Deleted analyses",
+    "analysisRestore": "Restore",
+    "analysisPurge": "Delete permanently",
+    "analysisPurgeConfirm": "Permanently delete this analysis? This cannot be undone.",
+    "button": "Analyse with AI",
+    "modalTitle": "AI Candidate Analysis",
+    "submit": "Analyse",
+    "kvkkTitle": "Data protection notice: personal data is processed",
+    "kvkkLocal": "This analysis sends the candidate's application record and CV to a local (in-house) model; the data does not leave your network. Name, national ID, phone, e-mail, address and birth date are not sent, and such details inside the CV are masked (a CV is free text, so masking is not a 100% guarantee). The output is only a preliminary assessment; the decision about the candidate must be made by a person.",
+    "kvkkRemote": "This agent uses a non-local (cloud) AI service. The candidate's CV and application details are transferred outside your organisation to a third-party service, which may require explicit consent and/or cross-border transfer conditions under data protection law (KVKK). A local model (Ollama / LM Studio) is recommended for candidate data. Name, national ID, phone, e-mail, address and birth date are still not sent.",
+    "kvkkNoProvider": "No AI service has been assigned to this agent yet. Pick one, preferably a local service, under Settings > AI Agents.",
+    "acknowledge": "I confirm that the candidate's data will be sent to an AI service outside the organisation and that the data protection obligations have been met on my side.",
+    "cvUsed": "The CV text was included in the analysis.",
+    "cvTruncated": "The CV is long, so only its first part was included in the analysis.",
+    "cvUnreadable": "No text could be read from the CV file (scanned/image or unsupported format); the analysis relies on the application record only.",
+    "cvMissing": "The candidate has no uploaded CV; the analysis relies on the application record only.",
+    "disclaimer": "This output is a preliminary assessment and is not binding; the final decision must be made by human resources.",
+    "noAgentTitle": "No AI agent defined",
+    "noAgent": "The \"Job Application Analysis Agent\" was not found. Add it under Settings > AI Agents with \"Restore Defaults\" and assign it an AI service (preferably a local one).",
+    "assessAgainst": "Assess against",
+    "noPostingPool": "No posting — pool screening (position only)",
+    "postingHelp": "The posting's details (extra requirements, posting pay, location) are part of the analysis.",
+    "poolHelp": "Posting details are not included; the candidate is assessed only against the position's job description.",
+    "assessedAgainst": "Assessed against posting",
+    "assessedPool": "No posting (pool screening)",
+    "conflictTitle": "Conflict with the position's conditions detected",
+    "candidateWrote": "candidate's note",
+    "history": "Earlier AI Analyses",
+    "topic": {
+      "shift": "Shift work",
+      "night": "Night work",
+      "weekend": "Weekends",
+      "overtime": "Overtime",
+      "travel": "Travel"
+    }
   }
 }

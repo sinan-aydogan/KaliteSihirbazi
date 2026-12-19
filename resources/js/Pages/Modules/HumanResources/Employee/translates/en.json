@@ -8,11 +8,16 @@
       "title": "Create a Employee",
       "subTitle": "Create a new employee for your company"
     },
+    "deletedPage": {
+      "title": "Deleted Employees",
+      "subTitle": "You can restore deleted employees. Only a system administrator can delete them permanently."
+    },
     "jdAssigmentModal": {
       "title": "Assign a Job Description to Employee"
     }
   },
   "term": {
+    "deletedAt": "Deleted At",
     "jobDescription": "Job Description | Job Descriptions",
     "code": "Citizenship ID",
     "name": "Employee Name",
@@ -78,6 +83,8 @@
     }
   },
   "action": {
-    "makeAssigment": "Görev Ataması Yap"
+    "makeAssigment": "Görev Ataması Yap",
+    "deleteConfirm": "Move this employee to deleted items? Their records (health/PPE, assignments) are kept and can be restored. A login account, if any, is closed.",
+    "permanentDeleteConfirm": "Delete PERMANENTLY? Their health/PPE records, authorizations, assignments and interviewer entries are deleted too. This cannot be undone."
   }
 }

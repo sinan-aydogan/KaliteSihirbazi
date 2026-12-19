@@ -16,6 +16,7 @@
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^3.0",
         "laravel/wayfinder": "^0.1",
+        "smalot/pdfparser": "^2.15",
         "spatie/laravel-medialibrary": "^11.0",
         "spatie/laravel-permission": "^8.3",
         "tightenco/ziggy": "^2.0"

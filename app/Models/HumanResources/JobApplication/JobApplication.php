@@ -7,6 +7,7 @@ use App\Models\Concerns\Auditable;
 use App\Models\Department;
 use App\Models\HumanResources\Employee\Employee;
 use App\Models\HumanResources\JobDescription\JobDescription;
+use App\Models\HumanResources\JobPosting\JobPosting;
 use App\Models\User;
 use App\Services\Sms\PhoneNumber;
 use App\Traits\HasSequentialCode;
@@ -51,7 +52,7 @@ class JobApplication extends Model implements HasMedia
     ];
 
     protected $fillable = [
-        'code', 'first_name', 'last_name', 'position_applied', 'job_description_id', 'department_id', 'source_id',
+        'code', 'first_name', 'last_name', 'position_applied', 'job_description_id', 'job_posting_id', 'department_id', 'source_id',
         'referrer_employee_id', 'application_date', 'status', 'birth_date', 'education_level',
         'experience_years', 'expected_salary', 'notes', 'custom_values',
         'national_id', 'phone', 'email', 'address', 'hired_employee_id', 'created_by',
@@ -175,6 +176,12 @@ class JobApplication extends Model implements HasMedia
     public function jobDescription(): BelongsTo
     {
         return $this->belongsTo(JobDescription::class);
+    }
+
+    /** @return BelongsTo<JobPosting, $this> */
+    public function jobPosting(): BelongsTo
+    {
+        return $this->belongsTo(JobPosting::class);
     }
 
     /** @return BelongsTo<JobApplicationSource, $this> */

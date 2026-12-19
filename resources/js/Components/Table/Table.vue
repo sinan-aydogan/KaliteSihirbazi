@@ -262,14 +262,14 @@ debouncedWatch(filters, (value) => {
                                 <!--Custom Actions-->
                                 <template v-for="action in customActions">
                                     <font-awesome-icon
-                                        v-if="action.icon"
+                                        v-if="action.icon && (action.visible ? action.visible(row) : true)"
                                         @click="action.action(row)"
                                         :icon="action.icon"
                                         :title="action.label ?? ''"
                                         class="action-button"
                                         :class="iconActionColors[action.color] ?? iconActionColors.blue"
                                     />
-                                    <simple-button v-else
+                                    <simple-button v-else-if="!action.icon && (action.visible ? action.visible(row) : true)"
                                                    @click="action.action(row)"
                                                    :color="action.color"
                                                    :size="action.size"

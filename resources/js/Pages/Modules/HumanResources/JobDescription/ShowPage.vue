@@ -41,6 +41,9 @@ const listSections = [
   {key: 'overtime_status', label: tm('term.overtimeStatus')},
 ]
 
+const hasSalary = props.data.salary_min != null || props.data.salary_max != null
+const money = (value) => value == null ? '…' : new Intl.NumberFormat('tr-TR', {maximumFractionDigits: 0}).format(value)
+
 const hasItems = (key) => Array.isArray(props.data[key]) && props.data[key].filter((item) => String(item ?? '').trim()).length > 0
 const hasTravel = () => Array.isArray(props.data.travel_status) && props.data.travel_status.some((item) => item && (item.reason || item.location))
 </script>
@@ -88,6 +91,23 @@ const hasTravel = () => Array.isArray(props.data.travel_status) && props.data.tr
           <h3 class="text-lg font-semibold mb-4">{{ tm('term.description') }}</h3>
           <p v-if="data.description" class="text-slate-600 dark:text-slate-300 leading-relaxed">{{ data.description }}</p>
           <Alert v-else>{{ tm('message.feedback.noDescription') }}</Alert>
+        </div>
+      </div>
+
+      <!--Pay and shift-->
+      <div v-if="hasSalary || data.is_shift_work" class="col-span-12">
+        <div class="bg-white dark:bg-slate-800 rounded-lg p-6 shadow">
+          <h3 class="text-lg font-semibold mb-3">{{ tm('term.payAndShift') }}</h3>
+          <dl class="grid grid-cols-1 gap-3 sm:grid-cols-2 text-slate-600 dark:text-slate-300">
+            <div v-if="hasSalary">
+              <dt class="text-xs uppercase text-slate-400">{{ tm('term.salaryRange') }}</dt>
+              <dd>{{ money(data.salary_min) }} – {{ money(data.salary_max) }}</dd>
+            </div>
+            <div v-if="data.is_shift_work">
+              <dt class="text-xs uppercase text-slate-400">{{ tm('term.isShiftWork') }}</dt>
+              <dd>{{ data.shift_details || t('term.yes') }}</dd>
+            </div>
+          </dl>
         </div>
       </div>
 

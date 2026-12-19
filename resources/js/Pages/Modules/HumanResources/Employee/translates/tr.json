@@ -8,11 +8,16 @@
       "title": "Personel Oluştur",
       "subTitle": "Yeni çalışanınız için personel kaydı oluşturun"
     },
+    "deletedPage": {
+      "title": "Silinen Personeller",
+      "subTitle": "Silinen personelleri geri getirebilirsiniz. Kalıcı silme yalnızca sistem yöneticisi tarafından yapılabilir."
+    },
     "jdAssigmentModal": {
       "title": "Görev Tanımı Ataması Yap"
     }
   },
   "term": {
+    "deletedAt": "Silinme Zamanı",
     "jobDescription": "Görev Tanımı | Görev Tanımları",
     "code": "Kimlik No",
     "name": "Personel İsmi",
@@ -78,6 +83,8 @@
     }
   },
   "action": {
-    "makeAssigment": "Görev Ataması Yap"
+    "makeAssigment": "Görev Ataması Yap",
+    "deleteConfirm": "Bu personel silinenlere taşınsın mı? Kayıtları (sağlık/KKD, zimmet, atama) korunur ve geri getirilebilir. Giriş hesabı varsa kapatılır.",
+    "permanentDeleteConfirm": "KALICI olarak silinsin mi? Sağlık/KKD kayıtları, yetkiler, atamalar ve görüşmeci kayıtları da silinir. Bu işlem geri alınamaz."
   }
 }

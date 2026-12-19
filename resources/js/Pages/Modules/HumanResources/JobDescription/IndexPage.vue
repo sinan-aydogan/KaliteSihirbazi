@@ -12,6 +12,7 @@ import Form from "@/Components/Form/Form.vue"
 import FormSection from "@/Components/Form/FormSection.vue"
 import InputGroup from "@/Components/Form/InputGroup.vue"
 import TextInput from "@/Components/Form/TextInput.vue"
+import MoneyInput from "@/Components/Form/MoneyInput.vue"
 import TextAreaInput from "@/Components/Form/TextAreaInput.vue"
 import TextListInput from "@/Components/Form/TextListInput.vue"
 import TextListInputWithSelect from "@/Components/Form/TextListInputWithSelect.vue"
@@ -131,6 +132,10 @@ const form = useForm({
   working_hours: [],
   overtime_status: [],
   travel_status: [],
+  salary_min: null,
+  salary_max: null,
+  is_shift_work: false,
+  shift_details: "",
   status: true,
 })
 
@@ -250,6 +255,10 @@ const handleSubmit = async () => {
         working_hours: sectionData('working_hours'),
         overtime_status: sectionData('overtime_status'),
         travel_status: sectionData('travel_status'),
+        salary_min: form.salary_min === '' ? null : form.salary_min,
+        salary_max: form.salary_max === '' ? null : form.salary_max,
+        is_shift_work: form.is_shift_work,
+        shift_details: form.is_shift_work ? form.shift_details : null,
         status: form.status
     }
 
@@ -303,6 +312,10 @@ const getRowInfo = (id) => {
     form.overtime_status = response.data.overtime_status ? response.data.overtime_status : [];
     form.travel_status = response.data.travel_status ? response.data.travel_status : [];
     form.status = response.data.status;
+    form.salary_min = response.data.salary_min;
+    form.salary_max = response.data.salary_max;
+    form.is_shift_work = !!response.data.is_shift_work;
+    form.shift_details = response.data.shift_details ?? '';
     syncSelectedSections();
     showModal.value = true;
     formType.value = "update";
@@ -462,6 +475,20 @@ const handleDelete = (id) => {
                        :errors="v$.department_id.$errors">
             <select-input v-model="form.department_id" :options="departments" searchable optionLabel="name"
                           :disabled="form.type === 'main'"/>
+          </input-group>
+
+          <!-- Pay and shift: job postings inherit these, and the AI application analysis checks candidates against them -->
+          <input-group class="col-span-3" labelFor="salary_min" :label="tm('term.salaryMin')">
+            <money-input v-model="form.salary_min"/>
+          </input-group>
+          <input-group class="col-span-3" labelFor="salary_max" :label="tm('term.salaryMax')" :errors="form.errors.salary_max ? [{$message: form.errors.salary_max}] : []">
+            <money-input v-model="form.salary_max"/>
+          </input-group>
+          <input-group class="col-span-6" labelFor="is_shift_work" :label="tm('term.isShiftWork')">
+            <switch-input v-model="form.is_shift_work"/>
+          </input-group>
+          <input-group v-if="form.is_shift_work" class="col-span-12" labelFor="shift_details" :label="tm('term.shiftDetails')">
+            <text-input v-model="form.shift_details" :placeholder="tm('term.shiftDetailsPlaceholder')"/>
           </input-group>
 
           <section class="rounded-xl border border-slate-300 bg-slate-50/70 p-4 dark:border-slate-600 dark:bg-slate-800/45">

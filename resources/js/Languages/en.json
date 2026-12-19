@@ -224,6 +224,7 @@
         "documents": "Documents",
         "documentTypes": "Document Types",
         "education": "Education",
+        "jobPostings": "Job Postings",
         "jobApplications": "Job Applications",
         "educationPlaning": "Education Planing",
         "employees": "Employees",
@@ -409,6 +410,7 @@
     },
     "aiProvider": {
         "name": "Service Name",
+        "isLocal": "Local (in-house)",
         "driver": "Provider",
         "apiKey": "API Key",
         "apiKeyPlaceholder": "Enter a new key to change it",
@@ -429,6 +431,27 @@
         "agentsCount": "Agent Count",
         "createTitle": "Add AI Service",
         "editTitle": "Edit AI Service"
+    },
+    "ollama": {
+        "title": "Manage Local Models",
+        "localNote": "This service runs inside your organisation: downloaded models run on your own server and data does not leave it. The right choice for personal data (e.g. job applications).",
+        "remoteNote": "This service's address does not look like a local network address. Even if the model runs there, data is sent to that server; use only a server under your control for personal data.",
+        "installHelp": "Is Ollama installed and running? To install it:",
+        "loadError": "Could not load the model list.",
+        "actionError": "The action failed.",
+        "installed": "Installed models",
+        "noneInstalled": "No models on this server yet. Install one below.",
+        "default": "default",
+        "useAsDefault": "Make default",
+        "removeConfirm": "Delete the model {name} from the server?",
+        "recommended": "Recommended models (3B / 7B / 8B)",
+        "recommendedHelp": "Sizes are approximate. RAM is the free memory the model needs to run comfortably; without a GPU replies are slower. Larger models are usually better in Turkish.",
+        "requirements": "~{size} GB download · ~{ram} GB RAM",
+        "alreadyInstalled": "Installed",
+        "install": "Install",
+        "downloading": "Downloading",
+        "custom": "Another model",
+        "customPlaceholder": "Ollama model name, e.g. gemma2:9b"
     },
     "aiAgent": {
         "code": "Code",
@@ -464,7 +487,13 @@
         "restoreDefaults": "Restore Default Agents",
         "restoreDefaultsTitle": "Restore a Default Agent",
         "restoreDefaultsHelp": "The agent you pick is recreated with its built-in name, instructions and linked module; any changes you made to it are lost.",
-        "restoreAction": "Restore"
+        "restoreAction": "Restore",
+        "kvkkTitle": "Data protection (KVKK): this agent processes personal data",
+        "kvkkLocal": "The selected AI service runs locally (in-house); candidate data does not leave your network. This is the right choice.",
+        "kvkkRemote": "The selected AI service is not local. This agent analyses job applications and CVs; transferring them to a third-party cloud service may require explicit consent and cross-border transfer conditions under KVKK. A local model (Ollama / LM Studio) is strongly recommended. If used anyway, every analysis asks the user for confirmation.",
+        "kvkkNoProvider": "No AI service selected yet. A local service (Ollama / LM Studio) is recommended for candidate data.",
+        "localSuffix": "local",
+        "hiddenPersonalData": "Not shown here because it concerns personal data (KVKK); it is stored encrypted."
     },
     "tagManagement": {
         "typeName": "Type Name",

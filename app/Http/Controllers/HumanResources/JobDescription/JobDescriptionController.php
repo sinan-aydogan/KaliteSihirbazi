@@ -87,6 +87,10 @@ class JobDescriptionController extends Controller
             'working_hours' => $jobDescription->working_hours,
             'overtime_status' => $jobDescription->overtime_status,
             'travel_status' => $jobDescription->travel_status,
+            'salary_min' => $jobDescription->salary_min,
+            'salary_max' => $jobDescription->salary_max,
+            'is_shift_work' => $jobDescription->is_shift_work,
+            'shift_details' => $jobDescription->shift_details,
         ];
 
         return Inertia::render('Modules/HumanResources/JobDescription/ShowPage', [

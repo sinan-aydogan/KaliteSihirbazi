@@ -35,6 +35,7 @@ return [
     'education-plan' => 'Eğitim Planları',
     'education-type' => 'Eğitim Türleri',
     'education-instructor' => 'Eğitim Eğitmenleri',
+    'job-posting' => 'İş İlanları',
     'job-application' => 'İş Başvuruları',
     'interview-type' => 'Görüşme Türleri',
     'interview-invitation-method' => 'Görüşmeye Çağırma Yöntemleri',

@@ -4,6 +4,7 @@ namespace App\Services\HumanResources\JobApplication;
 
 use App\Models\HumanResources\JobApplication\JobApplication;
 use App\Models\HumanResources\JobDescription\JobDescription;
+use App\Models\HumanResources\JobPosting\JobPosting;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\UploadedFile;
@@ -70,6 +71,15 @@ class JobApplicationService
      */
     private function withPosition(array $data): array
     {
+        // An application to a job posting is for that posting's position, whatever else was sent
+        $posting = ! empty($data['job_posting_id']) ? JobPosting::query()->find($data['job_posting_id']) : null;
+        if ($posting instanceof JobPosting) {
+            $data['job_description_id'] = $posting->job_description_id;
+            $data['department_id'] ??= $posting->department_id;
+        } else {
+            $data['job_posting_id'] = null;
+        }
+
         $description = ! empty($data['job_description_id']) ? JobDescription::query()->find($data['job_description_id']) : null;
         $description = $description instanceof JobDescription ? $description : null;
 

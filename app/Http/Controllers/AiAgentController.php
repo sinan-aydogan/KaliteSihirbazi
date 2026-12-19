@@ -23,7 +23,7 @@ class AiAgentController extends Controller
 
         return Inertia::render('Setting/Ai/AiAgent/IndexPage', [
             'tableData' => $aiAgents,
-            'aiProviders' => AiProvider::where('is_active', true)->get(['id', 'name', 'default_model']),
+            'aiProviders' => AiProvider::where('is_active', true)->get(['id', 'name', 'default_model', 'driver', 'base_url']),
             'moduleKeys' => AiAgent::MODULES,
             'defaultAgents' => array_map(
                 fn (array $agent): array => [
@@ -69,9 +69,15 @@ class AiAgentController extends Controller
             'suggestions' => fn ($q) => $q->latest()->with('requestedBy:id,name')->limit(20),
         ]);
 
+        // The settings page is for managing agents: it does not need to show what an agent
+        // that works on personal data (KVKK) answered about a person.
+        if ($aiAgent->handlesPersonalData()) {
+            $aiAgent->suggestions->each->makeHidden(['response_text', 'instruction_note']);
+        }
+
         return Inertia::render('Setting/Ai/AiAgent/ShowPage', [
             'aiAgent' => $aiAgent,
-            'aiProviders' => AiProvider::where('is_active', true)->get(['id', 'name', 'default_model']),
+            'aiProviders' => AiProvider::where('is_active', true)->get(['id', 'name', 'default_model', 'driver', 'base_url']),
         ]);
     }
 

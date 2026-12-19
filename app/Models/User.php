@@ -191,4 +191,10 @@ class User extends Authenticatable implements HasMedia
         return PhoneNumber::normalize(data_get($contact, 'work.phone'))
             ?? PhoneNumber::normalize(data_get($contact, 'personal.phone'));
     }
+
+    /** The all-powerful role (see Gate::before): the only one that may erase archived records for good. */
+    public function isSystemAdministrator(): bool
+    {
+        return $this->hasRole('Sistem Yöneticisi');
+    }
 }

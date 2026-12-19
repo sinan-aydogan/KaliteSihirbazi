@@ -21,7 +21,26 @@ class AiAgent extends Model
     public const MODULES = [
         'capa' => 'DÖF (Düzeltici/Önleyici Faaliyet)',
         'problem' => 'Uygunsuzluk',
+        'job_application' => 'İş Başvurusu',
     ];
+
+    /**
+     * Modules whose agent is handed personal data (KVKK): they are never
+     * served by the module-less general agent, and a provider that is not
+     * self-hosted needs an explicit acknowledgement on every request.
+     */
+    public const PERSONAL_DATA_MODULES = ['job_application'];
+
+    public function handlesPersonalData(): bool
+    {
+        return in_array($this->module_key, self::PERSONAL_DATA_MODULES, true);
+    }
+
+    /** The module's own active agent (default first); never falls back to another module's. */
+    public static function activeFor(string $moduleKey): ?self
+    {
+        return static::where('module_key', $moduleKey)->where('is_active', true)->orderByDesc('is_default')->orderBy('id')->first();
+    }
 
     /** Long free text: still audited on create/update/delete, just not field-by-field diffed. */
     protected array $auditExclude = ['system_instructions'];

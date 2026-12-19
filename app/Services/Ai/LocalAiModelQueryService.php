@@ -43,23 +43,35 @@ class LocalAiModelQueryService
     /** @return list<string> */
     public function models(string $driver, string $baseUrl, ?string $apiKey, ?string $apiSchema = null): array
     {
+        return $this->detect($driver, $baseUrl, $apiKey, $apiSchema)['models'];
+    }
+
+    /**
+     * The models plus the API the host actually answered on ("ollama" or "openai-compatible").
+     * That can differ from the chosen driver (LM Studio entered as "Ollama"): chat requests
+     * must then be built for the detected API, or the server rejects them.
+     *
+     * @return array{schema: string, models: list<string>}
+     */
+    public function detect(string $driver, string $baseUrl, ?string $apiKey, ?string $apiSchema = null): array
+    {
         $withoutV1 = self::withoutV1($baseUrl);
         $withV1 = self::withV1($baseUrl);
 
         // An explicit schema means "stop guessing": try only the shape the user picked.
         if ($apiSchema !== null) {
             return $apiSchema === 'openai-compatible'
-                ? $this->openAiCompatibleModels($withV1, $apiKey)
-                : $this->ollamaModels($withoutV1);
+                ? ['schema' => 'openai-compatible', 'models' => $this->openAiCompatibleModels($withV1, $apiKey)]
+                : ['schema' => 'ollama', 'models' => $this->ollamaModels($withoutV1)];
         }
 
         $attempts = $driver === 'openai-compatible'
-            ? [fn () => $this->openAiCompatibleModels($withV1, $apiKey), fn () => $this->ollamaModels($withoutV1)]
-            : [fn () => $this->ollamaModels($withoutV1), fn () => $this->openAiCompatibleModels($withV1, $apiKey)];
+            ? ['openai-compatible' => fn () => $this->openAiCompatibleModels($withV1, $apiKey), 'ollama' => fn () => $this->ollamaModels($withoutV1)]
+            : ['ollama' => fn () => $this->ollamaModels($withoutV1), 'openai-compatible' => fn () => $this->openAiCompatibleModels($withV1, $apiKey)];
 
-        foreach ($attempts as $attempt) {
+        foreach ($attempts as $schema => $attempt) {
             try {
-                return $attempt();
+                return ['schema' => $schema, 'models' => $attempt()];
             } catch (RuntimeException) {
                 // try the other shape: the server might be the other kind, or the address might need (or not need) "/v1"
             }

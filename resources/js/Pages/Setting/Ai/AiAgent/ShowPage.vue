@@ -176,7 +176,8 @@ const feedbackLabel = {
                         <span v-text="`${suggestion.requested_by?.name ?? '-'} · ${new Date(suggestion.created_at).toLocaleString('tr-TR')}`"/>
                         <span v-if="suggestion.feedback" v-text="feedbackLabel[suggestion.feedback]"/>
                     </div>
-                    <p class="whitespace-pre-line" v-text="suggestion.response_text"/>
+                    <p v-if="suggestion.response_text !== undefined" class="whitespace-pre-line" v-text="suggestion.response_text"/>
+                    <p v-else class="italic text-slate-400" v-text="t('aiAgent.hiddenPersonalData')"/>
                 </div>
             </div>
         </div>

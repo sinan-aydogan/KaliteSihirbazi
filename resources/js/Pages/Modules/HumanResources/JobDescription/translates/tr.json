@@ -55,6 +55,14 @@
     "assignedEmployees": "Atanan Kişiler",
     "customizeTable": "Tabloyu Özelleştir",
     "showAssignedEmployees": "Kişileri Göster",
-    "noAssignedEmployees": "Bu görev tanımına henüz kimse atanmamış"
+    "noAssignedEmployees": "Bu görev tanımına henüz kimse atanmamış",
+    "salaryMin": "Maaş (en az)",
+    "salaryMax": "Maaş (en çok)",
+    "isShiftWork": "Vardiyalı çalışma",
+    "shiftDetails": "Vardiya düzeni",
+    "shiftDetailsPlaceholder": "Örn: 3 vardiya (08-16, 16-24, 24-08), haftalık dönüşümlü",
+    "payAndShift": "Ücret ve Vardiya",
+    "salaryRange": "Maaş aralığı",
+    "yes": "Evet"
   }
 }

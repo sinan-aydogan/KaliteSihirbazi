@@ -37,6 +37,10 @@ class JobDescription extends Model
         'travel_status',
         'status',
         'requirements',
+        'salary_min',
+        'salary_max',
+        'is_shift_work',
+        'shift_details',
     ];
 
     /**
@@ -55,6 +59,9 @@ class JobDescription extends Model
         'overtime_status' => 'array',
         'travel_status' => 'array',
         'status' => 'boolean',
+        'salary_min' => 'float',
+        'salary_max' => 'float',
+        'is_shift_work' => 'boolean',
     ];
 
     // The department of the job description

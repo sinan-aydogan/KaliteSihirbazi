@@ -15,6 +15,7 @@ class AiSuggestionService
      * Run the agent against the given record's context and log the result as an AiAgentSuggestion.
      *
      * @param  array<int, string>  $targetFields  Form field keys the user asked the suggestion to target
+     * @param  array<string, mixed>|null  $meta  non-sensitive context of the run, kept with the suggestion
      */
     public function suggest(
         AiAgent $agent,
@@ -23,6 +24,7 @@ class AiSuggestionService
         string $contextText,
         ?string $instructionNote,
         array $targetFields,
+        ?array $meta = null,
     ): AiAgentSuggestion {
         $provider = $agent->provider;
 
@@ -69,6 +71,7 @@ class AiSuggestionService
             'requested_by_id' => $user->id,
             'instruction_note' => $instructionNote,
             'target_fields' => $targetFields,
+            'meta' => $meta,
             'response_text' => $response->text,
             'conversation_id' => $response->conversationId,
             'prompt_tokens' => $response->usage->inputTokens,

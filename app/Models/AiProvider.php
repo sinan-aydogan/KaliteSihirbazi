@@ -30,12 +30,48 @@ class AiProvider extends Model
         'is_default',
     ];
 
+    protected $appends = ['is_local'];
+
     protected $casts = [
         'api_key' => 'encrypted',
         'extra_config' => 'array',
         'is_active' => 'boolean',
         'is_default' => 'boolean',
     ];
+
+    /**
+     * Whether requests to this provider stay inside the organization's own
+     * network (KVKK: personal data analysed by an agent must not leave it).
+     * Only the self-hosted drivers qualify, and only when the address is the
+     * machine itself or a private-network host; a bare Docker/LAN host name
+     * ("ollama", "host.docker.internal") counts, a public domain does not.
+     */
+    public function runsLocally(): bool
+    {
+        if (! in_array($this->driver, ['ollama', 'openai-compatible'], true) || blank($this->base_url)) {
+            return false;
+        }
+
+        $host = parse_url((string) $this->base_url, PHP_URL_HOST);
+        if (! is_string($host) || $host === '') {
+            return false;
+        }
+        $host = strtolower(trim($host, '[]'));
+
+        if (filter_var($host, FILTER_VALIDATE_IP) !== false) {
+            return filter_var($host, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false;
+        }
+
+        return ! str_contains($host, '.')
+            || str_ends_with($host, '.local')
+            || str_ends_with($host, '.localhost')
+            || str_ends_with($host, '.internal');
+    }
+
+    public function getIsLocalAttribute(): bool
+    {
+        return $this->runsLocally();
+    }
 
     public function agents(): HasMany
     {

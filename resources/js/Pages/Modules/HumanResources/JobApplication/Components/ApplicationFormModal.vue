@@ -30,6 +30,7 @@ const props = defineProps({
     application: {type: Object, default: null},
     sources: {type: Array, default: () => []},
     jobDescriptions: {type: Array, default: () => []},
+    jobPostings: {type: Array, default: () => []},
     departments: {type: Array, default: () => []},
     employees: {type: Array, default: () => []},
     customFields: {type: Array, default: () => []},
@@ -42,7 +43,7 @@ const loadingSensitive = ref(false)
 
 const today = () => new Date().toISOString().slice(0, 10)
 const blank = () => ({
-    first_name: '', last_name: '', position_choice: null, position_applied: '', department_id: null, source_id: null,
+    first_name: '', last_name: '', job_posting_id: '', position_choice: null, position_applied: '', department_id: null, source_id: null,
     referrer_employee_id: null, application_date: today(), birth_date: null, education_level: '',
     experience_years: null, expected_salary: null, notes: '', national_id: '', phone: '', email: '', address: '',
     custom_values: {}, cv: null, attachments: [],
@@ -63,6 +64,20 @@ const onPosition = (choice) => {
     const description = props.jobDescriptions.find(j => j.id === choice)
     if (description?.department_id && !form.department_id) form.department_id = description.department_id
 }
+// An application is either for an open job posting (which fixes the position) or goes to the pool
+const postingOptions = computed(() => {
+    const list = props.jobPostings.map(p => ({id: p.id, label: `${p.code} · ${p.title}`}))
+    const current = props.application?.job_posting
+    if (current && !list.some(o => o.id === current.id)) list.push({id: current.id, label: `${current.code} · ${current.title}`})
+    return [{id: '', label: t('term.noPosting')}, ...list]
+})
+const onPosting = (id) => {
+    const posting = props.jobPostings.find(p => p.id === id)
+    if (!posting) return
+    form.position_choice = posting.job_description_id
+    onPosition(posting.job_description_id)
+    if (posting.department_id) form.department_id = posting.department_id
+}
 const sourceOptions = computed(() => props.sources.map(s => ({id: s.id, label: s.name})))
 const err = (path) => form.errors[path] ? [{$message: form.errors[path]}] : []
 
@@ -77,6 +92,7 @@ watch(open, async (isOpen) => {
     form.defaults({
         ...blank(),
         first_name: a.first_name, last_name: a.last_name,
+        job_posting_id: a.job_posting_id ?? '',
         position_choice: a.job_description_id ?? OTHER, position_applied: a.job_description_id ? '' : a.position_applied,
         department_id: a.department_id, source_id: a.source_id, referrer_employee_id: a.referrer_employee_id,
         application_date: format.toInputDate(String(a.application_date).slice(0, 10)),
@@ -121,8 +137,11 @@ const submit = () => {
                     <input-group class="col-span-6" :label="t('term.lastName')" :errors="err('last_name')">
                         <text-input v-model="form.last_name"/>
                     </input-group>
+                    <input-group class="col-span-12" :label="t('term.jobPosting')" :errors="err('job_posting_id')">
+                        <select-input v-model="form.job_posting_id" :options="postingOptions" searchable @update:model-value="onPosting"/>
+                    </input-group>
                     <input-group :class="form.position_choice === OTHER ? 'col-span-6' : 'col-span-12'" :label="t('term.position')" :errors="[...err('job_description_id'), ...(form.position_choice === OTHER ? [] : err('position_applied'))]">
-                        <select-input v-model="form.position_choice" :options="positionOptions" searchable @update:model-value="onPosition"/>
+                        <select-input v-model="form.position_choice" :options="positionOptions" searchable :disabled="!!form.job_posting_id" @update:model-value="onPosition"/>
                     </input-group>
                     <input-group v-if="form.position_choice === OTHER" class="col-span-6" :label="t('term.positionOtherText')" :errors="err('position_applied')">
                         <text-input v-model="form.position_applied"/>

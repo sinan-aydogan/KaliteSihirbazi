@@ -201,6 +201,11 @@ const handleSubmit = async () => {
 <template>
   <app-layout :title="tm('title.indexPage.title')" :sub-title="tm('title.indexPage.subTitle')">
     <template #actionArea>
+      <simple-button type="route" :link="route('employee.deleted')" color="red">
+        <font-awesome-icon icon="trash-can" class="mr-2"/>
+        <span v-text="$t('term.deletedItems')"/>
+      </simple-button>
+
       <simple-button @click="showModal = true; formType = 'create'" color="green">
         <font-awesome-icon icon="plus" class="mr-2"/>
         <span v-text="$t('action.addNew')"/>

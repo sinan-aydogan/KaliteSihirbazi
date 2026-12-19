@@ -33,6 +33,7 @@ class JobApplicationRequest extends FormRequest
             // Picked from the job descriptions, or typed ("Diğer") when the position has none
             'job_description_id' => ['nullable', 'exists:job_descriptions,id'],
             'position_applied' => ['required_without:job_description_id', 'nullable', 'string', 'max:150'],
+            'job_posting_id' => ['nullable', 'exists:job_postings,id'],
             'department_id' => ['nullable', 'exists:departments,id'],
             'source_id' => ['nullable', 'exists:job_application_sources,id'],
             'referrer_employee_id' => ['nullable', 'exists:employees,id'],
@@ -66,6 +67,7 @@ class JobApplicationRequest extends FormRequest
             'first_name' => 'ad',
             'last_name' => 'soyad',
             'position_applied' => 'başvurulan pozisyon',
+            'job_posting_id' => 'iş ilanı',
             'application_date' => 'başvuru tarihi',
             'birth_date' => 'doğum tarihi',
             'national_id' => 'T.C. kimlik no',

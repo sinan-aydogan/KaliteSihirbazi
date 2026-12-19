@@ -89,12 +89,12 @@ class AiProviderController extends Controller
         ]);
 
         try {
-            $models = $service->models($data['driver'], $data['base_url'], $data['api_key'] ?? null, $data['api_schema'] ?? null);
+            $found = $service->detect($data['driver'], $data['base_url'], $data['api_key'] ?? null, $data['api_schema'] ?? null);
         } catch (RuntimeException $e) {
             return response()->json(['message' => $e->getMessage()], 422);
         }
 
-        return response()->json(['models' => $models]);
+        return response()->json(['models' => $found['models'], 'schema' => $found['schema']]);
     }
 
     public function destroy(AiProvider $aiProvider)

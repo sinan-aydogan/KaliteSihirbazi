@@ -170,6 +170,7 @@ return [
                 'education' => $all,
                 'education-plan' => $all,
                 'take-time-off' => $all,
+                'job-posting' => $all,
                 'job-application' => $all,
                 'interview-type' => $all,
                 'interview-invitation-method' => $all,

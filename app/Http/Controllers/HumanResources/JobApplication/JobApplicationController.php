@@ -5,8 +5,11 @@ namespace App\Http\Controllers\HumanResources\JobApplication;
 use App\Enums\InterviewOutcome;
 use App\Enums\InterviewStatus;
 use App\Enums\JobApplicationStatus;
+use App\Enums\JobPostingStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\HumanResources\JobApplication\JobApplicationRequest;
+use App\Models\AiAgent;
+use App\Models\AiAgentSuggestion;
 use App\Models\AuditLog;
 use App\Models\Department;
 use App\Models\HumanResources\Employee\Employee;
@@ -16,6 +19,7 @@ use App\Models\HumanResources\JobApplication\InterviewType;
 use App\Models\HumanResources\JobApplication\JobApplication;
 use App\Models\HumanResources\JobApplication\JobApplicationSource;
 use App\Models\HumanResources\JobDescription\JobDescription;
+use App\Models\HumanResources\JobPosting\JobPosting;
 use App\Services\CustomFields\CustomFieldSchema;
 use App\Services\HumanResources\JobApplication\JobApplicationService;
 use Illuminate\Database\Eloquent\Builder;
@@ -32,7 +36,7 @@ class JobApplicationController extends Controller
 
     public function index(): Response
     {
-        $query = JobApplication::with(['source:id,name', 'referrer:id,name', 'department:id,name']);
+        $query = JobApplication::with(['source:id,name', 'referrer:id,name', 'department:id,name', 'jobPosting:id,code,title']);
 
         // Personal data is encrypted: it is found only by exact match (hash columns), through ?identity=
         $identity = trim((string) request()->input('identity'));
@@ -82,7 +86,7 @@ class JobApplicationController extends Controller
     public function show(JobApplication $jobApplication): Response
     {
         $jobApplication->load([
-            'source:id,name', 'jobDescription:id,code,name,department_id', 'referrer:id,name,department_id', 'department:id,name', 'hiredEmployee:id,code,name',
+            'source:id,name', 'jobPosting:id,code,title,status', 'jobDescription:id,code,name,department_id', 'referrer:id,name,department_id', 'department:id,name', 'hiredEmployee:id,code,name',
             'interviews.type:id,name', 'interviews.invitationMethod:id,name,channel', 'interviews.outcomeReason:id,name',
             'interviews.interviewers.account:id,accountable_id,accountable_type,name',
             'interviews.concludedBy:id,name',
@@ -98,6 +102,11 @@ class JobApplicationController extends Controller
             'invitationMethods' => InterviewInvitationMethod::orderBy('sort_order')->get(['id', 'key', 'name', 'channel']),
             'outcomeReasons' => InterviewOutcomeReason::orderBy('sort_order')->get(['id', 'name']),
             'canInterview' => $jobApplication->status !== JobApplicationStatus::Hired,
+            'aiAnalysis' => $this->aiAnalysisAgent(),
+            'aiPostings' => $this->aiPostings($jobApplication),
+            'aiAnalyses' => $this->aiAnalyses($jobApplication),
+            'deletedAiAnalyses' => request()->user()?->isSystemAdministrator() ? $this->aiAnalyses($jobApplication, trashed: true) : [],
+            'canPurgeAiAnalyses' => (bool) request()->user()?->isSystemAdministrator(),
             ...$this->formOptions(),
         ]);
     }
@@ -157,12 +166,73 @@ class JobApplicationController extends Controller
         return redirect()->back();
     }
 
+    /**
+     * The agent behind the "AI ile Analiz Et" button, and whether its provider is
+     * self-hosted (drives the KVKK notice). The button always shows; without an
+     * agent its dialog says so instead of the button silently missing.
+     *
+     * @return array{name: ?string, has_agent: bool, has_provider: bool, is_local: bool}
+     */
+    private function aiAnalysisAgent(): array
+    {
+        $agent = AiAgent::activeFor(JobApplicationAiAnalysisController::MODULE_KEY)?->load('provider');
+
+        return [
+            'name' => $agent?->name,
+            'has_agent' => $agent !== null,
+            'has_provider' => $agent?->provider !== null,
+            'is_local' => $agent?->provider?->runsLocally() ?? false,
+        ];
+    }
+
+    /**
+     * Postings the candidate can be assessed against: the one applied to plus every open posting.
+     *
+     * @return list<array{id: int, code: string, title: string}>
+     */
+    private function aiPostings(JobApplication $application): array
+    {
+        return JobPosting::query()
+            ->where('status', JobPostingStatus::Open)
+            ->orWhere('id', $application->job_posting_id)
+            ->orderBy('title')
+            ->get(['id', 'code', 'title'])
+            ->map(fn (JobPosting $p) => ['id' => $p->id, 'code' => $p->code, 'title' => $p->title])
+            ->all();
+    }
+
+    /**
+     * Earlier AI analyses of this application (decrypted here, for users who may view it).
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function aiAnalyses(JobApplication $application, bool $trashed = false): array
+    {
+        return AiAgentSuggestion::query()
+            ->when($trashed, fn ($q) => $q->onlyTrashed())
+            ->where('suggestable_type', $application->getMorphClass())
+            ->where('suggestable_id', $application->id)
+            ->with(['agent:id,name', 'requestedBy:id,name'])
+            ->latest('id')->limit(10)->get()
+            ->map(fn (AiAgentSuggestion $s) => [
+                'id' => $s->id,
+                'created_at' => $s->created_at?->toIso8601String(),
+                'agent' => $s->agent?->name,
+                'requested_by' => $s->requestedBy?->name,
+                'job_posting' => $s->meta['job_posting_code'] ?? null,
+                'job_posting_title' => $s->meta['job_posting_title'] ?? null,
+                'response_text' => $s->response_text,
+                'deleted_at' => $s->deleted_at?->toIso8601String(),
+            ])->all();
+    }
+
     /** @return array<string, mixed> */
     private function formOptions(): array
     {
         return [
             'sources' => JobApplicationSource::orderBy('sort_order')->get(['id', 'name']),
             'jobDescriptions' => JobDescription::where('status', true)->orderBy('name')->get(['id', 'code', 'name', 'department_id']),
+            'jobPostings' => JobPosting::where('status', JobPostingStatus::Open)->orderBy('title')->get(['id', 'code', 'title', 'job_description_id', 'department_id']),
             'departments' => Department::orderBy('name')->get(['id', 'name']),
             'employees' => Employee::where('status', 'working')
                 ->with('account:id,accountable_id,accountable_type,name')

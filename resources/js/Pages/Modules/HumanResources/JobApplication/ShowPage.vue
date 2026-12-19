@@ -2,9 +2,11 @@
 import AppLayout from "@/Layouts/AppLayout.vue";
 import AuditTrailButton from "@/Components/AuditTrail/AuditTrailButton.vue";
 import {computed, ref} from "vue";
-import {router} from "@inertiajs/vue3";
+import {Link, router} from "@inertiajs/vue3";
 import axios from "axios";
 import SimpleButton from "@/Components/Button/SimpleButton.vue";
+import SelectInput from "@/Components/Form/SelectInput.vue";
+import AiSuggestButton from "@/Components/Ai/AiSuggestButton.vue";
 import FileInput from "@/Components/Form/FileInput.vue";
 import {useFormat} from "@/Stores/useFormat.js";
 import ApplicationFormModal from "./Components/ApplicationFormModal.vue";
@@ -28,8 +30,15 @@ const props = defineProps({
     invitationMethods: {type: Array, default: () => []},
     outcomeReasons: {type: Array, default: () => []},
     canInterview: {type: Boolean, default: true},
+    aiAnalysis: {type: Object, default: null},
+    aiPostings: {type: Array, default: () => []},
+    aiAnalyses: {type: Array, default: () => []},
+    // archived analyses and the erase-for-good right: system administrator only
+    deletedAiAnalyses: {type: Array, default: () => []},
+    canPurgeAiAnalyses: {type: Boolean, default: false},
     sources: {type: Array, default: () => []},
     jobDescriptions: {type: Array, default: () => []},
+    jobPostings: {type: Array, default: () => []},
     departments: {type: Array, default: () => []},
     employees: {type: Array, default: () => []},
     customFields: {type: Array, default: () => []},
@@ -51,6 +60,51 @@ const toggleSensitive = async () => {
         revealing.value = false
     }
 }
+
+/* AI analysis: personal data goes to the model, so the KVKK notice follows where that model runs */
+const aiNotice = computed(() => {
+    if (!props.aiAnalysis) return null
+    if (!props.aiAnalysis.has_agent) return {type: 'warning', title: t('ai.noAgentTitle'), text: t('ai.noAgent')}
+    const local = props.aiAnalysis.is_local
+    return {
+        type: local ? 'info' : 'warning',
+        title: t('ai.kvkkTitle'),
+        text: !props.aiAnalysis.has_provider ? t('ai.kvkkNoProvider') : (local ? t('ai.kvkkLocal') : t('ai.kvkkRemote')),
+    }
+})
+/* The button stays off until the agent exists and has an AI service, so a click can never end in an error */
+const aiDisabledReason = computed(() => {
+    if (!props.aiAnalysis?.has_agent) return t('ai.noAgent')
+    if (!props.aiAnalysis.has_provider) return t('ai.kvkkNoProvider')
+    return null
+})
+const aiAcknowledge = computed(() => props.aiAnalysis?.has_agent && props.aiAnalysis?.has_provider && !props.aiAnalysis.is_local ? t('ai.acknowledge') : null)
+const cvNote = (result) => {
+    if (!result) return null
+    if (result.cv_used) return result.cv_truncated ? t('ai.cvTruncated') : t('ai.cvUsed')
+    return result.cv_present ? t('ai.cvUnreadable') : t('ai.cvMissing')
+}
+
+/* Which job posting the analysis is for: the application's own by default, or none (pool screening) */
+const POOL = 'pool'
+const aiPostingId = ref(POOL)
+const aiPostingOptions = computed(() => [
+    {id: POOL, label: t('ai.noPostingPool')},
+    ...props.aiPostings.map(p => ({id: p.id, label: `${p.code} · ${p.title}`})),
+])
+const resetAiPosting = () => { aiPostingId.value = props.application.job_posting_id ?? POOL }
+const aiExtra = computed(() => ({job_posting_id: aiPostingId.value === POOL ? null : aiPostingId.value}))
+const conflictTopics = computed(() => ({shift: t('ai.topic.shift'), night: t('ai.topic.night'), weekend: t('ai.topic.weekend'), overtime: t('ai.topic.overtime'), travel: t('ai.topic.travel')}))
+const analysisDone = () => router.reload({only: ['aiAnalyses'], preserveScroll: true})
+const openAnalysis = ref(null)
+const deleteAnalysis = (analysis) => {
+    if (confirm(t('ai.analysisDeleteConfirm'))) router.delete(route('job-application.ai-analysis.destroy', [props.application.id, analysis.id]), {preserveScroll: true})
+}
+const restoreAnalysis = (analysis) => router.post(route('job-application.ai-analysis.restore', [props.application.id, analysis.id]), {}, {preserveScroll: true})
+const purgeAnalysis = (analysis) => {
+    if (confirm(t('ai.analysisPurgeConfirm'))) router.delete(route('job-application.ai-analysis.purge', [props.application.id, analysis.id]), {preserveScroll: true})
+}
+const dateTime = (value) => new Date(value).toLocaleString('tr-TR')
 
 const showEdit = ref(false)
 const showInvite = ref(false)
@@ -92,6 +146,41 @@ const size = (bytes) => bytes > 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` :
                 <font-awesome-icon icon="fa-solid fa-left-long" class="mr-2"/>
                 <span v-text="t('action.back')"/>
             </simple-button>
+            <ai-suggest-button
+                v-if="aiAnalysis"
+                route-name="job-application.ai-analysis"
+                :route-params="application.id"
+                :button-label="t('ai.button')"
+                :modal-title="t('ai.modalTitle')"
+                :submit-label="t('ai.submit')"
+                :notice="aiNotice"
+                :acknowledge-label="aiAcknowledge"
+                :extra-payload="aiExtra"
+                :disabled-reason="aiDisabledReason"
+                @open="resetAiPosting"
+                @done="analysisDone"
+            >
+                <template #fields>
+                    <div>
+                        <label class="mb-1 block text-sm text-slate-500" v-text="t('ai.assessAgainst')"/>
+                        <select-input v-model="aiPostingId" :options="aiPostingOptions" searchable/>
+                        <p class="mt-1 text-xs text-slate-400" v-text="aiPostingId !== POOL ? t('ai.postingHelp') : t('ai.poolHelp')"/>
+                    </div>
+                </template>
+                <template #result-meta="{result}">
+                    <p class="mb-2 text-xs text-slate-500" v-text="result?.job_posting ? `${t('ai.assessedAgainst')}: ${result.job_posting.code} · ${result.job_posting.title}` : t('ai.assessedPool')"/>
+                    <div v-if="result?.conflicts?.length" class="mb-3 rounded-lg border border-rose-300 bg-rose-50 p-3 text-sm text-rose-800 dark:border-rose-700 dark:bg-rose-900/20 dark:text-rose-200">
+                        <p class="font-semibold"><font-awesome-icon icon="triangle-exclamation" class="mr-1"/>{{ t('ai.conflictTitle') }}</p>
+                        <ul class="mt-1 list-inside list-disc">
+                            <li v-for="c in result.conflicts" :key="c.topic">
+                                <span class="font-medium" v-text="conflictTopics[c.topic] ?? c.topic"/>: {{ c.requirement }} — {{ t('ai.candidateWrote') }}: “{{ c.statement }}”
+                            </li>
+                        </ul>
+                    </div>
+                    <p class="mb-2 text-xs text-slate-500" v-text="cvNote(result)"/>
+                    <p class="mb-3 text-xs italic text-slate-500" v-text="t('ai.disclaimer')"/>
+                </template>
+            </ai-suggest-button>
             <simple-button color="blue" @click="showEdit = true">
                 <font-awesome-icon icon="pen" class="mr-2"/>{{ t('action.edit') }}
             </simple-button>
@@ -114,6 +203,11 @@ const size = (bytes) => bytes > 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` :
 
                     <dl class="grid grid-cols-3 gap-x-3 gap-y-2 text-sm">
                         <dt class="text-slate-500 dark:text-slate-300" v-text="t('term.position')"/><dd class="col-span-2" v-text="application.position_applied"/>
+                        <dt class="text-slate-500 dark:text-slate-300" v-text="t('term.jobPosting')"/>
+                        <dd class="col-span-2">
+                            <Link v-if="application.job_posting" :href="route('job-posting.show', application.job_posting.id)" class="text-sky-600 hover:underline">{{ application.job_posting.code }} · {{ application.job_posting.title }}</Link>
+                            <span v-else v-text="t('term.noPosting')"/>
+                        </dd>
                         <dt class="text-slate-500 dark:text-slate-300" v-text="t('term.department')"/><dd class="col-span-2" v-text="application.department?.name ?? '-'"/>
                         <dt class="text-slate-500 dark:text-slate-300" v-text="t('term.source')"/><dd class="col-span-2" v-text="application.source?.name ?? '-'"/>
                         <dt class="text-slate-500 dark:text-slate-300" v-text="t('term.applicationDate')"/><dd class="col-span-2" v-text="day(application.application_date)"/>
@@ -225,10 +319,58 @@ const size = (bytes) => bytes > 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` :
                         </li>
                     </ul>
                 </div>
+
+                <!-- Earlier AI analyses (stored encrypted; shown to those who may view this application) -->
+                <div v-if="aiAnalyses.length || deletedAiAnalyses.length" class="mt-6 rounded-xl bg-white p-5 shadow-sm dark:bg-slate-800">
+                    <h3 class="mb-1 font-semibold text-slate-700 dark:text-slate-200">
+                        <font-awesome-icon icon="wand-magic-sparkles" class="mr-2 text-purple-400"/>{{ t('ai.history') }}
+                        <span class="ml-1 text-sm font-normal text-slate-400">({{ aiAnalyses.length }})</span>
+                    </h3>
+                    <p class="mb-3 text-xs text-slate-500" v-text="t('ai.disclaimer')"/>
+                    <ul class="space-y-2">
+                        <li v-for="analysis in aiAnalyses" :key="analysis.id" class="rounded-lg border border-slate-200 dark:border-slate-600">
+                            <div class="flex items-center">
+                            <button type="button" class="flex w-full flex-wrap items-center justify-between gap-2 p-3 text-left text-sm" @click="openAnalysis = openAnalysis === analysis.id ? null : analysis.id">
+                                <span>
+                                    <span class="font-medium" v-text="dateTime(analysis.created_at)"/>
+                                    <span class="ml-2 text-slate-400" v-text="analysis.requested_by"/>
+                                </span>
+                                <span class="rounded bg-slate-100 px-2 py-0.5 text-xs dark:bg-slate-700"
+                                      v-text="analysis.job_posting ? `${analysis.job_posting} · ${analysis.job_posting_title}` : t('ai.assessedPool')"/>
+                            </button>
+                            <button type="button" class="mr-3 shrink-0 text-rose-500 hover:text-rose-700" :title="t('ai.analysisDelete')" @click="deleteAnalysis(analysis)">
+                                <font-awesome-icon icon="trash-can"/>
+                            </button>
+                            </div>
+                            <p v-if="openAnalysis === analysis.id" class="whitespace-pre-line border-t border-slate-100 p-3 text-sm dark:border-slate-700" v-text="analysis.response_text"/>
+                        </li>
+                    </ul>
+
+                    <!-- Archived analyses: only the system administrator sees them and can restore or erase them -->
+                    <div v-if="deletedAiAnalyses.length" class="mt-4 border-t border-slate-100 pt-3 dark:border-slate-700">
+                        <h4 class="mb-2 text-sm font-semibold text-slate-500">{{ t('ai.analysisDeleted') }} ({{ deletedAiAnalyses.length }})</h4>
+                        <ul class="space-y-2">
+                            <li v-for="analysis in deletedAiAnalyses" :key="analysis.id" class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dashed border-slate-300 p-3 text-sm text-slate-500 dark:border-slate-600">
+                                <span>
+                                    <span v-text="dateTime(analysis.created_at)"/>
+                                    <span class="ml-2" v-text="analysis.job_posting ? analysis.job_posting : t('ai.assessedPool')"/>
+                                </span>
+                                <span class="flex gap-3">
+                                    <button type="button" class="text-emerald-600 hover:text-emerald-800" @click="restoreAnalysis(analysis)">
+                                        <font-awesome-icon icon="rotate-left" class="mr-1"/>{{ t('ai.analysisRestore') }}
+                                    </button>
+                                    <button v-if="canPurgeAiAnalyses" type="button" class="text-rose-600 hover:text-rose-800" @click="purgeAnalysis(analysis)">
+                                        <font-awesome-icon icon="trash" class="mr-1"/>{{ t('ai.analysisPurge') }}
+                                    </button>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <application-form-modal v-model="showEdit" :application="application" :sources="sources" :job-descriptions="jobDescriptions" :departments="departments" :employees="employees" :custom-fields="customFields"/>
+        <application-form-modal v-model="showEdit" :application="application" :sources="sources" :job-descriptions="jobDescriptions" :job-postings="jobPostings" :departments="departments" :employees="employees" :custom-fields="customFields"/>
         <invite-modal v-model="showInvite" :application="application" :invitation-methods="invitationMethods" :interview-types="interviewTypes" :employees="employees"/>
         <interview-detail-modal v-model="showDetail" :interview="selected" :interview-types="interviewTypes" :employees="employees"
                                 :interview-status-labels="interviewStatusLabels" :outcome-labels="outcomeLabels" @conclude="openConclude"/>
