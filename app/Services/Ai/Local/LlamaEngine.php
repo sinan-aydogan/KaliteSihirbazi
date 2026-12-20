@@ -16,6 +16,10 @@ use Throwable;
  * It is started on demand when an agent needs a model (and restarted when a different model is
  * asked for), so nothing runs, or uses memory, until a local analysis is requested.
  *
+ * A second, independent instance (its own port, state and lock) serves the embedding model that turns
+ * document passages and questions into vectors (see Rag\Embedder), so a document search never makes the
+ * chat model unload (and the other way round).
+ *
  * The program itself is downloaded by the app from llama.cpp's official releases on GitHub
  * (install()); a ready-made one (a GPU build, say) can be pointed at with LOCAL_AI_BINARY instead.
  * Works on Linux, macOS and Windows (see DetachedProcess).
@@ -28,9 +32,18 @@ class LlamaEngine
 
     public function __construct(private readonly LocalModelStore $store, private readonly FileDownloader $files, private readonly DetachedProcess $process) {}
 
-    public function baseUrl(): string
+    public const CHAT = 'chat';
+
+    public const EMBEDDING = 'embedding';
+
+    public function baseUrl(string $role = self::CHAT): string
     {
-        return 'http://127.0.0.1:'.(int) config('ai.local.port').'/v1';
+        return 'http://127.0.0.1:'.$this->port($role).'/v1';
+    }
+
+    private function port(string $role): int
+    {
+        return $role === self::EMBEDDING ? (int) config('ai.local.embedding_port') : (int) config('ai.local.port');
     }
 
     /** Path of an executable llama-server: the configured one, the one this app installed, or one on the PATH. */
@@ -71,11 +84,13 @@ class LlamaEngine
         };
     }
 
-    /** @return array{installed: bool, binary: ?string, supported: bool, running: bool, model: ?string, install: ?array<string, mixed>} */
+    /** @return array{installed: bool, binary: ?string, supported: bool, running: bool, model: ?string, embedding_running: bool, embedding_model: ?string, install: ?array<string, mixed>} */
     public function status(): array
     {
         $state = $this->readState();
         $running = $state !== null && $this->alive($state['pid']);
+        $embedding = $this->readState(self::EMBEDDING);
+        $embeddingRunning = $embedding !== null && $this->alive($embedding['pid']);
 
         return [
             'installed' => $this->binary() !== null,
@@ -83,8 +98,47 @@ class LlamaEngine
             'supported' => $this->platformAsset() !== null || filled(config('ai.local.binary')),
             'running' => $running,
             'model' => $running ? $state['model'] : null,
+            'embedding_running' => $embeddingRunning,
+            'embedding_model' => $embeddingRunning ? $embedding['model'] : null,
             'install' => $this->installState(),
         ];
+    }
+
+    /**
+     * The model servers that are up right now (chat / embedding), for the header widget.
+     *
+     * @return list<array{role: string, model: string, pid: int, port: int, started_at: ?int, memory_mb: ?int}>
+     */
+    public function services(): array
+    {
+        $services = [];
+        foreach ([self::CHAT, self::EMBEDDING] as $role) {
+            $state = $this->readState($role);
+            if ($state === null || ! $this->alive($state['pid'])) {
+                continue;
+            }
+            $services[] = [
+                'role' => $role,
+                'model' => $state['model'],
+                'pid' => $state['pid'],
+                'port' => $this->port($role),
+                'started_at' => $state['started_at'],
+                'memory_mb' => $this->memoryMb($state['pid']),
+            ];
+        }
+
+        return $services;
+    }
+
+    /** Resident memory of a process in MB; only known on Linux (/proc). */
+    private function memoryMb(int $pid): ?int
+    {
+        $status = @file_get_contents("/proc/{$pid}/status");
+        if ($status !== false && preg_match('/^VmRSS:\s+(\d+)\s*kB/m', $status, $match)) {
+            return (int) round(((int) $match[1]) / 1024);
+        }
+
+        return null;
     }
 
     /**
@@ -173,6 +227,17 @@ class LlamaEngine
      */
     public function ensureRunning(string $model): string
     {
+        return $this->serve($model, self::CHAT);
+    }
+
+    /** The same for the embedding model: its own server process, started with embeddings switched on. */
+    public function ensureEmbeddingRunning(string $model): string
+    {
+        return $this->serve($model, self::EMBEDDING);
+    }
+
+    private function serve(string $model, string $role): string
+    {
         if ($this->binary() === null) {
             throw new RuntimeException('Yerel model motoru kurulu değil. Ayarlar > AI Servisleri > "Yerel Modelleri Yönet" bölümünden motoru kurun.');
         }
@@ -180,24 +245,24 @@ class LlamaEngine
             throw new RuntimeException("\"{$model}\" modeli indirilmemiş. Ayarlar > AI Servisleri > \"Yerel Modelleri Yönet\" bölümünden indirin.");
         }
 
-        return Cache::lock('ai-local:engine', 300)->block(240, function () use ($model): string {
-            $state = $this->readState();
+        return Cache::lock($role === self::EMBEDDING ? 'ai-local:engine-embedding' : 'ai-local:engine', 300)->block(240, function () use ($model, $role): string {
+            $state = $this->readState($role);
             if ($state !== null && $this->alive($state['pid'])) {
-                if ($state['model'] === $model && $this->healthy()) {
-                    return $this->baseUrl();
+                if ($state['model'] === $model && $this->healthy($role)) {
+                    return $this->baseUrl($role);
                 }
-                $this->stop();
+                $this->stop($role);
             }
 
-            $this->start($model);
+            $this->start($model, $role);
 
-            return $this->baseUrl();
+            return $this->baseUrl($role);
         });
     }
 
-    public function stop(): void
+    public function stop(string $role = self::CHAT): void
     {
-        $state = $this->readState();
+        $state = $this->readState($role);
         if ($state === null) {
             return;
         }
@@ -212,52 +277,55 @@ class LlamaEngine
             }
         }
 
-        @unlink($this->statePath());
+        @unlink($this->statePath($role));
     }
 
-    private function start(string $model): void
+    private function start(string $model, string $role): void
     {
         $directory = $this->enginePath();
         if (! is_dir($directory) && ! @mkdir($directory, 0775, true) && ! is_dir($directory)) {
             throw new RuntimeException("Motor klasörü oluşturulamadı: {$directory}");
         }
-        $log = $directory.'/server.log';
+        $log = $directory.($role === self::EMBEDDING ? '/server-embedding.log' : '/server.log');
 
         $pid = $this->process->start([
             (string) $this->binary(),
             '-m', $this->store->path($model),
             '--alias', $model,
             '--host', '127.0.0.1',
-            '--port', (string) (int) config('ai.local.port'),
-            '-c', (string) (int) config('ai.local.context'),
+            '--port', (string) $this->port($role),
+            ...($role === self::EMBEDDING
+                // passages are short: a small window and batch keep the memory use low
+                ? ['--embedding', '-c', (string) (int) config('ai.local.embedding_context'), '-b', (string) (int) config('ai.local.embedding_context'), '-ub', (string) (int) config('ai.local.embedding_context')]
+                : ['-c', (string) (int) config('ai.local.context')]),
         ], $log, $directory);
         if ($pid <= 0) {
             throw new RuntimeException('Yerel model motoru başlatılamadı.');
         }
 
-        file_put_contents($this->statePath(), json_encode(['pid' => $pid, 'model' => $model, 'started_at' => time()]));
+        file_put_contents($this->statePath($role), json_encode(['pid' => $pid, 'model' => $model, 'started_at' => time()]));
 
         // loading a multi-GB model takes a while: wait until the server reports it is ready
         $deadline = time() + (int) config('ai.local.startup_timeout');
         while (time() < $deadline) {
             if (! $this->alive($pid)) {
-                @unlink($this->statePath());
+                @unlink($this->statePath($role));
                 throw new RuntimeException('Yerel model motoru başlayamadı: '.$this->logTail($log));
             }
-            if ($this->healthy()) {
+            if ($this->healthy($role)) {
                 return;
             }
             sleep(1);
         }
 
-        $this->stop();
+        $this->stop($role);
         throw new RuntimeException('Yerel model motoru zamanında hazır olmadı (model yüklenemedi veya bellek yetersiz). Daha küçük bir model deneyin.');
     }
 
-    private function healthy(): bool
+    private function healthy(string $role = self::CHAT): bool
     {
         try {
-            return Http::timeout(2)->get('http://127.0.0.1:'.(int) config('ai.local.port').'/health')->successful();
+            return Http::timeout(2)->get('http://127.0.0.1:'.$this->port($role).'/health')->successful();
         } catch (Throwable) {
             return false;
         }
@@ -268,18 +336,21 @@ class LlamaEngine
         return $this->process->alive($pid);
     }
 
-    /** @return array{pid: int, model: string}|null */
-    private function readState(): ?array
+    /** @return array{pid: int, model: string, started_at: ?int}|null */
+    private function readState(string $role = self::CHAT): ?array
     {
-        $raw = @file_get_contents($this->statePath());
+        $path = $this->statePath($role);
+        $raw = is_file($path) ? @file_get_contents($path) : false;
         $state = $raw ? json_decode($raw, true) : null;
 
-        return is_array($state) && isset($state['pid'], $state['model']) ? ['pid' => (int) $state['pid'], 'model' => (string) $state['model']] : null;
+        return is_array($state) && isset($state['pid'], $state['model'])
+            ? ['pid' => (int) $state['pid'], 'model' => (string) $state['model'], 'started_at' => isset($state['started_at']) ? (int) $state['started_at'] : null]
+            : null;
     }
 
-    private function statePath(): string
+    private function statePath(string $role = self::CHAT): string
     {
-        return $this->enginePath().'/server.json';
+        return $this->enginePath().($role === self::EMBEDDING ? '/server-embedding.json' : '/server.json');
     }
 
     private function enginePath(): string

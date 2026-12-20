@@ -54,6 +54,13 @@ fi
 # Ensure the public/storage symlink exists (Spatie MediaLibrary uploads)
 php artisan storage:link --force 2>/dev/null || true
 
+# AI runs that were in progress when the previous container stopped can never finish:
+# close them now instead of waiting for the scheduler to notice (worker-only /
+# scheduler-only containers must not do this, they may start while another one works).
+if [ "${CONTAINER_ROLE:-all}" = "all" ] || [ "${CONTAINER_ROLE:-all}" = "web" ]; then
+    php artisan ai:close-lost-runs --all 2>/dev/null || true
+fi
+
 # Background processes: queue worker (notifications, e-mails) and scheduler
 # (due-date scans). CONTAINER_ROLE lets a deployment split them into separate
 # containers from the same image:

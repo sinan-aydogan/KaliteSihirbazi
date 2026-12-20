@@ -140,18 +140,15 @@ test('a user with no assigned read acknowledgment cannot acknowledge', function 
     $this->actingAs($stranger)->post(route('document-version.acknowledge', $version))->assertForbidden();
 });
 
-test('a global admin attempting an invalid transition gets a graceful error instead of a crash', function () {
+test('a global admin is not let past the workflow order either: a step the version is not waiting for is refused', function () {
     Role::findOrCreate('Sistem Yöneticisi');
     $admin = User::factory()->create();
     $admin->assignRole('Sistem Yöneticisi');
 
-    // The policy's admin bypass skips the per-ability state check, but the
-    // workflow service still refuses an already-approved version's submit.
+    // the admin bypass covers who may act (authority), not the state: an approved version is not submitted again
     $version = versionInStatus(DocumentVersionStatus::Approved->value);
 
-    $this->actingAs($admin)->post(route('document-version.submit', $version))
-        ->assertRedirect()
-        ->assertSessionHas('message.type', 'danger');
+    $this->actingAs($admin)->post(route('document-version.submit', $version))->assertForbidden();
 
     expect($version->fresh()->status)->toBe(DocumentVersionStatus::Approved);
 });

@@ -20,6 +20,7 @@ enum DocumentActivityAction: string
     case RevisionRequestAccepted = 'revision_request_accepted';
     case RevisionRequestRejected = 'revision_request_rejected';
     case Cancelled = 'cancelled';
+    case AiApprovalRevoked = 'ai_approval_revoked';
 
     public function label(): string
     {
@@ -40,6 +41,7 @@ enum DocumentActivityAction: string
             self::RevisionRequestAccepted => 'Revizyon talebi kabul edildi',
             self::RevisionRequestRejected => 'Revizyon talebi reddedildi',
             self::Cancelled => 'Döküman iptal edildi',
+            self::AiApprovalRevoked => 'Yapay zeka onayı geri alındı',
         };
     }
 }

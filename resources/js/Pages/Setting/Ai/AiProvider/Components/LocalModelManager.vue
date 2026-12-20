@@ -29,8 +29,9 @@ const error = ref(null)
 const actionError = ref(null)
 const installed = ref(null)
 const catalog = ref([])
+const embeddingCatalog = ref([])
 const states = ref({})
-const engine = ref({installed: false, supported: true, running: false, model: null, install: null})
+const engine = ref({installed: false, supported: true, running: false, model: null, embedding_running: false, embedding_model: null, install: null})
 const defaultModel = ref(null)
 const customSource = ref('')
 const inspecting = ref(false)
@@ -53,7 +54,8 @@ const url = (name) => route(`ai-provider.local-models.${name}`, props.provider.i
 const gb = (bytes) => `${(bytes / 1073741824).toFixed(1)} GB`
 const percent = (state) => state?.total > 0 ? Math.min(100, Math.round(state.completed / state.total * 100)) : 0
 const isDefault = (id) => defaultModel.value === id
-const isCatalogSpec = (spec) => catalog.value.some(m => m.id === spec)
+const isCatalogSpec = (spec) => catalog.value.some(m => m.id === spec) || embeddingCatalog.value.some(m => m.id === spec)
+const isEmbedding = (id) => embeddingCatalog.value.some(m => m.id === id)
 
 const load = async () => {
     loading.value = true
@@ -62,6 +64,7 @@ const load = async () => {
         installed.value = data.installed
         error.value = data.error
         catalog.value = data.catalog
+        embeddingCatalog.value = data.embedding_catalog ?? []
         states.value = data.states
         engine.value = data.engine
         defaultModel.value = data.default_model
@@ -229,11 +232,12 @@ const useAsDefault = (id) => run(async () => {
                             <div>
                                 <span class="font-medium" v-text="model.id"/>
                                 <span class="ml-2 text-slate-400" v-text="gb(model.size)"/>
-                                <span v-if="engine.model === model.id" class="ml-2 rounded bg-sky-100 px-2 py-0.5 text-xs text-sky-700" v-text="t('localModel.loaded')"/>
+                                <span v-if="engine.model === model.id || engine.embedding_model === model.id" class="ml-2 rounded bg-sky-100 px-2 py-0.5 text-xs text-sky-700" v-text="t('localModel.loaded')"/>
+                                <span v-if="isEmbedding(model.id)" class="ml-2 rounded bg-purple-100 px-2 py-0.5 text-xs text-purple-700" v-text="t('localModel.embedding.badge')"/>
                                 <span v-if="isDefault(model.id)" class="ml-2 rounded bg-emerald-100 px-2 py-0.5 text-xs text-emerald-700" v-text="t('localModel.default')"/>
                             </div>
                             <div class="flex gap-2">
-                                <simple-button v-if="!isDefault(model.id)" color="neutral" size="slim" @click="useAsDefault(model.id)">
+                                <simple-button v-if="!isDefault(model.id) && !isEmbedding(model.id)" color="neutral" size="slim" @click="useAsDefault(model.id)">
                                     <span v-text="t('localModel.useAsDefault')"/>
                                 </simple-button>
                                 <simple-button color="red" size="slim" @click="remove(model.id)">
@@ -269,6 +273,37 @@ const useAsDefault = (id) => run(async () => {
                                     :disabled="installed === null"
                                     @click="install(model.id)"
                                 >
+                                    <font-awesome-icon icon="download" class="mr-1"/>{{ t('localModel.install') }}
+                                </simple-button>
+                            </div>
+                            <p class="mt-1 text-xs text-slate-500" v-text="model.description"/>
+                            <p class="mt-0.5 text-xs text-slate-400" v-text="`huggingface.co/${model.repo}`"/>
+                            <div v-if="states[model.id]?.status === 'pulling'" class="mt-2">
+                                <div class="h-2 overflow-hidden rounded bg-slate-200 dark:bg-slate-700">
+                                    <div class="h-full bg-emerald-500 transition-all" :style="{width: percent(states[model.id]) + '%'}"/>
+                                </div>
+                                <p class="mt-1 text-xs text-slate-500" v-text="`${t('localModel.downloading')} ${percent(states[model.id])}%`"/>
+                            </div>
+                            <p v-else-if="states[model.id]?.status === 'failed'" class="mt-1 text-xs text-rose-600" v-text="states[model.id].message"/>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Embedding model: the default of the agents' document search -->
+                <section v-if="embeddingCatalog.length">
+                    <h4 class="mb-1 font-semibold" v-text="t('localModel.embedding.title')"/>
+                    <p class="mb-2 text-xs text-slate-500" v-text="t('localModel.embedding.help')"/>
+                    <ul class="divide-y divide-slate-100 rounded-lg border border-slate-200 dark:divide-slate-700 dark:border-slate-700">
+                        <li v-for="model in embeddingCatalog" :key="model.id" class="p-3 text-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <span class="font-medium" v-text="`${model.family} (${model.parameters})`"/>
+                                    <span class="ml-2 text-xs text-slate-400" v-text="t('localModel.requirements', {size: model.size_gb, ram: model.ram_gb})"/>
+                                </div>
+                                <span v-if="installedIds.has(model.id)" class="text-xs text-emerald-600">
+                                    <font-awesome-icon icon="check" class="mr-1"/>{{ t('localModel.alreadyInstalled') }}
+                                </span>
+                                <simple-button v-else-if="states[model.id]?.status !== 'pulling'" color="green" size="slim" :disabled="installed === null" @click="install(model.id)">
                                     <font-awesome-icon icon="download" class="mr-1"/>{{ t('localModel.install') }}
                                 </simple-button>
                             </div>

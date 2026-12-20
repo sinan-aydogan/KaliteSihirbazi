@@ -182,7 +182,7 @@ const handleDelete = (id) => {
                         <div class="col-span-4"></div>
 
                         <!-- Department -->
-                        <input-group class="col-span-6" labelFor="department_id" :label="tm('term.typeName')"
+                        <input-group class="col-span-6" labelFor="department_id" :label="tm('term.department')"
                                      :errors="v$.name.$errors">
                             <select-input v-model="form.department_id" :options="departments" searchable option-label="name"/>
                         </input-group>

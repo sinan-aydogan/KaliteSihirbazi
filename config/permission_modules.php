@@ -48,6 +48,8 @@ return [
     'document-revision-request' => 'Revizyon Talepleri',
     'distribution-point' => 'Dağıtım Noktaları',
     'document-action' => 'Doküman Aksiyonları',
+    'document-criteria' => 'Doküman Kalite Kriterleri',
+    'document-approval-rule' => 'Doküman Otomatik Onay Kuralları',
 
     // Measurement Devices / Calibration
     'measurement-device' => 'Ölçüm Cihazları',

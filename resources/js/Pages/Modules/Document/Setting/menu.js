@@ -40,6 +40,18 @@ export default function (){
                     type: "link",
                     link: 'document-retention.index'
                 },
+                {
+                    'id': 'gb-criteria',
+                    'label': 'Kalite Kriterleri',
+                    type: "link",
+                    link: 'document-criteria.index'
+                },
+                {
+                    'id': 'gb-approval-rules',
+                    'label': 'Otomatik Onay Kuralları',
+                    type: "link",
+                    link: 'document-approval-rule.index'
+                },
             ]
         },
 

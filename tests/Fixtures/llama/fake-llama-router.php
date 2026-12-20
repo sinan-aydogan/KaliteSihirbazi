@@ -24,5 +24,18 @@ if ($path === '/v1/chat/completions') {
     return;
 }
 
+if ($path === '/v1/embeddings') {
+    $request = json_decode(file_get_contents('php://input'), true) ?: [];
+    $inputs = (array) ($request['input'] ?? []);
+    echo json_encode([
+        'object' => 'list',
+        'model' => $request['model'] ?? getenv('FAKE_LLAMA_MODEL'),
+        'data' => array_map(fn ($text, $index) => ['object' => 'embedding', 'index' => $index, 'embedding' => [(float) strlen((string) $text), 1.0, 0.0]], $inputs, array_keys($inputs)),
+        'usage' => ['prompt_tokens' => 3, 'total_tokens' => 3],
+    ]);
+
+    return;
+}
+
 http_response_code(404);
 echo json_encode(['error' => 'Unexpected endpoint']);

@@ -2,7 +2,7 @@
 
 namespace App\Services\HumanResources\JobApplication;
 
-use Smalot\PdfParser\Parser;
+use App\Support\PdfTextReader;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Throwable;
 use ZipArchive;
@@ -36,7 +36,7 @@ class CvTextExtractor
 
     private function fromPdf(Media $media): string
     {
-        return (new Parser)->parseContent($this->contents($media))->getText();
+        return (new PdfTextReader)->read($this->contents($media));
     }
 
     private function fromDocx(Media $media): ?string

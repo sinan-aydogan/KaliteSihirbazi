@@ -233,6 +233,7 @@
       "weekend": "Weekends",
       "overtime": "Overtime",
       "travel": "Travel"
-    }
+    },
+    "cvNameMismatch": "The name on the CV does not match the applicant on the record (the CV may belong to someone else). The analysis flags this as a risk; please verify the CV."
   }
 }

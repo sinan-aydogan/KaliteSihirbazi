@@ -17,6 +17,8 @@ import TextInput from "@/Components/Form/TextInput.vue"
 import SelectInput from "@/Components/Form/SelectInput.vue"
 import SwitchInput from "@/Components/Form/SwitchInput.vue"
 import LocalModelManager from "./Components/LocalModelManager.vue"
+import ProviderHealthDetail from "./Components/ProviderHealthDetail.vue"
+import {healthStyle} from "./Components/providerHealth.js"
 
 const {t} = useI18n()
 const {links} = useSettingMenu()
@@ -29,6 +31,11 @@ const props = defineProps({
     drivers: {
         type: Array,
         default: () => []
+    },
+    // id -> the last health check result (remembered for a while), null when it was never run
+    health: {
+        type: Object,
+        default: () => ({})
     }
 })
 
@@ -36,6 +43,7 @@ const headers = [
     {id: 'name', label: t('aiProvider.name')},
     {id: 'driver', label: t('aiProvider.driver')},
     {id: 'is_local', label: t('aiProvider.isLocal'), value: (row) => row.is_local ? '✔' : '-'},
+    {id: 'health', label: t('providerHealth.status')},
     {id: 'agents_count', label: t('aiProvider.agentsCount')},
     {id: 'is_active', label: t('aiProvider.isActive'), value: (row) => row.is_active ? '✔' : '-'},
     {id: 'is_default', label: t('aiProvider.isDefault'), value: (row) => row.is_default ? '✔' : '-'},
@@ -44,7 +52,44 @@ const headers = [
 /* The built-in local service gets a "manage local models" dialog (list / install 3B-7B-8B / remove) */
 const showModels = ref(false)
 const modelsProvider = ref(null)
+
+/* Health check: the light in the list comes from the last remembered result; the button runs a fresh one */
+const results = ref({...props.health})
+watch(() => props.health, (value) => { results.value = {...value} })
+const checking = ref({})
+const detailProvider = ref(null)
+const showDetail = ref(false)
+
+const runCheck = async (row, openDetail = true) => {
+    if (checking.value[row.id]) return
+    checking.value = {...checking.value, [row.id]: true}
+    try {
+        const {data} = await axios.post(route('ai-provider.health', row.id))
+        results.value = {...results.value, [row.id]: data}
+        if (openDetail) { detailProvider.value = row; showDetail.value = true }
+    } catch (err) {
+        results.value = {...results.value, [row.id]: {
+            status: 'down', latency_ms: null, checked_at: null,
+            message: err.response?.data?.message || t('providerHealth.requestFailed'), checks: [],
+        }}
+    } finally {
+        checking.value = {...checking.value, [row.id]: false}
+    }
+}
+const checkAll = async () => {
+    for (const row of (props.tableData?.data ?? [])) {
+        if (row.is_active) await runCheck(row, false)
+    }
+}
+const openDetail = (row) => { detailProvider.value = row; showDetail.value = true }
+const detailResult = computed(() => (detailProvider.value ? results.value[detailProvider.value.id] : null) ?? null)
+
 const customActions = [{
+    action: (row) => runCheck(row),
+    color: 'green',
+    icon: 'heart-pulse',
+    label: t('providerHealth.test'),
+}, {
     action: (row) => { modelsProvider.value = row; showModels.value = true },
     visible: (row) => row.driver === 'local',
     color: 'blue',
@@ -62,6 +107,10 @@ const form = useForm({
     api_key: '',
     base_url: '',
     default_model: '',
+    rate_limit_per_minute: null,
+    price_input_per_million: null,
+    price_output_per_million: null,
+    model_prices: [],
     is_active: true,
     is_default: false,
 })
@@ -116,6 +165,10 @@ const getRowInfo = (row) => {
     form.api_key = ''
     form.base_url = row.base_url
     form.default_model = row.default_model
+    form.rate_limit_per_minute = row.rate_limit_per_minute ?? null
+    form.price_input_per_million = row.price_input_per_million ?? null
+    form.price_output_per_million = row.price_output_per_million ?? null
+    form.model_prices = (row.model_prices ?? []).map(entry => ({model: entry.model, input: entry.input ?? null, output: entry.output ?? null}))
     form.is_active = row.is_active
     form.is_default = row.is_default
     modelOptions.value = []
@@ -155,7 +208,19 @@ const handleDelete = (id) => {
             @edit="getRowInfo"
             @delete="handleDelete($event.id)"
         >
+            <template #health="{props: row}">
+                <button type="button" class="inline-flex items-center gap-1.5 text-xs" :class="healthStyle(results[row.id], checking[row.id]).text"
+                        :title="t('providerHealth.details')" @click="results[row.id] ? openDetail(row) : runCheck(row)">
+                    <span class="h-2.5 w-2.5 rounded-full" :class="[healthStyle(results[row.id], checking[row.id]).dot, {'animate-pulse': checking[row.id]}]"/>
+                    <span v-text="checking[row.id] ? t('providerHealth.checking') : t(`providerHealth.${results[row.id]?.status ?? 'never'}`)"/>
+                    <span v-if="results[row.id]?.latency_ms != null && !checking[row.id]" class="text-slate-400" v-text="`${results[row.id].latency_ms} ms`"/>
+                </button>
+            </template>
             <template #actionArea>
+                <simple-button color="neutral" @click="checkAll">
+                    <font-awesome-icon icon="heart-pulse" class="mr-2"/>
+                    <span v-text="t('providerHealth.testAll')"/>
+                </simple-button>
                 <simple-button color="green" @click="openCreate">
                     <font-awesome-icon icon="plus" class="mr-2"/>
                     <span v-text="t('action.addNew')"/>
@@ -164,6 +229,10 @@ const handleDelete = (id) => {
         </Table>
 
         <local-model-manager v-model="showModels" :provider="modelsProvider"/>
+
+        <provider-health-detail v-model="showDetail" :provider="detailProvider" :result="detailResult"
+                                :loading="detailProvider ? !!checking[detailProvider.id] : false"
+                                @retest="detailProvider && runCheck(detailProvider, false)"/>
 
         <teleport to="body">
             <Modal
@@ -209,6 +278,30 @@ const handleDelete = (id) => {
                         <input-group v-if="modelOptions.length" class="col-span-6" labelFor="queried_model" :label="t('aiProvider.queryModelsSelect')">
                             <select-input v-model="form.default_model" :options="modelOptions"/>
                         </input-group>
+                        <input-group class="col-span-12" labelFor="rate_limit_per_minute" :label="t('aiProvider.rateLimit')">
+                            <text-input v-model="form.rate_limit_per_minute" input-type="number" min="1" :placeholder="t('aiProvider.rateLimitPlaceholder')"/>
+                            <p class="text-xs text-slate-500 mt-1">{{ t('aiProvider.rateLimitHelp') }}</p>
+                        </input-group>
+                        <div v-if="!isBuiltIn" class="col-span-12">
+                            <p class="mb-1 text-sm text-slate-600 dark:text-slate-300" v-text="t('aiProvider.prices')"/>
+                            <div class="grid grid-cols-2 gap-2">
+                                <text-input v-model="form.price_input_per_million" input-type="number" step="0.0001" min="0" :placeholder="t('aiProvider.priceInput')"/>
+                                <text-input v-model="form.price_output_per_million" input-type="number" step="0.0001" min="0" :placeholder="t('aiProvider.priceOutput')"/>
+                            </div>
+                            <div class="mt-2 flex items-center justify-between">
+                                <span class="text-xs text-slate-500" v-text="t('aiProvider.modelPrices')"/>
+                                <simple-button type="button" color="neutral" size="sm" @click="form.model_prices.push({model: '', input: null, output: null})">
+                                    <font-awesome-icon icon="plus" class="mr-1"/><span v-text="t('aiProvider.addModelPrice')"/>
+                                </simple-button>
+                            </div>
+                            <div v-for="(entry, index) in form.model_prices" :key="index" class="mt-1 grid grid-cols-12 gap-2">
+                                <div class="col-span-5"><text-input v-model="entry.model" :placeholder="t('aiProvider.defaultModel')"/></div>
+                                <div class="col-span-3"><text-input v-model="entry.input" input-type="number" step="0.0001" min="0" :placeholder="t('aiProvider.priceInput')"/></div>
+                                <div class="col-span-3"><text-input v-model="entry.output" input-type="number" step="0.0001" min="0" :placeholder="t('aiProvider.priceOutput')"/></div>
+                                <button type="button" class="col-span-1 text-slate-400 hover:text-rose-600" @click="form.model_prices.splice(index, 1)"><font-awesome-icon icon="trash"/></button>
+                            </div>
+                            <p class="mt-1 text-xs text-slate-500" v-text="t('aiProvider.priceHelp')"/>
+                        </div>
                         <input-group class="col-span-6" labelFor="is_active" :label="t('aiProvider.isActive')">
                             <switch-input v-model="form.is_active"/>
                         </input-group>

@@ -9,6 +9,7 @@ use App\Models\HumanResources\JobDescription\JobDescription;
 use App\Models\HumanResources\JobPosting\JobPosting;
 use App\Models\User;
 use App\Services\HumanResources\JobApplication\ApplicantDataMasker;
+use App\Support\PdfTextReader;
 use Database\Seeders\AiAgentSeeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -133,7 +134,7 @@ test('a local agent analyses the application without sending identifying data', 
         'national_id' => '10000000146', 'phone' => '05321234567', 'email' => 'ayse.yilmaz@example.com', 'address' => 'Moda Cad. No 5 Kadıköy İstanbul',
         'birth_date' => '1990-03-12', 'education_level' => 'Lisans', 'experience_years' => 6,
     ]);
-    $application->addMedia(UploadedFile::fake()->createWithContent('cv.pdf', minimalPdf('Ayse Yilmaz Kalite deneyimi 6 yil ISO 9001 iç tetkik. Tel 0532 123 45 67 ayse.yilmaz@example.com TC 10000000146')))->toMediaCollection('cv');
+    $application->addMedia(UploadedFile::fake()->createWithContent('cv.pdf', minimalPdf('Ayse Yilmaz Kalite deneyimi 6 yil ISO 9001 ic tetkik. Tel 0532 123 45 67 ayse.yilmaz@example.com TC 10000000146')))->toMediaCollection('cv');
 
     $response = $this->actingAs($this->user)->postJson(route('job-application.ai-analysis', $application), ['instruction_note' => 'Üretim deneyimine bak.'])
         ->assertOk()
@@ -141,7 +142,7 @@ test('a local agent analyses the application without sending identifying data', 
         ->assertJsonPath('cv_used', true);
 
     $prompt = sentPrompt();
-    expect($prompt)->toContain('Kalite Mühendisi', 'ISO 9001 bilgisi', 'Lisans', 'iç tetkik', 'Üretim deneyimine bak.')
+    expect($prompt)->toContain('Kalite Mühendisi', 'ISO 9001 bilgisi', 'Lisans', 'ic tetkik', 'Üretim deneyimine bak.')
         ->not->toContain('Yılmaz')
         ->not->toContain('10000000146')
         ->not->toContain('05321234567')
@@ -496,4 +497,218 @@ test('each analysis records which service and model answered and the tokens used
             ->where('aiAnalyses.0.usage.prompt_tokens', 1200)
             ->where('aiAnalyses.0.usage.completion_tokens', 345)
             ->where('aiAnalyses.0.usage.total_tokens', 1545));
+});
+
+/** An Ollama chat stream: one JSON object per line, the last one carries the token counts. */
+function fakeOllamaStream(array $pieces, bool $complete = true): void
+{
+    $lines = collect($pieces)->map(fn ($piece) => json_encode(['model' => 'llama3.1:8b', 'message' => ['role' => 'assistant', 'content' => $piece], 'done' => false]));
+    if ($complete) {
+        $lines->push(json_encode(['model' => 'llama3.1:8b', 'message' => ['role' => 'assistant', 'content' => ''], 'done' => true, 'done_reason' => 'stop', 'prompt_eval_count' => 120, 'eval_count' => 34]));
+    }
+
+    Http::fake(['localhost:11434/api/chat' => Http::response($lines->implode("\n")."\n", 200)]);
+}
+
+/** The server-sent events of a streamed response as [event, data] pairs. */
+function sseEvents($response): array
+{
+    return collect(preg_split("/\n\n/", trim($response->streamedContent())))
+        ->filter()
+        ->map(function ($block) {
+            preg_match('/^event: (.+)$/m', $block, $event);
+            preg_match('/^data: (.+)$/m', $block, $data);
+
+            return [$event[1] ?? null, json_decode($data[1] ?? 'null', true)];
+        })->values()->all();
+}
+
+test('the analysis can be streamed: pieces arrive in order and the finished answer is stored once', function () {
+    fakeOllamaStream(['Ön ', 'değerlendirme: ', 'Ek bilgi gerekli.']);
+    analysisAgent();
+    $application = JobApplication::factory()->create();
+
+    $response = $this->actingAs($this->user)->post(route('job-application.ai-analysis.stream', $application));
+
+    $response->assertOk()->assertHeader('Content-Type', 'text/event-stream; charset=utf-8');
+    $events = sseEvents($response);
+
+    expect(collect($events)->pluck(0)->all())->toBe(['status', 'delta', 'delta', 'delta', 'done'])
+        ->and(collect($events)->where(0, 'delta')->map(fn ($event) => $event[1]['text'])->implode(''))->toBe('Ön değerlendirme: Ek bilgi gerekli.');
+
+    $done = collect($events)->firstWhere(0, 'done')[1];
+    $suggestion = AiAgentSuggestion::sole();
+    expect($done['response_text'])->toBe('Ön değerlendirme: Ek bilgi gerekli.')
+        ->and($done['id'])->toBe($suggestion->id)
+        ->and($suggestion->response_text)->toBe('Ön değerlendirme: Ek bilgi gerekli.')
+        ->and($suggestion->prompt_tokens)->toBe(120)
+        ->and($suggestion->completion_tokens)->toBe(34)
+        ->and($suggestion->meta)->toMatchArray(['provider' => 'Servis', 'model' => 'llama3.1:8b'])
+        ->and(AuditLog::where('event', 'ai_analysis')->count())->toBe(1);
+});
+
+test('a refused streamed analysis answers with plain JSON before any stream opens', function () {
+    $application = JobApplication::factory()->create();
+
+    // no agent configured
+    $this->actingAs($this->user)->postJson(route('job-application.ai-analysis.stream', $application))
+        ->assertStatus(422)->assertJsonPath('message', fn ($m) => str_contains($m, 'tanımlı değil'));
+
+    // a service outside the premises needs the explicit acknowledgement, streamed or not
+    analysisAgent('openai-compatible', 'https://api.example.com/v1');
+    $this->actingAs($this->user)->postJson(route('job-application.ai-analysis.stream', $application))
+        ->assertStatus(422)->assertJsonPath('requires_acknowledgement', true);
+
+    expect(AiAgentSuggestion::count())->toBe(0);
+    Http::assertNothingSent();
+});
+
+test('a stream that breaks off leaves an error event, no stored analysis and no audit entry', function () {
+    fakeOllamaStream(['Yarım kalan ', 'cevap'], complete: false);
+    analysisAgent();
+    $application = JobApplication::factory()->create();
+
+    $events = sseEvents($this->actingAs($this->user)->post(route('job-application.ai-analysis.stream', $application)));
+
+    expect(collect($events)->pluck(0)->last())->toBe('error')
+        ->and(collect($events)->where(0, 'delta'))->toHaveCount(2)
+        ->and(collect($events)->last()[1]['message'])->not->toBe('')
+        ->and(AiAgentSuggestion::count())->toBe(0)
+        ->and(AuditLog::where('event', 'ai_analysis')->count())->toBe(0);
+});
+
+test('a service that cannot be reached is reported as an error event', function () {
+    Http::fake(['localhost:11434/api/chat' => Http::response(['error' => 'model not found'], 404)]);
+    analysisAgent();
+    $application = JobApplication::factory()->create();
+
+    $events = sseEvents($this->actingAs($this->user)->post(route('job-application.ai-analysis.stream', $application)));
+
+    expect(collect($events)->pluck(0)->all())->toBe(['status', 'error'])
+        ->and(AiAgentSuggestion::count())->toBe(0);
+});
+
+test('the streamed analysis honours the same permission as the plain one', function () {
+    config(['permission_modules.enforced' => true]);
+    fakeOllamaStream(['x']);
+    analysisAgent();
+    $application = JobApplication::factory()->create();
+
+    $this->actingAs($this->user)->postJson(route('job-application.ai-analysis.stream', $application))->assertForbidden();
+});
+
+test('an OpenAI-compatible server (LM Studio, llama.cpp) streams the same way', function () {
+    $chunk = fn (array $delta, ?string $finish = null) => 'data: '.json_encode(['id' => 'c1', 'object' => 'chat.completion.chunk', 'model' => 'm', 'choices' => [['index' => 0, 'delta' => $delta, 'finish_reason' => $finish]]])."\n\n";
+    $body = $chunk(['role' => 'assistant', 'content' => ''])
+        .$chunk(['content' => 'Görüşmeye '])
+        .$chunk(['content' => 'çağrılabilir.'])
+        .$chunk([], 'stop')
+        .'data: '.json_encode(['id' => 'c1', 'object' => 'chat.completion.chunk', 'model' => 'm', 'choices' => [], 'usage' => ['prompt_tokens' => 210, 'completion_tokens' => 12, 'total_tokens' => 222]])."\n\n"
+        ."data: [DONE]\n\n";
+    Http::fake(['localhost:1234/v1/chat/completions' => Http::response($body, 200, ['Content-Type' => 'text/event-stream'])]);
+    analysisAgent('openai-compatible', 'http://localhost:1234/v1');
+    $application = JobApplication::factory()->create();
+
+    $events = sseEvents($this->actingAs($this->user)->post(route('job-application.ai-analysis.stream', $application)));
+
+    expect(collect($events)->pluck(0)->last())->toBe('done')
+        ->and(collect($events)->where(0, 'delta')->map(fn ($event) => $event[1]['text'])->implode(''))->toBe('Görüşmeye çağrılabilir.');
+    $suggestion = AiAgentSuggestion::sole();
+    expect($suggestion->response_text)->toBe('Görüşmeye çağrılabilir.')
+        ->and($suggestion->prompt_tokens)->toBe(210)
+        ->and($suggestion->completion_tokens)->toBe(12);
+});
+
+/** A PDF that places every word on its own, with no space characters, as browser "print to PDF" files do. */
+function positionedWordsPdf(array $lines): string
+{
+    $stream = 'BT /F1 12 Tf ';
+    $y = 720;
+    foreach ($lines as $line) {
+        $stream .= "1 0 0 1 72 $y Tm ";
+        $x = 72;
+        foreach (explode(' ', $line) as $word) {
+            $stream .= "1 0 0 1 $x $y Tm ($word) Tj ";
+            $x += 8 * (strlen($word) + 1);
+        }
+        $y -= 20;
+    }
+    $stream .= 'ET';
+
+    $objects = [
+        '<< /Type /Catalog /Pages 2 0 R >>',
+        '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+        '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>',
+        '<< /Length '.strlen($stream)." >>\nstream\n$stream\nendstream",
+        '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+    ];
+    $pdf = "%PDF-1.4\n";
+    $offsets = [];
+    foreach ($objects as $i => $object) {
+        $offsets[] = strlen($pdf);
+        $pdf .= ($i + 1)." 0 obj\n$object\nendobj\n";
+    }
+    $xref = strlen($pdf);
+    $pdf .= "xref\n0 ".(count($objects) + 1)."\n0000000000 65535 f \n";
+    foreach ($offsets as $offset) {
+        $pdf .= sprintf("%010d 00000 n \n", $offset);
+    }
+
+    return $pdf."trailer\n<< /Size ".(count($objects) + 1)." /Root 1 0 R >>\nstartxref\n$xref\n%%EOF";
+}
+
+test('a pdf whose words carry no space characters is read with its words kept apart', function () {
+    $lines = array_fill(0, 12, 'Kalite yonetim sistemi icin ic tetkik ve kalibrasyon kayitlarini tuttum');
+    $pdf = positionedWordsPdf($lines);
+
+    $text = (new PdfTextReader(poppler: false))->read($pdf);
+
+    expect($text)->toContain('Kalite yonetim sistemi icin ic tetkik ve kalibrasyon kayitlarini tuttum')
+        ->and(substr_count($text, "\n"))->toBeGreaterThanOrEqual(11);
+    expect((new PdfTextReader)->looksGlued('Kalite'.str_repeat('yonetimsistemiictetkikvekalibrasyonkayitlarinituttum', 6)))->toBeTrue()
+        ->and((new PdfTextReader)->looksGlued(str_repeat('Kalite yonetim sistemi ic tetkik ve kalibrasyon kayitlari ', 6)))->toBeFalse();
+});
+
+test('the cv is compared with the name on the record, ignoring case and Turkish letters', function () {
+    $masker = app(ApplicantDataMasker::class);
+    $application = JobApplication::factory()->make(['first_name' => 'Zuhal', 'last_name' => 'Taşçı']);
+
+    expect($masker->nameMatch('ÖZGEÇMİŞ ZUHAL TASCI Kalite uzmanı', $application))->toBe('full')
+        ->and($masker->nameMatch('Sinan Aydoğan Kimyager / Kalite Mühendisi', $application))->toBe('none')
+        ->and($masker->nameMatch('Zuhal Yılmaz Kalite uzmanı', $application))->toBe('partial');
+});
+
+test('a cv that belongs to someone else is called out to the model and on screen', function () {
+    fakeOllama();
+    analysisAgent();
+    $application = JobApplication::factory()->create(['first_name' => 'Zuhal', 'last_name' => 'Taşçı']);
+    $application->addMedia(UploadedFile::fake()->createWithContent('cv.pdf', minimalPdf('Sinan Aydogan Kimyager Kalite Muhendisi 12 yil ISO 9001 tecrubesi')))->toMediaCollection('cv');
+
+    $this->actingAs($this->user)->postJson(route('job-application.ai-analysis', $application))
+        ->assertOk()->assertJsonPath('cv_used', true)->assertJsonPath('cv_name_match', 'none');
+
+    expect(sentPrompt())->toContain('ÖN KONTROLLER', 'HİÇ bulunamadı');
+});
+
+test('the masker also hides age lines, a bare birth date and labelled location lines, but keeps work history', function () {
+    $application = JobApplication::factory()->make(['first_name' => 'Ayşe', 'last_name' => 'Yılmaz', 'address' => null]);
+    $cv = implode("\n", [
+        'Yaş: 34',
+        '34 yaşında, evli',
+        'D.T. 12/03/1990',
+        'Konum: İstanbul / Kadıköy',
+        'İkamet: Ankara',
+        'Lokasyon - Bursa',
+        'Yaşam kalitesi laboratuvarında kalite uzmanı olarak çalıştı',
+        '01.03.2015 - 30.06.2019 ABC Gıda, Kocaeli',
+        'ISO 9001 iç tetkikçi, 2015 yılından beri',
+        'Staj: 01.07.2015',
+    ]);
+
+    $masked = app(ApplicantDataMasker::class)->mask($cv, $application);
+
+    expect($masked)
+        ->not->toContain('34')->not->toContain('1990')->not->toContain('Kadıköy')->not->toContain('Ankara')->not->toContain('Bursa')
+        ->toContain('Yaşam kalitesi laboratuvarında')->toContain('01.03.2015 - 30.06.2019 ABC Gıda, Kocaeli')
+        ->toContain('ISO 9001 iç tetkikçi, 2015 yılından beri')->toContain('Staj: 01.07.2015');
 });

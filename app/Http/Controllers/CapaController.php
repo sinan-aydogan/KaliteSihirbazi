@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\ProblemStatus;
 use App\Http\Requests\StoreCapaRequest;
 use App\Http\Requests\UpdateCapaRequest;
+use App\Models\AiAgent;
 use App\Models\Capa;
 use App\Models\CapaSourceType;
 use App\Models\HumanResources\Education\EducationPlan;
@@ -69,6 +70,7 @@ class CapaController extends Controller
 
         return Inertia::render('Modules/Capa/ShowPage', [
             'capa' => $capa,
+            'aiAllowed' => AiAgent::accessibleFor('capa', auth()->user()),
             'users' => User::all(['id', 'name']),
             'capaSourceTypes' => CapaSourceType::orderBy('sort_order')->get(['id', 'name']),
             'educationPlans' => EducationPlan::where('end_date', '>=', now())->get(['id', 'name']),

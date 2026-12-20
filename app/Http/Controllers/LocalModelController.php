@@ -39,6 +39,7 @@ class LocalModelController extends Controller
             'states' => $this->downloader->states(),
             'engine' => $this->engine->status(),
             'catalog' => LocalModelCatalog::MODELS,
+            'embedding_catalog' => LocalModelCatalog::EMBEDDING_MODELS,
             'default_model' => $aiProvider->default_model,
         ]);
     }
@@ -108,8 +109,12 @@ class LocalModelController extends Controller
         $model = $this->validatedModel($request);
 
         // a model in use must be unloaded first
-        if ($this->engine->status()['model'] === $model) {
+        $status = $this->engine->status();
+        if ($status['model'] === $model) {
             $this->engine->stop();
+        }
+        if ($status['embedding_model'] === $model) {
+            $this->engine->stop(LlamaEngine::EMBEDDING);
         }
         $this->store->delete($model);
 

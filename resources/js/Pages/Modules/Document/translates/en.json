@@ -8,6 +8,10 @@
             "title": "Create a New Document",
             "subTitle": "Create a new document in the system"
         },
+        "updatePage": {
+            "title": "Edit Document",
+            "subTitle": "Update the document details"
+        },
         "deletedPage": {
             "title": "Deleted Documents",
             "subTitle": "You can restore deleted documents or permanent delete them"
@@ -145,11 +149,11 @@
         "confirmCancel": "Confirm Cancellation"
     },
     "message": {
-        "feedback": {
-        },
+        "feedback": {},
         "confirm": {
             "acceptRevisionRequestTitle": "Accept Revision Request",
             "acceptRevisionRequestMessage": "Are you sure you want to accept this revision request? Once accepted, the requester will be able to upload a new revision."
-        }
+        },
+        "fileOnUpdateHelp": "A new file does not replace the current one: it is added as a new revision (draft) that you then submit for review."
     }
 }

@@ -7,6 +7,8 @@ import {router} from "@inertiajs/vue3";
 import Alert from "@/Components/Alert/Alert.vue";
 import Badge from "@/Components/Badge/Badge.vue";
 import List from "@/Components/List/List.vue";
+import DocumentAiPanel from "./Components/DocumentAiPanel.vue";
+import DocumentAssistantPanel from "./Components/DocumentAssistantPanel.vue";
 
 //Store
 import {useShowDocument} from "./stores/showDocument";
@@ -272,6 +274,10 @@ const documentIcon = computed(() => iconFor(showDocument.document?.file))
                 </div>
             </div>
 
+            <!--AI review: scorecard, the system's decision and why-->
+            <DocumentAiPanel v-if="showDocument.document.ai" :ai="showDocument.document.ai" @refresh="refresh"/>
+            <DocumentAssistantPanel v-if="showDocument.document.ai" :ai="showDocument.document.ai" @refresh="refresh"/>
+
             <!--Signatures of the latest version-->
             <div v-if="showDocument.document.signatures?.length" class="flex flex-col gap-1 mt-4 pt-3 border-t border-slate-200 dark:border-slate-700">
                 <h5 class="text-xs font-semibold uppercase tracking-wide text-slate-400">Elektronik İmzalar</h5>
@@ -356,9 +362,13 @@ const documentIcon = computed(() => iconFor(showDocument.document?.file))
                 <h5 class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-2" v-text="tm('term.revisions')"></h5>
                 <List :items="showDocument.document.revisions ?? []" :swipeable="false">
                     <template #default="{item: revision}">
-                        <div class="flex justify-between items-center gap-2 p-3 text-sm">
+                        <div class="flex flex-col gap-1 p-3 text-sm">
+                        <div class="flex justify-between items-center gap-2">
                             <span class="font-medium" v-text="t('term.revisionNumber', [revision.version])"></span>
                             <div class="flex items-center gap-2">
+                                <span v-if="revision.ai_decision === 'auto_approved'" class="rounded bg-emerald-100 px-1.5 py-0.5 text-xs text-emerald-800" title="Bu revizyonu yapay zeka onay ajanı, kural setine göre onayladı">YZ onaylı</span>
+                                <span v-else-if="revision.ai_decision === 'ai_revoked'" class="rounded bg-amber-100 px-1.5 py-0.5 text-xs text-amber-800" title="Yapay zeka onayı geri alındı">YZ onayı geri alındı</span>
+                                <span v-if="revision.ai_origin" class="rounded bg-violet-100 px-1.5 py-0.5 text-xs text-violet-800" :title="revision.ai_origin === 'authored' ? 'Metin yapay zeka yardımıyla hazırlandı' : 'Metin yapay zeka yardımıyla düzeltildi'">YZ destekli</span>
                                 <a v-if="revision.file" :href="revision.file" target="_blank" class="text-sky-600 hover:text-sky-800" title="Bu revizyonun dosyası">
                                     <font-awesome-icon :icon="iconFor(revision.file)"/>
                                 </a>
@@ -366,6 +376,8 @@ const documentIcon = computed(() => iconFor(showDocument.document?.file))
                                 <span v-if="revision.retention_until" class="text-xs text-slate-400" title="Saklama sonu">Saklama: {{ format.date(revision.retention_until) }}</span>
                                 <span class="text-slate-500" v-text="format.dateTime(revision.created_at)"></span>
                             </div>
+                        </div>
+                        <p v-if="revision.ai_change_summary" class="whitespace-pre-line rounded bg-slate-50 p-2 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300"><strong>Ne değişti (yapay zeka özeti):</strong> {{ revision.ai_change_summary }}</p>
                         </div>
                     </template>
                 </List>

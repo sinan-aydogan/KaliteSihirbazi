@@ -48,6 +48,10 @@ const props = defineProps({
         type: Array,
         default: () => []
     },
+    aiDraftReady: {
+        type: Boolean,
+        default: false
+    },
 })
 
 // Multi-lang
@@ -60,6 +64,7 @@ import {useVuelidate} from "@vuelidate/core"
 import {required, requiredIf, maxLength, helpers} from "@vuelidate/validators"
 import TextAreaInput from "@/Components/Form/TextAreaInput.vue";
 import FileInput from "@/Components/Form/FileInput.vue";
+import DocumentAiDraftPanel from "./Components/DocumentAiDraftPanel.vue";
 import MultiSelectInput from "@/Components/Form/MultiSelectInput.vue";
 import {FontAwesomeIcon} from "@fortawesome/vue-fontawesome";
 import ShowModal from "@/Pages/Modules/Document/ShowModal.vue";
@@ -119,6 +124,7 @@ const form = useForm({
     distribution_points: [],
     related_departments: [],
     tag_ids: [],
+    ai_draft_text: '',
     file: null
 })
 
@@ -182,7 +188,8 @@ const handleSubmit = async () => {
             forceFormData: true,
         })
     } else {
-        form.put(route('document.update', {id: form.id}), {
+        form.put(route('document.update', form.id), {
+            forceFormData: true,
             onSuccess: () => {
                 form.reset();
                 v$.value.$reset();
@@ -203,8 +210,8 @@ const getRowInfo = (id) => {
         form.department_id = response.data.department_id;
         form.publishing_status = response.data.publishing_status;
         form.distribution_points = response.data.distribution_points;
-        form.related_departments = response.data.related_departments;
-        form.file = response.data.file;
+        form.related_departments = response.data.related_departments ?? [];
+        form.tag_ids = response.data.tag_ids ?? [];
     })
     showModal.value = true;
     formType.value = "update"
@@ -306,8 +313,8 @@ const handleCloseModal = () => {
         <!--Modal-->
         <Modal
             v-model="showModal"
-            :header="tm('title.createPage.title')"
-            :subHeader="tm('title.createPage.subTitle')"
+            :header="tm(formType === 'create' ? 'title.createPage.title' : 'title.updatePage.title')"
+            :subHeader="tm(formType === 'create' ? 'title.createPage.subTitle' : 'title.updatePage.subTitle')"
             closeable
             close-button
             @closed="handleCloseModal"
@@ -333,7 +340,8 @@ const handleCloseModal = () => {
                     <!-- Type -->
                     <input-group class="col-span-6" labelFor="document_type_id" :label="tm('term.type')"
                                  :errors="v$.document_type_id.$errors">
-                        <select-input v-model="form.document_type_id" :options="types" searchable optionLabel="name"/>
+                        <select-input v-model="form.document_type_id" :options="types" searchable optionLabel="name"
+                                      :disabled="formType !== 'create'"/>
                     </input-group>
 
                     <!-- Department -->
@@ -372,12 +380,17 @@ const handleCloseModal = () => {
                             :accept="fileAccept"
                             browse-label="Belge Seçin"
                         />
+                        <p v-if="formType !== 'create'" class="mt-1 text-xs text-slate-500 dark:text-slate-400" v-text="tm('message.fileOnUpdateHelp')"/>
                     </input-group>
+
+                    <!-- AI drafting -->
+                    <DocumentAiDraftPanel v-if="aiDraftReady && formType === 'create'" v-model="form.ai_draft_text" :name="form.name"
+                                          :document-type-id="form.document_type_id" :has-file="!!form.file"/>
                 </FormSection>
             </Form>
             <template #footer>
                 <SimpleButton :label="t('action.reset')" color="orange" @click="form.reset()"/>
-                <SimpleButton :label="t('action.create')" color="green" @click="handleSubmit"
+                <SimpleButton :label="t(formType === 'create' ? 'action.create' : 'action.update')" color="green" @click="handleSubmit"
                               :loading="form.processing"/>
             </template>
         </Modal>

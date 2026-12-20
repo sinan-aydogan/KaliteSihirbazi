@@ -25,10 +25,25 @@ class LocalModelCatalog
         ['id' => 'Qwen3-8B-Q4_K_M', 'repo' => 'Qwen/Qwen3-8B-GGUF', 'family' => 'Qwen 3', 'parameters' => '8B', 'size_gb' => 5.0, 'ram_gb' => 8, 'description' => 'Yeni nesil; çok dilli ve talimat takibi güçlü.'],
     ];
 
+    /**
+     * Embedding models (not chat models): they turn texts into vectors for the agents' document search and are
+     * served by the engine's second instance. The default is multilingual, which matters for Turkish documents.
+     */
+    public const EMBEDDING_MODELS = [
+        ['id' => 'bge-m3-Q4_K_M', 'repo' => 'lm-kit/bge-m3-gguf', 'family' => 'BGE-M3', 'parameters' => 'çok dilli', 'size_gb' => 0.44, 'ram_gb' => 2, 'kind' => 'embedding', 'description' => 'Doküman aramasında anlamla eşleştirme için varsayılan gömme modeli. 100\'den fazla dili (Türkçe dahil) destekler; küçük ve CPU\'da hızlıdır.'],
+    ];
+
+    public const DEFAULT_EMBEDDING = 'bge-m3-Q4_K_M';
+
+    public static function isEmbedding(string $id): bool
+    {
+        return in_array($id, array_column(self::EMBEDDING_MODELS, 'id'), true);
+    }
+
     /** @return array<string, mixed>|null */
     public static function find(string $id): ?array
     {
-        foreach (self::MODELS as $model) {
+        foreach ([...self::MODELS, ...self::EMBEDDING_MODELS] as $model) {
             if ($model['id'] === $id) {
                 return $model;
             }

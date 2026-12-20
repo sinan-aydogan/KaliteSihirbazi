@@ -180,6 +180,8 @@ class JobApplicationController extends Controller
         return [
             'name' => $agent?->name,
             'has_agent' => $agent !== null,
+            // false: the agent is limited to roles this person does not hold (the button is left out)
+            'allowed' => $agent === null || $agent->isRunnableBy(auth()->user()),
             'has_provider' => $agent?->provider !== null,
             'is_local' => $agent?->provider?->runsLocally() ?? false,
         ];
@@ -215,7 +217,7 @@ class JobApplicationController extends Controller
             ->when($trashed, fn ($q) => $q->onlyTrashed())
             ->where('suggestable_type', $application->getMorphClass())
             ->where('suggestable_id', $application->id)
-            ->with(['agent:id,name', 'requestedBy:id,name'])
+            ->with(['agent:id,name', 'agentVersion:id,version', 'requestedBy:id,name'])
             ->latest('id')->limit(10)->get()
             ->map(fn (AiAgentSuggestion $s) => [
                 'id' => $s->id,
@@ -225,8 +227,13 @@ class JobApplicationController extends Controller
                 'job_posting' => $s->meta['job_posting_code'] ?? null,
                 'job_posting_title' => $s->meta['job_posting_title'] ?? null,
                 'response_text' => $s->response_text,
+                'structured' => $s->structured_output,
+                'sources' => $s->sourcesInfo(),
+                'feedback' => $s->feedback,
+                'feedback_reason' => $s->feedback_reason,
                 'deleted_at' => $s->deleted_at?->toIso8601String(),
                 'usage' => $showUsage ? [
+                    'agent_version' => $s->agentVersion?->version,
                     'provider' => $s->meta['provider'] ?? null,
                     'model' => $s->meta['model'] ?? null,
                     'prompt_tokens' => $s->prompt_tokens,

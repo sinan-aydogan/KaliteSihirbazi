@@ -8,11 +8,17 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Document\CancelDocumentRequest;
 use App\Http\Requests\StoreDocumentRequest;
 use App\Http\Requests\UpdateDocumentRequest;
+use App\Models\AiAgent;
 use App\Models\Department;
 use App\Models\Document\DistributionPoint;
 use App\Models\Document\Document;
 use App\Models\Document\DocumentType;
+use App\Models\Document\DocumentVersion;
 use App\Models\User;
+use App\Services\Document\Ai\DocumentAiSettings;
+use App\Services\Document\Ai\DocumentReviewScorer;
+use App\Services\Document\Ai\DocxWriter;
+use App\Services\Document\Ai\ScorecardPresenter;
 use App\Services\Document\DocumentWorkflowService;
 use App\Services\ElectronicSignatureService;
 use App\Services\FileUploadSettingService;
@@ -21,6 +27,7 @@ use App\Traits\Document\DocumentCodeTrait;
 use App\Traits\Document\DocumentVersionTrait;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\UploadedFile;
 use Inertia\Inertia;
 use Inertia\Response;
 use RuntimeException;
@@ -104,6 +111,7 @@ class DocumentController extends Controller
             'namingRule' => $this->namingRule(),
             'distributionPoints' => $distributionPoints,
             'tagTypes' => $this->tagService->enabledTypesFor('document'),
+            'aiDraftReady' => AiAgent::activeFor('document_author')?->ai_provider_id !== null,
             ...$this->fileSettingsForFrontend(),
         ]);
     }
@@ -163,6 +171,11 @@ class DocumentController extends Controller
         /* Attachment kontrolü */
         if ($request->hasFile('file')) {
             $document->attachVersionFile($request->file('file'), $version);
+        } elseif (filled($request->input('ai_draft_text'))) {
+            // the AI-drafted text a person kept becomes the file of the first revision
+            $path = app(DocxWriter::class)->write($request->input('ai_draft_text'), $document->name);
+            $document->attachVersionFile(new UploadedFile($path, ($document->code ?: 'dokuman').'-taslak.docx', null, null, true), $version);
+            $version->update(['ai_origin' => 'authored']);
         }
 
         session()->flash('message', ['type' => 'success', 'content' => __('messages.document.created', ['document' => $document->name])]);
@@ -227,6 +240,13 @@ class DocumentController extends Controller
             'canCancel' => $user->can('cancel', $document),
             'requiresSignature' => app(ElectronicSignatureService::class)->required('document'),
         ];
+        $document['ai'] = $latestVersion ? [
+            ...ScorecardPresenter::version($latestVersion),
+            'version_id' => $latestVersion->id,
+            'can_score' => $user->can('scoreWithAi', $latestVersion) && app(DocumentReviewScorer::class)->setFor($latestVersion) !== null && app(DocumentAiSettings::class)->scoringEnabled(),
+            'can_revoke' => $user->can('revokeAiApproval', $latestVersion),
+            'assist' => $this->assistFor($user, $document, $latestVersion),
+        ] : null;
         $document['signatures'] = $latestVersion ? app(ElectronicSignatureService::class)->listFor($latestVersion) : [];
         $document['other_documents'] = Document::where('id', '!=', $document->id)->get(['id', 'name', 'code']);
 
@@ -237,13 +257,41 @@ class DocumentController extends Controller
     }
 
     /**
+     * Which of the document agents' tools the person gets on the document screen: correcting on instruction needs authoring
+     * rights and no revision in flight, asking and translating need the right to read the revision, the change summary
+     * a say on the document type; each also needs its agent to have a service.
+     *
+     * @return array<string, bool>
+     */
+    private function assistFor(User $user, Document $document, DocumentVersion $latest): array
+    {
+        $ready = fn (string $module) => AiAgent::activeFor($module)?->ai_provider_id !== null;
+        $readable = $latest->status === DocumentVersionStatus::Approved || $user->can('scoreWithAi', $latest);
+        $assistant = $ready('document_assistant');
+
+        return [
+            'revise' => $ready('document_revision') && $user->can('submitNewVersion', $document)
+                && in_array($latest->status, [DocumentVersionStatus::Approved, DocumentVersionStatus::Obsolete, DocumentVersionStatus::Rejected], true),
+            'ask' => $assistant && $readable,
+            'translate' => $assistant && $readable,
+            'summary' => $assistant && $latest->version > 1 && $user->can('scoreWithAi', $latest),
+        ];
+    }
+
+    /**
      * Show the form for editing the specified resource.
      *
      * @return \Illuminate\Http\Response
      */
     public function edit(Document $document)
     {
-        return response()->json($document);
+        $this->authorize('updateDetails', $document);
+
+        return response()->json([
+            ...$document->toArray(),
+            'distribution_points' => $document->distributionPoints()->pluck('distribution_points.id')->all(),
+            'tag_ids' => $document->tags()->pluck('tags.id')->all(),
+        ]);
     }
 
     /**
@@ -253,7 +301,32 @@ class DocumentController extends Controller
      */
     public function update(UpdateDocumentRequest $request, Document $document)
     {
-        //
+        $this->authorize('updateDetails', $document);
+
+        $document->update($request->safe()->only(['name', 'department_id', 'description']));
+        $document->distributionPoints()->sync($request->input('distribution_points', []));
+        $this->tagService->syncTags($document, $request->input('tag_ids', []));
+
+        // a file never replaces the current one: it starts a new revision (ISO 9001 7.5.3), which then goes through review and approval
+        if ($request->hasFile('file')) {
+            $this->authorize('submitNewVersion', $document);
+
+            try {
+                $this->documentWorkflowService->submitNewVersion($document, auth()->user(), $request->file('file'), null, null);
+            } catch (RuntimeException $exception) {
+                session()->flash('message', ['type' => 'danger', 'content' => $exception->getMessage()]);
+
+                return redirect()->back();
+            }
+
+            session()->flash('message', ['type' => 'success', 'content' => __('messages.document.updatedWithRevision', ['document' => $document->name])]);
+
+            return redirect()->back();
+        }
+
+        session()->flash('message', ['type' => 'success', 'content' => __('messages.document.updated', ['document' => $document->name])]);
+
+        return redirect()->back();
     }
 
     /**

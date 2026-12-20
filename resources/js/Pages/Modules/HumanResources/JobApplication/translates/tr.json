@@ -233,6 +233,7 @@
       "weekend": "Hafta sonu",
       "overtime": "Fazla mesai",
       "travel": "Seyahat"
-    }
+    },
+    "cvNameMismatch": "CV'deki ad-soyad başvuru kaydındaki adayla eşleşmiyor (CV başka bir kişiye ait olabilir). Analizde bu risk olarak belirtildi; CV'yi doğrulayın."
   }
 }

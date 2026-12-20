@@ -53,6 +53,8 @@ return [
         // Documents
         Models\Document\Document::class => ['alias' => 'document', 'label' => 'Doküman', 'module' => 'document'],
         Models\Document\DocumentVersion::class => ['alias' => 'document-version', 'label' => 'Doküman Revizyonu', 'module' => 'document', 'parent' => 'document'],
+        Models\Document\DocumentCriteriaSet::class => ['alias' => 'document-criteria-set', 'label' => 'Doküman Kalite Kriter Seti', 'module' => 'document-criteria'],
+        Models\Document\DocumentApprovalRule::class => ['alias' => 'document-approval-rule', 'label' => 'Doküman Otomatik Onay Kuralı', 'module' => 'document-approval-rule'],
 
         // Measurement devices and calibration
         Models\MeasurementDevice\MeasurementDevice::class => ['alias' => 'measurement-device', 'label' => 'Ölçüm Cihazı', 'module' => 'measurement-device'],
@@ -95,5 +97,6 @@ return [
         // AI agent management (Sistem Yöneticisi only, see Gate::before)
         Models\AiProvider::class => ['alias' => 'ai-provider', 'label' => 'AI Servisi', 'module' => 'ai-provider'],
         Models\AiAgent::class => ['alias' => 'ai-agent', 'label' => 'AI Ajanı', 'module' => 'ai-agent'],
+        Models\AiLimit::class => ['alias' => 'ai-limit', 'label' => 'AI Limiti', 'module' => 'ai-agent'],
     ],
 ];

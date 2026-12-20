@@ -18,6 +18,8 @@ class AuditContext
 
     private static int $disabled = 0;
 
+    private static ?User $actor = null;
+
     public static function reason(): ?string
     {
         if (self::$reason !== null) {
@@ -69,8 +71,32 @@ class AuditContext
         return self::$disabled > 0;
     }
 
+    /**
+     * Runs $callback with another person as the author of the entries (a queued job acting for the user who asked).
+     *
+     * @template T
+     *
+     * @param  Closure(): T  $callback
+     * @return T
+     */
+    public static function withUser(?User $user, Closure $callback): mixed
+    {
+        $previous = self::$actor;
+        self::$actor = $user;
+
+        try {
+            return $callback();
+        } finally {
+            self::$actor = $previous;
+        }
+    }
+
     public static function user(): ?User
     {
+        if (self::$actor) {
+            return self::$actor;
+        }
+
         $user = auth()->user();
 
         return $user instanceof User ? $user : null;

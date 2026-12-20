@@ -6,6 +6,7 @@ import {useBreakpoints, breakpointsTailwind} from '@vueuse/core'
 import Theme from "@/Functions/Theme";
 import Notification from "@/Components/Notification/Notification.vue"
 import NotificationBell from "@/Components/Notification/NotificationBell.vue"
+import LocalServicesMenu from "@/Components/Ai/LocalServicesMenu.vue"
 
 /*Components*/
 import Banner from "@/Components/Account/Banner.vue";
@@ -129,6 +130,8 @@ watch(()=>usePage().props.flash.message, ()=>{
               </div>
               <!--Right Side-->
               <div v-if="!smallScreen" class="flex items-center space-x-4">
+                <!--Running local model servers-->
+                <local-services-menu v-if="$page.props.localServices?.visible"/>
                 <!--Notifications-->
                 <notification-bell/>
                 <!--Full-size-->

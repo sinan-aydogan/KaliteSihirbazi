@@ -25,6 +25,10 @@ class AiProvider extends Model
         'api_key',
         'base_url',
         'default_model',
+        'rate_limit_per_minute',
+        'price_input_per_million',
+        'price_output_per_million',
+        'model_prices',
         'extra_config',
         'is_active',
         'is_default',
@@ -38,6 +42,7 @@ class AiProvider extends Model
     protected $casts = [
         'api_key' => 'encrypted',
         'extra_config' => 'array',
+        'model_prices' => 'array',
         'is_active' => 'boolean',
         'is_default' => 'boolean',
     ];

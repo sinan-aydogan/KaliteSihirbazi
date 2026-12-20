@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 
 class DocumentVersion extends Model
@@ -23,6 +24,10 @@ class DocumentVersion extends Model
         'version',
         'revision_reason',
         'revision_detail',
+        'ai_origin',
+        'ai_decision',
+        'ai_decision_meta',
+        'ai_change_summary',
         'status',
         'reviewed_at',
         'published_at',
@@ -31,6 +36,7 @@ class DocumentVersion extends Model
 
     protected $casts = [
         'version' => 'integer',
+        'ai_decision_meta' => 'array',
         'status' => DocumentVersionStatus::class,
         'reviewed_at' => 'datetime',
         'published_at' => 'datetime',
@@ -64,6 +70,22 @@ class DocumentVersion extends Model
     public function approvedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'approved_by');
+    }
+
+    public function vectors(): HasMany
+    {
+        return $this->hasMany(DocumentVersionVector::class);
+    }
+
+    public function scorecards(): HasMany
+    {
+        return $this->hasMany(DocumentScorecard::class)->latest('id');
+    }
+
+    /** The newest scorecard that actually scored the version. */
+    public function latestScorecard(): HasOne
+    {
+        return $this->hasOne(DocumentScorecard::class)->where('status', DocumentScorecard::SCORED)->latestOfMany();
     }
 
     public function readAcknowledgments(): HasMany

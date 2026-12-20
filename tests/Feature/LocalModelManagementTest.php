@@ -9,6 +9,7 @@ use App\Services\Ai\Local\LocalModelCatalog;
 use App\Services\Ai\Local\LocalModelDownloader;
 use App\Services\Ai\Local\LocalModelStore;
 use App\Services\Ai\Local\LocalProcessLauncher;
+use App\Services\Ai\Rag\Embedder;
 use App\Support\RoleTemplates;
 use Database\Seeders\PermissionSeeder;
 use Illuminate\Support\Facades\Cache;
@@ -42,6 +43,7 @@ beforeEach(function () {
         'ai.local.engine_path' => $this->root.'/engine',
         'ai.local.binary' => null,
         'ai.local.port' => random_int(20000, 40000),
+        'ai.local.embedding_port' => random_int(40001, 60000),
     ]);
 
     $this->admin = User::factory()->create();
@@ -411,4 +413,43 @@ test('the agent form gets the downloaded models of the local service', function 
     $this->actingAs($this->admin)->get(route('ai-agent.index'))
         ->assertInertia(fn ($page) => $page->where('aiProviders', fn ($providers) => collect($providers)->firstWhere('id', $this->provider->id)['local_models'] === ['Qwen3-8B-Q4_K_M']
             && collect($providers)->firstWhere('id', $external->id)['local_models'] === null));
+});
+
+test('the embedding model runs in its own engine instance next to the chat model and turns texts into vectors', function () {
+    config(['ai.local.binary' => base_path('tests/Fixtures/llama/fake-llama-server')]);
+    $store = app(LocalModelStore::class);
+    file_put_contents($store->path('Model-A'), ggufBytes());
+    file_put_contents($store->path('bge-m3-Q4_K_M'), ggufBytes());
+    $engine = app(LlamaEngine::class);
+
+    $engine->ensureRunning('Model-A');
+    $vectors = app(Embedder::class)->embed(new AiProvider(['name' => 'Dahili', 'driver' => 'local']), 'bge-m3-Q4_K_M', ['kalibrasyon', 'ab']);
+
+    expect($vectors)->toBe([[11.0, 1.0, 0.0], [2.0, 1.0, 0.0]])
+        ->and($engine->status())->running->toBeTrue()->model->toBe('Model-A')
+        ->embedding_running->toBeTrue()->embedding_model->toBe('bge-m3-Q4_K_M');
+    expect($engine->baseUrl(LlamaEngine::EMBEDDING))->toBe('http://127.0.0.1:'.config('ai.local.embedding_port').'/v1');
+
+    // the chat model is not unloaded by it
+    expect(app(Embedder::class)->builtInReady())->toBeTrue();
+
+    $engine->stop(LlamaEngine::EMBEDDING);
+    expect($engine->status())->embedding_running->toBeFalse()->running->toBeTrue();
+
+    $engine->stop();
+});
+
+test('the manager lists the embedding model apart and removing it unloads it', function () {
+    config(['ai.local.binary' => base_path('tests/Fixtures/llama/fake-llama-server')]);
+    $store = app(LocalModelStore::class);
+    file_put_contents($store->path('bge-m3-Q4_K_M'), ggufBytes());
+    app(LlamaEngine::class)->ensureEmbeddingRunning('bge-m3-Q4_K_M');
+
+    $this->actingAs($this->admin)->getJson(route('ai-provider.local-models.index', $this->provider))
+        ->assertOk()->assertJsonPath('embedding_catalog.0.id', 'bge-m3-Q4_K_M')->assertJsonPath('installed.0.id', 'bge-m3-Q4_K_M')
+        ->assertJsonPath('engine.embedding_model', 'bge-m3-Q4_K_M');
+
+    $this->actingAs($this->admin)->deleteJson(route('ai-provider.local-models.destroy', $this->provider), ['model' => 'bge-m3-Q4_K_M'])->assertOk();
+
+    expect(app(LlamaEngine::class)->status()['embedding_running'])->toBeFalse()->and($store->has('bge-m3-Q4_K_M'))->toBeFalse();
 });

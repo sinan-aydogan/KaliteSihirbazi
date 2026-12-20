@@ -1,10 +1,19 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\AiAgentComparisonController;
 use App\Http\Controllers\AiAgentContextController;
 use App\Http\Controllers\AiAgentController;
+use App\Http\Controllers\AiAgentDocumentController;
+use App\Http\Controllers\AiAgentDraftController;
+use App\Http\Controllers\AiAgentEvaluationController;
+use App\Http\Controllers\AiAgentPlaygroundController;
 use App\Http\Controllers\AiAgentSuggestionController;
+use App\Http\Controllers\AiAgentVersionController;
+use App\Http\Controllers\AiAuditController;
+use App\Http\Controllers\AiLimitController;
 use App\Http\Controllers\AiProviderController;
+use App\Http\Controllers\AiUsageController;
 use App\Http\Controllers\ApiTokenController;
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\AuditChecklistAnswerController;
@@ -57,6 +66,10 @@ use App\Http\Controllers\Document\DocumentController;
 use App\Http\Controllers\Document\DocumentRetentionController;
 use App\Http\Controllers\Document\DocumentRevisionRequestController;
 use App\Http\Controllers\Document\DocumentSettingController;
+use App\Http\Controllers\Document\DocumentAiController;
+use App\Http\Controllers\Document\DocumentApprovalRuleController;
+use App\Http\Controllers\Document\DocumentAssistantController;
+use App\Http\Controllers\Document\DocumentCriteriaController;
 use App\Http\Controllers\Document\DocumentTagSettingController;
 use App\Http\Controllers\Document\DocumentTypeAuthorityController;
 use App\Http\Controllers\Document\DocumentTypeController;
@@ -90,6 +103,7 @@ use App\Http\Controllers\HumanResources\JobDescription\JobDescriptionController;
 use App\Http\Controllers\HumanResources\JobPosting\JobPostingController;
 use App\Http\Controllers\InternalAuditorController;
 use App\Http\Controllers\LocalModelController;
+use App\Http\Controllers\LocalServiceController;
 use App\Http\Controllers\MachineController;
 use App\Http\Controllers\MachineTypeController;
 use App\Http\Controllers\ManagementReviewController;
@@ -333,9 +347,22 @@ Route::middleware([
     ];
 
     /* Local AI server model pick list (Ollama, LM Studio, ...), queried live from the host the user enters */
+    Route::get('ai-limit', [AiLimitController::class, 'index'])->name('ai-limit.index')->middleware('module.permission:ai-agent,view');
+    Route::post('ai-limit', [AiLimitController::class, 'store'])->name('ai-limit.store')->middleware('module.permission:ai-agent,create');
+    Route::put('ai-limit/{aiLimit}', [AiLimitController::class, 'update'])->whereNumber('aiLimit')->name('ai-limit.update')->middleware('module.permission:ai-agent,update');
+    Route::delete('ai-limit/{aiLimit}', [AiLimitController::class, 'destroy'])->whereNumber('aiLimit')->name('ai-limit.destroy')->middleware('module.permission:ai-agent,delete');
+    Route::post('ai-limit/{aiLimit}/boost', [AiLimitController::class, 'boost'])->whereNumber('aiLimit')->name('ai-limit.boost')->middleware('module.permission:ai-agent,update');
+    Route::delete('ai-limit/{aiLimit}/boost', [AiLimitController::class, 'clearBoost'])->whereNumber('aiLimit')->name('ai-limit.boost.clear')->middleware('module.permission:ai-agent,update');
+    Route::get('ai-audit', [AiAuditController::class, 'index'])->name('ai-audit.index')->middleware('module.permission:ai-agent,view');
+    Route::get('ai-audit/export', [AiAuditController::class, 'export'])->name('ai-audit.export')->middleware('module.permission:ai-agent,view');
+    Route::get('ai-audit/{auditLog}/prompt', [AiAuditController::class, 'prompt'])->whereNumber('auditLog')->name('ai-audit.prompt')->middleware('module.permission:ai-agent,view');
+    Route::get('ai-usage', [AiUsageController::class, 'index'])->name('ai-usage.index')->middleware('module.permission:ai-agent,view');
+    Route::post('ai-provider/{aiProvider}/health', [AiProviderController::class, 'health'])->whereNumber('aiProvider')->name('ai-provider.health')->middleware('module.permission:ai-provider,update');
     Route::post('ai-provider/query-models', [AiProviderController::class, 'queryModels'])->name('ai-provider.query-models')->middleware('module.permission:ai-provider,create');
 
     /* Built-in local models: engine (llama.cpp), models downloaded from Hugging Face (App\Services\Ai\Local) */
+    Route::get('local-services', [LocalServiceController::class, 'index'])->name('local-services.index');
+    Route::delete('local-services/{role}', [LocalServiceController::class, 'stop'])->name('local-services.stop');
     Route::middleware('module.permission:ai-provider,update')->prefix('ai-provider/{aiProvider}/local-models')->name('ai-provider.local-models.')->group(function () {
         Route::get('/', [LocalModelController::class, 'index'])->name('index');
         Route::get('states', [LocalModelController::class, 'states'])->name('states');
@@ -350,9 +377,32 @@ Route::middleware([
     /* "Varsayılanları Geri Yükle" modal: recreates a built-in agent from App\Services\Ai\DefaultAgentCatalog */
     Route::post('ai-agent/restore-defaults', [AiAgentController::class, 'restoreDefaults'])->name('ai-agent.restore-defaults')->middleware('module.permission:ai-agent,create');
 
+    /* Agent templates: export one agent as JSON, preview + import a file or a ready-made template (App\Services\Ai\AgentTransfer) */
+    Route::get('ai-agent/{ai_agent}/export', [AiAgentController::class, 'export'])->name('ai-agent.export')->middleware('module.permission:ai-agent,view');
+    Route::post('ai-agent/import/preview', [AiAgentController::class, 'importPreview'])->name('ai-agent.import.preview')->middleware('module.permission:ai-agent,create');
+    Route::post('ai-agent/import', [AiAgentController::class, 'import'])->name('ai-agent.import')->middleware('module.permission:ai-agent,create');
+
     /* AI agent memory / knowledge base tabs (shown on the agent's own page) */
     Route::middleware('module.permission:ai-agent,update')->group(function () {
+        Route::post('ai-agent-version/{aiAgentVersion}/restore', [AiAgentVersionController::class, 'restore'])->name('ai-agent-version.restore');
+        Route::put('ai-agent/{aiAgent}/draft', [AiAgentDraftController::class, 'save'])->name('ai-agent.draft.save');
+        Route::delete('ai-agent/{aiAgent}/draft', [AiAgentDraftController::class, 'discard'])->name('ai-agent.draft.discard');
+        Route::post('ai-agent/{aiAgent}/draft/publish', [AiAgentDraftController::class, 'publish'])->name('ai-agent.draft.publish');
+        Route::post('ai-agent/{aiAgent}/comparisons', [AiAgentComparisonController::class, 'store'])->name('ai-agent.comparison.store');
+        Route::post('ai-agent/{aiAgent}/playground', [AiAgentPlaygroundController::class, 'run'])->name('ai-agent.playground');
         Route::post('ai-agent/{aiAgent}/context', [AiAgentContextController::class, 'store'])->name('ai-agent-context.store');
+        Route::post('ai-agent/{aiAgent}/eval-cases', [AiAgentEvaluationController::class, 'storeCase'])->name('ai-agent-eval-case.store');
+        Route::post('ai-agent/{aiAgent}/eval-cases/examples', [AiAgentEvaluationController::class, 'addExamples'])->name('ai-agent-eval-case.examples');
+        Route::put('ai-agent-eval-case/{aiAgentEvalCase}', [AiAgentEvaluationController::class, 'updateCase'])->name('ai-agent-eval-case.update');
+        Route::delete('ai-agent-eval-case/{aiAgentEvalCase}', [AiAgentEvaluationController::class, 'destroyCase'])->name('ai-agent-eval-case.destroy');
+        Route::post('ai-agent/{aiAgent}/eval-runs', [AiAgentEvaluationController::class, 'start'])->name('ai-agent-eval-run.start');
+        Route::get('ai-agent-eval-run/{aiAgentEvalRun}', [AiAgentEvaluationController::class, 'show'])->name('ai-agent-eval-run.show');
+        Route::post('ai-agent/{aiAgent}/documents', [AiAgentDocumentController::class, 'store'])->name('ai-agent-document.store');
+        Route::post('ai-agent/{aiAgent}/documents/reindex', [AiAgentDocumentController::class, 'reindexAll'])->name('ai-agent-document.reindex-all');
+        Route::put('ai-agent/{aiAgent}/rag', [AiAgentDocumentController::class, 'settings'])->name('ai-agent.rag');
+        Route::put('ai-agent-document/{aiAgentDocument}', [AiAgentDocumentController::class, 'update'])->name('ai-agent-document.update');
+        Route::post('ai-agent-document/{aiAgentDocument}/reindex', [AiAgentDocumentController::class, 'reindex'])->name('ai-agent-document.reindex');
+        Route::delete('ai-agent-document/{aiAgentDocument}', [AiAgentDocumentController::class, 'destroy'])->name('ai-agent-document.destroy');
         Route::put('ai-agent-context/{aiAgentContext}', [AiAgentContextController::class, 'update'])->name('ai-agent-context.update');
         Route::delete('ai-agent-context/{aiAgentContext}', [AiAgentContextController::class, 'destroy'])->name('ai-agent-context.destroy');
     });
@@ -360,7 +410,10 @@ Route::middleware([
     /* "AI'dan öneri al" button: one route per module it is wired into */
     Route::post('capa/{capa}/ai-suggestion', [AiAgentSuggestionController::class, 'forCapa'])->name('capa.ai-suggestion')->middleware('module.permission:capa,update');
     Route::post('problem/{problem}/ai-suggestion', [AiAgentSuggestionController::class, 'forProblem'])->name('problem.ai-suggestion')->middleware('module.permission:problem,update');
+    Route::post('capa/{capa}/ai-suggestion/stream', [AiAgentSuggestionController::class, 'streamForCapa'])->name('capa.ai-suggestion.stream')->middleware('module.permission:capa,update');
+    Route::post('problem/{problem}/ai-suggestion/stream', [AiAgentSuggestionController::class, 'streamForProblem'])->name('problem.ai-suggestion.stream')->middleware('module.permission:problem,update');
     Route::patch('ai-agent-suggestion/{aiAgentSuggestion}/feedback', [AiAgentSuggestionController::class, 'feedback'])->name('ai-agent-suggestion.feedback');
+    Route::patch('ai-agent-suggestion/{aiAgentSuggestion}/apply', [AiAgentSuggestionController::class, 'apply'])->name('ai-agent-suggestion.apply');
 
     // Quality objective measurements (ISO 9001 6.2, 9.1.3)
     Route::post('quality-objective/{qualityObjective}/measurement', [QualityObjectiveController::class, 'measure'])->name('quality-objective.measure')->middleware('module.permission:quality-objective,update');
@@ -488,6 +541,11 @@ Route::middleware([
     Route::patch('job-posting/{jobPosting}/status', [JobPostingController::class, 'status'])->name('job-posting.status')->middleware('module.permission:job-posting,update');
     Route::get('job-application/{jobApplication}/reveal', [JobApplicationController::class, 'reveal'])->name('job-application.reveal')->middleware('module.permission:job-application,view');
     Route::post('job-application/{jobApplication}/ai-analysis', [JobApplicationAiAnalysisController::class, 'store'])->name('job-application.ai-analysis')->middleware('module.permission:job-application,view');
+    Route::post('job-application/{jobApplication}/ai-analysis/queue', [JobApplicationAiAnalysisController::class, 'queue'])->name('job-application.ai-analysis.queue')->middleware('module.permission:job-application,view');
+    Route::get('job-application/{jobApplication}/ai-analysis/run', [JobApplicationAiAnalysisController::class, 'activeRun'])->name('job-application.ai-analysis.active-run')->middleware('module.permission:job-application,view');
+    Route::get('job-application/{jobApplication}/ai-analysis/run/{aiRun}', [JobApplicationAiAnalysisController::class, 'run'])->whereNumber('aiRun')->name('job-application.ai-analysis.run')->middleware('module.permission:job-application,view');
+    Route::post('job-application/{jobApplication}/ai-analysis/run/{aiRun}/cancel', [JobApplicationAiAnalysisController::class, 'cancel'])->whereNumber('aiRun')->name('job-application.ai-analysis.cancel')->middleware('module.permission:job-application,view');
+    Route::post('job-application/{jobApplication}/ai-analysis/stream', [JobApplicationAiAnalysisController::class, 'stream'])->name('job-application.ai-analysis.stream')->middleware('module.permission:job-application,view');
     Route::delete('job-application/{jobApplication}/ai-analysis/{analysis}', [JobApplicationAiAnalysisController::class, 'destroy'])->whereNumber('analysis')->name('job-application.ai-analysis.destroy')->middleware('module.permission:job-application,update');
     Route::post('job-application/{jobApplication}/ai-analysis/{analysis}/restore', [JobApplicationAiAnalysisController::class, 'restore'])->whereNumber('analysis')->name('job-application.ai-analysis.restore')->middleware('module.permission:job-application,update');
     Route::delete('job-application/{jobApplication}/ai-analysis/{analysis}/permanent', [JobApplicationAiAnalysisController::class, 'purge'])->whereNumber('analysis')->name('job-application.ai-analysis.purge')->middleware('module.permission:job-application,delete');
@@ -509,6 +567,30 @@ Route::middleware([
     // Document Tag Settings (which global tag types this module shows)
     Route::get('document/setting/tags', [DocumentTagSettingController::class, 'index'])->name('document-tag-setting.index')->middleware('module.permission:document,view');
     Route::post('document/setting/tags', [DocumentTagSettingController::class, 'update'])->name('document-tag-setting.update')->middleware('module.permission:document,update');
+
+    // Quality criteria the AI review agent scores documents on
+    Route::get('document-criteria', [DocumentCriteriaController::class, 'index'])->name('document-criteria.index')->middleware('module.permission:document-criteria,view');
+    Route::post('document-criteria', [DocumentCriteriaController::class, 'store'])->name('document-criteria.store')->middleware('module.permission:document-criteria,create');
+    Route::post('document-criteria/template/{key}', [DocumentCriteriaController::class, 'template'])->name('document-criteria.template')->middleware('module.permission:document-criteria,create');
+    Route::put('document-criteria/{documentCriteriaSet}', [DocumentCriteriaController::class, 'update'])->name('document-criteria.update')->middleware('module.permission:document-criteria,update');
+    Route::delete('document-criteria/{documentCriteriaSet}', [DocumentCriteriaController::class, 'destroy'])->name('document-criteria.destroy')->middleware('module.permission:document-criteria,delete');
+
+    // Approval rule sets (what the system does with a scored version) and the AI review of a version
+    Route::get('document-approval-rule', [DocumentApprovalRuleController::class, 'index'])->name('document-approval-rule.index')->middleware('module.permission:document-approval-rule,view');
+    Route::post('document-approval-rule', [DocumentApprovalRuleController::class, 'store'])->name('document-approval-rule.store')->middleware('module.permission:document-approval-rule,create');
+    Route::post('document-approval-rule/switches', [DocumentApprovalRuleController::class, 'switches'])->name('document-approval-rule.switches')->middleware('module.permission:document-approval-rule,update');
+    Route::put('document-approval-rule/{documentApprovalRule}', [DocumentApprovalRuleController::class, 'update'])->name('document-approval-rule.update')->middleware('module.permission:document-approval-rule,update');
+    Route::delete('document-approval-rule/{documentApprovalRule}', [DocumentApprovalRuleController::class, 'destroy'])->name('document-approval-rule.destroy')->middleware('module.permission:document-approval-rule,delete');
+    Route::post('document-version/{documentVersion}/ai-score', [DocumentAiController::class, 'score'])->name('document-version.ai-score')->middleware('module.permission:document,view');
+    Route::post('document-version/{documentVersion}/ai-revoke', [DocumentAiController::class, 'revoke'])->name('document-version.ai-revoke')->middleware('module.permission:document,update');
+    // Document agents: draft, correct on instruction, ask, translate, explain a change
+    Route::post('document-ai/draft', [DocumentAssistantController::class, 'draft'])->name('document-ai.draft')->middleware('module.permission:document,create');
+    Route::post('document-ai/docx', [DocumentAssistantController::class, 'docx'])->name('document-ai.docx')->middleware('module.permission:document,view');
+    Route::post('document-version/{documentVersion}/ai-revise', [DocumentAssistantController::class, 'revise'])->name('document-version.ai-revise')->middleware('module.permission:document,update');
+    Route::post('document-version/{documentVersion}/ai-revise/apply', [DocumentAssistantController::class, 'applyRevision'])->name('document-version.ai-revise-apply')->middleware('module.permission:document,update');
+    Route::post('document-version/{documentVersion}/ai-ask', [DocumentAssistantController::class, 'ask'])->name('document-version.ai-ask')->middleware('module.permission:document,view');
+    Route::post('document-version/{documentVersion}/ai-translate', [DocumentAssistantController::class, 'translate'])->name('document-version.ai-translate')->middleware('module.permission:document,view');
+    Route::post('document-version/{documentVersion}/ai-change-summary', [DocumentAssistantController::class, 'changeSummary'])->name('document-version.ai-change-summary')->middleware('module.permission:document,update');
 
     // Document Revision Requests (anyone with view access may ask for a revision)
     Route::get('document-revision-requests', [DocumentRevisionRequestController::class, 'index'])->name('document-revision-request.index')->middleware('module.permission:document,view');

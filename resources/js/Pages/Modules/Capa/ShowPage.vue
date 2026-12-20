@@ -29,6 +29,8 @@ const {t, tm} = Translates();
 
 const props = defineProps({
     capa: Object,
+    // false: the AI agent is limited to roles this person does not hold
+    aiAllowed: {type: Boolean, default: true},
     users: {
         type: Array,
         default: () => []
@@ -478,6 +480,7 @@ const submitRaiseTraining = async () => {
                         <input-group class="col-span-6" labelFor="root_cause" :label="tm('term.rootCause')">
                             <text-area-input v-model="editForm.root_cause"/>
                             <ai-suggest-button
+                                v-if="aiAllowed"
                                 class="mt-2"
                                 route-name="capa.ai-suggestion"
                                 :route-params="capa.id"

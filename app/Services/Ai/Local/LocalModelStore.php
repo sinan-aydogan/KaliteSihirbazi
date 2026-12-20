@@ -48,10 +48,16 @@ class LocalModelStore
         return $models;
     }
 
-    /** @return list<string> */
+    /** The chat models (what agents can run on): the embedding models are kept apart. @return list<string> */
     public function ids(): array
     {
-        return array_column($this->installed(), 'id');
+        return array_values(array_filter(array_column($this->installed(), 'id'), fn (string $id) => ! LocalModelCatalog::isEmbedding($id)));
+    }
+
+    /** @return list<string> */
+    public function embeddingIds(): array
+    {
+        return array_values(array_filter(array_column($this->installed(), 'id'), fn (string $id) => LocalModelCatalog::isEmbedding($id)));
     }
 
     public function delete(string $id): void

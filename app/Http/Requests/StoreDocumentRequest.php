@@ -34,6 +34,8 @@ class StoreDocumentRequest extends FormRequest
             'department_id' => ['required', 'exists:departments,id'],
             'document_type_id' => ['required', 'exists:document_types,id'],
             'description' => ['nullable', 'string'],
+            // the text a person kept from the AI drafting agent: written to a .docx as the file of the first revision when no file is uploaded
+            'ai_draft_text' => ['nullable', 'string', 'max:400000'],
             'tag_ids' => ['array'],
             'tag_ids.*' => ['integer', 'exists:tags,id'],
             'file' => app(FileUploadSettingService::class)->fileValidationRules(

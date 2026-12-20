@@ -14,6 +14,7 @@ import TextInput from "@/Components/Form/TextInput.vue"
 import TextAreaInput from "@/Components/Form/TextAreaInput.vue"
 import SelectInput from "@/Components/Form/SelectInput.vue"
 import HelpButton from "@/Components/Help/HelpButton.vue"
+import AiSuggestButton from "@/Components/Ai/AiSuggestButton.vue"
 
 // Multi-lang
 import Translates from "./translates"
@@ -26,6 +27,8 @@ const {t, tm} = Translates();
 
 const props = defineProps({
     problem: Object,
+    // false: the AI agent is limited to roles this person does not hold
+    aiAllowed: {type: Boolean, default: true},
     users: {
         type: Array,
         default: () => []
@@ -449,6 +452,14 @@ const submitRaiseTraining = async () => {
 
                         <input-group class="col-span-6" labelFor="description" :label="tm('term.description')" :errors="capaV$.description.$errors">
                             <text-area-input v-model="capaForm.description"/>
+                            <ai-suggest-button
+                                v-if="aiAllowed"
+                                class="mt-2"
+                                route-name="problem.ai-suggestion"
+                                :route-params="problem.id"
+                                :fields="[{key: 'description', label: tm('term.description')}]"
+                                @apply="capaForm.description = $event.text"
+                            />
                         </input-group>
 
                         <input-group class="col-span-3" labelFor="due_date" label="Termin Tarihi" :errors="capaV$.due_date.$errors">

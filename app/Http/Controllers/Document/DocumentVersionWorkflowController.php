@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers\Document;
 
+use App\Enums\Document\DocumentVersionStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Document\RejectDocumentVersionRequest;
 use App\Http\Requests\Document\ReviewDocumentVersionRequest;
+use App\Jobs\ReviewDocumentVersionWithAi;
 use App\Models\Document\DocumentVersion;
+use App\Services\Document\Ai\DocumentAiReview;
 use App\Services\Document\DocumentWorkflowService;
 use App\Services\ElectronicSignatureService;
 use Illuminate\Http\RedirectResponse;
@@ -18,16 +21,24 @@ class DocumentVersionWorkflowController extends Controller
     public function __construct(
         private readonly DocumentWorkflowService $documentWorkflowService,
         private readonly ElectronicSignatureService $signatures,
+        private readonly DocumentAiReview $aiReview,
     ) {}
 
     public function submit(DocumentVersion $documentVersion): RedirectResponse
     {
         $this->authorize('submitForReview', $documentVersion);
 
-        return $this->runWorkflowAction(
+        $response = $this->runWorkflowAction(
             fn () => $this->documentWorkflowService->submitForReview($documentVersion, auth()->user()),
             'messages.documentVersion.submitted',
         );
+
+        // the AI review agent scores the version in the background; people can review meanwhile
+        if ($documentVersion->fresh()->status === DocumentVersionStatus::InReview && $this->aiReview->applies($documentVersion)) {
+            ReviewDocumentVersionWithAi::start($documentVersion, auth()->user());
+        }
+
+        return $response;
     }
 
     public function review(ReviewDocumentVersionRequest $request, DocumentVersion $documentVersion): RedirectResponse

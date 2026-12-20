@@ -5,35 +5,31 @@ namespace App\Http\Requests;
 use App\Services\FileUploadSettingService;
 use Illuminate\Foundation\Http\FormRequest;
 
+/**
+ * What can change on an existing document: its descriptive details. The code and the type stay as they are (the type decides who
+ * holds authority over the document), and a file sent with the form becomes a new revision (a draft) instead of replacing the current one.
+ */
 class UpdateDocumentRequest extends FormRequest
 {
     private const DEFAULT_ALLOWED_FILE_TYPES = ['pdf', 'doc', 'docx', 'xls', 'xlsx'];
 
     private const DEFAULT_MAX_FILE_SIZE = ['size' => 10, 'unit' => 'MB'];
 
-    /**
-     * Determine if the user is authorized to make this request.
-     *
-     * @return bool
-     */
     public function authorize()
     {
         return auth()->check();
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, mixed>
-     */
+    /** @return array<string, mixed> */
     public function rules()
     {
         return [
-            'code' => ['nullable', 'string', 'max:255', 'unique:documents,code,' . $this->id],
             'name' => ['required', 'string', 'max:255'],
             'department_id' => ['required', 'exists:departments,id'],
-            'document_type_id' => ['required', 'exists:document_types,id'],
             'description' => ['nullable', 'string'],
+            'distribution_points' => ['nullable', 'array'],
+            'distribution_points.*' => ['integer', 'exists:distribution_points,id'],
+            'tag_ids' => ['nullable', 'array'],
             'file' => app(FileUploadSettingService::class)->fileValidationRules(
                 'document_allowed_file_types', self::DEFAULT_ALLOWED_FILE_TYPES,
                 'document_max_file_size', self::DEFAULT_MAX_FILE_SIZE,

@@ -31,7 +31,7 @@ class JobApplicationAiContext
      * $posting adds what is specific to one job posting: pass it when assessing against that
      * posting, leave it null for a pool screening that only looks at the position.
      *
-     * @return array{text: string, cv_used: bool, cv_truncated: bool, cv_present: bool, conflicts: list<array{topic: string, requirement: string, statement: string}>}
+     * @return array{text: string, cv_used: bool, cv_truncated: bool, cv_present: bool, cv_name_match: ?string, conflicts: list<array{topic: string, requirement: string, statement: string}>}
      */
     public function build(JobApplication $application, ?JobPosting $posting = null): array
     {
@@ -109,7 +109,13 @@ class JobApplicationAiContext
 
         $conflicts = $this->conflicts->detect($description, $candidateTexts);
         $checks = $this->salaryCheck($application->expected_salary, $range);
-        if ($conflicts !== [] || $checks !== null) {
+        $cv = $this->cvFor($application);
+        $nameCheck = match ($cv['name_match']) {
+            'none' => 'CV\'de başvuru kaydındaki ad-soyad HİÇ bulunamadı: CV başka bir kişiye ait olabilir (ya da ad farklı yazılmış). Değerlendirmede bunu mutlaka belirt; CV\'deki bilgileri bu adaya ait kabul etme, doğrulanması gereken bir risk olarak yaz.',
+            'partial' => 'CV\'de başvuru kaydındaki ad-soyadın yalnızca bir kısmı bulundu: CV\'nin bu adaya ait olduğu doğrulanmalı. Bunu değerlendirmede riskler arasında an.',
+            default => null,
+        };
+        if ($conflicts !== [] || $checks !== null || $nameCheck !== null) {
             $lines[] = '';
             $lines[] = 'ÖN KONTROLLER (sistem tarafından tespit edildi; değerlendirmede mutlaka ele al)';
             foreach ($conflicts as $conflict) {
@@ -117,6 +123,9 @@ class JobApplicationAiContext
             }
             if ($checks !== null) {
                 $lines[] = "- {$checks}";
+            }
+            if ($nameCheck !== null) {
+                $lines[] = "- {$nameCheck}";
             }
         }
 
@@ -128,7 +137,6 @@ class JobApplicationAiContext
             }
         }
 
-        $cv = $this->cvFor($application);
         $lines[] = '';
         $lines[] = 'ADAYIN CV METNİ';
         $lines[] = $cv['text'] === null
@@ -140,27 +148,29 @@ class JobApplicationAiContext
             'cv_used' => $cv['text'] !== null,
             'cv_truncated' => $cv['truncated'],
             'cv_present' => $cv['present'],
+            'cv_name_match' => $cv['name_match'],
             'conflicts' => $conflicts,
         ];
     }
 
-    /** @return array{text: ?string, truncated: bool, present: bool} */
+    /** @return array{text: ?string, truncated: bool, present: bool, name_match: ?string} */
     private function cvFor(JobApplication $application): array
     {
         $media = $application->getFirstMedia('cv');
         if (! $media) {
-            return ['text' => null, 'truncated' => false, 'present' => false];
+            return ['text' => null, 'truncated' => false, 'present' => false, 'name_match' => null];
         }
 
         $text = $this->cvText->extract($media);
         if ($text === null) {
-            return ['text' => null, 'truncated' => false, 'present' => true];
+            return ['text' => null, 'truncated' => false, 'present' => true, 'name_match' => null];
         }
 
+        $nameMatch = $this->masker->nameMatch($text, $application);
         $text = $this->masker->mask($text, $application);
         $truncated = mb_strlen($text) > self::MAX_CV_CHARACTERS;
 
-        return ['text' => $truncated ? mb_substr($text, 0, self::MAX_CV_CHARACTERS) : $text, 'truncated' => $truncated, 'present' => true];
+        return ['text' => $truncated ? mb_substr($text, 0, self::MAX_CV_CHARACTERS) : $text, 'truncated' => $truncated, 'present' => true, 'name_match' => $nameMatch];
     }
 
     /**

@@ -7,6 +7,7 @@ use App\Http\Requests\UpdateAiProviderRequest;
 use App\Models\AiProvider;
 use App\Services\Ai\Local\LocalModelStore;
 use App\Services\Ai\LocalAiModelQueryService;
+use App\Services\Ai\ProviderHealthCheck;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -22,8 +23,12 @@ class AiProviderController extends Controller
             ->paginate(10)
             ->withQueryString();
 
+        $health = app(ProviderHealthCheck::class);
+
         return Inertia::render('Setting/Ai/AiProvider/IndexPage', [
             'tableData' => $aiProviders,
+            // the last remembered test result of each listed service (null: not tested lately)
+            'health' => $aiProviders->getCollection()->mapWithKeys(fn (AiProvider $provider) => [$provider->id => $health->cached($provider)]),
             'drivers' => array_keys(config('ai.providers')),
         ]);
     }
@@ -69,6 +74,8 @@ class AiProviderController extends Controller
         }
 
         $aiProvider->update($data);
+        // the address, key or model may have changed: the remembered test result no longer applies
+        app(ProviderHealthCheck::class)->forget($aiProvider);
 
         if ($aiProvider->is_default) {
             AiProvider::where('id', '!=', $aiProvider->id)->update(['is_default' => false]);
@@ -77,6 +84,12 @@ class AiProviderController extends Controller
         session()->flash('message', ['type' => 'success', 'content' => __('messages.aiProvider.updated')]);
 
         return redirect()->back();
+    }
+
+    /** "Test the connection": reachability, credentials and model of one service, measured now. */
+    public function health(AiProvider $aiProvider, ProviderHealthCheck $health): JsonResponse
+    {
+        return response()->json($health->check($aiProvider));
     }
 
     /** Lists the models a local AI server (Ollama, LM Studio, ...) currently has loaded. */

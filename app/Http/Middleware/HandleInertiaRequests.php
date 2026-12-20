@@ -124,6 +124,11 @@ class HandleInertiaRequests extends Middleware
                     : 0,
             ],
 
+            // Whether the header shows the "running local models" widget (it then polls local-services.index)
+            'localServices' => [
+                'visible' => fn () => (bool) $request->user()?->can('manage-local-services'),
+            ],
+
             'features' => [
                 'canUpdateProfileInformation' => true,
                 'canUpdatePassword' => true,

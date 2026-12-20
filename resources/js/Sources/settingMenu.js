@@ -56,6 +56,27 @@ export default function () {
                         type: "link",
                         link: "ai-agent.index",
                     },
+                    {
+                        id: "ai-us",
+                        label: t("settingMenu.aiUsage"),
+                        icon: "chart-line",
+                        type: "link",
+                        link: "ai-usage.index",
+                    },
+                    {
+                        id: "ai-lm",
+                        label: t("settingMenu.aiLimits"),
+                        icon: "gauge-high",
+                        type: "link",
+                        link: "ai-limit.index",
+                    },
+                    {
+                        id: "ai-au",
+                        label: t("settingMenu.aiAudit"),
+                        icon: "clipboard-list",
+                        type: "link",
+                        link: "ai-audit.index",
+                    },
                 ],
             },
             {

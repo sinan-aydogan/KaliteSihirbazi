@@ -189,9 +189,11 @@ test('the file chosen after the check is the one that gets downloaded', function
 });
 
 test('the commands that start programs detached are built per platform', function () {
+    // every descriptor above 2 is closed first, then the program starts detached
     expect(DetachedProcess::unixCommand(['/opt/llama server/llama-server', '-m', '/m/a b.gguf'], '/logs/s.log', '/usr/bin/setsid'))
-        ->toBe("'/usr/bin/setsid' nohup '/opt/llama server/llama-server' '-m' '/m/a b.gguf' > '/logs/s.log' 2>&1 & echo $!")
-        ->and(DetachedProcess::unixCommand(['php', 'artisan'], null, null))->toBe(" nohup 'php' 'artisan' > '/dev/null' 2>&1 & echo $!");
+        ->toStartWith('for f in /dev/fd/*;')
+        ->toEndWith(" '/usr/bin/setsid' nohup '/opt/llama server/llama-server' '-m' '/m/a b.gguf' > '/logs/s.log' 2>&1 & echo $!")
+        ->and(DetachedProcess::unixCommand(['php', 'artisan'], null, null))->toEndWith("  nohup 'php' 'artisan' > '/dev/null' 2>&1 & echo $!");
 
     $script = DetachedProcess::windowsScript(['C:\\llama cpp\\llama-server.exe', '-m', 'D:\\modeller\\Qwen 7B.gguf', '--alias', 'Qwen-7B', '--port', '8188'], 'C:\\app\\storage\\server.log', 'C:\\app\\storage');
     expect($script)->toBe("(Start-Process -FilePath 'C:\\llama cpp\\llama-server.exe' -WindowStyle Hidden -PassThru -ArgumentList '-m \"D:\\modeller\\Qwen 7B.gguf\" --alias Qwen-7B --port 8188' -RedirectStandardOutput 'C:\\app\\storage\\server.log' -RedirectStandardError 'C:\\app\\storage\\server.log.err' -WorkingDirectory 'C:\\app\\storage').Id")
@@ -212,4 +214,21 @@ test('a detached process is started, found alive and stopped', function () {
         usleep(100000);
     }
     expect($process->alive($pid))->toBeFalse()->and($process->alive(0))->toBeFalse();
+});
+
+test('a detached process does not inherit the descriptors of the web server that started it', function () {
+    if (DetachedProcess::isWindows() || ! is_dir('/proc/self/fd')) {
+        $this->markTestSkipped('Needs /proc.');
+    }
+
+    // stands for the listening socket of "php artisan serve": open here, not marked close-on-exec
+    $listener = stream_socket_server('tcp://127.0.0.1:0');
+    $process = new DetachedProcess;
+    $pid = $process->start(['sleep', '60']);
+
+    $open = array_map(fn ($link) => @readlink($link), glob("/proc/{$pid}/fd/*") ?: []);
+    $process->kill($pid);
+    fclose($listener);
+
+    expect($pid)->toBeGreaterThan(0)->and(array_filter($open, fn ($target) => is_string($target) && str_starts_with($target, 'socket:')))->toBe([]);
 });

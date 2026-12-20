@@ -22,3 +22,9 @@ Artisan::command('inspire', function () {
 // Every morning: turn upcoming / overdue due dates into notifications
 Schedule::command('qms:measure-objectives')->dailyAt('07:15')->timezone('Europe/Istanbul')->withoutOverlapping();
 Schedule::command('qms:scan-due-dates')->dailyAt('07:30')->timezone('Europe/Istanbul')->withoutOverlapping();
+
+// Background AI runs whose worker disappeared (restart, crash) end as failures instead of "running" forever
+Schedule::command('ai:close-lost-runs')->everyMinute()->withoutOverlapping();
+
+// Stored AI request texts are kept only for the retention period
+Schedule::command('ai:purge-prompts')->dailyAt('03:30')->timezone('Europe/Istanbul')->withoutOverlapping();

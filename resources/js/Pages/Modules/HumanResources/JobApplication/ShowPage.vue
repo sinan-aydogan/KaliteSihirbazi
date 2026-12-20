@@ -6,7 +6,9 @@ import {Link, router} from "@inertiajs/vue3";
 import axios from "axios";
 import SimpleButton from "@/Components/Button/SimpleButton.vue";
 import SelectInput from "@/Components/Form/SelectInput.vue";
+import AiFeedback from "@/Components/Ai/AiFeedback.vue"
 import AiSuggestButton from "@/Components/Ai/AiSuggestButton.vue";
+import AiRunTracker from "@/Components/Ai/AiRunTracker.vue";
 import FileInput from "@/Components/Form/FileInput.vue";
 import {useFormat} from "@/Stores/useFormat.js";
 import ApplicationFormModal from "./Components/ApplicationFormModal.vue";
@@ -16,6 +18,9 @@ import InterviewDetailModal from "./Components/InterviewDetailModal.vue";
 import StatusBadge from "./Components/StatusBadge.vue";
 import ReferralBadge from "./Components/ReferralBadge.vue";
 import Translates from "./translates";
+import AiMarkdown from "@/Components/Ai/AiMarkdown.vue";
+import AiStructuredView from "@/Components/Ai/AiStructuredView.vue";
+import AiSources from "@/Components/Ai/AiSources.vue";
 
 const {t} = Translates();
 const format = useFormat();
@@ -96,6 +101,7 @@ const resetAiPosting = () => { aiPostingId.value = props.application.job_posting
 const aiExtra = computed(() => ({job_posting_id: aiPostingId.value === POOL ? null : aiPostingId.value}))
 const conflictTopics = computed(() => ({shift: t('ai.topic.shift'), night: t('ai.topic.night'), weekend: t('ai.topic.weekend'), overtime: t('ai.topic.overtime'), travel: t('ai.topic.travel')}))
 const analysisDone = () => router.reload({only: ['aiAnalyses'], preserveScroll: true})
+const aiTracker = ref(null)
 const openAnalysis = ref(null)
 const deleteAnalysis = (analysis) => {
     if (confirm(t('ai.analysisDeleteConfirm'))) router.delete(route('job-application.ai-analysis.destroy', [props.application.id, analysis.id]), {preserveScroll: true})
@@ -149,7 +155,7 @@ const size = (bytes) => bytes > 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` :
                 <span v-text="t('action.back')"/>
             </simple-button>
             <ai-suggest-button
-                v-if="aiAnalysis"
+                v-if="aiAnalysis && aiAnalysis.allowed !== false"
                 route-name="job-application.ai-analysis"
                 :route-params="application.id"
                 :button-label="t('ai.button')"
@@ -159,8 +165,10 @@ const size = (bytes) => bytes > 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` :
                 :acknowledge-label="aiAcknowledge"
                 :extra-payload="aiExtra"
                 :disabled-reason="aiDisabledReason"
+                queue-route-name="job-application.ai-analysis.queue"
                 @open="resetAiPosting"
                 @done="analysisDone"
+                @queued="aiTracker?.follow($event)"
             >
                 <template #fields>
                     <div>
@@ -179,6 +187,9 @@ const size = (bytes) => bytes > 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` :
                             </li>
                         </ul>
                     </div>
+                    <p v-if="result?.cv_name_match === 'none' || result?.cv_name_match === 'partial'" class="mb-2 rounded-lg border border-amber-300 bg-amber-50 p-2 text-xs text-amber-800 dark:border-amber-700 dark:bg-amber-900/20 dark:text-amber-200">
+                        <font-awesome-icon icon="triangle-exclamation" class="mr-1"/>{{ t('ai.cvNameMismatch') }}
+                    </p>
                     <p class="mb-2 text-xs text-slate-500" v-text="cvNote(result)"/>
                     <p class="mb-3 text-xs italic text-slate-500" v-text="t('ai.disclaimer')"/>
                 </template>
@@ -193,6 +204,18 @@ const size = (bytes) => bytes > 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` :
                 <font-awesome-icon icon="calendar-plus" class="mr-2"/>{{ t('action.inviteCandidate') }}
             </simple-button>
         </template>
+
+        <ai-run-tracker
+            v-if="aiAnalysis && aiAnalysis.allowed !== false"
+            ref="aiTracker"
+            class="mb-4"
+            active-route="job-application.ai-analysis.active-run"
+            status-route="job-application.ai-analysis.run"
+            cancel-route="job-application.ai-analysis.cancel"
+            :route-params="application.id"
+            :show-detail="canPurgeAiAnalyses"
+            @finished="analysisDone"
+        />
 
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-5">
             <!-- Candidate -->
@@ -345,9 +368,15 @@ const size = (bytes) => bytes > 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` :
                             </button>
                             </div>
                             <template v-if="openAnalysis === analysis.id">
-                                <p class="whitespace-pre-line border-t border-slate-100 p-3 text-sm dark:border-slate-700" v-text="analysis.response_text"/>
+                                <div class="border-t border-slate-100 p-3 dark:border-slate-700">
+                                    <AiStructuredView v-if="analysis.structured" :entries="analysis.structured"/>
+                                    <AiMarkdown v-else :text="analysis.response_text"/>
+                                    <AiSources :sources="analysis.sources ?? []"/>
+                                </div>
+                                <ai-feedback class="border-t border-slate-100 p-3 dark:border-slate-700" :suggestion-id="analysis.id" :feedback="analysis.feedback" :reason="analysis.feedback_reason"/>
                                 <dl v-if="analysis.usage" class="grid grid-cols-2 gap-x-4 gap-y-1 border-t border-slate-100 p-3 text-xs text-slate-500 sm:grid-cols-3 dark:border-slate-700 dark:text-slate-300">
                                     <div><dt class="inline font-medium">{{ t('ai.usageAgent') }}:</dt> <dd class="inline" v-text="analysis.agent ?? '-'"/></div>
+                                    <div v-if="analysis.usage.agent_version"><dt class="inline font-medium">{{ t('ai.usageAgentVersion') }}:</dt> <dd class="inline" v-text="`v${analysis.usage.agent_version}`"/></div>
                                     <div><dt class="inline font-medium">{{ t('ai.usageProvider') }}:</dt> <dd class="inline" v-text="analysis.usage.provider ?? '-'"/></div>
                                     <div><dt class="inline font-medium">{{ t('ai.usageModel') }}:</dt> <dd class="inline" v-text="analysis.usage.model ?? '-'"/></div>
                                     <div><dt class="inline font-medium">{{ t('ai.usagePrompt') }}:</dt> <dd class="inline" v-text="analysis.usage.prompt_tokens != null ? number(analysis.usage.prompt_tokens) : '-'"/></div>

@@ -2,6 +2,7 @@
 
 namespace App\Services\Ai\Local;
 
+use App\Services\Ai\Rag\KnowledgeIndexer;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
@@ -62,6 +63,15 @@ class LocalModelDownloader
 
             $size = (int) filesize($this->store->path($id));
             $this->putState($spec, ['status' => 'done', 'completed' => $size, 'total' => $size, 'message' => null]);
+
+            // documents indexed for keywords only so far get their vectors now that the embedding model is there
+            if (LocalModelCatalog::isEmbedding($id)) {
+                try {
+                    app(KnowledgeIndexer::class)->reindexDefaultMode();
+                } catch (Throwable $e) {
+                    report($e);
+                }
+            }
         } catch (Throwable $e) {
             $this->putState($spec, ['status' => 'failed', 'message' => $e instanceof RuntimeException ? $e->getMessage() : 'İndirme başarısız: '.$e->getMessage()]);
         }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\NonconformityDisposition;
 use App\Http\Requests\StoreProblemRequest;
 use App\Http\Requests\UpdateProblemRequest;
+use App\Models\AiAgent;
 use App\Models\CustomerComplaint;
 use App\Models\Department;
 use App\Models\HumanResources\Education\EducationPlan;
@@ -85,6 +86,7 @@ class ProblemController extends Controller
 
         return Inertia::render('Modules/Problem/ShowPage', [
             'problem' => $problem,
+            'aiAllowed' => AiAgent::accessibleFor('problem', auth()->user()),
             'users' => User::all(['id', 'name']),
             'educationPlans' => EducationPlan::where('end_date', '>=', now())->get(['id', 'name']),
             'dispositions' => NonconformityDisposition::options(),

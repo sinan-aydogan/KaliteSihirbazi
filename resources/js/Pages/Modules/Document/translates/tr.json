@@ -8,6 +8,10 @@
             "title": "Döküman Oluştur",
             "subTitle": "Sistemde yeni bir döküman oluşturun"
         },
+        "updatePage": {
+            "title": "Döküman Düzenle",
+            "subTitle": "Döküman bilgilerini güncelleyin"
+        },
         "deletedPage": {
             "title": "Silinmiş Dökümanlar",
             "subTitle": "Silinen dökümanlar kurtarabilir veya kalıcı olarak silebiliriniz"
@@ -145,11 +149,11 @@
         "confirmCancel": "İptali Onayla"
     },
     "message": {
-        "feedback": {
-        },
+        "feedback": {},
         "confirm": {
             "acceptRevisionRequestTitle": "Revizyon Talebini Kabul Et",
             "acceptRevisionRequestMessage": "Bu revizyon talebini kabul etmek istediğinizden emin misiniz? Kabul edildikten sonra talep sahibi yeni bir revizyon yükleyebilecektir."
-        }
+        },
+        "fileOnUpdateHelp": "Yeni bir dosya seçerseniz mevcut dosyanın yerine geçmez; yeni bir revizyon (taslak) olarak eklenir ve onaya göndermeniz gerekir."
     }
 }

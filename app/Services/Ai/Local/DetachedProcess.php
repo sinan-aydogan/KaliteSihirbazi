@@ -76,11 +76,23 @@ class DetachedProcess
     public static function unixCommand(array $command, ?string $log, ?string $setsid): string
     {
         return sprintf(
-            '%s nohup %s > %s 2>&1 & echo $!',
+            '%s %s nohup %s > %s 2>&1 & echo $!',
+            self::closeInheritedDescriptors(),
             $setsid ? escapeshellarg($setsid) : '',
             implode(' ', array_map('escapeshellarg', $command)),
             escapeshellarg($log ?? '/dev/null'),
         );
+    }
+
+    /**
+     * Shell lines that close every descriptor above 2 before the program starts. The program must not keep what the
+     * web server holds open: started from "php artisan serve" it would inherit the server's listening socket and
+     * go on answering the app's requests (404s, hangs) for as long as it runs. A shell that cannot close a
+     * descriptor above 9 (dash) leaves those; the usual leaks sit below.
+     */
+    private static function closeInheritedDescriptors(): string
+    {
+        return 'for f in /dev/fd/*; do n=${f##*/}; case $n in 0|1|2|"*") ;; *) eval "exec $n>&-" 2>/dev/null ;; esac; done;';
     }
 
     /**

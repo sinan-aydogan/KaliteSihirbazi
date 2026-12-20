@@ -5,6 +5,7 @@ namespace App\Services\Document;
 use App\Enums\Document\DocumentActivityAction;
 use App\Enums\Document\DocumentRevisionRequestStatus;
 use App\Enums\Document\DocumentVersionStatus;
+use App\Jobs\IndexDocumentVersionVectors;
 use App\Models\Document\Document;
 use App\Models\Document\DocumentActivityLog;
 use App\Models\Document\DocumentReadAcknowledgment;
@@ -16,6 +17,8 @@ use RuntimeException;
 
 class DocumentWorkflowService
 {
+    public function __construct(private readonly DocumentNotifier $notifier) {}
+
     /**
      * Start a new revision (version) of an existing document: the previous
      * version must not still be mid-flight (draft/in review/pending approval),
@@ -181,16 +184,18 @@ class DocumentWorkflowService
         $version->update(['status' => DocumentVersionStatus::InReview]);
 
         DocumentActivityLog::record($version->document, DocumentActivityAction::SubmittedForReview, $actor, $version);
+        $this->notifier->submitted($version, $actor);
 
         return $version;
     }
 
-    public function review(DocumentVersion $version, User $actor, bool $approved, ?string $note = null): DocumentVersion
+    /** @param  array<string, mixed>  $meta  extra facts for the activity log (an AI decision says so here; then $actor is null) */
+    public function review(DocumentVersion $version, ?User $actor, bool $approved, ?string $note = null, array $meta = []): DocumentVersion
     {
         $this->assertStatus($version, [DocumentVersionStatus::InReview]);
 
         $version->update([
-            'reviewed_by' => $actor->id,
+            'reviewed_by' => $actor?->id,
             'reviewed_at' => now(),
             'status' => $approved ? DocumentVersionStatus::PendingApproval : DocumentVersionStatus::Rejected,
         ]);
@@ -198,28 +203,36 @@ class DocumentWorkflowService
         DocumentActivityLog::record($version->document, DocumentActivityAction::Reviewed, $actor, $version, [
             'approved' => $approved,
             'note' => $note,
-        ]);
+        ] + $meta);
+
+        // a system approval (no actor) is approved on the spot: nobody needs to be asked to approve it
+        if (! $approved || $actor) {
+            $this->notifier->reviewed($version, $actor, $approved, $note);
+        }
 
         return $version;
     }
 
-    public function approve(DocumentVersion $version, User $actor): DocumentVersion
+    /** @param  array<string, mixed>  $meta */
+    public function approve(DocumentVersion $version, ?User $actor, array $meta = []): DocumentVersion
     {
         $this->assertStatus($version, [DocumentVersionStatus::PendingApproval]);
 
         $document = $version->document;
+        $replaced = [];
 
         $document->versions()
             ->where('id', '!=', $version->id)
             ->where('status', DocumentVersionStatus::Approved)
             ->get()
-            ->each(function (DocumentVersion $previous) use ($actor) {
+            ->each(function (DocumentVersion $previous) use ($actor, &$replaced) {
+                $replaced[] = $previous->id;
                 $previous->update(['status' => DocumentVersionStatus::Obsolete, 'obsoleted_at' => now()]);
                 DocumentActivityLog::record($previous->document, DocumentActivityAction::Obsoleted, $actor, $previous);
             });
 
         $version->update([
-            'approved_by' => $actor->id,
+            'approved_by' => $actor?->id,
             'published_at' => now(),
             'status' => DocumentVersionStatus::Approved,
         ]);
@@ -228,12 +241,15 @@ class DocumentWorkflowService
 
         $this->assignReadAcknowledgments($version);
 
-        DocumentActivityLog::record($document, DocumentActivityAction::Approved, $actor, $version);
+        DocumentActivityLog::record($document, DocumentActivityAction::Approved, $actor, $version, ['replaced_version_ids' => $replaced] + $meta);
+        $this->notifier->approved($version, $actor);
+        IndexDocumentVersionVectors::start($version);
 
         return $version;
     }
 
-    public function reject(DocumentVersion $version, User $actor, string $reason): DocumentVersion
+    /** @param  array<string, mixed>  $meta */
+    public function reject(DocumentVersion $version, ?User $actor, string $reason, array $meta = []): DocumentVersion
     {
         $this->assertStatus($version, [DocumentVersionStatus::InReview, DocumentVersionStatus::PendingApproval]);
 
@@ -241,7 +257,8 @@ class DocumentWorkflowService
 
         DocumentActivityLog::record($version->document, DocumentActivityAction::Rejected, $actor, $version, [
             'reason' => $reason,
-        ]);
+        ] + $meta);
+        $this->notifier->returned($version, $actor, $reason);
 
         return $version;
     }
