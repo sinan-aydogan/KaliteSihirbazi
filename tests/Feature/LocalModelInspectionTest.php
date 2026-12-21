@@ -216,6 +216,16 @@ test('a detached process is started, found alive and stopped', function () {
     expect($process->alive($pid))->toBeFalse()->and($process->alive(0))->toBeFalse();
 });
 
+test('a process id of zero or less is never signalled', function () {
+    // kill(0) would signal the whole process group of this test run, kill(-1) every process of the user
+    $process = new DetachedProcess;
+
+    $process->kill(0);
+    $process->kill(-1, force: true);
+
+    expect(true)->toBeTrue();
+});
+
 test('a detached process does not inherit the descriptors of the web server that started it', function () {
     if (DetachedProcess::isWindows() || ! is_dir('/proc/self/fd')) {
         $this->markTestSkipped('Needs /proc.');
@@ -226,7 +236,7 @@ test('a detached process does not inherit the descriptors of the web server that
     $process = new DetachedProcess;
     $pid = $process->start(['sleep', '60']);
 
-    $open = array_map(fn ($link) => @readlink($link), glob("/proc/{$pid}/fd/*") ?: []);
+    $open = $pid > 0 ? array_map(fn ($link) => @readlink($link), glob("/proc/{$pid}/fd/*") ?: []) : [];
     $process->kill($pid);
     fclose($listener);
 

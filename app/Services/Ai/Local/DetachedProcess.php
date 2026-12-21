@@ -52,9 +52,17 @@ class DetachedProcess
         return is_dir("/proc/{$pid}");
     }
 
-    /** Asks the process to end; $force kills it outright. */
+    /**
+     * Asks the process to end; $force kills it outright.
+     *
+     * A process id of 0 or less is never signalled: kill(0) goes to the whole process group of the caller (the web
+     * server or the test run) and kill(-1) to every process the user owns. A program that failed to start has pid 0.
+     */
     public function kill(int $pid, bool $force = false): void
     {
+        if ($pid <= 0) {
+            return;
+        }
         if (self::isWindows()) {
             (new Process(['taskkill', '/PID', (string) $pid, '/T', '/F']))->run();
 
