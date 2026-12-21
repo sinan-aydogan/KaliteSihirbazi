@@ -226,6 +226,24 @@ test('a process id of zero or less is never signalled', function () {
     expect(true)->toBeTrue();
 });
 
+test('a detached process starts even when the caller holds a descriptor above 9 open, as CI runners and web servers do', function () {
+    if (DetachedProcess::isWindows() || ! is_dir('/proc/self/fd')) {
+        $this->markTestSkipped('Needs /proc.');
+    }
+
+    // dash cannot name a descriptor above 9: closing one used to end the shell before the program started (pid 0)
+    $open = [];
+    for ($i = 0; $i < 14; $i++) {
+        $open[] = fopen('/dev/null', 'r');
+    }
+    $process = new DetachedProcess;
+    $pid = $process->start(['sleep', '60']);
+    $process->kill($pid);
+    array_map('fclose', $open);
+
+    expect($pid)->toBeGreaterThan(0);
+});
+
 test('a detached process does not inherit the descriptors of the web server that started it', function () {
     if (DetachedProcess::isWindows() || ! is_dir('/proc/self/fd')) {
         $this->markTestSkipped('Needs /proc.');

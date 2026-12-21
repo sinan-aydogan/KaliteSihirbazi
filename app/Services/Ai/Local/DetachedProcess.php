@@ -93,14 +93,18 @@ class DetachedProcess
     }
 
     /**
-     * Shell lines that close every descriptor above 2 before the program starts. The program must not keep what the
+     * Shell lines that close the descriptors above 2 before the program starts. The program must not keep what the
      * web server holds open: started from "php artisan serve" it would inherit the server's listening socket and
-     * go on answering the app's requests (404s, hangs) for as long as it runs. A shell that cannot close a
-     * descriptor above 9 (dash) leaves those; the usual leaks sit below.
+     * go on answering the app's requests (404s, hangs) for as long as it runs.
+     *
+     * Only bash can name a descriptor above 9. In dash (the default /bin/sh of Debian and Ubuntu, so of the Docker
+     * image and of CI runners) "exec 142>&-" reads as "run a program called 142" and, as an exec that fails, ends
+     * the whole shell before the program is started (exit 127, nothing printed, process id 0). So dash only closes
+     * 3 to 9 and leaves the rest; the usual leaks sit below 10.
      */
     private static function closeInheritedDescriptors(): string
     {
-        return 'for f in /dev/fd/*; do n=${f##*/}; case $n in 0|1|2|"*") ;; *) eval "exec $n>&-" 2>/dev/null ;; esac; done;';
+        return 'for f in /dev/fd/*; do n=${f##*/}; case $n in 0|1|2|"*") ;; [3-9]) eval "exec $n>&-" 2>/dev/null ;; *) [ -n "${BASH_VERSION-}" ] && eval "exec $n>&-" 2>/dev/null ;; esac; done;';
     }
 
     /**
