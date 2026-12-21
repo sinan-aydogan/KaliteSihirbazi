@@ -15,9 +15,9 @@ function aiDocument(): Document
     $creator = User::factory()->create();
 
     return Document::create([
-        'code' => 'DOC-'.uniqid(), 'name' => 'Kalibrasyon Prosedürü', 'creator_id' => $creator->id, 'publishing_status' => 'draft',
-        'department_id' => Department::create(['code' => 'QA-'.uniqid(), 'name' => 'Kalite', 'type' => 'main'])->id,
-        'document_type_id' => DocumentType::create(['code' => 'PR-'.uniqid(), 'name' => 'Prosedür'])->id,
+        'code' => 'DOC-'.substr(uniqid(), -6), 'name' => 'Kalibrasyon Prosedürü', 'creator_id' => $creator->id, 'publishing_status' => 'draft',
+        'department_id' => Department::create(['code' => 'QA-'.substr(uniqid(), -6), 'name' => 'Kalite', 'type' => 'main'])->id,
+        'document_type_id' => DocumentType::create(['code' => 'PR-'.substr(uniqid(), -6), 'name' => 'Prosedür'])->id,
     ]);
 }
 

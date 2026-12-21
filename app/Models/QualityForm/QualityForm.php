@@ -84,7 +84,8 @@ class QualityForm extends Model
     public function procedures(): BelongsToMany
     {
         return $this->belongsToMany(Document::class, 'quality_form_procedures')
-            ->withPivot('sort_order')
+            ->using(QualityFormProcedure::class)
+            ->withPivot('sort_order', 'access_mode', 'allowed_user_ids', 'allowed_role_ids')
             ->orderByPivot('sort_order')
             ->withTimestamps();
     }

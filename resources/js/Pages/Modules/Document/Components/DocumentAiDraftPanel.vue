@@ -9,6 +9,9 @@ import {computed, onBeforeUnmount, ref} from "vue";
 import SimpleButton from "@/Components/Button/SimpleButton.vue";
 import FieldInfoButton from "@/Components/Form/FieldInfoButton.vue";
 import {postEventStream} from "@/Functions/streamAi.js";
+import Translates from "../translates";
+
+const {t} = Translates();
 
 const props = defineProps({
     modelValue: {type: String, default: ''},
@@ -49,40 +52,39 @@ const write = async () => {
 const stop = () => controller?.abort()
 onBeforeUnmount(stop)
 
-const info = "Doküman adını ve türünü seçtikten sonra buraya dokümanın amacını ve içermesi gereken ana noktaları yazın (örn. 'Ölçüm cihazlarının yıllık kalibrasyon planı, sorumlular ve kayıtlar anlatılacak'). Yapay zeka, aynı türdeki onaylı dokümanlarınızın yapısını ve üslubunu örnek alarak bir taslak yazar.\n\nBilmediği ayrıntıları uydurmaz, [DOLDURULACAK: ...] diye işaretler; bunları doldurun. Taslak yalnızca bir başlangıçtır: kaydettiğinizde .docx dosyası olarak eklenir ve diğer dokümanlar gibi inceleme ve onaydan geçer."
 </script>
 
 <template>
     <div class="col-span-6 rounded-lg border border-violet-200 bg-violet-50/60 p-3 dark:border-violet-800 dark:bg-violet-900/10">
         <button type="button" class="flex w-full items-center justify-between text-left" @click="open = !open">
             <span class="flex items-center gap-2 text-sm font-semibold text-violet-800 dark:text-violet-200">
-                <font-awesome-icon icon="wand-magic-sparkles"/> Yapay zekayla hazırla
-                <FieldInfoButton title="Yapay zekayla doküman hazırlama" :text="info"/>
+                <font-awesome-icon icon="wand-magic-sparkles"/> {{ t('aiDraft.heading') }}
+                <FieldInfoButton :title="t('aiDraft.infoTitle')" :text="t('aiDraft.info')"/>
             </span>
             <font-awesome-icon :icon="open ? 'chevron-up' : 'chevron-down'" class="text-slate-400"/>
         </button>
 
         <div v-if="open" class="mt-3 flex flex-col gap-2">
-            <p v-if="hasFile" class="rounded bg-amber-100 p-2 text-xs text-amber-800">Bir dosya seçtiniz; dosya yüklenirse taslak kullanılmaz. Taslağı kullanmak için dosyayı kaldırın.</p>
-            <label class="text-xs font-medium">Dokümanın amacı ve içermesi gerekenler</label>
-            <textarea v-model="brief" rows="3" :disabled="busy" placeholder="Örn: Ölçüm cihazlarının yıllık kalibrasyon planı hazırlanacak; sorumlular, kalibrasyon sertifikalarının saklanması ve uygunsuz çıkan cihazlar için yapılacaklar anlatılacak."
+            <p v-if="hasFile" class="rounded bg-amber-100 p-2 text-xs text-amber-800" v-text="t('aiDraft.hasFile')"/>
+            <label class="text-xs font-medium" v-text="t('aiDraft.briefLabel')"/>
+            <textarea v-model="brief" rows="3" :disabled="busy" :placeholder="t('aiDraft.briefPlaceholder')"
                       class="w-full rounded-lg border-slate-300 text-sm dark:bg-slate-900/30 dark:border-slate-600"/>
-            <p v-if="!name || !documentTypeId" class="text-xs text-slate-500">Önce doküman adını ve türünü girin.</p>
+            <p v-if="!name || !documentTypeId" class="text-xs text-slate-500" v-text="t('aiDraft.needNameType')"/>
             <div class="flex gap-2">
                 <SimpleButton v-if="!busy" size="slim" color="purple" :disabled="!ready" @click="write">
-                    <font-awesome-icon icon="wand-magic-sparkles" class="mr-2"/><span>{{ modelValue ? 'Taslağı yeniden yaz' : 'Taslağı yaz' }}</span>
+                    <font-awesome-icon icon="wand-magic-sparkles" class="mr-2"/><span>{{ t(modelValue ? 'aiDraft.rewrite' : 'aiDraft.write') }}</span>
                 </SimpleButton>
-                <SimpleButton v-else size="slim" color="red" label="Durdur" @click="stop"/>
-                <span v-if="busy" class="flex items-center gap-2 text-xs text-slate-500"><font-awesome-icon icon="spinner" spin/> Yazılıyor…</span>
+                <SimpleButton v-else size="slim" color="red" :label="t('aiDraft.stop')" @click="stop"/>
+                <span v-if="busy" class="flex items-center gap-2 text-xs text-slate-500"><font-awesome-icon icon="spinner" spin/> {{ t('aiDraft.writing') }}</span>
             </div>
             <p v-if="error" class="text-sm text-red-600" v-text="error"/>
 
             <template v-if="modelValue || busy">
-                <label class="text-xs font-medium">Taslak (düzenleyebilirsiniz)</label>
+                <label class="text-xs font-medium" v-text="t('aiDraft.draftLabel')"/>
                 <textarea :value="modelValue" rows="12" :readonly="busy" @input="emit('update:modelValue', $event.target.value)"
                           class="w-full rounded-lg border-slate-300 font-mono text-xs dark:bg-slate-900/30 dark:border-slate-600"/>
-                <p v-if="examples.length" class="text-xs text-slate-500">Örnek alınan onaylı dokümanlar: {{ examples.join(', ') }}</p>
-                <p class="text-xs text-slate-500">Doküman oluşturulduğunda bu metin .docx dosyası olarak eklenir. "[DOLDURULACAK: …]" yerlerini doldurmayı unutmayın.</p>
+                <p v-if="examples.length" class="text-xs text-slate-500" v-text="t('aiDraft.examples', {names: examples.join(', ')})"/>
+                <p class="text-xs text-slate-500" v-text="t('aiDraft.note')"/>
             </template>
         </div>
     </div>

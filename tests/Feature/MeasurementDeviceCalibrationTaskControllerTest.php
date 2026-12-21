@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\CalibrationTechnician;
+use App\Models\Department;
+use App\Models\HumanResources\Employee\Employee;
 use App\Models\MeasurementDevice\Calibration\CalibrationFirm;
 use App\Models\MeasurementDevice\Calibration\MeasurementDeviceCalibrationTask;
 use App\Models\MeasurementDevice\MeasurementDevice;
@@ -211,8 +213,8 @@ test('an external calibration task still requires a calibration firm', function 
 
 test('a device\'s current traceability reference reflects its latest accomplished internal calibration', function () {
     $type = MeasurementDeviceType::create(['code' => 'KMP', 'name' => 'Kumpas']);
-    $device = MeasurementDevice::create(['code' => 'MD-TRACE-001', 'measurement_device_type_id' => $type->id]);
-    $reference = MeasurementDevice::create(['code' => 'ETL-TRACE-001', 'is_reference_standard' => true]);
+    $device = MeasurementDevice::create(['code' => 'MD-TR-001', 'measurement_device_type_id' => $type->id]);
+    $reference = MeasurementDevice::create(['code' => 'ETL-TR-001', 'is_reference_standard' => true]);
     $technician = makeQualifiedTechnician($type);
 
     expect($device->currentTraceabilityReference())->toBeNull();
@@ -232,8 +234,8 @@ test('a device\'s current traceability reference reflects its latest accomplishe
 
 test('a device can be marked as a reference standard', function () {
     $type = MeasurementDeviceType::create(['code' => 'KMP', 'name' => 'Kumpas']);
-    $department = \App\Models\Department::create(['code' => 'DPT-01', 'name' => 'Kalite']);
-    $employee = \App\Models\HumanResources\Employee\Employee::factory()->create(['department_id' => $department->id]);
+    $department = Department::create(['code' => 'DPT-01', 'name' => 'Kalite']);
+    $employee = Employee::factory()->create(['department_id' => $department->id]);
 
     $this->actingAs(User::factory()->create())
         ->post(route('measurement-device.store'), [

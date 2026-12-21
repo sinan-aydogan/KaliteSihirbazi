@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Enums\Document\DocumentAuthorityRole;
 use App\Enums\Document\DocumentVersionStatus;
 use App\Models\Document\Document;
+use App\Models\Document\DocumentAccess;
 use App\Models\Document\DocumentType;
 use App\Models\Document\DocumentVersion;
 use App\Models\User;
@@ -15,7 +16,7 @@ class DocumentPolicy
     use HandlesAuthorization;
 
     /** Abilities that depend on the state of the document or version: an administrator is not let past these, only past the authority part. */
-    public const STATE_GATED = ['update', 'cancel', 'submitNewVersion', 'submitForReview', 'review', 'approve', 'reject', 'revokeAiApproval', 'acknowledge'];
+    public const STATE_GATED = ['update', 'cancel', 'submitNewVersion', 'submitForReview', 'review', 'approve', 'reject', 'revokeAiApproval', 'acknowledge', 'print'];
 
     /**
      * Global admins bypass the authority checks below, but not the state of the workflow: the approval flow is sequential for
@@ -37,18 +38,46 @@ class DocumentPolicy
         return $this->isAdmin($user) || $user->hasDocumentAuthority($type, $role);
     }
 
+    /** A person named for this document, and whether they were allowed to edit it too */
+    private function grantFor(User $user, Document $document): ?DocumentAccess
+    {
+        return $document->accesses()->where('user_id', $user->id)->first();
+    }
+
+    /** Edits as a person named for the document (not through the authority on its type) */
+    private function isNamedEditor(User $user, Document $document): bool
+    {
+        return (bool) $this->grantFor($user, $document)?->can_edit;
+    }
+
+    /** Authors of the type, and the people named as editors of this one document */
+    private function authors(User $user, Document $document): bool
+    {
+        return $this->holds($user, $document->documentType, DocumentAuthorityRole::Author) || $this->isNamedEditor($user, $document);
+    }
+
     public function viewAny(User $user): bool
     {
         return true;
     }
 
+    /**
+     * Who may see a document: its maker, the people named for it, and (unless it is closed to everyone else) the authorities
+     * of its type and the members of the points it is distributed to. On a closed document only the people working on it
+     * (author, reviewer, approver) count among the authorities, and the distribution points do not open it.
+     */
     public function view(User $user, Document $document): bool
     {
-        if ($document->creator_id === $user->id) {
+        if ($document->creator_id === $user->id || $this->grantFor($user, $document)) {
             return true;
         }
 
-        if ($user->documentTypeAuthorities()->where('document_type_id', $document->document_type_id)->exists()) {
+        $authorities = $user->documentTypeAuthorities()->where('document_type_id', $document->document_type_id);
+        if ($document->access_restricted) {
+            return $authorities->where('role', '!=', DocumentAuthorityRole::Viewer->value)->exists();
+        }
+
+        if ($authorities->exists()) {
             return true;
         }
 
@@ -56,6 +85,56 @@ class DocumentPolicy
 
         return $distributionPointIds->isNotEmpty()
             && $user->distributionPoints()->whereIn('distribution_points.id', $distributionPointIds)->exists();
+    }
+
+    /**
+     * Which file of the document the user is given: the one in force to everyone who sees the document; the one waiting for a
+     * decision to the people who send, review or approve it; every earlier revision's to the people who maintain the document.
+     */
+    public function viewFile(User $user, Document $document, ?DocumentVersion $version = null): bool
+    {
+        if (! $this->view($user, $document)) {
+            return false;
+        }
+
+        $version ??= $document->publishedVersion();
+        if (! $version || $version->document_id !== $document->id) {
+            return false;
+        }
+
+        if ($version->status === DocumentVersionStatus::Approved && $document->publishedVersion()?->id === $version->id) {
+            return true;
+        }
+
+        if ($user->can('submitNewVersion', $document) || $user->can('manageAuthorities', [Document::class, $document->documentType])) {
+            return true;
+        }
+
+        $latest = $document->versions()->latest('version')->first();
+
+        return $latest?->id === $version->id && $version->status !== DocumentVersionStatus::Approved
+            && ($user->can('review', $version) || $user->can('approve', $version) || $user->can('submitForReview', $version));
+    }
+
+    /** A printed copy is stamped as controlled: only the revision in force of a document still in use is printed */
+    public function print(User $user, Document $document): bool
+    {
+        return ! $document->isCancelled()
+            && $document->publishedVersion() !== null
+            && ($this->isAdmin($user) || $this->view($user, $document));
+    }
+
+    /** Naming people for a document and closing it to everyone else */
+    public function manageAccess(User $user, Document $document): bool
+    {
+        return $document->creator_id === $user->id
+            || $user->hasDocumentAuthority($document->documentType, DocumentAuthorityRole::Approver);
+    }
+
+    /** The list of who has access and why: for the people who manage or edit the document */
+    public function viewAccessList(User $user, Document $document): bool
+    {
+        return $this->manageAccess($user, $document) || $this->updateDetails($user, $document);
     }
 
     /**
@@ -74,12 +153,12 @@ class DocumentPolicy
      */
     public function updateDetails(User $user, Document $document): bool
     {
-        return $user->hasDocumentAuthority($document->documentType, DocumentAuthorityRole::Author);
+        return $user->hasDocumentAuthority($document->documentType, DocumentAuthorityRole::Author) || $this->isNamedEditor($user, $document);
     }
 
     public function update(User $user, Document $document): bool
     {
-        if (! $this->holds($user, $document->documentType, DocumentAuthorityRole::Author)) {
+        if (! $this->authors($user, $document)) {
             return false;
         }
 
@@ -115,7 +194,7 @@ class DocumentPolicy
     public function submitNewVersion(User $user, Document $document): bool
     {
         return ! $document->isCancelled()
-            && $this->holds($user, $document->documentType, DocumentAuthorityRole::Author);
+            && $this->authors($user, $document);
     }
 
     public function cancel(User $user, Document $document): bool

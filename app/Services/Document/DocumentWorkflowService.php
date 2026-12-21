@@ -3,6 +3,7 @@
 namespace App\Services\Document;
 
 use App\Enums\Document\DocumentActivityAction;
+use App\Enums\Document\DocumentAuthorityRole;
 use App\Enums\Document\DocumentRevisionRequestStatus;
 use App\Enums\Document\DocumentVersionStatus;
 use App\Jobs\IndexDocumentVersionVectors;
@@ -284,16 +285,19 @@ class DocumentWorkflowService
     {
         $document = $version->document;
 
-        $typeAuthorityUserIds = $document->documentType->authorities()->pluck('user_id');
+        // A closed document is read by the people working on it and the people named for it, not by viewers or distribution points
+        $typeAuthorityUserIds = $document->documentType->authorities()
+            ->when($document->access_restricted, fn ($q) => $q->where('role', '!=', DocumentAuthorityRole::Viewer->value))
+            ->pluck('user_id');
 
-        $distributionUserIds = $document->distributionPoints()
+        $distributionUserIds = $document->access_restricted ? collect() : $document->distributionPoints()
             ->with('users:id')
             ->get()
             ->pluck('users')
             ->flatten()
             ->pluck('id');
 
-        $audienceUserIds = $typeAuthorityUserIds->merge($distributionUserIds)->unique();
+        $audienceUserIds = $typeAuthorityUserIds->merge($distributionUserIds)->merge($document->accesses()->pluck('user_id'))->unique();
 
         foreach ($audienceUserIds as $userId) {
             DocumentReadAcknowledgment::query()->firstOrCreate([

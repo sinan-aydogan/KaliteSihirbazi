@@ -580,6 +580,14 @@ return [
         'deletedError' => 'A form with measurement records cannot be deleted; deactivate it instead.',
         'draftSaved' => 'Draft saved.',
         'published' => 'Form published as version :version.',
+        'procedureAccess' => [
+            'form' => 'Everyone who can use the form',
+            'document' => "The document's own permissions",
+            'custom' => 'Custom list',
+        ],
+        'customListEmpty' => 'Choose at least one person or role for a procedure that uses a custom list.',
+        'procedureNotAllowed' => 'You are not allowed to attach this procedure to the form.',
+        'procedureLocked' => 'You are not allowed to see this procedure.',
     ],
     'qualityPoint' => [
         'created' => 'Quality point created.',

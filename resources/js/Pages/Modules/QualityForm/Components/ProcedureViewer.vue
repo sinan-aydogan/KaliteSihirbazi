@@ -53,18 +53,26 @@ const downloadUrl = (p) => `${p.url}${p.url.includes('?') ? '&' : '?'}download=1
                     <button v-for="p in procedures" :key="p.id" type="button" @click="activeId = p.id"
                             class="shrink-0 rounded-xl px-4 py-2 text-left"
                             :class="p.id === activeId ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-700'">
-                        <div class="text-xs opacity-80" v-text="p.type ? `${p.type} · ${p.code}` : p.code"/>
-                        <div class="font-semibold" v-text="p.name"/>
+                        <template v-if="p.locked">
+                            <div class="font-semibold"><font-awesome-icon icon="lock" class="mr-2"/>{{ tm('term.procedureLockedTab') }}</div>
+                        </template>
+                        <template v-else>
+                            <div class="text-xs opacity-80" v-text="p.type ? `${p.type} · ${p.code}` : p.code"/>
+                            <div class="font-semibold" v-text="p.name"/>
+                        </template>
                     </button>
                 </div>
 
                 <!-- Body -->
                 <div class="flex-1 min-h-0 bg-slate-100 dark:bg-slate-900">
                     <div v-if="!active" class="p-8 text-center text-slate-500" v-text="tm('term.noProcedures')"/>
+                    <div v-else-if="active.locked" class="p-8 text-center text-slate-600 dark:text-slate-300">
+                        <font-awesome-icon icon="lock" class="mr-2"/><span v-text="tm('term.procedureLocked')"/>
+                    </div>
                     <div v-else-if="!active.available" class="p-8 text-center text-amber-700"
                          v-text="tm('term.procedureUnavailable')"/>
                     <iframe v-else-if="kind(active) === 'frame'" :key="active.id" :src="active.url"
-                            class="w-full h-full bg-white" :title="active.name"/>
+                            class="w-full h-full bg-white" :title="active.name ?? ''"/>
                     <div v-else-if="kind(active) === 'image'" class="h-full overflow-auto flex items-start justify-center p-4">
                         <img :src="active.url" :alt="active.name" class="max-w-full"/>
                     </div>

@@ -44,7 +44,7 @@ class SearchCapas extends AiTool
         }
 
         $rows = Capa::query()
-            ->where(fn ($q) => $q->where('title', 'like', "%{$query}%")->orWhere('description', 'like', "%{$query}%")->orWhere('root_cause', 'like', "%{$query}%"))
+            ->where(fn ($q) => $q->whereLike('title', "%{$query}%")->orWhereLike('description', "%{$query}%")->orWhereLike('root_cause', "%{$query}%"))
             ->latest('id')->limit($this->limit($arguments))->get();
 
         if ($rows->isEmpty()) {

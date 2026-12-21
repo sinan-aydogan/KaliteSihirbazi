@@ -1,7 +1,7 @@
 <script setup>
 import AuditTrailButton from "@/Components/AuditTrail/AuditTrailButton.vue";
 import AppLayout from "@/Layouts/AppLayout.vue";
-import {computed, ref} from "vue";
+import {computed, ref, watch} from "vue";
 import {router, useForm} from "@inertiajs/vue3";
 import SimpleButton from "@/Components/Button/SimpleButton.vue";
 import Modal from "@/Components/Modal/Modal.vue";
@@ -151,7 +151,19 @@ const info = useForm({
     department_id: props.form.department_id,
     is_active: props.form.is_active,
     procedure_ids: (props.form.procedures ?? []).map(p => p.id),
+    /*Who may open each attached procedure, by document id: {mode: form|document|custom, user_ids, role_ids}*/
+    procedure_access: Object.fromEntries((props.form.procedures ?? []).map(p => [p.id, {
+        mode: p.pivot?.access_mode ?? 'form',
+        user_ids: p.pivot?.allowed_user_ids ?? [],
+        role_ids: p.pivot?.allowed_role_ids ?? [],
+    }])),
 })
+/*A procedure added in the form starts open to everyone who can use the form*/
+watch(() => info.procedure_ids, (ids) => {
+    ids.forEach(id => { info.procedure_access[id] ??= {mode: 'form', user_ids: [], role_ids: []} })
+}, {deep: true})
+const accessModeOptions = computed(() => ['form', 'document', 'custom'].map(m => ({id: m, label: tm(`term.procedureAccessModes.${m}`)})))
+const procedureLabel = (id) => procedureOptions.value.find(o => o.id === id)?.label ?? id
 const saveInfo = () => info.put(route('quality-form.update', props.form.id), {onSuccess: () => showInfo.value = false})
 
 /* ---------- Version viewer ---------- */
@@ -204,7 +216,9 @@ const recipientText = (rule) => [
                 <div class="mt-3 text-xs text-slate-400" v-text="tm('term.procedures')"/>
                 <div v-if="form.procedures?.length" class="flex flex-wrap gap-1 mt-1">
                     <span v-for="p in form.procedures" :key="p.id" class="rounded bg-violet-100 text-violet-700 px-2 py-0.5 text-xs"
-                          v-text="`${p.document_type?.name ? p.document_type.name + ': ' : ''}${p.code} ${p.name}`"/>
+                          :title="tm(`term.procedureAccessModes.${p.pivot?.access_mode ?? 'form'}`)">
+                        <font-awesome-icon v-if="(p.pivot?.access_mode ?? 'form') !== 'form'" icon="lock" class="mr-1"/>{{ `${p.document_type?.name ? p.document_type.name + ': ' : ''}${p.code} ${p.name}` }}
+                    </span>
                 </div>
                 <div v-else class="text-xs text-slate-500 mt-1" v-text="tm('term.noProceduresAssigned')"/>
             </div>
@@ -470,6 +484,22 @@ const recipientText = (rule) => [
                             <multi-select-input v-model="info.procedure_ids" :options="procedureOptions" searchable/>
                             <p class="text-xs text-slate-400 mt-1" v-text="tm('term.proceduresHint')"/>
                         </input-group>
+                        <!--Who may open each procedure-->
+                        <div v-for="id in info.procedure_ids" :key="id" class="col-span-12 rounded-lg border border-slate-200 dark:border-slate-700 p-3 flex flex-col gap-2">
+                            <div class="text-sm font-medium" v-text="procedureLabel(id)"/>
+                            <input-group :label="tm('term.procedureAccess')" :errors="info.errors[`procedure_access.${id}.user_ids`] ? [{$message: info.errors[`procedure_access.${id}.user_ids`]}] : []">
+                                <select-input v-model="info.procedure_access[id].mode" :options="accessModeOptions"/>
+                                <p class="text-xs text-slate-400 mt-1" v-text="tm(`term.procedureAccessHints.${info.procedure_access[id].mode}`)"/>
+                            </input-group>
+                            <div v-if="info.procedure_access[id].mode === 'custom'" class="grid grid-cols-2 gap-2">
+                                <input-group :label="tm('term.users')">
+                                    <multi-select-input v-model="info.procedure_access[id].user_ids" :options="userOptions" searchable/>
+                                </input-group>
+                                <input-group :label="tm('term.roles')">
+                                    <multi-select-input v-model="info.procedure_access[id].role_ids" :options="roleOptions"/>
+                                </input-group>
+                            </div>
+                        </div>
                         <input-group class="col-span-8" :label="tm('term.department')">
                             <select-input v-model="info.department_id" :options="departmentOptions" searchable/>
                         </input-group>

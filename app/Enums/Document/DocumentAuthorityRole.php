@@ -11,12 +11,7 @@ enum DocumentAuthorityRole: string
 
     public function label(): string
     {
-        return match ($this) {
-            self::Author => 'Yazar',
-            self::Reviewer => 'İnceleyen',
-            self::Approver => 'Onaylayan',
-            self::Viewer => 'Görüntüleyici',
-        };
+        return __('document.role.'.$this->value);
     }
 
     public static function values(): array

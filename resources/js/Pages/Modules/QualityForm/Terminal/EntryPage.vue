@@ -39,7 +39,7 @@ const submit = () => entry.post(route('terminal.store', [props.point.id, props.f
         <button v-if="form.procedures?.length" type="button" @click="showProcedures = true"
                 class="mb-4 w-full flex items-center justify-center rounded-xl bg-white dark:bg-slate-800 shadow py-3 font-semibold">
             <font-awesome-icon icon="book-open" class="mr-2"/>{{ tm('action.procedure') }}
-            <span class="ml-2 text-slate-400 font-normal" v-text="form.procedures.map(p => p.type ?? p.code).join(' · ')"/>
+            <span class="ml-2 text-slate-400 font-normal" v-text="form.procedures.map(p => p.locked ? '🔒' : (p.type ?? p.code)).join(' · ')"/>
         </button>
 
         <form @submit.prevent="submit" class="flex flex-col gap-5">

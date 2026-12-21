@@ -3,22 +3,24 @@
 use App\Enums\Document\DocumentAuthorityRole;
 use App\Enums\Document\DocumentVersionStatus;
 use App\Models\Department;
+use App\Models\Document\DistributionPoint;
 use App\Models\Document\Document;
 use App\Models\Document\DocumentActivityLog;
 use App\Models\Document\DocumentReadAcknowledgment;
 use App\Models\Document\DocumentType;
 use App\Models\Document\DocumentTypeAuthority;
+use App\Models\Document\DocumentVersion;
 use App\Models\User;
 use App\Services\Document\DocumentWorkflowService;
 
-function makeDocumentVersion(string $status = 'draft'): App\Models\Document\DocumentVersion
+function makeDocumentVersion(string $status = 'draft'): DocumentVersion
 {
-    $department = Department::create(['code' => 'QA-'.uniqid(), 'name' => 'Quality', 'type' => 'main']);
-    $documentType = DocumentType::create(['code' => 'PR-'.uniqid(), 'name' => 'Procedure']);
+    $department = Department::create(['code' => 'QA-'.substr(uniqid(), -6), 'name' => 'Quality', 'type' => 'main']);
+    $documentType = DocumentType::create(['code' => 'PR-'.substr(uniqid(), -6), 'name' => 'Procedure']);
     $creator = User::factory()->create();
 
     $document = Document::create([
-        'code' => 'DOC-'.uniqid(),
+        'code' => 'DOC-'.substr(uniqid(), -6),
         'name' => 'Quality Manual',
         'department_id' => $department->id,
         'document_type_id' => $documentType->id,
@@ -114,7 +116,7 @@ test('approving creates read acknowledgments for every document-type authority a
     ]);
 
     $distributionMember = User::factory()->create();
-    $distributionPoint = \App\Models\Document\DistributionPoint::create(['name' => 'Head Office', 'department_id' => $document->department_id]);
+    $distributionPoint = DistributionPoint::create(['name' => 'Head Office', 'department_id' => $document->department_id]);
     $distributionPoint->users()->attach($distributionMember->id);
     $document->distributionPoints()->attach($distributionPoint->id);
 

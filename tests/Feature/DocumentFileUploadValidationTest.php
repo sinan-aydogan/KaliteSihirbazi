@@ -15,7 +15,7 @@ beforeEach(function () {
     $this->user = User::factory()->create();
     $this->actingAs($this->user);
 
-    $this->department = Department::create(['code' => 'QUALITY', 'name' => 'Quality', 'type' => 'main']);
+    $this->department = Department::create(['code' => 'QA', 'name' => 'Quality', 'type' => 'main']);
     $this->documentType = DocumentType::create(['code' => 'PROC', 'name' => 'Procedure']);
 
     DocumentTypeAuthority::create([
@@ -88,4 +88,25 @@ test('it rejects a file larger than the configured max file size', function () {
     ])->assertSessionHasErrors('file');
 
     expect(Document::count())->toBe(0);
+});
+
+test('a generated document code longer than ten characters is stored', function () {
+    $department = Department::create(['code' => 'PRODUCTION', 'name' => 'Production', 'type' => 'main']);
+    $type = DocumentType::create(['code' => 'PROCEDURE', 'name' => 'Procedure Long']);
+    DocumentTypeAuthority::create([
+        'document_type_id' => $type->id,
+        'user_id' => $this->user->id,
+        'role' => DocumentAuthorityRole::Author,
+        'granted_by' => $this->user->id,
+    ]);
+
+    $this->post(route('document.store'), [
+        'name' => 'Long code',
+        'department_id' => $department->id,
+        'document_type_id' => $type->id,
+        'publishing_status' => 'draft',
+        'distribution_points' => [],
+    ])->assertSessionHasNoErrors()->assertRedirect();
+
+    expect(Document::where('document_type_id', $type->id)->value('code'))->toBe('PRODUCTION.PROCEDURE.1');
 });

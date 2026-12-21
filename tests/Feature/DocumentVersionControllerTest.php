@@ -132,10 +132,16 @@ test('each revision keeps its own file and readers only get the approved one', f
         ->assertJsonPath('pending_file', null)
         ->assertJsonMissingPath('media')
         ->assertJsonPath('revisions.1.file', null);
-    expect($this->actingAs($reader)->getJson(route('document.show', $this->document))->json('file'))->toContain('/manual.pdf?');
+    $readerView = $this->actingAs($reader)->getJson(route('document.show', $this->document));
+    expect($readerView->json('file'))->toBe('/document/'.$this->document->id.'/file')->and($readerView->json('file_info.name'))->toBe('manual.pdf');
+    $this->actingAs($reader)->get($readerView->json('file'))->assertOk()->assertDownload('manual.pdf');
+    // ... and is refused the pending revision's file even when it asks for it by number
+    $this->actingAs($reader)->get(route('document.file', [$this->document, 'version' => $v2->id]))->assertForbidden();
 
     // The author also gets the pending revision's file
-    expect($this->actingAs($this->author)->getJson(route('document.show', $this->document))->json('pending_file'))->toContain('/manual-v2.pdf?');
+    $authorView = $this->actingAs($this->author)->getJson(route('document.show', $this->document));
+    expect($authorView->json('pending_file'))->toBe('/document/'.$this->document->id.'/file?version='.$v2->id)->and($authorView->json('pending_file_name'))->toBe('manual-v2.pdf');
+    $this->actingAs($this->author)->get($authorView->json('pending_file'))->assertOk()->assertDownload('manual-v2.pdf');
 
     // Once approved, the new file becomes the published one and the old one is kept
     $v2->update(['status' => DocumentVersionStatus::Approved]);

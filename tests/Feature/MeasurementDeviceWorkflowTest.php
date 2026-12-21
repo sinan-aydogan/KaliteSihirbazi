@@ -4,7 +4,7 @@ use App\Models\MeasurementDevice\MeasurementDevice;
 use App\Models\User;
 
 test('an active device can be decommissioned with a reason', function () {
-    $device = MeasurementDevice::create(['code' => 'MD-DECOM-001']);
+    $device = MeasurementDevice::create(['code' => 'MD-DC-001']);
 
     $this->actingAs(User::factory()->create())
         ->post(route('measurement-device.decommission', $device), [
@@ -22,7 +22,7 @@ test('an active device can be decommissioned with a reason', function () {
 });
 
 test('decommissioning requires a reason', function () {
-    $device = MeasurementDevice::create(['code' => 'MD-DECOM-002']);
+    $device = MeasurementDevice::create(['code' => 'MD-DC-002']);
 
     $this->actingAs(User::factory()->create())
         ->post(route('measurement-device.decommission', $device), [])
@@ -32,7 +32,7 @@ test('decommissioning requires a reason', function () {
 });
 
 test('a device cannot be decommissioned twice', function () {
-    $device = MeasurementDevice::create(['code' => 'MD-DECOM-003']);
+    $device = MeasurementDevice::create(['code' => 'MD-DC-003']);
     $device->update(['status' => MeasurementDevice::STATUS_DECOMMISSIONED, 'decommissioned_at' => now(), 'decommission_reason' => 'Zaten kullanım dışı.']);
 
     $this->actingAs(User::factory()->create())
@@ -42,7 +42,7 @@ test('a device cannot be decommissioned twice', function () {
 });
 
 test('a decommissioned device can be reactivated, clearing decommission fields', function () {
-    $device = MeasurementDevice::create(['code' => 'MD-REACT-001']);
+    $device = MeasurementDevice::create(['code' => 'MD-RE-001']);
     $device->update([
         'status' => MeasurementDevice::STATUS_DECOMMISSIONED,
         'decommissioned_at' => now(),
@@ -63,7 +63,7 @@ test('a decommissioned device can be reactivated, clearing decommission fields',
 });
 
 test('an already active device cannot be reactivated', function () {
-    $device = MeasurementDevice::create(['code' => 'MD-REACT-002']);
+    $device = MeasurementDevice::create(['code' => 'MD-RE-002']);
 
     $this->actingAs(User::factory()->create())
         ->post(route('measurement-device.reactivate', $device));

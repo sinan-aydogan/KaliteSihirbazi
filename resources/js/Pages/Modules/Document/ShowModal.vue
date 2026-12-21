@@ -9,6 +9,7 @@ import Badge from "@/Components/Badge/Badge.vue";
 import List from "@/Components/List/List.vue";
 import DocumentAiPanel from "./Components/DocumentAiPanel.vue";
 import DocumentAssistantPanel from "./Components/DocumentAssistantPanel.vue";
+import DocumentAccessPanel from "./Components/DocumentAccessPanel.vue";
 
 //Store
 import {useShowDocument} from "./stores/showDocument";
@@ -195,7 +196,8 @@ const iconFor = (url) => {
     const ext = (url ?? '').split('?')[0].split('.').pop().toLowerCase()
     return ext === 'pdf' ? 'fa-file-pdf' : ['doc', 'docx'].includes(ext) ? 'fa-file-word' : ['xls', 'xlsx'].includes(ext) ? 'fa-file-excel' : 'fa-file'
 }
-const documentIcon = computed(() => iconFor(showDocument.document?.file))
+const documentIcon = computed(() => iconFor(showDocument.document?.file_info?.name ?? showDocument.document?.file))
+const openPrint = () => window.open(route('document.print', showDocument.document.id), '_blank')
 </script>
 
 <template>
@@ -266,7 +268,7 @@ const documentIcon = computed(() => iconFor(showDocument.document?.file))
                 <div v-if="permissions.requiresSignature && (permissions.canReview || permissions.canApprove || permissions.canReject)"
                      class="flex flex-col gap-1 rounded-lg bg-slate-50 dark:bg-slate-900/40 p-2">
                     <label class="text-xs text-slate-500 flex items-center gap-1">
-                        <font-awesome-icon icon="signature"/>Elektronik imza: inceleme, onay ve ret için şifrenizi girin
+                        <font-awesome-icon icon="signature"/>{{ t('show.signatureNote') }}
                     </label>
                     <input v-model="signaturePassword" type="password" autocomplete="current-password"
                            class="h-9 rounded-lg border-slate-300 dark:bg-slate-900/30 dark:border-slate-600 text-sm"/>
@@ -278,15 +280,18 @@ const documentIcon = computed(() => iconFor(showDocument.document?.file))
             <DocumentAiPanel v-if="showDocument.document.ai" :ai="showDocument.document.ai" @refresh="refresh"/>
             <DocumentAssistantPanel v-if="showDocument.document.ai" :ai="showDocument.document.ai" @refresh="refresh"/>
 
+            <!--Who can see and edit this document-->
+            <DocumentAccessPanel v-if="permissions.canViewAccess" :key="showDocument.document.id" :document-id="showDocument.document.id" :can-manage="permissions.canManageAccess"/>
+
             <!--Signatures of the latest version-->
             <div v-if="showDocument.document.signatures?.length" class="flex flex-col gap-1 mt-4 pt-3 border-t border-slate-200 dark:border-slate-700">
-                <h5 class="text-xs font-semibold uppercase tracking-wide text-slate-400">Elektronik İmzalar</h5>
+                <h5 class="text-xs font-semibold uppercase tracking-wide text-slate-400" v-text="t('show.signatures')"></h5>
                 <div v-for="sig in showDocument.document.signatures" :key="sig.id" class="flex flex-wrap items-center gap-2 text-sm">
                     <font-awesome-icon :icon="sig.intact ? 'signature' : 'triangle-exclamation'" :class="sig.intact ? 'text-emerald-600' : 'text-red-600'"/>
                     <span class="font-semibold" v-text="sig.signer"></span>
                     <span v-text="sig.meaning"></span>
-                    <span class="text-slate-400" v-text="new Date(sig.signed_at).toLocaleString('tr-TR')"></span>
-                    <span v-if="!sig.intact" class="text-xs text-red-600">bütünlük doğrulanamadı</span>
+                    <span class="text-slate-400" v-text="format.dateTime(sig.signed_at)"></span>
+                    <span v-if="!sig.intact" class="text-xs text-red-600">{{ t('show.notIntact') }}</span>
                     <span v-if="sig.note" class="text-xs text-slate-500 w-full pl-6" v-text="sig.note"></span>
                 </div>
             </div>
@@ -366,18 +371,18 @@ const documentIcon = computed(() => iconFor(showDocument.document?.file))
                         <div class="flex justify-between items-center gap-2">
                             <span class="font-medium" v-text="t('term.revisionNumber', [revision.version])"></span>
                             <div class="flex items-center gap-2">
-                                <span v-if="revision.ai_decision === 'auto_approved'" class="rounded bg-emerald-100 px-1.5 py-0.5 text-xs text-emerald-800" title="Bu revizyonu yapay zeka onay ajanı, kural setine göre onayladı">YZ onaylı</span>
-                                <span v-else-if="revision.ai_decision === 'ai_revoked'" class="rounded bg-amber-100 px-1.5 py-0.5 text-xs text-amber-800" title="Yapay zeka onayı geri alındı">YZ onayı geri alındı</span>
-                                <span v-if="revision.ai_origin" class="rounded bg-violet-100 px-1.5 py-0.5 text-xs text-violet-800" :title="revision.ai_origin === 'authored' ? 'Metin yapay zeka yardımıyla hazırlandı' : 'Metin yapay zeka yardımıyla düzeltildi'">YZ destekli</span>
-                                <a v-if="revision.file" :href="revision.file" target="_blank" class="text-sky-600 hover:text-sky-800" title="Bu revizyonun dosyası">
-                                    <font-awesome-icon :icon="iconFor(revision.file)"/>
+                                <span v-if="revision.ai_decision === 'auto_approved'" class="rounded bg-emerald-100 px-1.5 py-0.5 text-xs text-emerald-800" :title="t('show.aiApprovedTitle')">{{ t('show.aiApproved') }}</span>
+                                <span v-else-if="revision.ai_decision === 'ai_revoked'" class="rounded bg-amber-100 px-1.5 py-0.5 text-xs text-amber-800" :title="t('show.aiRevokedTitle')">{{ t('show.aiRevoked') }}</span>
+                                <span v-if="revision.ai_origin" class="rounded bg-violet-100 px-1.5 py-0.5 text-xs text-violet-800" :title="t(revision.ai_origin === 'authored' ? 'show.aiAuthoredTitle' : 'show.aiCorrectedTitle')">{{ t('show.aiAssisted') }}</span>
+                                <a v-if="revision.file" :href="revision.file + '&mode=view'" target="_blank" class="text-sky-600 hover:text-sky-800" :title="t('show.revisionFile')">
+                                    <font-awesome-icon :icon="iconFor(revision.file_name)"/>
                                 </a>
                                 <Badge :color="versionStatusColor(revision.status)">{{ revision.status_label }}</Badge>
-                                <span v-if="revision.retention_until" class="text-xs text-slate-400" title="Saklama sonu">Saklama: {{ format.date(revision.retention_until) }}</span>
+                                <span v-if="revision.retention_until" class="text-xs text-slate-400" :title="t('show.retentionEnd')">{{ t('show.retention') }}: {{ format.date(revision.retention_until) }}</span>
                                 <span class="text-slate-500" v-text="format.dateTime(revision.created_at)"></span>
                             </div>
                         </div>
-                        <p v-if="revision.ai_change_summary" class="whitespace-pre-line rounded bg-slate-50 p-2 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300"><strong>Ne değişti (yapay zeka özeti):</strong> {{ revision.ai_change_summary }}</p>
+                        <p v-if="revision.ai_change_summary" class="whitespace-pre-line rounded bg-slate-50 p-2 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300"><strong>{{ t('show.changeSummary') }}:</strong> {{ revision.ai_change_summary }}</p>
                         </div>
                     </template>
                 </List>
@@ -389,8 +394,14 @@ const documentIcon = computed(() => iconFor(showDocument.document?.file))
             <div class="flex flex-wrap gap-2">
                 <SimpleButton v-if="showDocument.document.pending_file" :link="showDocument.document.pending_file" type="external" color="orange" download>
                     <div class="flex gap-2 items-center">
-                        <font-awesome-icon :icon="iconFor(showDocument.document.pending_file)"/>
-                        <span>Bekleyen revizyon dosyası</span>
+                        <font-awesome-icon :icon="iconFor(showDocument.document.pending_file_name)"/>
+                        <span v-text="t('show.pendingFile')"></span>
+                    </div>
+                </SimpleButton>
+                <SimpleButton v-if="permissions.canPrint" color="neutral" @click="openPrint">
+                    <div class="flex gap-2 items-center">
+                        <font-awesome-icon icon="print"/>
+                        <span v-text="t('show.print')"></span>
                     </div>
                 </SimpleButton>
                 <SimpleButton v-if="showDocument.document.file" :link="showDocument.document.file" type="external" download>

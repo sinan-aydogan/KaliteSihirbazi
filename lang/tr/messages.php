@@ -581,6 +581,14 @@ return [
         'deletedError' => 'Ölçüm kaydı olan bir form silinemez; pasif hale getirebilirsiniz.',
         'draftSaved' => 'Taslak kaydedildi.',
         'published' => 'Form :version. sürüm olarak yayınlandı.',
+        'procedureAccess' => [
+            'form' => 'Forma erişimi olan herkes',
+            'document' => 'Dökümanın kendi yetkileri',
+            'custom' => 'Özel liste',
+        ],
+        'customListEmpty' => 'Özel liste seçilen prosedür için en az bir kişi ya da rol seçin.',
+        'procedureNotAllowed' => 'Bu prosedürü forma ekleme yetkiniz yok.',
+        'procedureLocked' => 'Bu prosedürü görme yetkiniz yok.',
     ],
     'qualityPoint' => [
         'created' => 'Kalite noktası oluşturuldu.',

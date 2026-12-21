@@ -1,5 +1,7 @@
 <?php
 
+use App\Enums\Document\DocumentActivityAction;
+use App\Enums\Document\DocumentAuthorityRole;
 use App\Enums\Document\DocumentVersionStatus;
 use App\Enums\NonconformityDisposition;
 use App\Enums\Notification\NotificationCategory;
@@ -8,7 +10,10 @@ use App\Enums\QualityForm\MeasurementStatus;
 use App\Enums\QualityForm\QualityFormVersionStatus;
 use App\Models\Department;
 use App\Models\Document\Document;
+use App\Models\Document\DocumentAccess;
+use App\Models\Document\DocumentActivityLog;
 use App\Models\Document\DocumentType;
+use App\Models\Document\DocumentTypeAuthority;
 use App\Models\HumanResources\Employee\Employee;
 use App\Models\Notification\NotificationMessage;
 use App\Models\Problem;
@@ -20,6 +25,7 @@ use App\Services\QualityForm\QualityNonconformityService;
 use App\Services\QualityForm\SpcService;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
+use Spatie\Permission\Models\Role;
 
 beforeEach(function () {
     Notification::fake();
@@ -415,4 +421,124 @@ test('the lot field links the measurement and its nonconformity to the lot', fun
     $measurement = QualityMeasurement::sole();
     expect($measurement->lot_number)->toBe('U-1')
         ->and(app(QualityNonconformityService::class)->open($measurement, $this->operator)->lot_number)->toBe('U-1');
+});
+
+/** A form with one procedure (a work instruction with an uploaded file), set to the given way of deciding who opens it */
+function formWithProcedure(object $test, array $access = ['mode' => 'form'], ?User $creator = null): array
+{
+    Storage::fake('public');
+    $form = publishedDensityForm($test);
+    $procedure = Document::create([
+        'code' => 'URT.TL.09', 'name' => 'Kalıp çıkarma talimatı', 'department_id' => $test->department->id,
+        'document_type_id' => DocumentType::create(['code' => 'TL', 'name' => 'Talimat'])->id,
+        'creator_id' => ($creator ?? $test->designer)->id, 'publishing_status' => 'published',
+    ]);
+    approveDocument($procedure);
+    $procedure->addMediaFromString('talimat icerigi')->usingFileName('talimat.txt')->toMediaCollection('document');
+
+    $test->actingAs($test->designer)
+        ->put(route('quality-form.update', $form), [
+            'code' => 'KF-01', 'name' => $form->name, 'document_id' => $test->document->id,
+            'procedure_ids' => [$procedure->id], 'procedure_access' => [$procedure->id => $access],
+        ])
+        ->assertSessionHasNoErrors();
+
+    return [$form->refresh(), $procedure];
+}
+
+test('by default everyone who may use the form opens its procedures', function () {
+    [$form, $procedure] = formWithProcedure($this);
+
+    expect($form->procedures()->first()->pivot->access_mode->value)->toBe('form');
+    $this->actingAs($this->operator)->get(route('terminal.procedure', [$this->point, $form, $procedure]))->assertOk();
+});
+
+test('a procedure that follows the document permissions is locked for people the document does not reach', function () {
+    [$form, $procedure] = formWithProcedure($this, ['mode' => 'document']);
+
+    $this->actingAs($this->operator)->get(route('terminal.point', $this->point))
+        ->assertInertia(fn ($page) => $page
+            ->where('forms.0.procedures.0.locked', true)
+            ->where('forms.0.procedures.0.code', null)
+            ->where('forms.0.procedures.0.url', null));
+    $this->get(route('terminal.procedure', [$this->point, $form, $procedure]))->assertForbidden();
+
+    // A person the document's own rules let in (here a reader of its type) opens it, and it is written to the trail
+    DocumentTypeAuthority::create(['document_type_id' => $procedure->document_type_id, 'user_id' => $this->operator->id, 'role' => DocumentAuthorityRole::Viewer]);
+    $this->get(route('terminal.procedure', [$this->point, $form, $procedure]))->assertOk();
+
+    $log = DocumentActivityLog::where('document_id', $procedure->id)->where('action', DocumentActivityAction::Viewed->value)->sole();
+    expect($log->user_id)->toBe($this->operator->id)
+        ->and($log->meta['via'])->toBe('quality-form')
+        ->and($log->meta['form'])->toBe('KF-01');
+
+    // The same viewer opening it again straight away is one entry; a download is its own
+    $this->get(route('terminal.procedure', [$this->point, $form, $procedure]))->assertOk();
+    $this->get(route('terminal.procedure', [$this->point, $form, $procedure, 'download' => 1]))->assertOk();
+    expect(DocumentActivityLog::where('document_id', $procedure->id)->where('action', DocumentActivityAction::Viewed->value)->count())->toBe(1)
+        ->and(DocumentActivityLog::where('document_id', $procedure->id)->where('action', DocumentActivityAction::Downloaded->value)->count())->toBe(1);
+});
+
+test('a closed document follows the form only for the people named for it', function () {
+    [$form, $procedure] = formWithProcedure($this, ['mode' => 'document']);
+    $procedure->update(['access_restricted' => true]);
+    DocumentTypeAuthority::create(['document_type_id' => $procedure->document_type_id, 'user_id' => $this->operator->id, 'role' => DocumentAuthorityRole::Viewer]);
+
+    $this->actingAs($this->operator)->get(route('terminal.procedure', [$this->point, $form, $procedure]))->assertForbidden();
+
+    DocumentAccess::create(['document_id' => $procedure->id, 'user_id' => $this->operator->id, 'can_edit' => false]);
+    $this->get(route('terminal.procedure', [$this->point, $form, $procedure]))->assertOk();
+});
+
+test('a custom list opens a procedure to the people and roles on it, and administrators always', function () {
+    $foreman = User::factory()->create();
+    $engineer = User::factory()->create();
+    $admin = User::factory()->create()->assignRole(Role::findOrCreate('Sistem Yöneticisi'));
+    foreach ([$foreman, $engineer, $admin] as $person) {
+        $this->point->users()->attach($person, ['can_view_history' => false]);
+    }
+    $engineerRole = Role::findOrCreate('Üretim Mühendisi');
+    $engineer->assignRole($engineerRole);
+
+    [$form, $procedure] = formWithProcedure($this, ['mode' => 'custom', 'user_ids' => [$foreman->id], 'role_ids' => [$engineerRole->id]]);
+
+    $this->actingAs($this->operator)->get(route('terminal.procedure', [$this->point, $form, $procedure]))->assertForbidden();
+    $this->actingAs($foreman)->get(route('terminal.procedure', [$this->point, $form, $procedure]))->assertOk();
+    $this->actingAs($engineer)->get(route('terminal.procedure', [$this->point, $form, $procedure]))->assertOk();
+    $this->actingAs($admin)->get(route('terminal.procedure', [$this->point, $form, $procedure]))->assertOk();
+
+    // The list is kept when the form is saved again without mentioning it
+    $this->actingAs($this->designer)->put(route('quality-form.update', $form), [
+        'code' => 'KF-01', 'name' => 'Yeni ad', 'document_id' => $this->document->id, 'procedure_ids' => [$procedure->id],
+    ])->assertSessionHasNoErrors();
+    $attachment = $form->procedures()->first()->pivot;
+    expect($attachment->access_mode->value)->toBe('custom')
+        ->and($attachment->allowed_user_ids)->toBe([$foreman->id])
+        ->and($attachment->allowed_role_ids)->toBe([$engineerRole->id]);
+
+    // Switching it back to the form's own people clears the list
+    $this->put(route('quality-form.update', $form), [
+        'code' => 'KF-01', 'name' => 'Yeni ad', 'document_id' => $this->document->id,
+        'procedure_ids' => [$procedure->id], 'procedure_access' => [$procedure->id => ['mode' => 'form']],
+    ])->assertSessionHasNoErrors();
+    $this->actingAs($this->operator)->get(route('terminal.procedure', [$this->point, $form, $procedure]))->assertOk();
+    expect($form->procedures()->first()->pivot->allowed_user_ids)->toBeNull();
+});
+
+test('a custom list must name someone, and a form cannot take in a document its designer may not see', function () {
+    [$form, $procedure] = formWithProcedure($this);
+    $info = ['code' => 'KF-01', 'name' => $form->name, 'document_id' => $this->document->id];
+
+    $this->actingAs($this->designer)->put(route('quality-form.update', $form), [
+        ...$info, 'procedure_ids' => [$procedure->id], 'procedure_access' => [$procedure->id => ['mode' => 'custom']],
+    ])->assertSessionHasErrors(["procedure_access.{$procedure->id}.user_ids"]);
+
+    $stranger = User::factory()->create();
+    $closed = Document::create([
+        'code' => 'URT.TL.10', 'name' => 'Kapalı talimat', 'department_id' => $this->department->id,
+        'document_type_id' => $procedure->document_type_id, 'creator_id' => $stranger->id, 'publishing_status' => 'published', 'access_restricted' => true,
+    ]);
+    $this->put(route('quality-form.update', $form), [...$info, 'procedure_ids' => [$procedure->id, $closed->id]])
+        ->assertSessionHasErrors('procedure_ids');
+    expect($form->procedures()->count())->toBe(1);
 });

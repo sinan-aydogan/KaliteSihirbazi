@@ -42,7 +42,7 @@ class ProductHistory extends AiTool
             return 'Ürün adı verilmedi.';
         }
 
-        $rows = Problem::query()->with('capas:id,problem_id,code')->where('product_name', 'like', "%{$product}%")->latest('id')->limit(50)->get();
+        $rows = Problem::query()->with('capas:id,problem_id,code')->whereLike('product_name', "%{$product}%")->latest('id')->limit(50)->get();
 
         if ($rows->isEmpty()) {
             return "\"{$product}\" ürününe ait uygunsuzluk kaydı yok.";

@@ -10,7 +10,7 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 class MediaFileController extends Controller
 {
     /** Shown in the browser; anything else (HTML, SVG, ...) could run scripts and is downloaded */
-    private const INLINE = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif', 'text/plain'];
+    public const INLINE = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif', 'text/plain'];
 
     public function show(Request $request, Media $media, string $name): BinaryFileResponse
     {

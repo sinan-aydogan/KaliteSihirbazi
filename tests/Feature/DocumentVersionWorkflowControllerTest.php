@@ -24,12 +24,12 @@ function grantDocumentAuthority(DocumentType $documentType, User $user, Document
 
 function versionInStatus(string $status): DocumentVersion
 {
-    $department = Department::create(['code' => 'QA-'.uniqid(), 'name' => 'Quality', 'type' => 'main']);
-    $documentType = DocumentType::create(['code' => 'PR-'.uniqid(), 'name' => 'Procedure']);
+    $department = Department::create(['code' => 'QA-'.substr(uniqid(), -6), 'name' => 'Quality', 'type' => 'main']);
+    $documentType = DocumentType::create(['code' => 'PR-'.substr(uniqid(), -6), 'name' => 'Procedure']);
     $creator = User::factory()->create();
 
     $document = Document::create([
-        'code' => 'DOC-'.uniqid(),
+        'code' => 'DOC-'.substr(uniqid(), -6),
         'name' => 'Quality Manual',
         'department_id' => $department->id,
         'document_type_id' => $documentType->id,

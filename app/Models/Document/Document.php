@@ -2,6 +2,7 @@
 
 namespace App\Models\Document;
 
+use App\Enums\Document\DocumentAuthorityRole;
 use App\Enums\Document\DocumentVersionStatus;
 use App\Models\Concerns\Auditable;
 use App\Models\Concerns\HasTags;
@@ -31,6 +32,7 @@ class Document extends Model implements HasMedia
         'document_type_id',
         'creator_id',
         'publishing_status',
+        'access_restricted',
         'cancelled_at',
         'cancelled_by',
         'cancellation_reason',
@@ -41,6 +43,7 @@ class Document extends Model implements HasMedia
     {
         return [
             'cancelled_at' => 'datetime',
+            'access_restricted' => 'boolean',
         ];
     }
 
@@ -108,16 +111,28 @@ class Document extends Model implements HasMedia
     /** The file people work with: that of the approved (current) version only */
     public function publishedFile(): ?Media
     {
+        return $this->fileFor($this->publishedVersion());
+    }
+
+    /** The approved (in force) revision */
+    public function publishedVersion(): ?DocumentVersion
+    {
         /** @var ?DocumentVersion $approved */
         $approved = $this->versions()->where('status', DocumentVersionStatus::Approved)->orderByDesc('version')->first();
 
-        return $this->fileFor($approved);
+        return $approved;
     }
 
     /** Stores an uploaded file as the file of the version */
     public function attachVersionFile(mixed $file, DocumentVersion $version): Media
     {
         return $this->addMedia($file)->withCustomProperties(['document_version_id' => $version->id])->toMediaCollection('document');
+    }
+
+    /* People named for this document alone: they may see it, and some of them edit it */
+    public function accesses(): HasMany
+    {
+        return $this->hasMany(DocumentAccess::class)->with('user:id,name');
     }
 
     /* Activity log */
@@ -162,20 +177,31 @@ class Document extends Model implements HasMedia
      * (checked by the caller via the DocumentPolicy) see everything and skip
      * this scope entirely.
      */
+    /**
+     * Documents the user may see: the ones they made, the ones they were named for, and (unless the document is closed to
+     * everyone else) the ones of a type they hold an authority on or that is distributed to a point they belong to. On a
+     * closed document only the people who work on it (author, reviewer, approver of the type) count, not viewers or points.
+     */
     public function scopeVisibleTo($query, User $user)
     {
-        $authorizedTypeIds = $user->documentTypeAuthorities()->pluck('document_type_id');
+        $authorities = $user->documentTypeAuthorities()->get(['document_type_id', 'role']);
+        $anyTypeIds = $authorities->pluck('document_type_id')->unique()->values();
+        $workingTypeIds = $authorities
+            ->filter(fn ($authority) => $authority->role !== DocumentAuthorityRole::Viewer)
+            ->pluck('document_type_id')->unique()->values();
         $distributionPointIds = $user->distributionPoints()->pluck('distribution_points.id');
 
-        return $query->where(function ($q) use ($user, $authorizedTypeIds, $distributionPointIds) {
-            $q->where('creator_id', $user->id)
-                ->orWhereIn('document_type_id', $authorizedTypeIds);
+        return $query->where(function ($q) use ($user, $anyTypeIds, $workingTypeIds, $distributionPointIds) {
+            $q->where('documents.creator_id', $user->id)
+                ->orWhereHas('accesses', fn ($access) => $access->where('user_id', $user->id))
+                ->orWhere(fn ($open) => $open->where('documents.access_restricted', false)->whereIn('documents.document_type_id', $anyTypeIds))
+                ->orWhere(fn ($closed) => $closed->where('documents.access_restricted', true)->whereIn('documents.document_type_id', $workingTypeIds));
 
             if ($distributionPointIds->isNotEmpty()) {
-                $q->orWhereHas(
+                $q->orWhere(fn ($open) => $open->where('documents.access_restricted', false)->whereHas(
                     'distributionPoints',
                     fn ($dp) => $dp->whereIn('distribution_points.id', $distributionPointIds),
-                );
+                ));
             }
         });
     }

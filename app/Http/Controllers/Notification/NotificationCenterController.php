@@ -30,7 +30,7 @@ class NotificationCenterController extends Controller
                 'recipients as acknowledged_count' => fn ($q) => $q->whereNotNull('acknowledged_at'),
             ])
             ->when($category !== '', fn ($q) => $q->where('category', $category))
-            ->when($search !== '', fn ($q) => $q->where('title', 'like', "%{$search}%"))
+            ->when($search !== '', fn ($q) => $q->whereLike('title', "%{$search}%"))
             ->latest('id')
             ->paginate(20)
             ->withQueryString();

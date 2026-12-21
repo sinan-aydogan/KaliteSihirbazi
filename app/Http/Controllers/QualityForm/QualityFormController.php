@@ -4,12 +4,14 @@ namespace App\Http\Controllers\QualityForm;
 
 use App\Enums\Document\DocumentVersionStatus;
 use App\Enums\QualityForm\FormFieldType;
+use App\Enums\QualityForm\ProcedureAccessMode;
 use App\Enums\QualityForm\RuleOperator;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\Department;
 use App\Models\Document\Document;
 use App\Models\QualityForm\QualityForm;
+use App\Models\QualityForm\QualityFormProcedure;
 use App\Models\QualityForm\QualityFormVersion;
 use App\Models\User;
 use App\Services\QualityForm\QualityFormSchema;
@@ -17,6 +19,7 @@ use App\Services\QualityForm\QualityFormService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 use Spatie\Permission\Models\Role;
@@ -80,7 +83,7 @@ class QualityFormController extends Controller
                 'document_revision' => $v->documentVersion?->version,
             ]),
             'approvedRevision' => $approvedRevision,
-            'documents' => Document::with('documentType:id,name')->orderBy('code')->get(['id', 'code', 'name', 'document_type_id']),
+            'documents' => $this->attachableDocuments($request->user(), $qualityForm),
             'departments' => Department::orderBy('name')->get(['id', 'name']),
             'users' => User::orderBy('name')->get(['id', 'name']),
             'roles' => Role::orderBy('name')->get(['id', 'name']),
@@ -91,10 +94,20 @@ class QualityFormController extends Controller
 
     public function update(Request $request, QualityForm $qualityForm): RedirectResponse
     {
-        $procedures = $request->validate([
+        $request->validate([
             'procedure_ids' => ['nullable', 'array'],
             'procedure_ids.*' => ['integer', 'distinct', 'exists:documents,id'],
-        ])['procedure_ids'] ?? null;
+            'procedure_access' => ['nullable', 'array'],
+            'procedure_access.*.mode' => ['required', Rule::enum(ProcedureAccessMode::class)],
+            'procedure_access.*.user_ids' => ['nullable', 'array'],
+            'procedure_access.*.user_ids.*' => ['integer', 'exists:users,id'],
+            'procedure_access.*.role_ids' => ['nullable', 'array'],
+            'procedure_access.*.role_ids.*' => ['integer', 'exists:roles,id'],
+        ]);
+        $procedures = $request->input('procedure_ids');
+        $access = (array) $request->input('procedure_access', []);
+
+        $this->assertProcedures($request->user(), $qualityForm, $procedures ?? [], $access);
 
         $qualityForm->update([
             ...$this->validateInfo($request, $qualityForm),
@@ -102,11 +115,12 @@ class QualityFormController extends Controller
         ]);
 
         if ($procedures !== null || $request->has('procedure_ids')) {
-            $before = $qualityForm->procedures()->pluck('code')->all();
+            $before = $this->procedureSnapshot($qualityForm);
+            $existing = $qualityForm->procedures()->get()->keyBy('id');
             $qualityForm->procedures()->sync(
-                collect($procedures ?? [])->values()->mapWithKeys(fn ($id, $i) => [$id => ['sort_order' => $i]])->all()
+                collect($procedures ?? [])->values()->mapWithKeys(fn ($id, $i) => [$id => $this->attachment($i, $access[$id] ?? null, $existing->get($id)?->pivot)])->all()
             );
-            $after = $qualityForm->procedures()->pluck('code')->all();
+            $after = $this->procedureSnapshot($qualityForm);
             if ($before !== $after) {
                 AuditLog::record($qualityForm, 'procedures_updated', ['procedures' => $before], ['procedures' => $after]);
             }
@@ -174,5 +188,78 @@ class QualityFormController extends Controller
             'document_id' => ['required', 'exists:documents,id'],
             'department_id' => ['nullable', 'exists:departments,id'],
         ]);
+    }
+
+    /**
+     * The pivot values of one attached procedure: its place and who may open it. What the request does not say about a
+     * procedure that was already attached stays as it was.
+     *
+     * @param  array{mode?: string, user_ids?: array<int, int>, role_ids?: array<int, int>}|null  $given
+     * @return array<string, mixed>
+     */
+    private function attachment(int $position, ?array $given, ?QualityFormProcedure $previous): array
+    {
+        $mode = $given ? ProcedureAccessMode::from($given['mode']) : ($previous?->access_mode ?? ProcedureAccessMode::Form);
+        $custom = $mode === ProcedureAccessMode::Custom;
+        $users = $given ? ($given['user_ids'] ?? []) : ($previous?->allowed_user_ids ?? []);
+        $roles = $given ? ($given['role_ids'] ?? []) : ($previous?->allowed_role_ids ?? []);
+
+        return [
+            'sort_order' => $position,
+            'access_mode' => $mode->value,
+            'allowed_user_ids' => $custom ? array_values(array_map('intval', $users)) : null,
+            'allowed_role_ids' => $custom ? array_values(array_map('intval', $roles)) : null,
+        ];
+    }
+
+    /** What the audit trail shows: each procedure's code with who may open it. */
+    private function procedureSnapshot(QualityForm $form): array
+    {
+        return $form->procedures()->get()->mapWithKeys(fn (Document $d) => [
+            $d->code => $d->pivot->access_mode->value.($d->pivot->access_mode === ProcedureAccessMode::Custom
+                ? ' ('.count($d->pivot->allowed_user_ids ?? []).' / '.count($d->pivot->allowed_role_ids ?? []).')'
+                : ''),
+        ])->all();
+    }
+
+    /**
+     * A custom list needs someone in it, and the person may only newly attach a document they can see themselves
+     * (otherwise the form would hand out a closed document to everyone who uses it).
+     *
+     * @param  array<int, int>  $ids
+     * @param  array<int|string, array<string, mixed>>  $access
+     */
+    private function assertProcedures(User $user, QualityForm $form, array $ids, array $access): void
+    {
+        $errors = [];
+        $attached = $form->procedures()->pluck('documents.id')->all();
+
+        foreach ($ids as $id) {
+            $given = $access[$id] ?? null;
+            if ($given && $given['mode'] === ProcedureAccessMode::Custom->value && empty($given['user_ids']) && empty($given['role_ids'])) {
+                $errors["procedure_access.$id.user_ids"] = __('messages.qualityForm.customListEmpty');
+            }
+
+            if (! in_array($id, $attached, true) && ! $user->can('view', Document::findOrFail($id))) {
+                $errors['procedure_ids'] = __('messages.qualityForm.procedureNotAllowed');
+            }
+        }
+
+        if ($errors) {
+            throw ValidationException::withMessages($errors);
+        }
+    }
+
+    /** Documents that can be attached as procedures: the ones the person may see, and those already attached. */
+    private function attachableDocuments(User $user, QualityForm $form)
+    {
+        $query = Document::with('documentType:id,name')->orderBy('code');
+
+        if (! $user->hasRole(['Sistem Yöneticisi', 'Kalite Yöneticisi'])) {
+            $attached = $form->procedures()->pluck('documents.id');
+            $query->where(fn ($q) => $q->visibleTo($user)->orWhereIn('documents.id', $attached));
+        }
+
+        return $query->get(['id', 'code', 'name', 'document_type_id']);
     }
 }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Document;
 use App\Enums\Document\DocumentVersionStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Document\DocumentVersion;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -15,12 +16,16 @@ use Inertia\Response;
  */
 class DocumentRetentionController extends Controller
 {
-    public function index(): Response
+    public function index(Request $request): Response
     {
+        $user = $request->user();
+
         $rows = DocumentVersion::with('document:id,code,name,document_type_id,cancelled_at', 'document.documentType:id,name,retention_years')
             ->where('status', DocumentVersionStatus::Obsolete)
             ->whereNotNull('obsoleted_at')
             ->whereHas('document.documentType', fn ($q) => $q->whereNotNull('retention_years'))
+            // Closed documents are not listed to people who cannot see them
+            ->when(! $user->hasRole(['Sistem Yöneticisi', 'Kalite Yöneticisi']), fn ($q) => $q->whereHas('document', fn ($d) => $d->visibleTo($user)))
             ->get()
             ->map(function (DocumentVersion $version) {
                 $until = $version->retentionUntil();

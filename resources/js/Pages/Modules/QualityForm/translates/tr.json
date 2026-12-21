@@ -123,7 +123,21 @@
     "noProcedures": "Bu forma prosedür atanmamış.",
     "noProceduresAssigned": "Atanmadı; operatör ekranında formun kendi dokümanı açılır.",
     "procedureUnavailable": "Bu dokümanın onaylı bir revizyonu ya da yüklü dosyası yok.",
-    "cannotPreview": "Bu dosya türü ekranda gösterilemiyor. İndirerek açabilirsiniz."
+    "cannotPreview": "Bu dosya türü ekranda gösterilemiyor. İndirerek açabilirsiniz.",
+    "procedureAccess": "Kimler açabilir",
+    "procedureAccessModes": {
+      "form": "Forma erişimi olan herkes",
+      "document": "Dökümanın kendi yetkileri",
+      "custom": "Özel liste"
+    },
+    "procedureAccessHints": {
+      "form": "Kalite noktasında bu formu dolduran herkes prosedürü açar; dökümanın kendi erişim kuralları uygulanmaz.",
+      "document": "Yalnızca dökümanı görmeye yetkili olanlar açar: tür yetkilileri, dağıtım noktası üyeleri ve dökümana özel eklenen kişiler. Kısıtlı dökümanda yalnızca adı geçenler.",
+      "custom": "Yalnızca aşağıda seçilen kişiler ve roller açar (ör. usta başları, üretim mühendisleri). Yöneticiler her zaman açabilir."
+    },
+    "procedureLocked": "Bu prosedürü görme yetkiniz yok.",
+    "procedureLockedTab": "Yetkiniz yok",
+    "customListWho": "Kişiler ve roller"
   },
   "action": {
     "newForm": "Yeni Form",

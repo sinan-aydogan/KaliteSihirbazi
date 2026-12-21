@@ -123,7 +123,21 @@
     "noProcedures": "No procedures assigned to this form.",
     "noProceduresAssigned": "None; the operator screen opens the form document.",
     "procedureUnavailable": "This document has no approved revision or uploaded file.",
-    "cannotPreview": "This file type cannot be shown on screen. Download it to open."
+    "cannotPreview": "This file type cannot be shown on screen. Download it to open.",
+    "procedureAccess": "Who can open it",
+    "procedureAccessModes": {
+      "form": "Everyone who can use the form",
+      "document": "The document's own permissions",
+      "custom": "Custom list"
+    },
+    "procedureAccessHints": {
+      "form": "Everyone who fills in this form at the quality point opens the procedure; the document's own access rules are not applied.",
+      "document": "Only those allowed to see the document open it: type authorities, distribution point members and people named for the document. For a closed document, only those named.",
+      "custom": "Only the people and roles chosen below open it (e.g. foremen, production engineers). Managers can always open it."
+    },
+    "procedureLocked": "You are not allowed to see this procedure.",
+    "procedureLockedTab": "No access",
+    "customListWho": "People and roles"
   },
   "action": {
     "newForm": "New Form",

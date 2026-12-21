@@ -44,8 +44,8 @@ class SearchProblems extends AiTool
         }
 
         $rows = Problem::query()
-            ->where(fn ($q) => $q->where('title', 'like', "%{$query}%")->orWhere('description', 'like', "%{$query}%")
-                ->orWhere('product_name', 'like', "%{$query}%")->orWhere('lot_number', 'like', "%{$query}%"))
+            ->where(fn ($q) => $q->whereLike('title', "%{$query}%")->orWhereLike('description', "%{$query}%")
+                ->orWhereLike('product_name', "%{$query}%")->orWhereLike('lot_number', "%{$query}%"))
             ->latest('id')->limit($this->limit($arguments))->get();
 
         if ($rows->isEmpty()) {

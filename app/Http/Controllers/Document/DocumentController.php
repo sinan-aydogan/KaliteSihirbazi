@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Document;
 
+use App\Enums\Document\DocumentActivityAction;
 use App\Enums\Document\DocumentAuthorityRole;
 use App\Enums\Document\DocumentVersionStatus;
 use App\Http\Controllers\Controller;
@@ -19,6 +20,7 @@ use App\Services\Document\Ai\DocumentAiSettings;
 use App\Services\Document\Ai\DocumentReviewScorer;
 use App\Services\Document\Ai\DocxWriter;
 use App\Services\Document\Ai\ScorecardPresenter;
+use App\Services\Document\DocumentAccessService;
 use App\Services\Document\DocumentWorkflowService;
 use App\Services\ElectronicSignatureService;
 use App\Services\FileUploadSettingService;
@@ -207,19 +209,31 @@ class DocumentController extends Controller
         );
         $document['department'] = $document->department()->first(['id', 'name']);
         $document['document_type'] = $document->documentType()->first(['id', 'name']);
-        // Earlier revisions' files, for the people who maintain the document
-        $seesRevisionFiles = $user->can('submitNewVersion', $document) || $user->can('manageAuthorities', [Document::class, $document->documentType]);
+        // Files are never put on the screen as links to the storage: each goes through DocumentFileController, which checks the
+        // person for that revision and writes the access trail. Which revisions' files a person is offered is decided by the policy.
+        $fileUrl = fn ($version) => $version && $user->can('viewFile', [$document, $version]) && $document->fileFor($version)
+            ? route('document.file', ['document' => $document->id, 'version' => $version->id], false)
+            : null;
         $document['revisions'] = $document->versions->map(fn ($version) => [
             ...$version->toArray(),
             'status_label' => $version->status->label(),
-            'file' => $seesRevisionFiles ? $document->fileFor($version)?->getUrl() : null,
+            'file' => $fileUrl($version),
+            'file_name' => $fileUrl($version) ? $document->fileFor($version)?->file_name : null,
             'retention_until' => $version->retentionUntil()?->toDateString(),
         ]);
-        // People see the approved revision's file; authors and approvers also the pending one
-        $document['file'] = $document->publishedFile()?->getUrl();
+        // People get the approved revision's file; the people who work on a revision also the pending one
+        $publishedVersion = $document->publishedVersion();
+        $publishedMedia = $document->fileFor($publishedVersion);
+        $document['file'] = $publishedMedia && $user->can('viewFile', [$document, $publishedVersion])
+            ? route('document.file', ['document' => $document->id], false) : null;
+        $document['file_info'] = $document['file'] ? [
+            'name' => $publishedMedia->file_name,
+            'mime' => $publishedMedia->mime_type,
+            'printable' => DocumentPrintController::printableKind($publishedMedia->mime_type) !== null,
+        ] : null;
         $document['pending_file'] = $latestVersion && $latestVersion->status !== DocumentVersionStatus::Approved
-            && ($user->can('review', $latestVersion) || $user->can('approve', $latestVersion) || $user->can('submitForReview', $latestVersion))
-            ? $document->fileFor($latestVersion)?->getUrl() : null;
+            ? $fileUrl($latestVersion) : null;
+        $document['pending_file_name'] = $document['pending_file'] ? $document->fileFor($latestVersion)?->file_name : null;
         $document['latest_version'] = $latestVersion ? [
             'id' => $latestVersion->id,
             'version' => $latestVersion->version,
@@ -238,6 +252,9 @@ class DocumentController extends Controller
             'canResolveRevisionRequest' => $user->can('resolveRevisionRequest', $document),
             'canSubmitNewVersion' => $user->can('submitNewVersion', $document),
             'canCancel' => $user->can('cancel', $document),
+            'canPrint' => ($document['file_info']['printable'] ?? false) && $user->can('print', $document),
+            'canViewAccess' => $user->can('viewAccessList', $document),
+            'canManageAccess' => $user->can('manageAccess', $document),
             'requiresSignature' => app(ElectronicSignatureService::class)->required('document'),
         ];
         $document['ai'] = $latestVersion ? [
@@ -248,7 +265,11 @@ class DocumentController extends Controller
             'assist' => $this->assistFor($user, $document, $latestVersion),
         ] : null;
         $document['signatures'] = $latestVersion ? app(ElectronicSignatureService::class)->listFor($latestVersion) : [];
-        $document['other_documents'] = Document::where('id', '!=', $document->id)->get(['id', 'name', 'code']);
+        // Only the documents the person may see: the list must not give away the names of the others
+        $document['other_documents'] = Document::where('id', '!=', $document->id)
+            ->when(! $user->hasRole(['Sistem Yöneticisi', 'Kalite Yöneticisi']), fn ($q) => $q->visibleTo($user))
+            ->get(['id', 'name', 'code']);
+        app(DocumentAccessService::class)->record($document, $user, DocumentActivityAction::Viewed, $latestVersion, ['via' => 'screen']);
 
         // Files go out only through the fields above, never as the raw media list
         $document->unsetRelation('media');

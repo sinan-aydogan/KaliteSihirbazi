@@ -58,6 +58,7 @@
         "chart.js": "^4.5.1",
         "dayjs": "^1.11.10",
         "floating-vue": "^5.2.2",
+        "pdfjs-dist": "^6.5.438",
         "pinia": "^3.0.3",
         "pinia-plugin-persistedstate": "^4.5.0",
         "tailwindcss": "^4.1.12",

@@ -31,7 +31,7 @@ test('calibration firm deleted page renders an inertia page with only trashed fi
 
 test('a calibration firm with existing tasks cannot be permanently deleted', function () {
     $firm = CalibrationFirm::create(['name' => 'Kullanımda Firma', 'email' => 'y@test.com', 'phone' => '05000000000', 'address' => 'Adres']);
-    $device = MeasurementDevice::create(['code' => 'MD-FIRM-001']);
+    $device = MeasurementDevice::create(['code' => 'MD-FR-001']);
     MeasurementDeviceCalibrationTask::create([
         'planned_date' => now()->toDateString(),
         'measurement_device_id' => $device->id,

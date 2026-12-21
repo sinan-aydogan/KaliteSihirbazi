@@ -61,7 +61,10 @@ use App\Http\Controllers\DeviceController;
 use App\Http\Controllers\DeviceTypeController;
 use App\Http\Controllers\DistributorController;
 use App\Http\Controllers\Document\DistributionPointController;
+use App\Http\Controllers\Document\DocumentAccessController;
 use App\Http\Controllers\Document\DocumentActionController;
+use App\Http\Controllers\Document\DocumentFileController;
+use App\Http\Controllers\Document\DocumentPrintController;
 use App\Http\Controllers\Document\DocumentController;
 use App\Http\Controllers\Document\DocumentRetentionController;
 use App\Http\Controllers\Document\DocumentRevisionRequestController;
@@ -605,6 +608,17 @@ Route::middleware([
     Route::post('document/{document}/versions', [DocumentVersionController::class, 'store'])->name('document-version.store')->middleware('module.permission:document,update');
     Route::get('document-retention', [DocumentRetentionController::class, 'index'])->name('document-retention.index')->middleware('module.permission:document,update');
     Route::post('document/{document}/cancel', [DocumentController::class, 'cancel'])->name('document.cancel')->middleware('module.permission:document,update');
+
+    // Files are given out only here (checks the person may see that revision, and writes the access trail)
+    Route::get('document/{document}/file', [DocumentFileController::class, 'show'])->name('document.file')->middleware('module.permission:document,view');
+    Route::get('document/{document}/print', [DocumentPrintController::class, 'show'])->name('document.print')->middleware('module.permission:document,view');
+    Route::post('document/{document}/print-log', [DocumentPrintController::class, 'log'])->name('document.print-log')->middleware('module.permission:document,view');
+
+    // Who can see and edit one document
+    Route::get('document/{document}/access', [DocumentAccessController::class, 'index'])->name('document-access.index')->middleware('module.permission:document,view');
+    Route::post('document/{document}/access', [DocumentAccessController::class, 'store'])->name('document-access.store')->middleware('module.permission:document,update');
+    Route::put('document/{document}/access-restriction', [DocumentAccessController::class, 'restrict'])->name('document-access.restrict')->middleware('module.permission:document,update');
+    Route::delete('document-access/{documentAccess}', [DocumentAccessController::class, 'destroy'])->name('document-access.destroy')->middleware('module.permission:document,update');
 
     // Document Version Workflow (submit / review / approve / reject / acknowledge)
     Route::post('document-version/{documentVersion}/submit', [DocumentVersionWorkflowController::class, 'submit'])->name('document-version.submit')->middleware('module.permission:document,update');

@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers\QualityForm;
 
+use App\Enums\Document\DocumentActivityAction;
 use App\Http\Controllers\Controller;
 use App\Models\Document\Document;
 use App\Models\QualityForm\QualityForm;
 use App\Models\QualityForm\QualityMeasurement;
 use App\Models\QualityForm\QualityPoint;
 use App\Models\User;
+use App\Services\Document\DocumentAccessService;
+use App\Services\QualityForm\ProcedureAccessService;
 use App\Services\QualityForm\QualityFormSchema;
 use App\Services\QualityForm\QualityFormService;
 use App\Support\ModulePermission;
@@ -28,6 +31,8 @@ class TerminalController extends Controller
     public function __construct(
         private QualityFormService $forms,
         private QualityFormSchema $schema,
+        private ProcedureAccessService $procedureAccess,
+        private DocumentAccessService $documentAccess,
     ) {}
 
     public function index(Request $request): Response|RedirectResponse
@@ -65,7 +70,7 @@ class TerminalController extends Controller
                 ...$f->only('id', 'code', 'name', 'description'),
                 'version' => $f->currentVersion->version,
                 'document' => $f->document->only('code', 'name'),
-                'procedures' => $this->procedureList($qualityPoint, $f),
+                'procedures' => $this->procedureList($request->user(), $qualityPoint, $f),
                 'last_at' => $lastEntries[$f->id] ?? null,
             ]),
             'canViewHistory' => $access['history'],
@@ -92,7 +97,7 @@ class TerminalController extends Controller
                 'version' => $qualityForm->currentVersion->version,
                 'fields' => $qualityForm->currentVersion->fields,
                 'document' => $qualityForm->document->only('code', 'name'),
-                'procedures' => $this->procedureList($qualityPoint, $qualityForm),
+                'procedures' => $this->procedureList($request->user(), $qualityPoint, $qualityForm),
             ],
             'recent' => $recent->map(fn ($m) => [
                 'id' => $m->id,
@@ -153,15 +158,30 @@ class TerminalController extends Controller
 
     /**
      * Streams a procedure file of the form inline, so the terminal can show
-     * it inside its own viewer. Only approved documents are served.
+     * it inside its own viewer. Only approved documents are served, and only to
+     * the people the form's attachment lets open it; the opening is written to
+     * the document's access trail.
      */
     public function procedure(Request $request, QualityPoint $qualityPoint, QualityForm $qualityForm, Document $document): BinaryFileResponse|RedirectResponse
     {
-        $this->access($request->user(), $qualityPoint, $qualityForm);
+        $user = $request->user();
+        $this->access($user, $qualityPoint, $qualityForm);
 
-        abort_unless($this->proceduresOf($qualityForm)->contains('id', $document->id), 404);
+        $document = $this->proceduresOf($qualityForm)->firstWhere('id', $document->id);
+        abort_unless($document !== null, 404);
+        abort_unless($this->procedureAccess->allows($user, $document, $document->pivot), 403, __('messages.qualityForm.procedureLocked'));
+
         $media = $document->publishedFile();
         abort_unless($media !== null, 404);
+
+        $download = $request->boolean('download');
+        $this->documentAccess->record(
+            $document,
+            $user,
+            $download ? DocumentActivityAction::Downloaded : DocumentActivityAction::Viewed,
+            $document->publishedVersion(),
+            ['via' => 'quality-form', 'file' => $media->file_name, 'form' => $qualityForm->code, 'point' => $qualityPoint->code],
+        );
 
         $path = $media->getPath();
         if (! is_file($path)) {
@@ -172,17 +192,19 @@ class TerminalController extends Controller
         if (str_starts_with($mime, 'text/')) {
             $mime .= '; charset=utf-8';
         }
-        $disposition = $request->boolean('download') ? 'attachment' : 'inline';
+        $disposition = $download ? 'attachment' : 'inline';
 
         return response()->file($path, [
             'Content-Type' => $mime,
             'Content-Disposition' => $disposition.'; filename="'.addslashes($media->file_name).'"',
+            'Cache-Control' => 'private, no-store',
         ]);
     }
 
     /**
-     * The documents shown as procedures: the ones assigned to the form, or
-     * the form's own document when none is assigned.
+     * The documents shown as procedures: the ones assigned to the form (each
+     * with its `pivot`: who may open it), or the form's own document when none
+     * is assigned.
      *
      * @return Collection<int, Document>
      */
@@ -194,14 +216,22 @@ class TerminalController extends Controller
     }
 
     /** @return array<int, array<string, mixed>> */
-    private function procedureList(QualityPoint $point, QualityForm $form): array
+    private function procedureList(User $user, QualityPoint $point, QualityForm $form): array
     {
         $list = [];
         foreach ($this->proceduresOf($form) as $d) {
+            if (! $this->procedureAccess->allows($user, $d, $d->pivot ?? null)) {
+                // The person may not open it: the tab says so, without telling which document it is
+                $list[] = ['id' => $d->id, 'locked' => true, 'available' => false, 'code' => null, 'name' => null, 'type' => null, 'mime' => null, 'file_name' => null, 'url' => null];
+
+                continue;
+            }
+
             $media = $d->publishedFile();
 
             $list[] = [
                 'id' => $d->id,
+                'locked' => false,
                 'code' => $d->code,
                 'name' => $d->name,
                 'type' => $d->documentType?->getAttribute('name'),

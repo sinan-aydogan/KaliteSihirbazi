@@ -1,0 +1,133 @@
+name: Tests
+
+# The test suite runs twice: on SQLite (fast, the default in phpunit.xml) and on PostgreSQL, which is
+# what production uses. PostgreSQL enforces things SQLite lets slip: column lengths, case-sensitive
+# LIKE, foreign keys on DROP TABLE.
+
+on:
+  push:
+    branches: [yeni, main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pest:
+    name: Pest (${{ matrix.database }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [sqlite, pgsql]
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: kalite
+          POSTGRES_PASSWORD: kalite
+          POSTGRES_DB: kalite_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U kalite -d kalite_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_sqlite, pdo_pgsql, gd, bcmath, zip, exif, intl
+          coverage: none
+
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer packages
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
+
+      - name: Install PHP dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install JS dependencies
+        run: npm ci
+
+      # Some tests render Inertia pages, which need the built manifest. The build also generates
+      # the Wayfinder route files, which are not kept in the repository.
+      - name: Build front end
+        run: |
+          cp .env.example .env
+          php artisan key:generate --force
+          npm run build
+
+      - name: Migrate the PostgreSQL database
+        if: matrix.database == 'pgsql'
+        env:
+          DB_CONNECTION: pgsql
+          DB_HOST: 127.0.0.1
+          DB_PORT: 5432
+          DB_DATABASE: kalite_test
+          DB_USERNAME: kalite
+          DB_PASSWORD: kalite
+        # catches a migration that only fails on PostgreSQL before the tests start
+        run: php artisan migrate --force --env=testing
+
+      - name: Run tests (SQLite)
+        if: matrix.database == 'sqlite'
+        run: php -d memory_limit=2G vendor/bin/pest
+
+      - name: Run tests (PostgreSQL)
+        if: matrix.database == 'pgsql'
+        env:
+          DB_CONNECTION: pgsql
+          DB_HOST: 127.0.0.1
+          DB_PORT: 5432
+          DB_DATABASE: kalite_test
+          DB_USERNAME: kalite
+          DB_PASSWORD: kalite
+        run: php -d memory_limit=2G vendor/bin/pest
+
+  js:
+    name: JS unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install JS dependencies
+        run: npm ci
+
+      - name: Run JS tests
+        run: npm run test:js

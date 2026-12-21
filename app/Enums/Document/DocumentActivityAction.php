@@ -21,27 +21,15 @@ enum DocumentActivityAction: string
     case RevisionRequestRejected = 'revision_request_rejected';
     case Cancelled = 'cancelled';
     case AiApprovalRevoked = 'ai_approval_revoked';
+    case Viewed = 'viewed';
+    case Downloaded = 'downloaded';
+    case Printed = 'printed';
+    case AccessGranted = 'access_granted';
+    case AccessRevoked = 'access_revoked';
+    case AccessRestrictionChanged = 'access_restriction_changed';
 
     public function label(): string
     {
-        return match ($this) {
-            self::Created => 'Döküman oluşturuldu',
-            self::Updated => 'Döküman güncellendi',
-            self::Deleted => 'Döküman silindi',
-            self::VersionCreated => 'Yeni revizyon oluşturuldu',
-            self::SubmittedForReview => 'İncelemeye gönderildi',
-            self::Reviewed => 'İncelendi',
-            self::Approved => 'Onaylandı ve yayınlandı',
-            self::Rejected => 'Reddedildi',
-            self::Obsoleted => 'Yürürlükten kaldırıldı',
-            self::Acknowledged => 'Okundu olarak işaretlendi',
-            self::AuthorityGranted => 'Yetki verildi',
-            self::AuthorityRevoked => 'Yetki kaldırıldı',
-            self::RevisionRequested => 'Revizyon talep edildi',
-            self::RevisionRequestAccepted => 'Revizyon talebi kabul edildi',
-            self::RevisionRequestRejected => 'Revizyon talebi reddedildi',
-            self::Cancelled => 'Döküman iptal edildi',
-            self::AiApprovalRevoked => 'Yapay zeka onayı geri alındı',
-        };
+        return __('document.activity.'.$this->value);
     }
 }

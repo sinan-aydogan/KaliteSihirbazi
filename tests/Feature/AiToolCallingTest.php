@@ -92,7 +92,8 @@ test('a tool runs with the permissions of the person asking and hands back nothi
 
 test('a failing lookup returns a plain sentence to the model instead of an error', function () {
     $log = new ToolCallLog;
-    Problem::query()->getQuery()->getConnection()->statement('DROP TABLE problems');
+    // Break the lookup by renaming the table: PostgreSQL refuses to drop it while other tables hold foreign keys to it.
+    Problem::query()->getQuery()->getConnection()->statement('ALTER TABLE problems RENAME TO problems_gone');
 
     $answer = call(tool('search_problems', $this->viewer, $log), ['query' => 'x']);
 
